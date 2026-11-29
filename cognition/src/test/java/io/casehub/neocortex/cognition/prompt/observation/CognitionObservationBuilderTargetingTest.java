@@ -189,7 +189,7 @@ class CognitionObservationBuilderTargetingTest {
                     TENANT);
         }
 
-        var schema       = new RelationalSchema(targetId, role, trust, intimacy, utility, description);
+        var schema       = new RelationalSchema(targetId, role, trust, intimacy, utility, 0.0, description);
         var overlayProps = new HashMap<>(schema.toProperties());
         overlayProps.put(OverlayRef.AGENT_ID, observerId);
         store.addNode(

@@ -92,7 +92,7 @@ class RelationalSchemaEvolutionPhaseTest {
     private void setupOverlayWithSchema(String observerId, String targetId,
                                          double trust, double intimacy, String role) {
         var overlayId = setupOverlayPair(observerId, targetId);
-        var schema = new RelationalSchema(targetId, role, trust, intimacy, 0.0, null);
+        var schema = new RelationalSchema(targetId, role, trust, intimacy, 0.0, 0.0, null);
         store.updateNode(overlayId,
             NodeUpdate.empty().withPropertiesToSet(schema.toProperties()), TENANT);
     }
@@ -100,7 +100,7 @@ class RelationalSchemaEvolutionPhaseTest {
     private void resetOverlay(String observerId, String targetId,
                                double trust, double intimacy, String role) {
         var overlay = findOverlay(observerId);
-        var schema = new RelationalSchema(targetId, role, trust, intimacy, 0.0, null);
+        var schema = new RelationalSchema(targetId, role, trust, intimacy, 0.0, 0.0, null);
         store.updateNode(overlay.id(),
             NodeUpdate.empty().withPropertiesToSet(schema.toProperties()), TENANT);
     }

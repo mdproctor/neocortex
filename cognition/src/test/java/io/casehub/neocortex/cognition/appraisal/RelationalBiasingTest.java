@@ -24,7 +24,7 @@ class RelationalBiasingTest {
 
     @Test
     void returnsUnchangedWhenActivationsEmpty() {
-        var schema = new RelationalSchema("target1", "ally", 0.7, 0.5, 0.3, null);
+        var schema = new RelationalSchema("target1", "ally", 0.7, 0.5, 0.3, 0.0, null);
 
         var result = RelationalBiasing.apply(schema, List.of());
 
@@ -33,7 +33,7 @@ class RelationalBiasingTest {
 
     @Test
     void highTrustBoostsSecureAttachment() {
-        var schema = new RelationalSchema("target1", "ally", 0.8, 0.5, 0.3, null);
+        var schema = new RelationalSchema("target1", "ally", 0.8, 0.5, 0.3, 0.0, null);
         var activations = List.of(new SituationActivation("secure_attachment", 0.6));
 
         var result = RelationalBiasing.apply(schema, activations);
@@ -45,7 +45,7 @@ class RelationalBiasingTest {
 
     @Test
     void highTrustDampensRejection() {
-        var schema = new RelationalSchema("target1", "ally", 0.8, 0.5, 0.3, null);
+        var schema = new RelationalSchema("target1", "ally", 0.8, 0.5, 0.3, 0.0, null);
         var activations = List.of(new SituationActivation("rejection", 0.6));
 
         var result = RelationalBiasing.apply(schema, activations);
@@ -57,7 +57,7 @@ class RelationalBiasingTest {
 
     @Test
     void highTrustDampensBetrayal() {
-        var schema = new RelationalSchema("target1", "ally", 0.8, 0.5, 0.3, null);
+        var schema = new RelationalSchema("target1", "ally", 0.8, 0.5, 0.3, 0.0, null);
         var activations = List.of(new SituationActivation("betrayal", 0.6));
 
         var result = RelationalBiasing.apply(schema, activations);
@@ -69,7 +69,7 @@ class RelationalBiasingTest {
 
     @Test
     void highTrustDampensPsychologicalThreat() {
-        var schema = new RelationalSchema("target1", "ally", 0.8, 0.5, 0.3, null);
+        var schema = new RelationalSchema("target1", "ally", 0.8, 0.5, 0.3, 0.0, null);
         var activations = List.of(new SituationActivation("psychological_threat", 0.6));
 
         var result = RelationalBiasing.apply(schema, activations);
@@ -81,7 +81,7 @@ class RelationalBiasingTest {
 
     @Test
     void negativeTrustBoostsThreatDampensSecure() {
-        var schema = new RelationalSchema("target1", "threat", -0.7, 0.0, 0.0, null);
+        var schema = new RelationalSchema("target1", "threat", -0.7, 0.0, 0.0, 0.0, null);
         var activations = List.of(
                 new SituationActivation("secure_attachment", 0.6),
                 new SituationActivation("rejection", 0.6));
@@ -98,7 +98,7 @@ class RelationalBiasingTest {
 
     @Test
     void unaffectedNodesPassThrough() {
-        var schema = new RelationalSchema("target1", "ally", 0.8, 0.5, 0.3, null);
+        var schema = new RelationalSchema("target1", "ally", 0.8, 0.5, 0.3, 0.0, null);
         var activations = List.of(
                 new SituationActivation("mastery", 0.5),
                 new SituationActivation("dominance", 0.4));
@@ -112,7 +112,7 @@ class RelationalBiasingTest {
 
     @Test
     void preservesSourceArray() {
-        var schema = new RelationalSchema("target1", "ally", 0.8, 0.5, 0.3, null);
+        var schema = new RelationalSchema("target1", "ally", 0.8, 0.5, 0.3, 0.0, null);
         int[] source = {1, 2, 3};
         var activations = List.of(new SituationActivation("secure_attachment", 0.6, source));
 
@@ -123,7 +123,7 @@ class RelationalBiasingTest {
 
     @Test
     void zeroTrustNoEffect() {
-        var schema = new RelationalSchema("target1", "stranger", 0.0, 0.0, 0.0, null);
+        var schema = new RelationalSchema("target1", "stranger", 0.0, 0.0, 0.0, 0.0, null);
         var activations = List.of(
                 new SituationActivation("secure_attachment", 0.6),
                 new SituationActivation("rejection", 0.5));
@@ -136,7 +136,7 @@ class RelationalBiasingTest {
 
     @Test
     void mixedActivationsOnlyBiasesTargeted() {
-        var schema = new RelationalSchema("target1", "ally", 0.8, 0.5, 0.3, null);
+        var schema = new RelationalSchema("target1", "ally", 0.8, 0.5, 0.3, 0.0, null);
         var activations = List.of(
                 new SituationActivation("secure_attachment", 0.6),
                 new SituationActivation("mastery", 0.5),

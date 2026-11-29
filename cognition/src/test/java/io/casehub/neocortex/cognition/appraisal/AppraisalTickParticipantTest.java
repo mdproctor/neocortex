@@ -274,7 +274,7 @@ class AppraisalTickParticipantTest {
                 NodeInput.of("Target Agent", personSgId)
                         .withProperties(Map.of("agentId", "target1")), "t1");
         var overlayProps = new HashMap<>(
-                new RelationalSchema("target1", "ally", 0.8, 0.5, 0.3, null).toProperties());
+                new RelationalSchema("target1", "ally", 0.8, 0.5, 0.3, 0.0, null).toProperties());
         overlayProps.put(OverlayRef.AGENT_ID, "a1");
         var overlayRef = OverlayRef.of(targetNodeId);
         store.addNode(NodeInput.of("overlay-a1-target", personSgId)
@@ -340,7 +340,7 @@ class AppraisalTickParticipantTest {
                 NodeInput.of("Prey Agent", personSgId)
                         .withProperties(Map.of("agentId", "prey1")), "t1");
         var preyOverlayProps = new HashMap<>(
-                new RelationalSchema("prey1", "prey", -0.5, 0.0, 0.9, null).toProperties());
+                new RelationalSchema("prey1", "prey", -0.5, 0.0, 0.9, 0.0, null).toProperties());
         preyOverlayProps.put(OverlayRef.AGENT_ID, "villain");
         store.addNode(NodeInput.of("overlay-villain-prey", personSgId)
                         .withTraits(Set.of("overlay"))
@@ -351,7 +351,7 @@ class AppraisalTickParticipantTest {
                 NodeInput.of("Tool Agent", personSgId)
                         .withProperties(Map.of("agentId", "tool1")), "t1");
         var toolOverlayProps = new HashMap<>(
-                new RelationalSchema("tool1", "tool", 0.3, 0.1, 0.8, null).toProperties());
+                new RelationalSchema("tool1", "tool", 0.3, 0.1, 0.8, 0.0, null).toProperties());
         toolOverlayProps.put(OverlayRef.AGENT_ID, "villain");
         store.addNode(NodeInput.of("overlay-villain-tool", personSgId)
                         .withTraits(Set.of("overlay"))

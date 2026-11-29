@@ -195,8 +195,9 @@ public class RelationalSchemaEvolutionPhase implements ConsolidationPhase {
             : null;
         String newRole = resolveRole(currentRole, newTrust, facets, currentUtility);
 
+        double currentPower = existingSchema != null ? existingSchema.powerAsymmetry() : 0.0;
         var newSchema = new RelationalSchema(
-            targetAgentId, newRole, newTrust, newIntimacy, currentUtility, currentDescription);
+            targetAgentId, newRole, newTrust, newIntimacy, currentUtility, currentPower, currentDescription);
 
         mindMapStore.updateNode(overlay.id(),
             NodeUpdate.empty().withPropertiesToSet(newSchema.toProperties()), tenantId);

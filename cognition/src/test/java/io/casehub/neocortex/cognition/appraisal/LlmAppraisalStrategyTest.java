@@ -209,7 +209,7 @@ class LlmAppraisalStrategyTest {
             @Override
             public void close(Duration timeout)   {}
         }));
-        var schema = new RelationalSchema("penelope", "prey", 0.1, 0.0, 0.9,
+        var schema = new RelationalSchema("penelope", "prey", 0.1, 0.0, 0.9, 0.0,
                                           "She inherited everything you built.");
         var ctx = new AppraisalContext("test-agent", 
                 PerceivedSituation.passThrough("Penelope escapes the trap"),

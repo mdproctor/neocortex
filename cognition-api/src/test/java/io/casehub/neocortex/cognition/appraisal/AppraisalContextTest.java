@@ -16,7 +16,7 @@ class AppraisalContextTest {
 
     @Test
     void nineArgConstructor_acceptsRelationalFields() {
-        var schema = new RelationalSchema("target-1", "prey", 0.1, 0.0, 0.9, null);
+        var schema = new RelationalSchema("target-1", "prey", 0.1, 0.0, 0.9, 0.0, null);
         var facets = List.of(new PersonalityFacet("Callousness", 0.9, null));
         var ctx = new AppraisalContext("test-agent", SITUATION, List.of(), null, null,
                 HabituationState.empty(), null, null, schema, facets);

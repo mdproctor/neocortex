@@ -74,6 +74,7 @@ public final class RelationalSchemaWriter {
         }
         var schema = new RelationalSchema(targetId, newRole, signed,
                                           existing != null ? existing.intimacy() : 0.0, utility,
+                                          existing != null ? existing.powerAsymmetry() : 0.0,
                                           existing != null ? existing.description() : null);
         var props = new HashMap<>(schema.toProperties());
         props.put(TRUST_SOURCE, USER_MODEL);
