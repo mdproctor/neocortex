@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340">
+  <style>
+    text { font-family: -apple-system, 'Segoe UI', sans-serif; }
+    .title { font-size: 14px; font-weight: 600; fill: #1e293b; }
+    .label { font-size: 11px; fill: #475569; }
+    .field { font-size: 11px; fill: #0f172a; font-family: 'SF Mono', 'Consolas', monospace; }
+    .gain { font-size: 10px; fill: #64748b; }
+    .box { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1; rx: 6; }
+    .active { fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.5; rx: 6; }
+    .gap { fill: #fef2f2; stroke: #ef4444; stroke-width: 1.5; rx: 6; stroke-dasharray: 4,3; }
+    .fixed { fill: #f0fdf4; stroke: #22c55e; stroke-width: 1.5; rx: 6; }
+    .arrow { stroke: #94a3b8; stroke-width: 1.2; fill: none; marker-end: url(#arrowhead); }
+    .dim { opacity: 0.5; }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="360" y="24" text-anchor="middle" class="title">Situational Detection: Relational Gain Symmetry</text>
+
+  <!-- Before label -->
+  <text x="195" y="55" text-anchor="middle" class="label" font-weight="600" fill="#94a3b8">Before</text>
+
+  <!-- After label -->
+  <text x="555" y="55" text-anchor="middle" class="label" font-weight="600" fill="#22c55e">After</text>
+
+  <!-- RelationalSchema box - before -->
+  <rect x="30" y="70" width="160" height="90" class="box"/>
+  <text x="110" y="88" text-anchor="middle" class="field" font-weight="600">RelationalSchema</text>
+  <text x="45" y="106" class="field">trust</text>
+  <text x="45" y="121" class="field">intimacy</text>
+  <text x="45" y="136" class="field">utility</text>
+  <text x="45" y="151" class="field dim">description</text>
+
+  <!-- RelationalSchema box - after -->
+  <rect x="390" y="70" width="160" height="105" class="fixed"/>
+  <text x="470" y="88" text-anchor="middle" class="field" font-weight="600">RelationalSchema</text>
+  <text x="405" y="106" class="field">trust</text>
+  <text x="405" y="121" class="field">intimacy</text>
+  <text x="405" y="136" class="field">utility</text>
+  <text x="405" y="151" class="field" fill="#16a34a" font-weight="600">powerAsymmetry</text>
+  <text x="405" y="166" class="field dim">description</text>
+
+  <!-- Social modes - before -->
+  <rect x="30" y="190" width="160" height="40" class="active"/>
+  <text x="110" y="207" text-anchor="middle" class="field">collaborative</text>
+  <text x="110" y="222" text-anchor="middle" class="gain">gain: trust (+)</text>
+
+  <rect x="30" y="240" width="160" height="40" class="active"/>
+  <text x="110" y="257" text-anchor="middle" class="field">competitive</text>
+  <text x="110" y="272" text-anchor="middle" class="gain">gain: trust (-)</text>
+
+  <rect x="30" y="290" width="160" height="40" class="gap"/>
+  <text x="110" y="307" text-anchor="middle" class="field">hierarchical</text>
+  <text x="110" y="322" text-anchor="middle" class="gain" fill="#ef4444">gain: none</text>
+
+  <!-- Social modes - after -->
+  <rect x="390" y="190" width="160" height="40" class="active"/>
+  <text x="470" y="207" text-anchor="middle" class="field">collaborative</text>
+  <text x="470" y="222" text-anchor="middle" class="gain">gain: trust (+)</text>
+
+  <rect x="390" y="240" width="160" height="40" class="active"/>
+  <text x="470" y="257" text-anchor="middle" class="field">competitive</text>
+  <text x="470" y="272" text-anchor="middle" class="gain">gain: trust (-)</text>
+
+  <rect x="390" y="290" width="160" height="40" class="fixed"/>
+  <text x="470" y="307" text-anchor="middle" class="field">hierarchical</text>
+  <text x="470" y="322" text-anchor="middle" class="gain" fill="#16a34a">gain: powerAsymmetry (+)</text>
+
+  <!-- Arrows from schema to modes -->
+  <path d="M110,160 L110,188" class="arrow"/>
+  <path d="M110,160 L110,238" class="arrow dim"/>
+
+  <path d="M470,175 L470,188" class="arrow"/>
+  <path d="M470,175 L470,238" class="arrow dim"/>
+  <path d="M470,175 L470,288" class="arrow" style="stroke: #22c55e;"/>
+
+  <!-- Divider -->
+  <line x1="300" y1="55" x2="300" y2="330" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="6,4"/>
+
+  <!-- Arrow between halves -->
+  <text x="310" y="160" class="label" fill="#94a3b8" font-size="20">&#8594;</text>
+</svg>
