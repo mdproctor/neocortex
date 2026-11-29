@@ -227,13 +227,31 @@ public class SituationalPersonalityParticipant implements CognitionTickParticipa
     private double readPowerAsymmetry(String agentId, String targetAgentId, String tenantId) {
         var store = this.mindMapStore;
         if (store == null) {return 0.0;}
-        var overlays = store.search(
-                io.casehub.neocortex.mindmap.MindMapQuery.of(tenantId, 10)
-                                                         .withType(io.casehub.neocortex.mindmap.SubgraphTypes.PERSON)
-                                                         .withTraits(java.util.Set.of("overlay")));
-        for (var overlay : overlays) {
-            if (agentId.equals(overlay.properties().get(io.casehub.neocortex.mindmap.OverlayRef.AGENT_ID))
-                && targetAgentId.equals(io.casehub.neocortex.mindmap.OverlayRef.sharedNodeId(overlay).orElse(null))) {
+        var peopleSg = store.listSubgraphs(tenantId).stream()
+                            .filter(sg -> io.casehub.neocortex.mindmap.SubgraphTypes.PERSON.equals(sg.type())
+                                          || io.casehub.neocortex.mindmap.SubgraphTypes.PERSON.equals(sg.name()))
+                            .findFirst();
+        if (peopleSg.isEmpty()) {return 0.0;}
+
+        var nodes = store.nodesIn(peopleSg.get().id(), tenantId);
+
+        String targetNodeId = null;
+        for (var node : nodes) {
+            if (node.traits().contains("overlay")) {continue;}
+            if (targetAgentId.equals(node.property("agentId").orElse(null))) {
+                targetNodeId = node.id();
+                break;
+            }
+        }
+        if (targetNodeId == null) {return 0.0;}
+
+        for (var overlay : nodes) {
+            if (!overlay.traits().contains("overlay")) {continue;}
+            if (!agentId.equals(overlay.property(io.casehub.neocortex.mindmap.OverlayRef.AGENT_ID).orElse(null))) {
+                continue;
+            }
+            var sharedId = io.casehub.neocortex.mindmap.OverlayRef.sharedNodeId(overlay).orElse(null);
+            if (targetNodeId.equals(sharedId)) {
                 var schema = io.casehub.neocortex.cognitive.index.RelationalSchema.fromProperties(overlay.properties());
                 return schema != null ? schema.powerAsymmetry() : 0.0;
             }
