@@ -1,5 +1,10 @@
 package io.casehub.neocortex.cognition.relationship;
 
+import io.casehub.neocortex.cognition.mentalmodel.AttributedState;
+import io.casehub.neocortex.cognition.mentalmodel.BdiDimension;
+import io.casehub.neocortex.cognition.mentalmodel.IntentValence;
+import io.casehub.neocortex.cognition.mentalmodel.MentalModelLookup;
+import io.casehub.neocortex.cognition.mentalmodel.MentalModelSnapshot;
 import io.casehub.neocortex.cognitive.index.AttachmentProfile;
 import io.casehub.neocortex.cognitive.index.CognitiveDefaults;
 import io.casehub.neocortex.cognitive.index.ConflictInterpretation;
@@ -23,18 +28,13 @@ import io.casehub.platform.api.identity.CurrentPrincipal;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.time.Instant;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import io.casehub.neocortex.cognition.mentalmodel.AttributedState;
-import io.casehub.neocortex.cognition.mentalmodel.BdiDimension;
-import io.casehub.neocortex.cognition.mentalmodel.IntentValence;
-import io.casehub.neocortex.cognition.mentalmodel.MentalModelLookup;
-import io.casehub.neocortex.cognition.mentalmodel.MentalModelSnapshot;
-import java.time.Instant;
-import java.util.Optional;
 
 class RelationalSchemaEvolutionPhaseTest {
 
@@ -124,6 +124,17 @@ class RelationalSchemaEvolutionPhaseTest {
                 .withAttribute("other-agent", target));
         }
     }
+
+    private void storeMemoriesWithDominance(String observer, String target, double dominance, int count) {
+        for (int i = 0; i < count; i++) {
+            memoryStore.store(
+                    MemoryInput.of(Subject.of("agent", observer), RelationshipEvents.DOMAIN, TENANT,
+                                   "interaction " + i)
+                               .withPad(0.0, null, dominance)
+                               .withAttribute("other-agent", target));
+        }
+    }
+
 
     private MindMapNode findOverlay(String observerId) {
         return store.nodesIn(sgId, TENANT).stream()
@@ -512,6 +523,43 @@ void obstacleRecoversToStrangerAtHighTrust() {
 
         double bias = RelationalSchemaEvolutionPhase.classifyIntentBias(snapshot);
         assertThat(bias).isEqualTo(0.0);
+    }
+
+    @Test
+    void lowDominanceMemoriesShiftPowerPositive() {
+        setupOverlayWithSchema("alice", "bob", 0.0, 0.0, "stranger");
+        storeMemoriesWithDominance("alice", "bob", -0.6, 5);
+
+        phase.run(TENANT, List.of());
+
+        var schema = readSchema("alice");
+        assertThat(schema.powerAsymmetry()).isGreaterThan(0.0);
+    }
+
+    @Test
+    void highDominanceMemoriesShiftPowerNegative() {
+        setupOverlayWithSchema("alice", "bob", 0.0, 0.0, "stranger");
+        storeMemoriesWithDominance("alice", "bob", 0.6, 5);
+
+        phase.run(TENANT, List.of());
+
+        var schema = readSchema("alice");
+        assertThat(schema.powerAsymmetry()).isLessThan(0.0);
+    }
+
+    @Test
+    void noDominanceMemoriesLeavesPowerUnchanged() {
+        setupOverlayPair("alice", "bob");
+        var overlayId = findOverlay("alice").id();
+        var schema    = new RelationalSchema("bob", "stranger", 0.0, 0.0, 0.0, 0.5, null);
+        store.updateNode(overlayId,
+                         NodeUpdate.empty().withPropertiesToSet(schema.toProperties()), TENANT);
+        storePositiveMemories("alice", "bob", 3);
+
+        phase.run(TENANT, List.of());
+
+        var updated = readSchema("alice");
+        assertThat(updated.powerAsymmetry()).isEqualTo(0.5);
     }
 
 

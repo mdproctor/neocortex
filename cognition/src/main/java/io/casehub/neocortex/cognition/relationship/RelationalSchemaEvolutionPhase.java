@@ -196,8 +196,9 @@ public class RelationalSchemaEvolutionPhase implements ConsolidationPhase {
         String newRole = resolveRole(currentRole, newTrust, facets, currentUtility);
 
         double currentPower = existingSchema != null ? existingSchema.powerAsymmetry() : 0.0;
+        double newPower = computePowerAsymmetry(memories, currentPower, trustFormationRate);
         var newSchema = new RelationalSchema(
-            targetAgentId, newRole, newTrust, newIntimacy, currentUtility, currentPower, currentDescription);
+            targetAgentId, newRole, newTrust, newIntimacy, currentUtility, newPower, currentDescription);
 
         mindMapStore.updateNode(overlay.id(),
             NodeUpdate.empty().withPropertiesToSet(newSchema.toProperties()), tenantId);
@@ -288,6 +289,21 @@ public class RelationalSchemaEvolutionPhase implements ConsolidationPhase {
     };
 }
 
+
+    static double computePowerAsymmetry(java.util.List<? extends io.casehub.neocortex.memory.Memory> memories,
+                                        double currentPower, double alpha) {
+        double dominanceSum = 0;
+        int    count        = 0;
+        for (var memory : memories) {
+            Double dominance = memory.dominance();
+            if (dominance == null) {continue;}
+            dominanceSum += dominance;
+            count++;
+        }
+        if (count == 0) {return currentPower;}
+        double signal = clamp(-dominanceSum / count, -1.0, 1.0);
+        return clamp(alpha * signal + (1.0 - alpha) * currentPower, -1.0, 1.0);
+    }
 
     private static double facetScore(List<PersonalityFacet> facets, String name) {
         if (facets == null) return 0.0;
