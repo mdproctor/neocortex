@@ -1,18 +1,11 @@
 package io.casehub.neocortex.cognition.situational;
 
-import io.casehub.neocortex.caps.CapsNode;
-import io.casehub.neocortex.caps.CapsTopology;
-import io.casehub.neocortex.caps.NodeRange;
-import io.casehub.neocortex.caps.NodeType;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.data.Offset.offset;
 
 class SituationalDetectorTest {
 
@@ -218,4 +211,55 @@ class SituationalDetectorTest {
         var result = detector.detect(evidence, DetectionResult.initial(), 1.0);
         assertThat(result.exogenousEvidence().get(SituationalMode.FLOW)).isGreaterThan(0.0);
     }
+
+    @Test
+    void powerAsymmetryAmplifiesHierarchicalEvidence() {
+        var withoutPower = SituationalEvidence.builder()
+                                              .situationInputs(Map.of("power_asymmetry", 0.6, "controlled", 0.3))
+                                              .mood(0.0, 0.3, -0.3)
+                                              .interlocutor(0.0, 0.0)
+                                              .build();
+        var withPower = SituationalEvidence.builder()
+                                           .situationInputs(Map.of("power_asymmetry", 0.6, "controlled", 0.3))
+                                           .mood(0.0, 0.3, -0.3)
+                                           .interlocutor(0.0, 0.8)
+                                           .build();
+        var resultNoPower = detector.detect(withoutPower, DetectionResult.initial(), 1.0);
+        var resultPower   = detector.detect(withPower, DetectionResult.initial(), 1.0);
+        assertThat(resultPower.totalEvidence().get(SituationalMode.SOCIAL_HIERARCHICAL))
+                .isGreaterThan(resultNoPower.totalEvidence().get(SituationalMode.SOCIAL_HIERARCHICAL));
+    }
+
+    @Test
+    void collaborativeGainStillUsesTrust() {
+        var withoutTrust = SituationalEvidence.builder()
+                                              .situationInputs(Map.of("acceptance", 0.8))
+                                              .capsMediating(Map.of("other_safety", 0.5, "other_reliability", 0.5))
+                                              .capsRest(Map.of("other_safety", 0.1, "other_reliability", 0.1))
+                                              .mood(0.3, 0.1, 0.1)
+                                              .interlocutor(0.0, 0.8)
+                                              .build();
+        var withTrust = SituationalEvidence.builder()
+                                           .situationInputs(Map.of("acceptance", 0.8))
+                                           .capsMediating(Map.of("other_safety", 0.5, "other_reliability", 0.5))
+                                           .capsRest(Map.of("other_safety", 0.1, "other_reliability", 0.1))
+                                           .mood(0.3, 0.1, 0.1)
+                                           .interlocutor(0.8, 0.8)
+                                           .build();
+        var resultNoTrust = detector.detect(withoutTrust, DetectionResult.initial(), 1.0);
+        var resultTrust   = detector.detect(withTrust, DetectionResult.initial(), 1.0);
+        assertThat(resultTrust.totalEvidence().get(SituationalMode.SOCIAL_COLLABORATIVE))
+                .isGreaterThan(resultNoTrust.totalEvidence().get(SituationalMode.SOCIAL_COLLABORATIVE));
+    }
+
+    @Test
+    void hierarchicalRelationalGainIsZeroWithoutInterlocutor() {
+        var evidence = SituationalEvidence.builder()
+                                          .situationInputs(Map.of("power_asymmetry", 0.6))
+                                          .mood(0.0, 0.0, -0.3)
+                                          .build();
+        var result = detector.detect(evidence, DetectionResult.initial(), 1.0);
+        assertThat(result.relationalEvidence().get(SituationalMode.SOCIAL_HIERARCHICAL)).isEqualTo(0.0);
+    }
+
 }
