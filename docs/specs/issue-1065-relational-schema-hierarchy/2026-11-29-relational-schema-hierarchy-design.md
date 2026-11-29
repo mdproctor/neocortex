@@ -125,7 +125,7 @@ if (context.targetAgentId() != null) {
 }
 ```
 
-The `powerAccessor` interface parallels `trustAccessor` — a simple accessor that reads `rel.power-asymmetry` from the overlay node. This can be the same `UserModelOrchestrator` or a new `RelationalSchemaAccessor` that reads all overlay properties at once.
+The power value comes from the same overlay node that provides trust. `UserModelOrchestrator` already resolves the overlay for `relationalTrust()` — extend it with a `relationalPowerAsymmetry()` method that reads `rel.power-asymmetry` from the same overlay node. No new accessor interface needed.
 
 ### 6. Authored sourcing
 
