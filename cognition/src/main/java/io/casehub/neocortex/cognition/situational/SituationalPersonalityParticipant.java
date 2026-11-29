@@ -208,9 +208,6 @@ public class SituationalPersonalityParticipant implements CognitionTickParticipa
         var builder = SituationalEvidence.builder();
         builder.situationInputs(appraisalAccessor.currentInputActivations(agentId, tenantId));
         builder.secDimensions(appraisalAccessor.currentSecDimensions(agentId, tenantId));
-        // The agent's own CAPS network, settled on this situation (by regulation, on the tick of a
-        // fresh appraisal), and what the same network settles to with no input: the
-        // caps_mediating signals measure how far the situation moved the mediating units.
         builder.capsMediating(appraisalAccessor.currentCapsActivations(agentId, tenantId));
         builder.capsRest(appraisalAccessor.currentCapsRest(agentId, tenantId));
         builder.mood(
@@ -219,12 +216,31 @@ public class SituationalPersonalityParticipant implements CognitionTickParticipa
                 moodAccessor.dominance(agentId, tenantId));
         if (context.targetAgentId() != null) {
             double trust = trustAccessor != null
-                    ? trustAccessor.trust(agentId, context.targetAgentId(), tenantId)
-                    : 0.0;
-            builder.interlocutor(trust);
+                           ? trustAccessor.trust(agentId, context.targetAgentId(), tenantId)
+                           : 0.0;
+            double power = readPowerAsymmetry(agentId, context.targetAgentId(), tenantId);
+            builder.interlocutor(trust, power);
         }
         return builder.build();
     }
+
+    private double readPowerAsymmetry(String agentId, String targetAgentId, String tenantId) {
+        var store = this.mindMapStore;
+        if (store == null) {return 0.0;}
+        var overlays = store.search(
+                io.casehub.neocortex.mindmap.MindMapQuery.of(tenantId, 10)
+                                                         .withType(io.casehub.neocortex.mindmap.SubgraphTypes.PERSON)
+                                                         .withTraits(java.util.Set.of("overlay")));
+        for (var overlay : overlays) {
+            if (agentId.equals(overlay.properties().get(io.casehub.neocortex.mindmap.OverlayRef.AGENT_ID))
+                && targetAgentId.equals(io.casehub.neocortex.mindmap.OverlayRef.sharedNodeId(overlay).orElse(null))) {
+                var schema = io.casehub.neocortex.cognitive.index.RelationalSchema.fromProperties(overlay.properties());
+                return schema != null ? schema.powerAsymmetry() : 0.0;
+            }
+        }
+        return 0.0;
+    }
+
 
     private java.util.Map<SituationalMode, Double> buildPhaseSalienceMap(
             String agentId, String tenantId, java.time.Instant now,

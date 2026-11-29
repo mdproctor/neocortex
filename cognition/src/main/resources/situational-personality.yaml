@@ -60,7 +60,7 @@ modes:
       - {source: caps_mediating, nodes: [self_efficacy], aggregate: max, transform: drop_from_rest, weight: 0.3}
     endogenous:
       - {source: mood, axis: dominance, transform: negative_part, weight: 1.0}
-    relational: none
+    relational: {field: powerAsymmetry, transform: positive_part}
     threshold_on: 0.50
     threshold_off: 0.42
     fade_tau: PT30M

@@ -1,6 +1,5 @@
 package io.casehub.neocortex.cognition.situational;
 
-import java.time.Duration;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -92,11 +91,15 @@ public class SituationalDetector {
     }
 
     private double computeRelational(ModeDetectionConfig modeConfig, SituationalEvidence evidence) {
-        if (modeConfig.relational() == null) return 0;
-        if (!evidence.hasInterlocutor()) return 0;
-        double trust = evidence.relationalTrust();
-        if (Double.isNaN(trust)) return 0;
-        return Math.max(0, Math.min(1, modeConfig.relational().transform().apply(trust)));
+        if (modeConfig.relational() == null) {return 0;}
+        if (!evidence.hasInterlocutor()) {return 0;}
+        double value = switch (modeConfig.relational().field()) {
+            case "trust" -> evidence.relationalTrust();
+            case "powerAsymmetry" -> evidence.relationalPowerAsymmetry();
+            default -> Double.NaN;
+        };
+        if (Double.isNaN(value)) {return 0;}
+        return Math.max(0, Math.min(1, modeConfig.relational().transform().apply(value)));
     }
 
     private double evaluateSignal(SignalConfig signal, SituationalEvidence evidence) {
