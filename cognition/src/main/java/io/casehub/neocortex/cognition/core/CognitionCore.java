@@ -517,6 +517,13 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
             regulationParticipant.currentResult(agentId, tenantId).ifPresent(regResult ->
                     cognitiveJournal.record(new io.casehub.neocortex.cognition.journal.CognitiveEntry.RegulationDecided(
                             tenantId, agentId, tickEventRef, clock.instant(), regResult)));
+            regulationParticipant.settledSituation(agentId, tenantId).ifPresent(settled ->
+                    cognitiveJournal.record(new io.casehub.neocortex.cognition.journal.CognitiveEntry.CapsSettled(
+                            tenantId, agentId, tickEventRef, clock.instant(),
+                            settled.inputs(),
+                            new io.casehub.neocortex.cognition.journal.CapsSettlingResult(
+                                    settled.activations(), settled.iterations(),
+                                    settled.convergenceType(), settled.saturationRatio()))));
         }
 
         if (config.appraisalEnabled() && appraisalParticipant != null && observation != null) {
