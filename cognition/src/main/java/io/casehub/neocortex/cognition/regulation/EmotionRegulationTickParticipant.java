@@ -561,11 +561,12 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
                                        ? loadEstimator.estimate(context.agentId(), context.tenantId()).level()
                                        : null;
 
-        Map<String, Double> capsInputActivations = assembleSocialContextInputs(context);
+        var settled = settledSituations.get(context.agentId() + ":" + context.tenantId());
+        List<CapsAttractor> attractors = settled != null ? settled.attractors() : List.of();
 
         var copingState = copingMicroLoop.execute(
                 appraisalContext.get(), appraisal, copingDefaults, axes, loadLevel,
-                context.tenantId(), capsInputActivations);
+                context.tenantId(), attractors);
 
         if (copingState == null || copingState.strategiesAttempted().isEmpty()) {
             LOG.fine(() -> "Coping micro-loop produced no strategies for agent=" + context.agentId());
@@ -599,11 +600,10 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
         copingStates.put(context.agentId() + ":" + context.tenantId(), copingState);
 
         // CAPS learning on the coping strategy that was used (not the regulation attractor)
-        if (capsEngine != null && result != null) {
-            // Social acceptance is an input node; coping acceptance has its own output node.
+        if (capsEngine != null && result != null && settled != null) {
             String copingNode = copingStrategy == io.casehub.neocortex.cognition.coping.CopingStrategy.ACCEPTANCE
                                 ? "coping_acceptance" : copingStrategy.name();
-            learnAndSave(context, capsInputActivations, copingNode, result);
+            learnAndSave(context, settled.inputs(), copingNode, result);
         }
 
         // Dispatch accumulated effects from CopingState

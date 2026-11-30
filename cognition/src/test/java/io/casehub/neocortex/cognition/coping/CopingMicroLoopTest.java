@@ -15,11 +15,8 @@ import io.casehub.neocortex.cognitive.EmotionType;
 import io.casehub.neocortex.cognitive.HabituationConfig;
 import io.casehub.neocortex.cognitive.PadProjection;
 import io.casehub.neocortex.cognitive.index.CopingDefaults;
-import io.casehub.neocortex.caps.AgentCapsState;
 import io.casehub.neocortex.caps.CapsAttractor;
-import io.casehub.neocortex.caps.CapsEngine;
-import io.casehub.neocortex.caps.ConvergenceType;
-import io.casehub.neocortex.caps.SettlingResult;
+import io.casehub.neocortex.cognition.regulation.RegulationCascadeConfig;
 import org.junit.jupiter.api.Test;
 
 import java.time.Instant;
@@ -38,19 +35,16 @@ class CopingMicroLoopTest {
 
     @Test
     void copingAcceptanceAttractorPinsAcceptanceStrategy() {
-        var engine = mock(CapsEngine.class);
-        var capsState = mock(AgentCapsState.class);
         var generation = mock(CopingGenerationPhase.class);
-        when(engine.loadState("tenant-1", "agent-1")).thenReturn(capsState);
-        when(engine.settle(capsState, Map.of())).thenReturn(new SettlingResult(
-                Map.of(), 1, ConvergenceType.CONVERGED, 0,
-                List.of(new CapsAttractor("coping", "coping_acceptance", 0.9, false, 0))));
         var loop = new CopingMicroLoop(new CopingStrategyPredictor(), generation,
-                SUSTAINING_APPRAISAL, CopingConfig.defaults(), engine, null);
+                SUSTAINING_APPRAISAL, CopingConfig.defaults(), RegulationCascadeConfig.defaults());
+
+        var attractors = List.of(
+                new CapsAttractor("coping", "coping_acceptance", 0.9, false, 0));
 
         loop.execute(context("blocked and frustrated"),
                 result(List.of(emotion(EmotionType.ANGER, 0.7)), HIGH_CTRL_DIMS),
-                PLANFUL, null, null, "tenant-1");
+                PLANFUL, null, null, "tenant-1", attractors);
 
         verify(generation).generate(any(), any(), eq(CopingStrategy.ACCEPTANCE), eq(PLANFUL));
     }
