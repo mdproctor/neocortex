@@ -1462,7 +1462,7 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
                     new io.casehub.neocortex.cognition.coping.CopingGenerationPhase(sessionPipeline),
                     regulationAppraisalStrategy,
                     io.casehub.neocortex.cognition.coping.CopingConfig.defaults(),
-                    capsEngine, cascadeConfig);
+                    cascadeConfig);
         }
         this.copingWired = copingLoop != null;
         if (this.regulationParticipant != null) {
