@@ -281,4 +281,112 @@ class GoalAffectPhaseTest {
         assertThat(goal.property("outcome-emotion-intensity")).contains("0.72");
     }
 
+
+    @Test
+    void occAppraisal_emitsGoalOutcomeDetectedOnCompletion() {
+        io.casehub.neocortex.mindmap.GoalAppraisal appraisal = (node, ctx) -> {
+            var emotion = new io.casehub.neocortex.cognitive.CognitiveEmotion(
+                    io.casehub.neocortex.cognitive.EmotionType.SATISFACTION, 0.72, node.id(),
+                    java.time.Instant.now(), io.casehub.neocortex.cognitive.EmotionSource.INTRINSIC,
+                    io.casehub.neocortex.cognitive.AlmaPadTable.project(
+                            io.casehub.neocortex.cognitive.EmotionType.SATISFACTION, 0.72));
+            return java.util.List.of(emotion);
+        };
+        var clock = java.time.Clock.fixed(java.time.Instant.parse("2026-11-30T12:00:00Z"),
+                                          java.time.ZoneOffset.UTC);
+        var phase = new GoalAffectPhase(store, appraisal, null, clock);
+        phase.beginTick();
+
+        store.addNode(io.casehub.neocortex.mindmap.NodeInput.of("Done goal", goalSubgraphId)
+                                                            .withProperties(Map.of("description", "done", "status", "completed",
+                                                                                   "agent-id", "agent-1")), TENANT);
+
+        phase.run(TENANT, List.of());
+
+        var artifacts = phase.artifacts();
+        assertThat(artifacts).hasSize(1);
+        var goal = (io.casehub.neocortex.mindmap.ConsolidationArtifact.GoalOutcomeDetected)
+                           artifacts.get(0);
+        assertThat(goal.agentId()).isEqualTo("agent-1");
+        assertThat(goal.outcomeEmotion())
+                .isEqualTo(io.casehub.neocortex.cognitive.EmotionType.SATISFACTION);
+        assertThat(goal.goalStatus()).isEqualTo("completed");
+    }
+
+    @Test
+    void occAppraisal_emitsGoalOutcomeDetectedOnAbandonment() {
+        io.casehub.neocortex.mindmap.GoalAppraisal appraisal = (node, ctx) -> {
+            var emotion = new io.casehub.neocortex.cognitive.CognitiveEmotion(
+                    io.casehub.neocortex.cognitive.EmotionType.DISAPPOINTMENT, 0.65, node.id(),
+                    java.time.Instant.now(), io.casehub.neocortex.cognitive.EmotionSource.INTRINSIC,
+                    io.casehub.neocortex.cognitive.AlmaPadTable.project(
+                            io.casehub.neocortex.cognitive.EmotionType.DISAPPOINTMENT, 0.65));
+            return java.util.List.of(emotion);
+        };
+        var clock = java.time.Clock.fixed(java.time.Instant.parse("2026-11-30T12:00:00Z"),
+                                          java.time.ZoneOffset.UTC);
+        var phase = new GoalAffectPhase(store, appraisal, null, clock);
+        phase.beginTick();
+
+        store.addNode(io.casehub.neocortex.mindmap.NodeInput.of("Abandoned goal", goalSubgraphId)
+                                                            .withProperties(Map.of("description", "gave up", "status", "abandoned",
+                                                                                   "agent-id", "agent-1")), TENANT);
+
+        phase.run(TENANT, List.of());
+
+        var artifacts = phase.artifacts();
+        assertThat(artifacts).hasSize(1);
+        var goal = (io.casehub.neocortex.mindmap.ConsolidationArtifact.GoalOutcomeDetected)
+                           artifacts.get(0);
+        assertThat(goal.outcomeEmotion())
+                .isEqualTo(io.casehub.neocortex.cognitive.EmotionType.DISAPPOINTMENT);
+        assertThat(goal.goalStatus()).isEqualTo("abandoned");
+    }
+
+    @Test
+    void occAppraisal_dormantGoalDoesNotEmitArtifact() {
+        io.casehub.neocortex.mindmap.GoalAppraisal appraisal = (node, ctx) -> {
+            var emotion = new io.casehub.neocortex.cognitive.CognitiveEmotion(
+                    io.casehub.neocortex.cognitive.EmotionType.DISTRESS, 0.3, node.id(),
+                    java.time.Instant.now(), io.casehub.neocortex.cognitive.EmotionSource.INTRINSIC,
+                    io.casehub.neocortex.cognitive.AlmaPadTable.project(
+                            io.casehub.neocortex.cognitive.EmotionType.DISTRESS, 0.3));
+            return java.util.List.of(emotion);
+        };
+        var clock = java.time.Clock.fixed(java.time.Instant.parse("2026-11-30T12:00:00Z"),
+                                          java.time.ZoneOffset.UTC);
+        var phase = new GoalAffectPhase(store, appraisal, null, clock);
+        phase.beginTick();
+
+        store.addNode(io.casehub.neocortex.mindmap.NodeInput.of("Dormant goal", goalSubgraphId)
+                                                            .withProperties(Map.of("description", "sleeping", "status", "dormant",
+                                                                                   "agent-id", "agent-1")), TENANT);
+
+        phase.run(TENANT, List.of());
+
+        assertThat(phase.artifacts()).isEmpty();
+    }
+
+    @Test
+    void occAppraisal_noAgentIdNoArtifact() {
+        io.casehub.neocortex.mindmap.GoalAppraisal appraisal = (node, ctx) -> {
+            var emotion = new io.casehub.neocortex.cognitive.CognitiveEmotion(
+                    io.casehub.neocortex.cognitive.EmotionType.SATISFACTION, 0.8, node.id(),
+                    java.time.Instant.now(), io.casehub.neocortex.cognitive.EmotionSource.INTRINSIC,
+                    io.casehub.neocortex.cognitive.AlmaPadTable.project(
+                            io.casehub.neocortex.cognitive.EmotionType.SATISFACTION, 0.8));
+            return java.util.List.of(emotion);
+        };
+        var clock = java.time.Clock.fixed(java.time.Instant.parse("2026-11-30T12:00:00Z"),
+                                          java.time.ZoneOffset.UTC);
+        var phase = new GoalAffectPhase(store, appraisal, null, clock);
+        phase.beginTick();
+
+        store.addNode(io.casehub.neocortex.mindmap.NodeInput.of("Orphan goal", goalSubgraphId)
+                                                            .withProperties(Map.of("description", "no owner", "status", "completed")), TENANT);
+
+        phase.run(TENANT, List.of());
+
+        assertThat(phase.artifacts()).isEmpty();
+    }
 }

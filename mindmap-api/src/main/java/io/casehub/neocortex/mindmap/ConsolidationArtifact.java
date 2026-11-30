@@ -30,4 +30,11 @@ public sealed interface ConsolidationArtifact {
                                     RecurringThoughtAssessment assessment,
                                     Instant timestamp) implements ConsolidationArtifact {}
 
+    record GoalOutcomeDetected(String tenantId, String agentId,
+                               String goalNodeId, String goalName,
+                               io.casehub.neocortex.cognitive.EmotionType outcomeEmotion,
+                               double emotionIntensity, String goalStatus,
+                               Instant timestamp) implements ConsolidationArtifact {}
+
+
 }

@@ -8,6 +8,7 @@ import io.casehub.neocortex.memory.experience.Observation;
 import io.casehub.neocortex.mindmap.AppraisalContext;
 import io.casehub.neocortex.mindmap.AppraisalWeights;
 import io.casehub.neocortex.mindmap.AttentionSignal;
+import io.casehub.neocortex.mindmap.ConsolidationArtifact;
 import io.casehub.neocortex.mindmap.GoalAppraisal;
 import io.casehub.neocortex.mindmap.MindMapNode;
 import io.casehub.neocortex.mindmap.MindMapStore;
@@ -43,6 +44,7 @@ public class GoalAffectPhase implements ConsolidationPhase {
     private final List<AttentionSignal> pendingSignals = new ArrayList<>();
     private final CaseMemoryStore       memoryStore;
     private final ConcurrentHashMap<String, PadProjection> previousGoalAffects = new ConcurrentHashMap<>();
+    private final List<ConsolidationArtifact>              pendingArtifacts    = new ArrayList<>();
 
 
     @Inject
@@ -99,6 +101,7 @@ public class GoalAffectPhase implements ConsolidationPhase {
     @Override
     public void beginTick() {
         pendingSignals.clear();
+        pendingArtifacts.clear();
     }
 
     @Override
@@ -107,6 +110,14 @@ public class GoalAffectPhase implements ConsolidationPhase {
         pendingSignals.clear();
         return result;
     }
+
+    @Override
+    public List<ConsolidationArtifact> artifacts() {
+        var result = List.copyOf(pendingArtifacts);
+        pendingArtifacts.clear();
+        return result;
+    }
+
 
     @Override
     public void run(String tenantId, List<String> subgraphPriority) {
@@ -163,6 +174,14 @@ public class GoalAffectPhase implements ConsolidationPhase {
                 } catch (NumberFormatException ignored) {}
             });
             nodeUpdate = nodeUpdate.withPropertiesToSet(outcomeProps);
+
+            String agentId = node.property("agent-id").orElse(null);
+            if (agentId != null && !"dormant".equals(status)) {
+                pendingArtifacts.add(new ConsolidationArtifact.GoalOutcomeDetected(
+                        tenantId, agentId, node.id(), node.name(),
+                        dominant.type(), dominant.intensity(), status,
+                        now));
+            }
         }
 
         store.updateNode(node.id(), nodeUpdate, tenantId);

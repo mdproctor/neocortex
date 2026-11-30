@@ -390,6 +390,11 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
                     if (artifact instanceof ConsolidationArtifact.RecurringThoughtDetected r) {
                         continuumMap.put(r.assessment().topicNodeId(), r.assessment().position());
                     }
+                    if (artifact instanceof ConsolidationArtifact.GoalOutcomeDetected g) {
+                        if (dispositionSignalRecorder != null) {
+                            safeRun(() -> dispositionSignalRecorder.onGoalOutcome(g));
+                        }
+                    }
                 }
                 if (!continuumMap.isEmpty()) {
                     tickContinuum = java.util.Map.copyOf(continuumMap);

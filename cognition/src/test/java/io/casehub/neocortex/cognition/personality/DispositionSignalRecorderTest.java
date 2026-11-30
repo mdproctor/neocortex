@@ -1,19 +1,17 @@
 package io.casehub.neocortex.cognition.personality;
 
 import io.casehub.eidos.api.AgentDescriptor;
-import io.casehub.eidos.api.AgentRegistry;
 import io.casehub.eidos.api.AgentDisposition;
+import io.casehub.eidos.api.AgentRegistry;
 import io.casehub.eidos.api.DispositionValue;
 import io.casehub.neocortex.cognition.situational.PersonalityState;
 import io.casehub.neocortex.cognition.situational.PersonalityStateService;
 import io.casehub.neocortex.cognition.situational.ReflectionLedger;
 import io.casehub.neocortex.memory.relationship.QualitySignal;
-
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.time.Instant;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
@@ -25,7 +23,6 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
-import java.util.Map;
 
 class DispositionSignalRecorderTest {
 
@@ -48,7 +45,8 @@ class DispositionSignalRecorderTest {
         when(stateService.read(any(), any(), any())).thenReturn(state);
 
         var sources = List.<TraitPressureSource<?>>of(
-                new InteractionPressureSource());
+                new InteractionPressureSource(),
+                new GoalOutcomePressureSource());
         recorder = new DispositionSignalRecorder(sources, stateService, agentRegistry, signalWriter);
     }
 
@@ -83,6 +81,35 @@ class DispositionSignalRecorderTest {
         recorder.onInteractionAppraised(event);
 
         verify(signalWriter).enqueue(eq(TENANT), eq(AGENT), eq(List.of("ne")));
+    }
+
+
+    @Test
+    void goalOutcomeSatisfactionActivatesDominant() {
+        var descriptor = descriptorWith(List.of(
+                new DispositionValue("Ti", 0.35), new DispositionValue("Ne", 0.20)));
+        when(agentRegistry.findById(AGENT, TENANT)).thenReturn(Optional.of(descriptor));
+
+        var event = new io.casehub.neocortex.mindmap.ConsolidationArtifact.GoalOutcomeDetected(
+                TENANT, AGENT, "goal-1", "Learn Spanish",
+                io.casehub.neocortex.cognitive.EmotionType.SATISFACTION, 0.72, "completed", NOW);
+        recorder.onGoalOutcome(event);
+
+        verify(signalWriter).enqueue(eq(TENANT), eq(AGENT), eq(List.of("Ti")));
+    }
+
+    @Test
+    void goalOutcomeDisappointmentActivatesAuxiliary() {
+        var descriptor = descriptorWith(List.of(
+                new DispositionValue("Ti", 0.35), new DispositionValue("Ne", 0.20)));
+        when(agentRegistry.findById(AGENT, TENANT)).thenReturn(Optional.of(descriptor));
+
+        var event = new io.casehub.neocortex.mindmap.ConsolidationArtifact.GoalOutcomeDetected(
+                TENANT, AGENT, "goal-1", "Ship feature",
+                io.casehub.neocortex.cognitive.EmotionType.DISAPPOINTMENT, 0.65, "abandoned", NOW);
+        recorder.onGoalOutcome(event);
+
+        verify(signalWriter).enqueue(eq(TENANT), eq(AGENT), eq(List.of("Ne")));
     }
 
     @Test
