@@ -12,6 +12,8 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.HexFormat;
 import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 /**
@@ -30,7 +32,11 @@ public class CognitiveSystemPromptRenderer implements SystemPromptRenderer {
 
     private final CognitionConfig config;
     private final CharacterSource source;
+    static final Pattern COGNITIVE_KEYWORDS = Pattern.compile(
+            "\\b(goals?|strateg(?:y|ies)|beliefs?|plans?|objectives?)\\b", Pattern.CASE_INSENSITIVE);
+
     private final java.util.Set<String> noticed = java.util.concurrent.ConcurrentHashMap.newKeySet();
+    private final java.util.Set<String> warnedCognitive = java.util.concurrent.ConcurrentHashMap.newKeySet();
 
     /** An {@link CharacterSource#EMERGENT} renderer. */
     public CognitiveSystemPromptRenderer(CognitionConfig config) {
@@ -51,6 +57,7 @@ public class CognitiveSystemPromptRenderer implements SystemPromptRenderer {
 
     @Override
     public RenderedPrompt render(AgentDescriptor descriptor, AgentPromptContext context) {
+        warnIfBriefingContainsCognitiveData(descriptor);
         if (source == CharacterSource.EMERGENT) {
             return renderEmergent(descriptor);
         }
@@ -112,6 +119,24 @@ public class CognitiveSystemPromptRenderer implements SystemPromptRenderer {
         var content = sb.toString().stripTrailing();
         var hash    = shortHash(content);
         return new RenderedPrompt(content, RenderFormat.MARKDOWN, hash, hash, false);
+    }
+
+    int cognitiveWarningCount() {
+        return warnedCognitive.size();
+    }
+
+    private void warnIfBriefingContainsCognitiveData(AgentDescriptor descriptor) {
+        String briefing = descriptor.briefing();
+        if (briefing == null || briefing.isBlank()) {
+            return;
+        }
+        Matcher m = COGNITIVE_KEYWORDS.matcher(briefing);
+        if (m.find() && warnedCognitive.add(descriptor.agentId() + "\u0000" + descriptor.tenancyId())) {
+            LOG.log(System.Logger.Level.WARNING,
+                    "Agent {0} briefing contains cognitive keywords ({1}); "
+                    + "these belong in the cognitive pipeline, not in the eidos briefing",
+                    descriptor.agentId(), m.group(1));
+        }
     }
 
     private void appendHardConstraintsAndMind(StringBuilder sb, AgentDescriptor descriptor) {
