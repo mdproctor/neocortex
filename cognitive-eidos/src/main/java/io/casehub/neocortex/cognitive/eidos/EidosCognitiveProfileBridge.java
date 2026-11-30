@@ -26,6 +26,7 @@ import io.casehub.neocortex.cognitive.index.LivedComposition;
 import io.casehub.neocortex.cognitive.index.LivedProfile;
 import io.casehub.neocortex.cognitive.index.PersonalityFacet;
 import io.casehub.neocortex.cognitive.index.WeightedTerm;
+import io.casehub.neocortex.cognitive.observability.DerivationObserver;
 
 import java.util.logging.Logger;
 
@@ -36,6 +37,10 @@ public class EidosCognitiveProfileBridge {
     public EidosCognitiveProfileBridge() {}
 
     public static DescriptorView toDescriptorView(AgentDescriptor descriptor) {
+        return toDescriptorView(descriptor, DerivationObserver.NOOP);
+    }
+
+    public static DescriptorView toDescriptorView(AgentDescriptor descriptor, DerivationObserver observer) {
         var disposition = descriptor.disposition();
         var axes = new DispositionAxes(
                 disposition.primaryTerm(DispositionAxis.SOCIAL_ORIENTATION),
@@ -50,9 +55,13 @@ public class EidosCognitiveProfileBridge {
         var goals = descriptor.goals().stream()
                               .map(AgentGoal::name)
                               .toList();
-        var facets = disposition.ampdFacets().stream()
-                                .map(af -> new PersonalityFacet(titleCase(af.facet()), af.score() / 100.0, "eidos"))
-                                .toList();
+        var facets = new java.util.ArrayList<PersonalityFacet>(disposition.ampdFacets().size());
+        for (var af : disposition.ampdFacets()) {
+            String normalized = titleCase(af.facet());
+            double score = af.score() / 100.0;
+            observer.onFacetMapped(descriptor.agentId(), "eidos-bridge", normalized, af.score(), score);
+            facets.add(new PersonalityFacet(normalized, score, "eidos"));
+        }
         return new DescriptorView(descriptor.agentId(), axes, profile, goals, null, facets);
     }
 
