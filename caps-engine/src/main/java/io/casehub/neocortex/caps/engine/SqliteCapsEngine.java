@@ -32,6 +32,7 @@ public class SqliteCapsEngine implements CapsEngine, AutoCloseable {
     private final DispositionWeightMapper dispositionMapper;
     private final HikariDataSource dataSource;
     private final Map<String, ReentrantLock> agentLocks = new ConcurrentHashMap<>();
+    private final Map<String, AgentCapsState> stateCache = new ConcurrentHashMap<>();
 
     public SqliteCapsEngine(String dbPath) {
         this.topology = new CapsTopologyLoader().loadFromClasspath("caps-topology.yaml");
@@ -47,15 +48,23 @@ public class SqliteCapsEngine implements CapsEngine, AutoCloseable {
 
     @Override
     public AgentCapsState loadState(String tenantId, String agentId) {
+        var cached = stateCache.get(cacheKey(tenantId, agentId));
+        if (cached != null) {return cached;}
         try (Connection conn = dataSource.getConnection()) {
             long generation = loadGeneration(conn, tenantId, agentId);
             if (generation < 0) return null;
             Map<String, ConnectionWeight> weights = loadWeights(conn, tenantId, agentId);
             Map<String, NodeState> nodeStates = loadNodeStates(conn, tenantId, agentId);
-            return new AgentCapsState(agentId, tenantId, generation, weights, nodeStates);
+            var state = new AgentCapsState(agentId, tenantId, generation, weights, nodeStates);
+            stateCache.put(cacheKey(tenantId, agentId), state);
+            return state;
         } catch (SQLException e) {
             throw new RuntimeException("Failed to load CAPS state", e);
         }
+    }
+
+    private static String cacheKey(String tenantId, String agentId) {
+        return tenantId + "/" + agentId;
     }
 
     /**
@@ -91,7 +100,7 @@ public class SqliteCapsEngine implements CapsEngine, AutoCloseable {
             AgentCapsState current = loadState(tenantId, agentId);
             if (current == null) {return null;}
             write(update.apply(current), false);
-            return loadState(tenantId, agentId);
+            return stateCache.get(cacheKey(tenantId, agentId));
         });
     }
 
@@ -130,6 +139,9 @@ public class SqliteCapsEngine implements CapsEngine, AutoCloseable {
                 replaceWeights(conn, state.tenantId(), state.agentId(), state.weights());
                 replaceNodeStates(conn, state.tenantId(), state.agentId(), state.nodeStates());
                 conn.commit();
+                stateCache.put(cacheKey(state.tenantId(), state.agentId()),
+                               new AgentCapsState(state.agentId(), state.tenantId(), next,
+                                                   state.weights(), state.nodeStates()));
                 return next;
             } catch (SQLException | RuntimeException e) {
                 conn.rollback();
