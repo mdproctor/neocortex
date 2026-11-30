@@ -172,7 +172,8 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
      */
     public record SettledSituation(AppraisalResult appraisal, AgentCapsState state, Map<String, Double> inputs,
                                    Map<String, Double> activations, Map<String, Double> rest,
-                                   List<CapsAttractor> attractors) {}
+                                   List<CapsAttractor> attractors,
+                                   int iterations, String convergenceType, double saturationRatio) {}
 
     private @Nullable SettledSituation settleSituation(CognitionTickContext context, AppraisalResult appraisal) {
         var key = context.agentId() + ":" + context.tenantId();
@@ -186,7 +187,10 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
         var result = new SettledSituation(appraisal, state, inputs,
                                           settled.activations() == null ? Map.of() : settled.activations(),
                                           rest == null ? Map.of() : rest,
-                                          settled.attractors() == null ? List.of() : settled.attractors());
+                                          settled.attractors() == null ? List.of() : settled.attractors(),
+                                          settled.iterations(),
+                                          settled.convergence() != null ? settled.convergence().name() : "UNKNOWN",
+                                          settled.saturationRatio());
         settledSituations.put(key, result);
         return result;
     }
