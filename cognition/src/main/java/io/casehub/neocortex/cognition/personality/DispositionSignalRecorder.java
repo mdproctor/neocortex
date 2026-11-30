@@ -59,6 +59,11 @@ public class DispositionSignalRecorder {
         record(event, event.tenantId(), event.agentId());
     }
 
+    public void onGoalOutcome(io.casehub.neocortex.mindmap.ConsolidationArtifact.GoalOutcomeDetected event) {
+        record(event, event.tenantId(), event.agentId());
+    }
+
+
     @SuppressWarnings("unchecked")
     private <E> void record(E ev, String tenantId, String agentId) {
         try {
