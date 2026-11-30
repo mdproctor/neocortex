@@ -19,6 +19,8 @@ public interface DerivationObserver {
     record DataFlow(String sourceMethod, String sourceField,
                     String targetMethod, String targetField, double value) {}
 
+    default void onFacetMapped(String agentId, String eventRef, String facet, int rawScore, double normalized) {}
+
     default void onPipelineStart(String agentId, String eventRef, PipelineInput input)       {}
 
     default void onStageComputation(String agentId, String eventRef, StageComputation stage) {}

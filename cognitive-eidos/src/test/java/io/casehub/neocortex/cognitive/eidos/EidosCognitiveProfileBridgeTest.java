@@ -21,13 +21,16 @@ import io.casehub.eidos.api.AgentGoal;
 import io.casehub.eidos.api.DispositionValue;
 import io.casehub.eidos.api.GoalPriority;
 import io.casehub.eidos.api.Visibility;
+import io.casehub.eidos.api.AmpdFacet;
 import io.casehub.neocortex.cognitive.index.CognitiveDefaults;
 import io.casehub.neocortex.cognitive.index.DescriptorView;
 import io.casehub.neocortex.cognitive.index.DispositionAxes;
 import io.casehub.neocortex.cognitive.index.WeightedTerm;
+import io.casehub.neocortex.cognitive.observability.DerivationObserver;
 import io.casehub.neocortex.memory.mood.MoodBaseline;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -199,6 +202,56 @@ class EidosCognitiveProfileBridgeTest {
                                .filter(f -> "Anxiousness".equals(f.facet()))
                                .findFirst().orElseThrow();
         assertEquals(100, anxFacet.score(), "score pushed above 100 by homeOffset should clamp to 100");
+    }
+
+    @Test
+    void toDescriptorViewFiresOnFacetMappedForEachFacet() {
+        record MappedFacet(String agentId, String facet, int raw, double normalized) {}
+        var mapped = new ArrayList<MappedFacet>();
+        var observer = new DerivationObserver() {
+            @Override
+            public void onFacetMapped(String agentId, String eventRef, String facet, int rawScore, double normalized) {
+                mapped.add(new MappedFacet(agentId, facet, rawScore, normalized));
+            }
+        };
+        var descriptor = AgentDescriptor.builder()
+                .agentId("dick-dastardly").name("Dick Dastardly").slot("villain").tenancyId("manor")
+                .disposition(AgentDisposition.builder()
+                        .socialOrient("competitive").ruleFollowing("flexible")
+                        .riskAppetite("bold").autonomy("high").conflictMode("competing")
+                        .ampdFacets(List.of(new AmpdFacet("callousness", 20), new AmpdFacet("hostility", 75)))
+                        .build())
+                .goals(List.of())
+                .build();
+
+        EidosCognitiveProfileBridge.toDescriptorView(descriptor, observer);
+
+        assertEquals(2, mapped.size());
+        assertEquals("Callousness", mapped.get(0).facet());
+        assertEquals(20, mapped.get(0).raw());
+        assertEquals(0.20, mapped.get(0).normalized(), 0.001);
+        assertEquals("Hostility", mapped.get(1).facet());
+        assertEquals(75, mapped.get(1).raw());
+        assertEquals(0.75, mapped.get(1).normalized(), 0.001);
+    }
+
+    @Test
+    void toDescriptorViewWithoutObserverStillWorks() {
+        var descriptor = AgentDescriptor.builder()
+                .agentId("muttley").name("Muttley").slot("sidekick").tenancyId("manor")
+                .disposition(AgentDisposition.builder()
+                        .socialOrient("competitive").ruleFollowing("flexible")
+                        .riskAppetite("bold").autonomy("high").conflictMode("competing")
+                        .ampdFacets(List.of(new AmpdFacet("anxiousness", 50)))
+                        .build())
+                .goals(List.of())
+                .build();
+
+        var view = EidosCognitiveProfileBridge.toDescriptorView(descriptor);
+
+        assertEquals(1, view.personalityFacets().size());
+        assertEquals("Anxiousness", view.personalityFacets().get(0).facet());
+        assertEquals(0.50, view.personalityFacets().get(0).score(), 0.001);
     }
 
 }
