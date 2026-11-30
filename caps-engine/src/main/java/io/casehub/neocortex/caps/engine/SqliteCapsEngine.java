@@ -145,6 +145,7 @@ public class SqliteCapsEngine implements CapsEngine, AutoCloseable {
                 return next;
             } catch (SQLException | RuntimeException e) {
                 conn.rollback();
+                stateCache.remove(cacheKey(state.tenantId(), state.agentId()));
                 throw e;
             } finally {
                 conn.setAutoCommit(true);

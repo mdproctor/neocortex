@@ -107,7 +107,41 @@ final class ExtractionJsonParser {
         String type = extractString(obj, "type");
         ConfidenceOrigin confidence = parseConfidence(extractString(obj, "confidence"));
         Map<String, String> props = extractStringMap(obj, "properties");
-        return new ParsedEntity(name, type, props, confidence);
+        Double pleasure  = extractDoubleFromObject(obj, "pad", "pleasure");
+        Double arousal   = extractDoubleFromObject(obj, "pad", "arousal");
+        Double dominance = extractDoubleFromObject(obj, "pad", "dominance");
+        return new ParsedEntity(name, type, props, confidence, pleasure, arousal, dominance);
+    }
+
+    static Double extractDoubleFromObject(String obj, String objectKey, String fieldKey) {
+        String search = "\"" + objectKey + "\"";
+        int keyIdx = obj.indexOf(search);
+        if (keyIdx < 0) return null;
+        int colonIdx = obj.indexOf(':', keyIdx + search.length());
+        if (colonIdx < 0) return null;
+        int braceIdx = obj.indexOf('{', colonIdx);
+        if (braceIdx < 0) return null;
+        int depth = 0;
+        int end = -1;
+        boolean inStr = false;
+        boolean esc = false;
+        for (int i = braceIdx; i < obj.length(); i++) {
+            char c = obj.charAt(i);
+            if (esc) { esc = false; continue; }
+            if (c == '\\' && inStr) { esc = true; continue; }
+            if (c == '"') { inStr = !inStr; continue; }
+            if (inStr) continue;
+            if (c == '{') depth++;
+            else if (c == '}') { depth--; if (depth == 0) { end = i; break; } }
+        }
+        if (end < 0) return null;
+        String inner = obj.substring(braceIdx, end + 1);
+        String value = extractString(inner, fieldKey);
+        if (value == null) return null;
+        try {
+            double d = Double.parseDouble(value);
+            return (d < -1.0 || d > 1.0) ? null : d;
+        } catch (NumberFormatException e) { return null; }
     }
 
     private static ParsedRelationship parseRelationship(String obj) {

@@ -165,4 +165,65 @@ class ExtractionJsonParserTest {
         assertThat(result).isNotNull();
         assertThat(result.entities().get(0).name()).isEqualTo("O\"Brien");
     }
+
+    @Test
+    void parseEntityWithPad() {
+        String json = """
+            {
+              "entities": [
+                {"name": "La Casa Azul", "type": "PLACE", "properties": {},
+                 "confidence": "STATED",
+                 "pad": {"pleasure": 0.8, "arousal": 0.3, "dominance": 0.6}}
+              ],
+              "relationships": [], "contradictions": []
+            }
+            """;
+        ParsedExtraction result = ExtractionJsonParser.parse(json);
+        assertThat(result).isNotNull();
+        assertThat(result.entities()).hasSize(1);
+        var entity = result.entities().get(0);
+        assertThat(entity.name()).isEqualTo("La Casa Azul");
+        assertThat(entity.pleasure()).isEqualTo(0.8);
+        assertThat(entity.arousal()).isEqualTo(0.3);
+        assertThat(entity.dominance()).isEqualTo(0.6);
+    }
+
+    @Test
+    void parseEntityWithoutPad() {
+        String json = """
+            {
+              "entities": [
+                {"name": "Store", "type": "PLACE", "properties": {},
+                 "confidence": "STATED"}
+              ],
+              "relationships": [], "contradictions": []
+            }
+            """;
+        ParsedExtraction result = ExtractionJsonParser.parse(json);
+        assertThat(result).isNotNull();
+        var entity = result.entities().get(0);
+        assertThat(entity.pleasure()).isNull();
+        assertThat(entity.arousal()).isNull();
+        assertThat(entity.dominance()).isNull();
+    }
+
+    @Test
+    void parseEntityWithNegativePad() {
+        String json = """
+            {
+              "entities": [
+                {"name": "Hospital", "type": "PLACE", "properties": {},
+                 "confidence": "STATED",
+                 "pad": {"pleasure": -0.7, "arousal": 0.6, "dominance": -0.5}}
+              ],
+              "relationships": [], "contradictions": []
+            }
+            """;
+        ParsedExtraction result = ExtractionJsonParser.parse(json);
+        assertThat(result).isNotNull();
+        var entity = result.entities().get(0);
+        assertThat(entity.pleasure()).isEqualTo(-0.7);
+        assertThat(entity.arousal()).isEqualTo(0.6);
+        assertThat(entity.dominance()).isEqualTo(-0.5);
+    }
 }

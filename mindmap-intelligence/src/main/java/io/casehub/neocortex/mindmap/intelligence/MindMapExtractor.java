@@ -56,7 +56,8 @@ public class MindMapExtractor {
                                                 {
                                                   "entities": [
                                                     {"name": "...", "type": "PERSON|PROJECT|RESEARCH_AREA|ORGANISATION|CONCEPT|GENERAL|BELIEF|INTENTION|PREDICTION|JUDGMENT|FEAR|DESIRE", \
-                                                "properties": {"key": "value"}, "confidence": "STATED|INFERRED|SPECULATED"}
+                                                "properties": {"key": "value"}, "confidence": "STATED|INFERRED|SPECULATED", \
+"pad": {"pleasure": ..., "arousal": ..., "dominance": ...}}
                                                   ],
                                                   "relationships": [
                                                     {"source": "entity name", "target": "entity name", "type": "relationship-type", \
@@ -86,6 +87,10 @@ public class MindMapExtractor {
                                                 - For each entity, list every mention in the text (including pronouns and \
                                                 definite descriptions). Report the exact surface form and the canonical entity \
                                                 name. Number mentions in text order starting from 0.
+                                                - For each entity, if the text conveys how the subject feels about it \
+                                                (affection, fear, admiration, discomfort, etc.), include "pad" with pleasure, \
+                                                arousal, and dominance in [-1, 1]. Omit "pad" for neutral mentions where \
+                                                no affect is expressed.
                                                 - Respond with valid JSON only""";
 
     private static final Set<String> COMMON_WORDS = Set.of(
@@ -405,7 +410,7 @@ public class MindMapExtractor {
                 store.updateNode(existing.id(),
                                  new NodeUpdate(null, null,
                                                 null, null, null, null, null, null,
-                                                null, null, null,
+                                                pe.pleasure(), pe.arousal(), pe.dominance(),
                                                 updateProps, null), tenantId);
             } else {
                 double nodeBias = AFFECTIVE_KINDS.contains(normalizedType) ? bias.affectSensitivity() : 1.0;
@@ -413,7 +418,7 @@ public class MindMapExtractor {
                         pe.name(), sgId,
                         biasedConfidence(pe.origin(), nodeBias, now),
                         "llm-extraction", null, null, null, null,
-                        null, null, null,
+                        pe.pleasure(), pe.arousal(), pe.dominance(),
                         nodeProps, principalId, null));
                 newEntityIndices.add(i);
             }

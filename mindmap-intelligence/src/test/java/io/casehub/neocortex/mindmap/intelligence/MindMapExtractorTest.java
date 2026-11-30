@@ -361,9 +361,9 @@ class MindMapExtractorTest {
 
     private static ParsedExtraction biasProbe() {
         return new ParsedExtraction(
-                List.of(new ParsedEntity("Dana", "PERSON", Map.of(), ConfidenceOrigin.STATED),
-                        new ParsedEntity("Lab", "ORGANISATION", Map.of(), ConfidenceOrigin.STATED),
-                        new ParsedEntity("Losing the lab", "FEAR", Map.of(), ConfidenceOrigin.INFERRED)),
+                List.of(new ParsedEntity("Dana", "PERSON", Map.of(), ConfidenceOrigin.STATED, null, null, null),
+                        new ParsedEntity("Lab", "ORGANISATION", Map.of(), ConfidenceOrigin.STATED, null, null, null),
+                        new ParsedEntity("Losing the lab", "FEAR", Map.of(), ConfidenceOrigin.INFERRED, null, null, null)),
                 List.of(new ParsedRelationship("Dana", "Lab", "works-at", ConfidenceOrigin.STATED),
                         new ParsedRelationship("Dana", "Losing the lab", "worries-about", ConfidenceOrigin.INFERRED)),
                 List.of());
@@ -422,6 +422,57 @@ class MindMapExtractorTest {
         extractor.apply(biasProbe(), TENANT, null);
         assertThat(edgeConfidence("worries-about")).isEqualTo(0.7);
         assertThat(nodeConfidence("Losing the lab")).isEqualTo(0.7);
+    }
+
+    // --- PAD on entities ---
+
+    @Test
+    void applySetsPadOnNewEntity() {
+        var entity = new ParsedEntity("La Casa Azul", "PLACE", Map.of(),
+                                       ConfidenceOrigin.STATED, 0.8, 0.3, 0.6);
+        var extraction = new ParsedExtraction(List.of(entity), List.of(), List.of());
+        var extractor = new MindMapExtractor(store, null);
+        extractor.apply(extraction, TENANT);
+
+        var node = store.resolveNode("La Casa Azul", null, TENANT);
+        assertThat(node).isNotNull();
+        assertThat(node.pleasure()).isEqualTo(0.8);
+        assertThat(node.arousal()).isEqualTo(0.3);
+        assertThat(node.dominance()).isEqualTo(0.6);
+    }
+
+    @Test
+    void applyUpdatesPadOnExistingEntity() {
+        var initial = new ParsedEntity("Hospital", "PLACE", Map.of(),
+                                        ConfidenceOrigin.STATED, null, null, null);
+        var extractor = new MindMapExtractor(store, null);
+        extractor.apply(new ParsedExtraction(List.of(initial), List.of(), List.of()), TENANT);
+
+        var withPad = new ParsedEntity("Hospital", "PLACE", Map.of(),
+                                        ConfidenceOrigin.STATED, -0.7, 0.6, -0.5);
+        extractor.apply(new ParsedExtraction(List.of(withPad), List.of(), List.of()), TENANT);
+
+        var node = store.resolveNode("Hospital", null, TENANT);
+        assertThat(node.pleasure()).isEqualTo(-0.7);
+        assertThat(node.arousal()).isEqualTo(0.6);
+        assertThat(node.dominance()).isEqualTo(-0.5);
+    }
+
+    @Test
+    void applyDoesNotOverwritePadWithNull() {
+        var initial = new ParsedEntity("Studio", "PLACE", Map.of(),
+                                        ConfidenceOrigin.STATED, 0.9, 0.2, 0.7);
+        var extractor = new MindMapExtractor(store, null);
+        extractor.apply(new ParsedExtraction(List.of(initial), List.of(), List.of()), TENANT);
+
+        var neutral = new ParsedEntity("Studio", "PLACE", Map.of(),
+                                        ConfidenceOrigin.STATED, null, null, null);
+        extractor.apply(new ParsedExtraction(List.of(neutral), List.of(), List.of()), TENANT);
+
+        var node = store.resolveNode("Studio", null, TENANT);
+        assertThat(node.pleasure()).isEqualTo(0.9);
+        assertThat(node.arousal()).isEqualTo(0.2);
+        assertThat(node.dominance()).isEqualTo(0.7);
     }
 
     // --- Test helpers ---
