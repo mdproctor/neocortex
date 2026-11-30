@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#475569"/>
+    </marker>
+    <marker id="arr-green" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#16a34a"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="720" height="460" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="360" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="#1e293b">Disposition Signal Flow</text>
+
+  <!-- Interaction path (left) -->
+  <rect x="40" y="60" width="180" height="44" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="130" y="86" text-anchor="middle" font-weight="500" fill="#1e40af">CognitionCore.tick()</text>
+
+  <line x1="130" y1="104" x2="130" y2="140" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="30" y="142" width="200" height="44" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="130" y="162" text-anchor="middle" font-size="12" fill="#1e40af">InteractionAppraised</text>
+  <text x="130" y="178" text-anchor="middle" font-size="10" fill="#64748b">SEC conduciveness → quality</text>
+
+  <line x1="130" y1="186" x2="130" y2="222" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="20" y="224" width="220" height="44" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="130" y="244" text-anchor="middle" font-size="12" fill="#4338ca">InteractionPressureSource</text>
+  <text x="130" y="260" text-anchor="middle" font-size="10" fill="#64748b">+ve → dominant, −ve → auxiliary</text>
+
+  <!-- Goal outcome path (right) -->
+  <rect x="440" y="60" width="240" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="560" y="86" text-anchor="middle" font-weight="500" fill="#166534">GoalAffectPhase.run()</text>
+
+  <line x1="560" y1="104" x2="560" y2="140" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arr-green)"/>
+
+  <rect x="430" y="142" width="260" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="560" y="162" text-anchor="middle" font-size="12" fill="#166534">GoalOutcomeDetected</text>
+  <text x="560" y="178" text-anchor="middle" font-size="10" fill="#64748b">OCC emotion + status + agent</text>
+
+  <line x1="560" y1="186" x2="560" y2="222" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arr-green)"/>
+
+  <rect x="420" y="224" width="280" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="560" y="244" text-anchor="middle" font-size="12" fill="#166534">GoalOutcomePressureSource</text>
+  <text x="560" y="260" text-anchor="middle" font-size="10" fill="#64748b">satisfaction→dom, relief/distress→aux</text>
+
+  <!-- Consolidation pipeline (right side, between goal phase and core) -->
+  <rect x="430" y="100" width="130" height="20" rx="3" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4"/>
+  <text x="495" y="114" text-anchor="middle" font-size="9" fill="#94a3b8">consolidation pipeline</text>
+
+  <!-- Merge point -->
+  <line x1="130" y1="268" x2="130" y2="310" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="560" y1="268" x2="560" y2="310" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arr-green)"/>
+  <line x1="130" y1="320" x2="250" y2="320" stroke="#475569" stroke-width="1.5"/>
+  <line x1="560" y1="320" x2="440" y2="320" stroke="#16a34a" stroke-width="1.5"/>
+
+  <rect x="250" y="300" width="190" height="44" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="345" y="320" text-anchor="middle" font-size="12" font-weight="500" fill="#92400e">DispositionSignalRecorder</text>
+  <text x="345" y="336" text-anchor="middle" font-size="10" fill="#64748b">record() → TraitActivation</text>
+
+  <line x1="345" y1="344" x2="345" y2="380" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="240" y="382" width="210" height="44" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="345" y="402" text-anchor="middle" font-size="12" font-weight="500" fill="#92400e">DispositionSignalWriter</text>
+  <text x="345" y="418" text-anchor="middle" font-size="10" fill="#64748b">enqueue → disposition evolution</text>
+
+  <!-- Labels -->
+  <text x="40" y="310" font-size="10" fill="#3b82f6" font-weight="600">INTERACTION</text>
+  <text x="600" y="310" font-size="10" fill="#16a34a" font-weight="600">GOAL</text>
+  <text x="345" y="450" text-anchor="middle" font-size="10" fill="#64748b">Both paths produce TraitActivation → dominant or auxiliary term reinforced</text>
+</svg>
