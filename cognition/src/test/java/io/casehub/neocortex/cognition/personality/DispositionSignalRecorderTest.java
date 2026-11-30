@@ -8,8 +8,7 @@ import io.casehub.neocortex.cognition.situational.PersonalityState;
 import io.casehub.neocortex.cognition.situational.PersonalityStateService;
 import io.casehub.neocortex.cognition.situational.ReflectionLedger;
 import io.casehub.neocortex.memory.relationship.QualitySignal;
-import io.casehub.neocortex.memory.relationship.RelationshipEvent;
-import io.casehub.neocortex.memory.relationship.RelationshipRecorded;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -49,19 +48,8 @@ class DispositionSignalRecorderTest {
         when(stateService.read(any(), any(), any())).thenReturn(state);
 
         var sources = List.<TraitPressureSource<?>>of(
-                new RelationshipPressureSource(),
                 new InteractionPressureSource());
         recorder = new DispositionSignalRecorder(sources, stateService, agentRegistry, signalWriter);
-    }
-
-    @Test
-    void neutralRelationshipShortCircuits() {
-        var event = new RelationshipEvent(AGENT, "other", TENANT, null, null, NOW,
-                "experience", QualitySignal.NEUTRAL, "test interaction", null, Map.of());
-        recorder.onRelationshipRecorded(new RelationshipRecorded(event, "mem-1"));
-
-        verify(stateService, never()).read(any(), any(), any());
-        verify(signalWriter, never()).enqueue(any(), any(), any());
     }
 
     @Test
@@ -115,7 +103,7 @@ class DispositionSignalRecorderTest {
     @Test
     void duplicateSourcesFailFast() {
         var sources = List.<TraitPressureSource<?>>of(
-                new RelationshipPressureSource(), new RelationshipPressureSource());
+                new InteractionPressureSource(), new InteractionPressureSource());
         try {
             new DispositionSignalRecorder(sources, stateService, agentRegistry, signalWriter);
             org.junit.jupiter.api.Assertions.fail("Expected IllegalStateException");

@@ -122,7 +122,7 @@ class LlmAppraisalPromptFixesTest {
     void theRelationshipIsDescribedInGradedTermsNotByARoleWord() {
         var r = new Recording(REPLY, true);
         var standing = afterBetrayal();
-        var schema = new RelationalSchema("sam", "threat", standing.trust().signed(), 0.0, 0.0, null);
+        var schema = new RelationalSchema("sam", "threat", standing.trust().signed(), 0.0, 0.0, 0.0, null);
         r.strategy.appraise(context(List.of(), null, null, schema, standing));
         String user = r.users.get(0);
         assertThat(user).contains("Relationship with sam:");
@@ -151,7 +151,7 @@ class LlmAppraisalPromptFixesTest {
         var t = new RelationalTrust(0.27, 0.57, 9, T0, 0.62);
         var profile = new UserProfile("ava", "sam", "t", "acquaintance", 0.24, 9, 6, 3, 0, T0, T0, null, null, null,
                                       null, null, Map.of(), t);
-        var schema = new RelationalSchema("sam", "threat", t.signed(), 0.0, 0.0, null);
+        var schema = new RelationalSchema("sam", "threat", t.signed(), 0.0, 0.0, 0.0, null);
         r.strategy.appraise(context(List.of(), null, null, schema, new PartnerStanding("sam", profile, t)));
         String user = r.users.get(0);
         String block = user.substring(user.indexOf("Relationship with sam:"));
@@ -167,7 +167,7 @@ class LlmAppraisalPromptFixesTest {
     @Test
     void withOnlyTheSchemaTheTrustIsDescribedFromItsValue() {
         var r = new Recording(REPLY, false);
-        r.strategy.appraise(context(List.of(), null, null, new RelationalSchema("penelope", "prey", 0.1, 0.0, 0.9,
+        r.strategy.appraise(context(List.of(), null, null, new RelationalSchema("penelope", "prey", 0.1, 0.0, 0.9, 0.0,
                                                                                "She inherited everything you built."), null));
         String user = r.users.get(0);
         assertThat(user).doesNotContain("prey").doesNotContain("Role");
@@ -180,7 +180,7 @@ class LlmAppraisalPromptFixesTest {
     @Test
     void onlyARelationshipAwareStrategyWithTheBlockPresentDeclaresThatItReadTheRelationship() {
         var standing = afterBetrayal();
-        var schema = new RelationalSchema("sam", "threat", standing.trust().signed(), 0.0, 0.0, null);
+        var schema = new RelationalSchema("sam", "threat", standing.trust().signed(), 0.0, 0.0, 0.0, null);
         var withBlock = context(List.of(), null, null, schema, standing);
         var withoutBlock = context(List.of(), null, null, null, null);
         assertThat(new Recording(REPLY, true).strategy.readsRelationship(withBlock)).isTrue();

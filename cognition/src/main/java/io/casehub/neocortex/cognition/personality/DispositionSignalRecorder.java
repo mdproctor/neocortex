@@ -2,9 +2,9 @@ package io.casehub.neocortex.cognition.personality;
 
 import io.casehub.eidos.api.AgentRegistry;
 import io.casehub.neocortex.cognition.situational.PersonalityStateService;
-import io.casehub.neocortex.memory.relationship.RelationshipRecorded;
+
 import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.enterprise.event.Observes;
+
 import jakarta.enterprise.inject.Instance;
 import jakarta.inject.Inject;
 
@@ -53,10 +53,6 @@ public class DispositionSignalRecorder {
         this.stateService  = stateService;
         this.agentRegistry = agentRegistry;
         this.signalWriter  = signalWriter;
-    }
-
-    public void onRelationshipRecorded(@Observes RelationshipRecorded event) {
-        record(event.event(), event.event().tenantId(), event.event().agentId());
     }
 
     public void onInteractionAppraised(InteractionAppraised event) {
