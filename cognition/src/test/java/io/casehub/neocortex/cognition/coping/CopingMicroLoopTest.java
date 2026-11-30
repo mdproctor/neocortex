@@ -2,7 +2,6 @@ package io.casehub.neocortex.cognition.coping;
 
 import io.casehub.neocortex.cognition.appraisal.AppraisalContext;
 import io.casehub.neocortex.cognition.appraisal.AppraisalResult;
-import io.casehub.neocortex.cognition.appraisal.AppraisalResult;
 import io.casehub.neocortex.cognition.appraisal.AppraisalStrategy;
 import io.casehub.neocortex.cognition.appraisal.Drive;
 import io.casehub.neocortex.cognition.appraisal.DriveCategory;
