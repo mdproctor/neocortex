@@ -15,6 +15,8 @@ public final class SubgraphTypes {
     public static final String BEHAVIORAL  = "behavioral";
     public static final String CULTURAL           = "cultural";
     public static final String PERSONALITY_STATE  = "personality-state";
+    public static final String COGNITIVE_SCHEMA   = "cognitive-schema";
+
 
     private SubgraphTypes() {}
 }
