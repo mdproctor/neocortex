@@ -17,6 +17,8 @@ public final class BiographyTemplateTypes {
     public static final String DISPOSITION_PROFILE   = "disposition-profile";
     public static final String PERSONALITY_PROFILE   = "personality-profile";
     public static final String CURRENT_STATE         = "current-state";
+    public static final String COGNITIVE_SCHEMA      = "cognitive-schema";
+
 
     private static final Map<String, Integer> LAYER_MAP = Map.ofEntries(
         Map.entry(CULTURAL_CONTEXT, 1),
@@ -32,7 +34,8 @@ public final class BiographyTemplateTypes {
         Map.entry(ENTITY_ENRICHMENT, 7),
         Map.entry(DISPOSITION_PROFILE, 7),
         Map.entry(PERSONALITY_PROFILE, 7),
-        Map.entry(CURRENT_STATE, 8)
+        Map.entry(CURRENT_STATE, 8),
+        Map.entry(COGNITIVE_SCHEMA, 7)
     );
 
     public static int layerFor(String type) {

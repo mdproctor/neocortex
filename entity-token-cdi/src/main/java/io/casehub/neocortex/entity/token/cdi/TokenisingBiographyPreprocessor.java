@@ -51,7 +51,7 @@ public class TokenisingBiographyPreprocessor implements BiographyProfilePreproce
             projects, profile.organisations(), relationships,
             goals, beliefs, profile.entityEnrichments(),
             profile.dispositionProfiles(), profile.personalityProfiles(),
-            profile.currentStates());
+            profile.currentStates(), profile.cognitiveSchemas());
     }
 
     @Override
