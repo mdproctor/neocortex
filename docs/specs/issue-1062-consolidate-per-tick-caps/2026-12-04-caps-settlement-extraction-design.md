@@ -30,9 +30,11 @@ A `CognitionTickParticipant` registered in the DERIVED phase, before `EmotionReg
 3. Publish the result as a tick artifact
 4. Journal `CognitiveEntry.CapsSettled`
 
-**Gate:** Runs on any fresh appraisal (`appraisalParticipant.freshResult()` present), unconditionally — not gated by regulation conditions (discrepancy, emotion presence, etc.).
+**Gate:** Runs on any fresh appraisal (`appraisalParticipant.freshResult()` present), unconditionally — not gated by regulation conditions (discrepancy, emotion presence, etc.). This is a deliberate behavioral change: on neutral ticks (zero emotions, no discrepancy), the settlement now fires where it previously did not. This provides real CAPS activations to situational personality on ticks where it previously received empty maps — correcting a data gap caused by regulation's gate, not introducing a new signal.
 
 ### Tick Artifact: `TickCapsSettlement`
+
+**Module:** `cognition-api` (alongside `CapsSettlingResult`, `CognitiveEntry.CapsSettled`, `CognitionTickContext` — the precedent for cross-module cognitive data types). The participant stays in `cognition`; only the data record crosses the SPI boundary, enabling future consumers outside `cognition` to read it without implementation dependencies.
 
 ```java
 public record TickCapsSettlement(
@@ -53,7 +55,7 @@ Stored per-agent in a `ConcurrentHashMap<String, TickCapsSettlement>` inside `Ca
 public Optional<TickCapsSettlement> currentSettlement(String agentId, String tenantId)
 ```
 
-Freshness is determined by `EventRef` comparison against the current tick's event ref — no reference to `AppraisalResult`.
+Freshness is presence-implies-fresh: the participant clears its per-agent cache at the start of `tick()`, so a non-empty value means it was computed this tick. The `EventRef` is carried for journaling and documentation, not as the operational freshness signal. This matches the existing `settleSituation` pattern (line 180: `settledSituations.remove(key)`).
 
 ### Social Context Assembly Moves
 
@@ -178,18 +180,18 @@ TERMINAL phase:
   6. SituationalPersonalityParticipant  (reads settlement → detects modes)
 ```
 
-Registration order in `CognitionCore` enforces this. The settlement must be registered after appraisal and before regulation.
+Registration order in `CognitionCore` enforces this — `configureSettlement()` must be called after `configureAppraisal()` and before `configureRegulation()`. A code comment at the registration site documents this constraint. If `EmotionRegulationTickParticipant` receives a null settlement participant, it logs a startup warning (silent degradation, not failure — regulation still works, it just loses the CAPS cascade path).
 
 ## Changes Summary
 
 | File | Change |
 |------|--------|
-| **New:** `CapsSettlementParticipant.java` | New participant: situation assembly, settlement, publishing, journaling |
-| **New:** `TickCapsSettlement.java` | Tick artifact record |
+| **New:** `CapsSettlementParticipant.java` (cognition) | New participant: situation assembly, settlement, publishing, journaling |
+| **New:** `TickCapsSettlement.java` (cognition-api) | Tick artifact record — in `cognition-api` for cross-module visibility |
 | `EmotionRegulationTickParticipant.java` | Remove `settleSituation`, `assembleSocialContextInputs`, `resolveRelationalSchema`, `SettledSituation`, `settledSituations`, `settledSituation()`. Add `CapsSettlementParticipant` dependency. Rewrite `regulationStrengths()` for new artifact type. Simplify `tick()` and `tickCopingPath()`. |
-| `SituationalPersonalityParticipant.java` | Remove `currentCapsActivations()`/`currentCapsRest()` from `AppraisalAccessor` (or rewire to settlement) |
-| `CognitionCore.java` | Add `configureSettlement()`. Rewire `CapsSettled` journaling. Simplify `configureSituationalPersonality()`. Register settlement participant in DERIVED before regulation. |
-| Test files | Add `CapsSettlementParticipant` unit tests. Update regulation tests for new dependency. Update situational personality tests. |
+| `SituationalPersonalityParticipant.java` | Add `CapsSettlementParticipant` constructor parameter (nullable). Remove `currentCapsActivations()`/`currentCapsRest()` from `AppraisalAccessor`. Read CAPS data from settlement participant directly in `buildEvidence()`. |
+| `CognitionCore.java` | Add `configureSettlement()` with ordering comment. Rewire `CapsSettled` journaling. Simplify `configureSituationalPersonality()`. Register settlement participant in DERIVED before regulation. |
+| Test files | Add `CapsSettlementParticipant` unit tests. Update regulation tests for new dependency. Update situational personality tests. Rewire longitudinal test assertions from `settledSituation()` to settlement participant. |
 
 ## What Does NOT Change
 
@@ -208,7 +210,7 @@ Registration order in `CognitionCore` enforces this. The settlement must be regi
 - **Unit: `EmotionRegulationTickParticipant`** — reads settlement from participant, regulation cascade works with new artifact type, learning uses input map from artifact
 - **Unit: `SituationalPersonalityParticipant`** — reads CAPS data from settlement (not regulation), works when regulation is disabled
 - **Integration:** Settlement runs even when regulation is disabled. Situational personality gets CAPS data on ticks where regulation doesn't act (mild positive emotion, no discrepancy).
-- **Longitudinal:** Existing tests pass unchanged — the behavioral output is identical (same inputs → same settlement → same regulation/coping/personality response).
+- **Longitudinal:** Behavioral output is identical (same inputs → same settlement → same regulation/coping/personality response). Some longitudinal tests reference `regulationParticipant.settledSituation()` and `SettledSituation` directly (e.g. `Findings2223TraceTest`, `S04ShockRecoveryTest`) — these require API updates to read from the settlement participant instead, but their behavioral assertions are unchanged.
 
 ## References
 
