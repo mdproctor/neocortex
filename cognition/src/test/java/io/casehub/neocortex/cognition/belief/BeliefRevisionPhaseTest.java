@@ -1,11 +1,14 @@
 package io.casehub.neocortex.cognition.belief;
 
-import io.casehub.neocortex.session.testing.StubPipelines;
+import io.casehub.eidos.api.DispositionSignalStore;
+import io.casehub.neocortex.cognition.personality.DirectIsolatedTransactions;
+import io.casehub.neocortex.cognition.personality.DispositionSignalWriter;
 import io.casehub.neocortex.cognitive.Confidence;
 import io.casehub.neocortex.mindmap.NodeInput;
 import io.casehub.neocortex.mindmap.SubgraphInput;
 import io.casehub.neocortex.mindmap.SubgraphTypes;
 import io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore;
+import io.casehub.neocortex.session.testing.StubPipelines;
 import io.casehub.platform.agent.AgentEvent;
 import io.casehub.platform.agent.AgentSession;
 import io.casehub.platform.api.identity.PrincipalId;
@@ -16,9 +19,12 @@ import org.junit.jupiter.api.Test;
 
 import java.time.Duration;
 import java.time.Instant;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 
@@ -254,5 +260,155 @@ class BeliefRevisionPhaseTest {
                         .withProperties(Map.of("agent-id", agentId, "event-type", "observation")),
                 TENANT);
     }
+
+    private String schemaSubgraphId;
+
+    private void addSchema(String text, String agentId, Map<String, String> extraProps) {
+        if (schemaSubgraphId == null) {
+            schemaSubgraphId = store.createSubgraph(
+                    new SubgraphInput("schema-" + agentId, SubgraphTypes.COGNITIVE_SCHEMA, null), TENANT);
+        }
+        var props = new HashMap<>(extraProps);
+        props.put("schema-type", "formative");
+        store.addNode(
+                NodeInput.of(text, schemaSubgraphId)
+                         .withProperties(Map.copyOf(props))
+                         .withConfidence(Confidence.inferred(0.8, Instant.now()))
+                         .withProvenance("template-import")
+                         .withPrincipalId(PrincipalId.agent(agentId)),
+                TENANT);
+    }
+
+    private io.casehub.platform.agent.session.SessionPipeline createStubPipeline() {
+        return StubPipelines.create(init -> new AgentSession() {
+            @Override
+            public Multi<AgentEvent> query(String prompt) {
+                callCount.incrementAndGet();
+                return Multi.createFrom().item(new AgentEvent.TextDelta(response.get()));
+            }
+
+            @Override
+            public Uni<Void> interrupt() {return Uni.createFrom().voidItem();}
+
+            @Override
+            public void close(Duration timeout) {}
+        });
+    }
+
+    @Test
+    void schemasNotSupersededBelowMinContradictions() {
+        addSchema("I weight abandonment threats heavily", "agent1", Map.of());
+        addEvidence("Evidence: trusted person stayed", "agent1");
+        addEvidence("Evidence: another trusted person remained loyal", "agent1");
+
+        response.set("""
+                     {"contradictions": [
+                         {"beliefNodeId": "any", "beliefText": "I weight abandonment threats heavily", "contradictingEvidence": "trusted person stayed", "reasoning": "counter-evidence", "contradictionStrength": 0.6, "revisedBelief": "Trust can be earned"},
+                         {"beliefNodeId": "any", "beliefText": "I weight abandonment threats heavily", "contradictingEvidence": "another person remained loyal", "reasoning": "counter-evidence", "contradictionStrength": 0.5, "revisedBelief": "Trust can be earned"}
+                     ]}
+                     """);
+
+        phase.run(TENANT, List.of());
+
+        var nodes = store.nodesIn(schemaSubgraphId, TENANT);
+        var revisedSchemas = nodes.stream()
+                                  .filter(n -> "belief-revision".equals(n.provenance()))
+                                  .toList();
+        assertThat(revisedSchemas)
+                .as("2 contradictions < min 3 — schema should not be superseded")
+                .isEmpty();
+    }
+
+    @Test
+    void schemasSupersededWhenMinContradictionsMet() {
+        addSchema("I weight abandonment threats heavily", "agent1", Map.of());
+        addEvidence("Evidence 1: trusted person stayed", "agent1");
+        addEvidence("Evidence 2: another trusted person remained loyal", "agent1");
+        addEvidence("Evidence 3: trust was rewarded", "agent1");
+
+        response.set("""
+                     {"contradictions": [
+                         {"beliefNodeId": "any", "beliefText": "I weight abandonment threats heavily", "contradictingEvidence": "trusted person stayed", "reasoning": "counter-evidence 1", "contradictionStrength": 0.6, "revisedBelief": "Trust can be cautiously extended"},
+                         {"beliefNodeId": "any", "beliefText": "I weight abandonment threats heavily", "contradictingEvidence": "another person remained loyal", "reasoning": "counter-evidence 2", "contradictionStrength": 0.5, "revisedBelief": "Trust can be cautiously extended"},
+                         {"beliefNodeId": "any", "beliefText": "I weight abandonment threats heavily", "contradictingEvidence": "trust was rewarded", "reasoning": "counter-evidence 3", "contradictionStrength": 0.7, "revisedBelief": "Trust can be cautiously extended"}
+                     ]}
+                     """);
+
+        phase.run(TENANT, List.of());
+
+        var nodes = store.nodesIn(schemaSubgraphId, TENANT);
+        var revisedSchemas = nodes.stream()
+                                  .filter(n -> "belief-revision".equals(n.provenance()))
+                                  .toList();
+        assertThat(revisedSchemas)
+                .as("3 contradictions >= min 3 — schema should be superseded with revised version")
+                .hasSize(1);
+        assertThat(revisedSchemas.get(0).name()).contains("Trust");
+    }
+
+    @Test
+    void schemaSupersessionEmitsDispositionSignals() {
+        var signalStore  = new RecordingSignalStore();
+        var signalWriter = new DispositionSignalWriter(signalStore, new DirectIsolatedTransactions());
+
+        phase = new BeliefRevisionPhase(store, BeliefRevisionConfig.defaults(), signalWriter);
+        phase.setSessionPipeline(createStubPipeline());
+
+        addSchema("I weight abandonment threats heavily", "agent1",
+                  Map.of("driveAxis", "affiliation"));
+        addEvidence("Evidence 1: trusted person stayed", "agent1");
+        addEvidence("Evidence 2: another person remained loyal", "agent1");
+        addEvidence("Evidence 3: trust was rewarded", "agent1");
+
+        response.set("""
+                     {"contradictions": [
+                         {"beliefNodeId": "any", "beliefText": "I weight abandonment threats heavily", "contradictingEvidence": "stayed", "reasoning": "counter 1", "contradictionStrength": 0.6, "revisedBelief": "Trust can be earned"},
+                         {"beliefNodeId": "any", "beliefText": "I weight abandonment threats heavily", "contradictingEvidence": "loyal", "reasoning": "counter 2", "contradictionStrength": 0.5, "revisedBelief": "Trust can be earned"},
+                         {"beliefNodeId": "any", "beliefText": "I weight abandonment threats heavily", "contradictingEvidence": "rewarded", "reasoning": "counter 3", "contradictionStrength": 0.7, "revisedBelief": "Trust can be earned"}
+                     ]}
+                     """);
+
+        phase.run(TENANT, List.of());
+
+        signalWriter.drain(TENANT, "agent1");
+        var weights = signalStore.activationWeights("agent1", TENANT);
+        assertThat(weights)
+                .as("Schema supersession should emit disposition signal for driveAxis")
+                .containsKey("affiliation");
+    }
+
+    static class RecordingSignalStore implements DispositionSignalStore {
+        private final ConcurrentHashMap<String, ConcurrentHashMap<String, AtomicInteger>> counts = new ConcurrentHashMap<>();
+
+        @Override
+        public void recordActivation(String agentId, String tenancyId, String functionTerm) {
+            counts.computeIfAbsent(key(agentId, tenancyId), k -> new ConcurrentHashMap<>())
+                  .computeIfAbsent(functionTerm, k -> new AtomicInteger()).incrementAndGet();
+        }
+
+        @Override
+        public Map<String, Double> activationWeights(String agentId, String tenancyId) {
+            var agent = counts.get(key(agentId, tenancyId));
+            if (agent == null) {return Map.of();}
+            var result = new LinkedHashMap<String, Double>();
+            agent.forEach((k, v) -> {if (v.get() > 0) {result.put(k, (double) v.get());}});
+            return result;
+        }
+
+        @Override
+        public void decay(String agentId, String tenancyId, double decayFactor) {
+            var agent = counts.get(key(agentId, tenancyId));
+            if (agent == null) {return;}
+            agent.forEach((k, v) -> v.set((int) (v.get() * decayFactor)));
+        }
+
+        @Override
+        public void clear(String agentId, String tenancyId) {
+            counts.remove(key(agentId, tenancyId));
+        }
+
+        private String key(String agentId, String tenancyId) {return agentId + ":" + tenancyId;}
+    }
+
 
 }

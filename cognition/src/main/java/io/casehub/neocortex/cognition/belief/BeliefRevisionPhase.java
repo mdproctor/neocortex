@@ -1,11 +1,13 @@
 package io.casehub.neocortex.cognition.belief;
 
+import io.casehub.neocortex.cognition.personality.DispositionSignalWriter;
 import io.casehub.neocortex.cognitive.Confidence;
 import io.casehub.neocortex.cognitive.ConfidenceOrigin;
 import io.casehub.neocortex.mindmap.MindMapNode;
 import io.casehub.neocortex.mindmap.MindMapStore;
 import io.casehub.neocortex.mindmap.NodeInput;
 import io.casehub.neocortex.mindmap.NodeUpdate;
+import io.casehub.neocortex.mindmap.SubgraphTypes;
 import io.casehub.neocortex.mindmap.intelligence.consolidation.ConsolidationPhase;
 import io.casehub.platform.agent.AgentEvent;
 import io.casehub.platform.agent.session.ParallelLlmExecutor;
@@ -18,7 +20,9 @@ import jakarta.inject.Inject;
 
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -56,18 +60,28 @@ public class BeliefRevisionPhase implements ConsolidationPhase {
 
     private final MindMapStore mindMapStore;
     private final BeliefRevisionConfig config;
+    private final DispositionSignalWriter signalWriter;
     private volatile SessionPipeline sessionPipeline;
+    private volatile boolean signalWriterWarningLogged;
 
     @Inject
     public BeliefRevisionPhase(MindMapStore mindMapStore,
-                               Instance<BeliefRevisionConfig> config) {
+                               Instance<BeliefRevisionConfig> config,
+                               Instance<DispositionSignalWriter> signalWriterInstance) {
         this(mindMapStore,
-             config.isResolvable() ? config.get() : BeliefRevisionConfig.defaults());
+             config.isResolvable() ? config.get() : BeliefRevisionConfig.defaults(),
+             signalWriterInstance.isResolvable() ? signalWriterInstance.get() : null);
     }
 
     BeliefRevisionPhase(MindMapStore mindMapStore, BeliefRevisionConfig config) {
+        this(mindMapStore, config, null);
+    }
+
+    BeliefRevisionPhase(MindMapStore mindMapStore, BeliefRevisionConfig config,
+                        DispositionSignalWriter signalWriter) {
         this.mindMapStore = mindMapStore;
         this.config = config;
+        this.signalWriter = signalWriter;
     }
 
     @Override
@@ -88,10 +102,14 @@ public class BeliefRevisionPhase implements ConsolidationPhase {
         var cognitiveSubgraphs = subgraphs.stream()
                                           .filter(sg -> "cognitive".equals(sg.type()))
                                           .toList();
-        if (cognitiveSubgraphs.isEmpty()) {return;}
+        var schemaSubgraphs = subgraphs.stream()
+                                       .filter(sg -> SubgraphTypes.COGNITIVE_SCHEMA.equals(sg.type()))
+                                       .toList();
+        if (cognitiveSubgraphs.isEmpty() && schemaSubgraphs.isEmpty()) {return;}
 
         var allBeliefs  = new HashMap<String, List<MindMapNode>>();
         var allEvidence = new HashMap<String, List<MindMapNode>>();
+        var allSchemas  = new HashMap<String, List<MindMapNode>>();
         var cursorNodes = new HashMap<String, CursorInfo>();
 
         for (var sg : cognitiveSubgraphs) {
@@ -119,10 +137,27 @@ public class BeliefRevisionPhase implements ConsolidationPhase {
             }
         }
 
-        if (allBeliefs.isEmpty()) {return;}
+        for (var sg : schemaSubgraphs) {
+            var nodes = mindMapStore.nodesIn(sg.id(), tenantId);
+            for (var node : nodes) {
+                if (node.name() != null && node.name().startsWith(CURSOR_NODE_NAME)) {continue;}
+                if (REVISION_PROVENANCE.equals(node.provenance())) {continue;}
+                var agentId = node.principalId() != null ? node.principalId().id() : null;
+                if (agentId != null) {
+                    allSchemas.computeIfAbsent(agentId, k -> new ArrayList<>()).add(node);
+                }
+            }
+        }
 
-        for (var agentId : allBeliefs.keySet()) {
-            var     beliefs     = allBeliefs.get(agentId);
+        if (allBeliefs.isEmpty() && allSchemas.isEmpty()) {return;}
+
+        var agentIds = new LinkedHashSet<String>();
+        agentIds.addAll(allBeliefs.keySet());
+        agentIds.addAll(allSchemas.keySet());
+
+        for (var agentId : agentIds) {
+            var     beliefs     = allBeliefs.getOrDefault(agentId, List.of());
+            var     schemas     = allSchemas.getOrDefault(agentId, List.of());
             var     evidence    = allEvidence.getOrDefault(agentId, List.of());
             var     cursorInfo  = cursorNodes.get(agentId);
             Instant agentCursor = cursorInfo != null ? cursorInfo.lastProcessedAt : null;
@@ -130,7 +165,12 @@ public class BeliefRevisionPhase implements ConsolidationPhase {
             if (newEvidence.isEmpty()) {continue;}
 
             try {
-                processAgent(agentId, beliefs, newEvidence, tenantId);
+                if (!beliefs.isEmpty()) {
+                    processAgent(agentId, beliefs, newEvidence, tenantId);
+                }
+                if (!schemas.isEmpty()) {
+                    processAgentSchemas(agentId, schemas, newEvidence, tenantId);
+                }
                 Instant latestTimestamp = agentCursor;
                 for (var ev : newEvidence) {
                     Instant t = evidenceTime(ev, ev.createdAt());
@@ -143,7 +183,7 @@ public class BeliefRevisionPhase implements ConsolidationPhase {
                     if (cursorInfo != null) {
                         saveCursor(cursorInfo.subgraphId, cursorInfo.subgraphId,
                                    cursorInfo.nodeId, latestTimestamp, tenantId);
-                    } else {
+                    } else if (!cognitiveSubgraphs.isEmpty()) {
                         saveCursor(cognitiveSubgraphs.get(0).id(), null,
                                    null, latestTimestamp, tenantId, cursorName);
                     }
@@ -236,6 +276,78 @@ public class BeliefRevisionPhase implements ConsolidationPhase {
 
         return !contradictions.isEmpty();
     }
+
+    private void processAgentSchemas(String agentId, List<MindMapNode> schemas,
+                                     List<MindMapNode> evidence, String tenantId) {
+        var contradictions = detectContradictions(agentId, schemas, evidence);
+
+        var grouped = new HashMap<String, List<Contradiction>>();
+        for (var c : contradictions) {
+            var schemaNode = schemas.stream()
+                                    .filter(s -> s.id().equals(c.beliefNodeId) || s.name().equals(c.beliefText))
+                                    .findFirst().orElse(null);
+            if (schemaNode != null) {
+                grouped.computeIfAbsent(schemaNode.id(), k -> new ArrayList<>()).add(c);
+            }
+        }
+
+        for (var entry : grouped.entrySet()) {
+            var schemaNodeId         = entry.getKey();
+            var schemaContradictions = entry.getValue();
+            if (schemaContradictions.size() < config.schemaMinContradictions()) {continue;}
+
+            var schemaNode = schemas.stream()
+                                    .filter(s -> s.id().equals(schemaNodeId))
+                                    .findFirst().orElse(null);
+            if (schemaNode == null) {continue;}
+
+            var best = schemaContradictions.stream()
+                                           .max(Comparator.comparingDouble(Contradiction::contradictionStrength))
+                                           .orElse(schemaContradictions.get(0));
+
+            var revisedProps = new HashMap<>(schemaNode.properties());
+            revisedProps.remove("template-id");
+
+            var revisedNodeId = mindMapStore.addNode(
+                    NodeInput.of(best.revisedBelief, schemaNode.subgraphId())
+                             .withConfidence(Confidence.inferred(
+                                     config.revisedBeliefInitialConfidence(), clock.instant()))
+                             .withProvenance(REVISION_PROVENANCE)
+                             .withProperties(Map.copyOf(revisedProps))
+                             .withPrincipalId(PrincipalId.agent(agentId)),
+                    tenantId);
+
+            mindMapStore.supersede(schemaNode.id(), revisedNodeId, best.reasoning, tenantId);
+            emitDispositionSignals(tenantId, agentId, schemaNode);
+        }
+    }
+
+    private void emitDispositionSignals(String tenantId, String agentId, MindMapNode schema) {
+        if (signalWriter == null) {
+            if (!signalWriterWarningLogged) {
+                LOG.fine("DispositionSignalWriter not available — schema disposition signals will not be emitted");
+                signalWriterWarningLogged = true;
+            }
+            return;
+        }
+        var terms = extractDispositionTerms(schema);
+        if (!terms.isEmpty()) {
+            signalWriter.enqueue(tenantId, agentId, terms);
+        }
+    }
+
+    static List<String> extractDispositionTerms(MindMapNode schema) {
+        var terms = new ArrayList<String>();
+        schema.property("driveAxis").ifPresent(terms::add);
+        schema.property("distortionType").ifPresent(terms::add);
+        for (var key : schema.properties().keySet()) {
+            if (key.startsWith("secBias.")) {
+                terms.add(key.substring("secBias.".length()));
+            }
+        }
+        return terms;
+    }
+
 
     record Contradiction(String beliefNodeId, String beliefText,
                          String contradictingEvidence, String reasoning,
