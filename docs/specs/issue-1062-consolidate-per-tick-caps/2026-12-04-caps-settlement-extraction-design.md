@@ -131,10 +131,10 @@ public void tick(CognitionTickContext context) {
 #### SituationalPersonalityParticipant
 
 **`AppraisalAccessor` simplified:**
-- Remove `currentCapsActivations()` and `currentCapsRest()` default methods
-- These are replaced by a `SettlementAccessor` (or the participant directly) that reads from `CapsSettlementParticipant`
-
-**Alternative:** Keep `AppraisalAccessor` but rename to `SituationAccessor` and have it source CAPS data from the settlement participant instead of regulation. This avoids changing the `SituationalPersonalityParticipant` constructor.
+- Remove `currentCapsActivations()` and `currentCapsRest()` default methods from `AppraisalAccessor`
+- `AppraisalAccessor` retains `currentInputActivations()` and `currentSecDimensions()` — these genuinely come from appraisal
+- Add a `CapsSettlementParticipant` parameter to the constructor (nullable). `SituationalEvidence.builder()` reads CAPS data from the settlement participant directly via `currentSettlement()`
+- The `CognitionCore.configureSituationalPersonality()` anonymous `AppraisalAccessor` loses its `currentCapsActivations()`/`currentCapsRest()` overrides
 
 #### CognitionCore
 
