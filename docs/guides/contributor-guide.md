@@ -1845,6 +1845,13 @@ The same properties drive the Quarkus and Spring Boot modules.
 | `casehub.cognition.dissonance.enabled` | `true` | Dissonance detection and its tick participant (still needs a session pipeline) |
 | `casehub.cognition.belief-revision.enabled` | `true` | Belief revision phase (still needs a session pipeline) |
 
+**Schema revision** extends belief revision to `COGNITIVE_SCHEMA` subgraphs. Schemas imported via `CognitiveSchemaHandler` are nodes with `schema-type` property in a `cognitive-schema` subgraph. Schema revision differs from belief revision in two ways:
+
+1. **Pattern-based threshold.** A schema requires `schemaMinContradictions` (default 3) contradicting evidence pieces before supersession, compared to the single-contradiction confidence decay used for beliefs.
+2. **Disposition signal emission.** When a schema is superseded, `BeliefRevisionPhase` emits disposition signals via `DispositionSignalWriter.enqueue()`. Terms are extracted from schema properties: `driveAxis`, `distortionType`, and `secBias.*` keys.
+
+**D7 asymmetry:** schema-originated disposition signals bypass the authored-profile filter in `PersonalityEvolutionOrchestrator`. This is intentional — schema revision can introduce personality dimensions not present in the original authored profile.
+
 ### Entity Tokenisation (entity-token-cdi)
 
 | Property | Default | Description |
