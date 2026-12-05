@@ -672,12 +672,14 @@ def dedup_goals(nodes: list[dict], jw_threshold: float = 0.90,
     remove_indices = set(merged_into.keys())
     surviving = [n for i, n in enumerate(nodes) if i not in remove_indices]
 
+    sorted_near_misses = sorted(near_misses, key=lambda x: -x['jw_score'])
     report = {
         'before': len(goals),
         'after': len(goals) - len(remove_indices),
         'merged': len(remove_indices),
         'clusters': clusters,
-        'near_misses': sorted(near_misses, key=lambda x: -x['jw_score'])[:20],
+        'near_misses': sorted_near_misses[:20],
+        'all_near_misses': sorted_near_misses,
         'needs_llm': len(near_misses),
     }
     return report, surviving
@@ -1056,6 +1058,20 @@ at different tiers (tactical vs thematic) are RELATED, not DUPLICATE.
 Respond with JSON: {"verdicts": [{"pair_index": 0, "verdict": "DUPLICATE|RELATED|DISTINCT", "reason": "..."}]}"""
 
 
+LLM_CLUSTER_DEDUP_SYSTEM = """You are a knowledge graph deduplication expert. You will receive a cluster of goals that appear textually similar. Your job is to identify which goals are truly the same goal expressed differently and should be merged.
+
+Rules:
+- Two goals about the SAME intent with slightly different wording are DUPLICATES — merge them.
+- Two goals about the same TOPIC but with genuinely different intent or scope are DISTINCT — do NOT merge.
+- A specific goal and a broader goal that fully subsumes it are DUPLICATES — the specific one is the canonical form.
+- Different content_domain labels alone do NOT prevent merging — the LLM extraction may have categorized the same goal differently.
+
+Respond with JSON:
+{"merge_groups": [{"members": [0, 2, 5], "reason": "..."}, {"members": [1, 3], "reason": "..."}]}
+
+Each merge_group lists the indices of goals that should be merged into one. Goals not listed in any group are kept as-is. A group must have at least 2 members."""
+
+
 def build_dedup_batches(near_misses: list[dict], batch_size: int = 20) -> list[list[dict]]:
     """Split near-miss pairs into batches for LLM classification."""
     if not near_misses:
@@ -1064,6 +1080,57 @@ def build_dedup_batches(near_misses: list[dict], batch_size: int = 20) -> list[l
     for i in range(0, len(near_misses), batch_size):
         batches.append(near_misses[i:i + batch_size])
     return batches
+
+
+def cluster_near_misses(near_misses: list[dict], nodes: list[dict],
+                        jw_threshold: float = 0.85) -> list[list[dict]]:
+    """Cluster near-miss pairs into connected components for LLM judgment.
+
+    Builds a graph where goal nodes are vertices and near-miss pairs with
+    JW >= jw_threshold are edges. Returns connected components as lists of
+    goal node dicts, each component having >= 2 members.
+    """
+    if not near_misses:
+        return []
+
+    parent: dict[str, str] = {}
+
+    def find(x: str) -> str:
+        while parent.get(x, x) != x:
+            parent[x] = parent.get(parent[x], parent[x])
+            x = parent[x]
+        return x
+
+    def union(a: str, b: str) -> None:
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            parent[rb] = ra
+
+    for pair in near_misses:
+        if pair.get('jw_score', 0) >= jw_threshold:
+            union(pair['a'], pair['b'])
+
+    groups: dict[str, set[str]] = {}
+    all_names: set[str] = set()
+    for pair in near_misses:
+        if pair.get('jw_score', 0) >= jw_threshold:
+            all_names.add(pair['a'])
+            all_names.add(pair['b'])
+    for name in all_names:
+        root = find(name)
+        groups.setdefault(root, set()).add(name)
+
+    node_by_name = {n['name']: n for n in nodes if n.get('subgraph_type') == 'goal'}
+    clusters = []
+    for members in groups.values():
+        if len(members) < 2:
+            continue
+        cluster_nodes = [node_by_name[name] for name in sorted(members) if name in node_by_name]
+        if len(cluster_nodes) >= 2:
+            clusters.append(cluster_nodes)
+
+    clusters.sort(key=lambda c: -len(c))
+    return clusters
 
 
 def union_find_merge(verdicts: list[dict]) -> list[list[str]]:
@@ -1135,7 +1202,11 @@ def apply_llm_dedup_verdicts(nodes: list[dict],
 
 def llm_semantic_dedup(nodes: list[dict], near_misses: list[dict],
                        client=None) -> tuple[list[dict], dict]:
-    """Run LLM semantic dedup on near-miss goal pairs.
+    """Run LLM semantic dedup on near-miss goal clusters.
+
+    Clusters near-miss pairs into connected components, then asks the LLM
+    to identify merge groups within each cluster. This gives the LLM full
+    context of all similar goals at once rather than pairwise classification.
 
     Requires an LLM client. If client is None, returns nodes unchanged.
     """
@@ -1143,21 +1214,25 @@ def llm_semantic_dedup(nodes: list[dict], near_misses: list[dict],
         return nodes, {'llm_merged': 0, 'llm_clusters': [], 'skipped': client is None}
 
     from llm_client import model_id
-    batches = build_dedup_batches(near_misses)
-    all_verdicts = []
+    clusters = cluster_near_misses(near_misses, nodes)
+    if not clusters:
+        return nodes, {'llm_merged': 0, 'llm_clusters': [], 'cluster_count': 0}
 
-    for batch_idx, batch in enumerate(batches):
-        pairs_text = '\n'.join(
-            f"  [{i}] \"{p['a']}\" vs \"{p['b']}\" (JW={p['jw_score']}, Jaccard={p.get('jaccard', '?')})"
-            for i, p in enumerate(batch)
+    all_merge_groups: list[list[str]] = []
+
+    for cluster_idx, cluster in enumerate(clusters):
+        goals_text = '\n'.join(
+            f"  [{i}] \"{g['name']}\" (domain: {g.get('content_domain', '?')})"
+            for i, g in enumerate(cluster)
         )
-        user_prompt = f"Classify these {len(batch)} goal pairs:\n{pairs_text}"
+        user_prompt = (f"This cluster has {len(cluster)} similar goals. "
+                       f"Identify which are the same goal expressed differently:\n{goals_text}")
 
         try:
             response = client.messages.create(
                 model=model_id(),
                 max_tokens=2048,
-                system=LLM_DEDUP_SYSTEM,
+                system=LLM_CLUSTER_DEDUP_SYSTEM,
                 messages=[{'role': 'user', 'content': user_prompt}],
             )
             text = response.content[0].text
@@ -1165,20 +1240,19 @@ def llm_semantic_dedup(nodes: list[dict], near_misses: list[dict],
             end = text.rfind('}') + 1
             if start >= 0 and end > start:
                 result = json.loads(text[start:end])
-                for v in result.get('verdicts', []):
-                    idx = v.get('pair_index', -1)
-                    if 0 <= idx < len(batch):
-                        all_verdicts.append({
-                            'a': batch[idx]['a'],
-                            'b': batch[idx]['b'],
-                            'verdict': v.get('verdict', 'DISTINCT'),
-                            'reason': v.get('reason', ''),
-                        })
+                for group in result.get('merge_groups', []):
+                    indices = group.get('members', [])
+                    valid = [idx for idx in indices if isinstance(idx, int) and 0 <= idx < len(cluster)]
+                    if len(valid) >= 2:
+                        names = [cluster[idx]['name'] for idx in valid]
+                        all_merge_groups.append(names)
         except Exception as e:
-            print(f"    Warning: LLM dedup batch {batch_idx} failed: {e}", file=sys.stderr)
+            print(f"    Warning: LLM cluster dedup {cluster_idx} failed: {e}", file=sys.stderr)
 
-    merge_groups = union_find_merge(all_verdicts)
-    return apply_llm_dedup_verdicts(nodes, merge_groups)
+    result_nodes, report = apply_llm_dedup_verdicts(nodes, all_merge_groups)
+    report['cluster_count'] = len(clusters)
+    report['cluster_sizes'] = [len(c) for c in clusters]
+    return result_nodes, report
 
 
 def assemble(enriched: dict, llm_client=None, alias_file: str = None) -> dict:
@@ -1349,9 +1423,9 @@ def assemble(enriched: dict, llm_client=None, alias_file: str = None) -> dict:
     dedup_report, nodes = dedup_goals(nodes)
 
     llm_dedup_report = {'llm_merged': 0, 'llm_clusters': []}
-    near_misses = dedup_report.get('near_misses', [])
-    if near_misses and llm_client is not None:
-        nodes, llm_dedup_report = llm_semantic_dedup(nodes, near_misses, llm_client)
+    all_near_misses = dedup_report.pop('all_near_misses', [])
+    if all_near_misses and llm_client is not None:
+        nodes, llm_dedup_report = llm_semantic_dedup(nodes, all_near_misses, llm_client)
 
     for node in nodes:
         st = node.get('subgraph_type', 'concept')
@@ -1504,6 +1578,18 @@ def main():
             print(f"  Near misses (need LLM judgment): {dd['needs_llm']}")
             for nm in dd['near_misses'][:8]:
                 print(f"    JW={nm['jw_score']:.3f} J={nm['jaccard']:.2f} \"{nm['a']}\" vs \"{nm['b']}\"")
+
+    ld = corpus['stats'].get('llm_dedup', {})
+    if ld.get('llm_merged', 0) > 0:
+        print(f"\n--- LLM Cluster Dedup ---")
+        print(f"  Clusters examined: {ld.get('cluster_count', '?')}")
+        if ld.get('cluster_sizes'):
+            print(f"  Cluster sizes: {ld['cluster_sizes']}")
+        print(f"  Goals merged: {ld['llm_merged']}")
+        final_goals = sum(1 for n in corpus['nodes'] if n.get('subgraph_type') == 'goal')
+        print(f"  Final goal count: {final_goals}")
+        for c in ld.get('llm_clusters', []):
+            print(f"    \"{c['canonical']}\" ← {c['merged']}")
 
     ec = corpus['stats'].get('enrichment_completeness', {})
     if ec:

@@ -1,9 +1,10 @@
-"""Tests for LLM semantic dedup (#542)."""
+"""Tests for LLM semantic dedup (#542, #1291)."""
 
 import pytest
 
 from assemble_corpus import (
     build_dedup_batches, apply_llm_dedup_verdicts, union_find_merge,
+    cluster_near_misses,
 )
 
 
@@ -130,3 +131,78 @@ class TestApplyLlmDedupVerdicts:
         result, report = apply_llm_dedup_verdicts(nodes, [])
         assert len(result) == 1
         assert report['llm_merged'] == 0
+
+
+class TestClusterNearMisses:
+    def _goal(self, name, domain='self-actualisation'):
+        return {'name': name, 'subgraph_type': 'goal', 'content_domain': domain}
+
+    def test_single_cluster(self):
+        nodes = [self._goal('Goal A'), self._goal('Goal B'), self._goal('Goal C')]
+        near_misses = [
+            {'a': 'Goal A', 'b': 'Goal B', 'jw_score': 0.90},
+            {'a': 'Goal B', 'b': 'Goal C', 'jw_score': 0.88},
+        ]
+        clusters = cluster_near_misses(near_misses, nodes)
+        assert len(clusters) == 1
+        names = {n['name'] for n in clusters[0]}
+        assert names == {'Goal A', 'Goal B', 'Goal C'}
+
+    def test_two_independent_clusters(self):
+        nodes = [self._goal(f'Goal {x}') for x in 'ABCD']
+        near_misses = [
+            {'a': 'Goal A', 'b': 'Goal B', 'jw_score': 0.90},
+            {'a': 'Goal C', 'b': 'Goal D', 'jw_score': 0.88},
+        ]
+        clusters = cluster_near_misses(near_misses, nodes)
+        assert len(clusters) == 2
+
+    def test_filters_below_threshold(self):
+        nodes = [self._goal('Goal A'), self._goal('Goal B')]
+        near_misses = [
+            {'a': 'Goal A', 'b': 'Goal B', 'jw_score': 0.80},
+        ]
+        clusters = cluster_near_misses(near_misses, nodes)
+        assert len(clusters) == 0
+
+    def test_empty_near_misses(self):
+        clusters = cluster_near_misses([], [])
+        assert len(clusters) == 0
+
+    def test_sorted_by_size_descending(self):
+        nodes = [self._goal(f'Goal {x}') for x in 'ABCDE']
+        near_misses = [
+            {'a': 'Goal A', 'b': 'Goal B', 'jw_score': 0.90},
+            {'a': 'Goal C', 'b': 'Goal D', 'jw_score': 0.90},
+            {'a': 'Goal D', 'b': 'Goal E', 'jw_score': 0.90},
+        ]
+        clusters = cluster_near_misses(near_misses, nodes)
+        assert len(clusters) == 2
+        assert len(clusters[0]) == 3
+        assert len(clusters[1]) == 2
+
+    def test_ignores_non_goal_nodes(self):
+        nodes = [
+            self._goal('Goal A'),
+            {'name': 'Person X', 'subgraph_type': 'person'},
+            self._goal('Goal B'),
+        ]
+        near_misses = [
+            {'a': 'Goal A', 'b': 'Goal B', 'jw_score': 0.90},
+            {'a': 'Goal A', 'b': 'Person X', 'jw_score': 0.90},
+        ]
+        clusters = cluster_near_misses(near_misses, nodes)
+        assert len(clusters) == 1
+        names = {n['name'] for n in clusters[0]}
+        assert names == {'Goal A', 'Goal B'}
+
+    def test_transitive_clustering(self):
+        nodes = [self._goal(f'Goal {x}') for x in 'ABCD']
+        near_misses = [
+            {'a': 'Goal A', 'b': 'Goal B', 'jw_score': 0.90},
+            {'a': 'Goal B', 'b': 'Goal C', 'jw_score': 0.88},
+            {'a': 'Goal C', 'b': 'Goal D', 'jw_score': 0.86},
+        ]
+        clusters = cluster_near_misses(near_misses, nodes)
+        assert len(clusters) == 1
+        assert len(clusters[0]) == 4
