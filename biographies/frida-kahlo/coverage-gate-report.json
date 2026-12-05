@@ -28,56 +28,56 @@
       {
         "id": "N3",
         "name": "properties",
-        "missing": 88,
-        "total": 136
+        "missing": 67,
+        "total": 115
       },
       {
         "id": "N4",
         "name": "traits",
-        "missing": 90,
-        "total": 136
+        "missing": 69,
+        "total": 115
       },
       {
         "id": "N5",
         "name": "trait_properties",
-        "missing": 98,
-        "total": 136
+        "missing": 77,
+        "total": 115
       },
       {
         "id": "N6",
         "name": "pad",
-        "missing": 83,
-        "total": 136
+        "missing": 65,
+        "total": 115
       },
       {
         "id": "N10",
         "name": "valid_from",
-        "missing": 88,
-        "total": 136
+        "missing": 67,
+        "total": 115
       },
       {
         "id": "N11",
         "name": "valid_until",
-        "missing": 130,
-        "total": 136
+        "missing": 109,
+        "total": 115
       },
       {
         "id": "N12",
         "name": "lifecycle_events",
-        "missing": 88,
-        "total": 136
+        "missing": 67,
+        "total": 115
       },
       {
         "id": "N19",
         "name": "goal_target_date",
-        "missing": 88,
-        "total": 88
+        "missing": 67,
+        "total": 67
       },
       {
         "id": "N21",
         "name": "goal_pad_affect",
-        "missing": 88,
-        "total": 88
+        "missing": 67,
+        "total": 67
       }
     ],
     "memory_fields": [

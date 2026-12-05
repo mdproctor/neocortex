@@ -4,7 +4,7 @@ import pytest
 
 from assemble_corpus import (
     build_dedup_batches, apply_llm_dedup_verdicts, union_find_merge,
-    cluster_near_misses,
+    cluster_near_misses, _parse_json_response,
 )
 
 
@@ -204,6 +204,14 @@ class TestClusterNearMisses:
         names = {n['name'] for n in clusters[0]}
         assert names == {'Goal A', 'Goal B'}
 
+    def test_custom_jaccard_threshold(self):
+        nodes = [self._goal('Goal A'), self._goal('Goal B')]
+        near_misses = [
+            {'a': 'Goal A', 'b': 'Goal B', 'jw_score': 0.70, 'jaccard': 0.45},
+        ]
+        assert len(cluster_near_misses(near_misses, nodes, jaccard_threshold=0.5)) == 0
+        assert len(cluster_near_misses(near_misses, nodes, jaccard_threshold=0.4)) == 1
+
     def test_transitive_clustering(self):
         nodes = [self._goal(f'Goal {x}') for x in 'ABCD']
         near_misses = [
@@ -214,3 +222,40 @@ class TestClusterNearMisses:
         clusters = cluster_near_misses(near_misses, nodes)
         assert len(clusters) == 1
         assert len(clusters[0]) == 4
+
+
+class TestParseJsonResponse:
+    def test_clean_json(self):
+        text = '{"merge_groups": [{"members": [0, 1], "reason": "same"}]}'
+        result = _parse_json_response(text)
+        assert result is not None
+        assert len(result['merge_groups']) == 1
+
+    def test_json_with_surrounding_text(self):
+        text = 'Here is my analysis:\n{"merge_groups": []}\nThat is all.'
+        result = _parse_json_response(text)
+        assert result is not None
+        assert result['merge_groups'] == []
+
+    def test_multiple_json_objects(self):
+        text = '{"merge_groups": [{"members": [0, 1], "reason": "dup"}]}\n{"extra": true}'
+        result = _parse_json_response(text)
+        assert result is not None
+        assert 'merge_groups' in result
+
+    def test_no_json(self):
+        result = _parse_json_response('No JSON here at all')
+        assert result is None
+
+    def test_invalid_json(self):
+        result = _parse_json_response('{invalid json}')
+        assert result is None
+
+    def test_json_without_merge_groups(self):
+        result = _parse_json_response('{"other_key": "value"}')
+        assert result is None
+
+    def test_nested_braces(self):
+        text = '{"merge_groups": [{"members": [0, 1], "reason": "nested {brace}"}]}'
+        result = _parse_json_response(text)
+        assert result is not None

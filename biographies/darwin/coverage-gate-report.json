@@ -28,20 +28,20 @@
       {
         "id": "N11",
         "name": "valid_until",
-        "missing": 232,
-        "total": 248
+        "missing": 209,
+        "total": 225
       },
       {
         "id": "N19",
         "name": "goal_target_date",
-        "missing": 108,
-        "total": 108
+        "missing": 85,
+        "total": 85
       },
       {
         "id": "N21",
         "name": "goal_pad_affect",
-        "missing": 108,
-        "total": 108
+        "missing": 85,
+        "total": 85
       }
     ],
     "memory_fields": [

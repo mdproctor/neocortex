@@ -2,7 +2,7 @@
   "format": "cognitive-workbench-corpus/v2",
   "subject": "unknown",
   "stats": {
-    "nodes": 136,
+    "nodes": 115,
     "edges": 367,
     "memories": 256,
     "enriched_memories": 247,
@@ -223,7 +223,7 @@
       "after": 48
     },
     "llm_dedup": {
-      "llm_merged": 16,
+      "llm_merged": 37,
       "llm_clusters": [
         {
           "canonical": "Achieve recognition as an independent artist in Mexico",
@@ -276,12 +276,6 @@
           ]
         },
         {
-          "canonical": "Establish and affirm Mexican cultural identity",
-          "merged": [
-            "Preserve Mexican cultural identity and legacy"
-          ]
-        },
-        {
           "canonical": "Achieve financial self-sufficiency and economic independence",
           "merged": [
             "Achieve economic self-sufficiency",
@@ -289,9 +283,9 @@
           ]
         },
         {
-          "canonical": "Process emotional trauma and betrayal through artistic expression",
+          "canonical": "Establish and affirm Mexican cultural identity",
           "merged": [
-            "Process and externalize emotional trauma through art"
+            "Preserve Mexican cultural identity and legacy"
           ]
         },
         {
@@ -301,9 +295,121 @@
           ]
         },
         {
+          "canonical": "Process emotional trauma and betrayal through artistic expression",
+          "merged": [
+            "Process and externalize emotional trauma through art"
+          ]
+        },
+        {
           "canonical": "Establish artistic independence from Diego's influence",
           "merged": [
             "Establish artistic independence from Diego's shadow"
+          ]
+        },
+        {
+          "canonical": "Develop artistic mastery and authentic visual expression",
+          "merged": [
+            "Achieve mastery of photography"
+          ]
+        },
+        {
+          "canonical": "Assert political commitment and engagement with Mexican revolutionary ideals",
+          "merged": [
+            "Engage in revolutionary socialist politics"
+          ]
+        },
+        {
+          "canonical": "Create work that integrates personal and political identity",
+          "merged": [
+            "Create politically committed art for social transformation",
+            "Fuse personal experience with political commitment"
+          ]
+        },
+        {
+          "canonical": "Survive recovery from catastrophic injury",
+          "merged": [
+            "Recover physical mobility and health"
+          ]
+        },
+        {
+          "canonical": "Escape the shadow of Diego Rivera and establish artistic identity",
+          "merged": [
+            "Establish herself as artist rather than merely Diego's wife",
+            "Establish artistic independence from Diego's influence"
+          ]
+        },
+        {
+          "canonical": "Achieve artistic independence from Diego's aesthetic validation",
+          "merged": [
+            "Maintain artistic independence and creative voice",
+            "Maintain painting as life's primary meaningful activity"
+          ]
+        },
+        {
+          "canonical": "Preserve authentic representation of Mexican identity against European appropriation",
+          "merged": [
+            "Establish and affirm Mexican cultural identity"
+          ]
+        },
+        {
+          "canonical": "Process emotional trauma and betrayal through artistic expression",
+          "merged": [
+            "Explain personal suffering through authentic artistic expression",
+            "Create intimate self-examination through art"
+          ]
+        },
+        {
+          "canonical": "Explore complex identity through familial and biological imagery",
+          "merged": [
+            "Integrate personal biography into visual representation"
+          ]
+        },
+        {
+          "canonical": "Create a comprehensive Mexican cultural sanctuary",
+          "merged": [
+            "Return to Mexico and re-establish rootedness"
+          ]
+        },
+        {
+          "canonical": "Preserve artistic capacity and technical precision despite drug-induced deterioration",
+          "merged": [
+            "Overcome dependence on Diego for access to art world recognition"
+          ]
+        },
+        {
+          "canonical": "Forge a distinctive artistic voice centered on Mexican identity",
+          "merged": [
+            "Assert authentic self-identity against internalized shame"
+          ]
+        },
+        {
+          "canonical": "Build a teaching practice rooted in authentic Mexican subjects",
+          "merged": [
+            "Achieve recognition and competence as an educator"
+          ]
+        },
+        {
+          "canonical": "Merge emotional expression with medical precision and anatomical accuracy",
+          "merged": [
+            "Represent pain as pre-linguistic, embodied experience"
+          ]
+        },
+        {
+          "canonical": "Transcend bodily suffering through artistic expression",
+          "merged": [
+            "Paint continuously despite pain and hospitalization"
+          ]
+        },
+        {
+          "canonical": "Attend her first solo exhibition despite physical illness",
+          "merged": [
+            "Achieve recognition as an independent artist in Mexico"
+          ]
+        },
+        {
+          "canonical": "Recover mobility after amputation through prosthetics and retraining",
+          "merged": [
+            "Defy physical suffering and medical limitations"
           ]
         }
       ],
@@ -319,6 +425,115 @@
         2,
         2,
         2
+      ],
+      "semantic_merged": 21,
+      "semantic_clusters": [
+        {
+          "canonical": "Develop artistic mastery and authentic visual expression",
+          "merged": [
+            "Achieve mastery of photography"
+          ]
+        },
+        {
+          "canonical": "Assert political commitment and engagement with Mexican revolutionary ideals",
+          "merged": [
+            "Engage in revolutionary socialist politics"
+          ]
+        },
+        {
+          "canonical": "Create work that integrates personal and political identity",
+          "merged": [
+            "Create politically committed art for social transformation",
+            "Fuse personal experience with political commitment"
+          ]
+        },
+        {
+          "canonical": "Survive recovery from catastrophic injury",
+          "merged": [
+            "Recover physical mobility and health"
+          ]
+        },
+        {
+          "canonical": "Escape the shadow of Diego Rivera and establish artistic identity",
+          "merged": [
+            "Establish herself as artist rather than merely Diego's wife",
+            "Establish artistic independence from Diego's influence"
+          ]
+        },
+        {
+          "canonical": "Achieve artistic independence from Diego's aesthetic validation",
+          "merged": [
+            "Maintain artistic independence and creative voice",
+            "Maintain painting as life's primary meaningful activity"
+          ]
+        },
+        {
+          "canonical": "Preserve authentic representation of Mexican identity against European appropriation",
+          "merged": [
+            "Establish and affirm Mexican cultural identity"
+          ]
+        },
+        {
+          "canonical": "Process emotional trauma and betrayal through artistic expression",
+          "merged": [
+            "Explain personal suffering through authentic artistic expression",
+            "Create intimate self-examination through art"
+          ]
+        },
+        {
+          "canonical": "Explore complex identity through familial and biological imagery",
+          "merged": [
+            "Integrate personal biography into visual representation"
+          ]
+        },
+        {
+          "canonical": "Create a comprehensive Mexican cultural sanctuary",
+          "merged": [
+            "Return to Mexico and re-establish rootedness"
+          ]
+        },
+        {
+          "canonical": "Preserve artistic capacity and technical precision despite drug-induced deterioration",
+          "merged": [
+            "Overcome dependence on Diego for access to art world recognition"
+          ]
+        },
+        {
+          "canonical": "Forge a distinctive artistic voice centered on Mexican identity",
+          "merged": [
+            "Assert authentic self-identity against internalized shame"
+          ]
+        },
+        {
+          "canonical": "Build a teaching practice rooted in authentic Mexican subjects",
+          "merged": [
+            "Achieve recognition and competence as an educator"
+          ]
+        },
+        {
+          "canonical": "Merge emotional expression with medical precision and anatomical accuracy",
+          "merged": [
+            "Represent pain as pre-linguistic, embodied experience"
+          ]
+        },
+        {
+          "canonical": "Transcend bodily suffering through artistic expression",
+          "merged": [
+            "Paint continuously despite pain and hospitalization"
+          ]
+        },
+        {
+          "canonical": "Attend her first solo exhibition despite physical illness",
+          "merged": [
+            "Achieve recognition as an independent artist in Mexico"
+          ]
+        },
+        {
+          "canonical": "Recover mobility after amputation through prosthetics and retraining",
+          "merged": [
+            "Defy physical suffering and medical limitations"
+          ]
+        }
       ]
     },
     "edge_correction": {
@@ -623,15 +838,15 @@
       ]
     },
     "edge_resolution": {
-      "resolved": 229,
-      "unresolved_unique": 68,
-      "unresolved_total": 111,
+      "resolved": 268,
+      "unresolved_unique": 71,
+      "unresolved_total": 118,
       "resolution_methods": {
-        "dedup-alias": 196,
+        "dedup-alias": 235,
         "explicit-alias": 17,
         "first-name": 5,
-        "paren-strip": 9,
-        "paren-strip+alias": 2
+        "paren-strip": 8,
+        "paren-strip+alias": 3
       },
       "unresolved_names": [
         {
@@ -652,6 +867,10 @@
         },
         {
           "name": "Nickolas Muray",
+          "count": 3
+        },
+        {
+          "name": "Achieve Mexican artistic recognition and validation",
           "count": 3
         },
         {
@@ -709,13 +928,9 @@
         {
           "name": "A Few Small Nips",
           "count": 2
-        },
-        {
-          "name": "the Julien Levy Gallery",
-          "count": 2
         }
       ],
-      "alias_map_size": 157
+      "alias_map_size": 154
     },
     "pad_distribution": {
       "pleasure": {
@@ -1077,36 +1292,12 @@
       "subgraph": "goal"
     },
     {
-      "name": "Achieve mastery of photography",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-002"
-      ],
-      "confidence": {
-        "origin": "INFERRED",
-        "value": 0.8
-      },
-      "content_domain": "mastery-and-competence",
-      "content_subdomain": "self-efficacy",
-      "motivation_origin": "identified",
-      "clarity": 0.75,
-      "evidence_basis": "Guillermo 'taught her photography' and 'accompanied him on his photographic expeditions,' establishing foundational knowledge and direct apprenticeship in the craft.",
-      "tier": "strategic",
-      "horizon": "medium",
-      "status": "active",
-      "urgency": 0.6,
-      "need_tier": "SELF_EXPRESSION",
-      "priority": 0.75,
-      "feasibility": 0.85,
-      "subgraph": "goal"
-    },
-    {
       "name": "Assert political commitment and engagement with Mexican revolutionary ideals",
       "subgraph_type": "goal",
       "properties": {},
       "source_passages": [
-        "p-002"
+        "p-002",
+        "p-003"
       ],
       "confidence": {
         "origin": "INFERRED",
@@ -1124,6 +1315,9 @@
       "need_tier": "SELF_EXPRESSION",
       "priority": 0.8,
       "feasibility": 0.75,
+      "merged_from": [
+        "Engage in revolutionary socialist politics"
+      ],
       "subgraph": "goal"
     },
     {
@@ -1227,61 +1421,6 @@
       "subgraph": "goal"
     },
     {
-      "name": "Create politically committed art for social transformation",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-003"
-      ],
-      "confidence": {
-        "origin": "INFERRED",
-        "value": 0.8
-      },
-      "content_domain": "self-actualisation",
-      "content_subdomain": "exploration-and-passions",
-      "motivation_origin": "identified",
-      "clarity": 0.6,
-      "evidence_basis": "She admired [Diego Rivera's] intellectual seriousness and his political commitment to painting Mexico's history for ordinary people. It was the admiration of a fifteen-year-old who recognised her own ambition in someone else's work, though she could not yet name what her own ambition would become. She believed that art and politics were inseparable and that a life divided between the personal and the political was a life only half-lived.",
-      "tier": "strategic",
-      "horizon": "long",
-      "status": "dormant",
-      "urgency": 0.6,
-      "need_tier": "SELF_EXPRESSION",
-      "priority": 0.9,
-      "feasibility": 0.7,
-      "pad": {
-        "pleasure": 0.59,
-        "arousal": 0.69,
-        "dominance": 0.56
-      },
-      "subgraph": "goal"
-    },
-    {
-      "name": "Fuse personal experience with political commitment",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-003"
-      ],
-      "confidence": {
-        "origin": "STATED",
-        "value": 0.9
-      },
-      "content_domain": "self-actualisation",
-      "content_subdomain": "self-knowledge-and-happiness",
-      "motivation_origin": "identified",
-      "clarity": 0.85,
-      "evidence_basis": "She was already someone who believed that private experience and public commitment must be fused \u2014 that a life divided between the personal and the political was a life only half-lived.",
-      "tier": "thematic",
-      "horizon": "long",
-      "status": "active",
-      "urgency": 0.8,
-      "need_tier": "SELF_EXPRESSION",
-      "priority": 0.95,
-      "feasibility": 0.6,
-      "subgraph": "goal"
-    },
-    {
       "name": "Achieve romantic intensity and intellectual partnership",
       "subgraph_type": "goal",
       "properties": {},
@@ -1329,31 +1468,6 @@
       "need_tier": "SELF_EXPRESSION",
       "priority": 0.85,
       "feasibility": 0.85,
-      "subgraph": "goal"
-    },
-    {
-      "name": "Engage in revolutionary socialist politics",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-003"
-      ],
-      "confidence": {
-        "origin": "INFERRED",
-        "value": 0.85
-      },
-      "content_domain": "morality-and-virtue",
-      "content_subdomain": "social-values",
-      "motivation_origin": "identified",
-      "clarity": 0.8,
-      "evidence_basis": "She joined the Young Communist League, attended meetings, and absorbed the conviction that art and politics were inseparable.",
-      "tier": "strategic",
-      "horizon": "long",
-      "status": "active",
-      "urgency": 0.7,
-      "need_tier": "SELF_EXPRESSION",
-      "priority": 0.8,
-      "feasibility": 0.7,
       "subgraph": "goal"
     },
     {
@@ -1844,7 +1958,8 @@
       "subgraph_type": "goal",
       "properties": {},
       "source_passages": [
-        "p-004"
+        "p-004",
+        "p-005"
       ],
       "confidence": {
         "origin": "INFERRED",
@@ -1862,6 +1977,9 @@
       "need_tier": "SAFETY",
       "priority": 1.0,
       "feasibility": 0.4,
+      "merged_from": [
+        "Recover physical mobility and health"
+      ],
       "subgraph": "goal"
     },
     {
@@ -2171,7 +2289,8 @@
       "properties": {},
       "source_passages": [
         "p-005",
-        "p-004"
+        "p-004",
+        "p-002"
       ],
       "confidence": {
         "origin": "INFERRED",
@@ -2190,7 +2309,8 @@
       "priority": 0.95,
       "feasibility": 0.8,
       "merged_from": [
-        "Develop artistic identity and mastery"
+        "Develop artistic identity and mastery",
+        "Achieve mastery of photography"
       ],
       "subgraph": "goal"
     },
@@ -2280,31 +2400,6 @@
       "subgraph": "goal"
     },
     {
-      "name": "Recover physical mobility and health",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-005"
-      ],
-      "confidence": {
-        "origin": "INFERRED",
-        "value": 0.9
-      },
-      "content_domain": "health",
-      "content_subdomain": "health",
-      "motivation_origin": "intrinsic",
-      "clarity": 0.9,
-      "evidence_basis": "The passage opens with 'recovery was slow and incomplete' with repeated complications; by 1927 'Frida was mobile enough to re-enter social life'",
-      "tier": "tactical",
-      "horizon": "immediate",
-      "status": "completed",
-      "urgency": 1.0,
-      "need_tier": "SAFETY",
-      "priority": 0.95,
-      "feasibility": 0.6,
-      "subgraph": "goal"
-    },
-    {
       "name": "Secure emotional validation and intellectual recognition",
       "subgraph_type": "goal",
       "properties": {},
@@ -2384,31 +2479,6 @@
       "subgraph": "goal"
     },
     {
-      "name": "Establish herself as artist rather than merely Diego's wife",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-006"
-      ],
-      "confidence": {
-        "origin": "INFERRED",
-        "value": 0.8
-      },
-      "content_domain": "mastery-and-competence",
-      "content_subdomain": "achievement",
-      "motivation_origin": "identified",
-      "clarity": 0.8,
-      "evidence_basis": "Frida was 'increasingly, artist in her own right \u2014 though she was always introduced as Diego's wife first and painter second, a diminishment she both resented and, at times, enabled.' Her resentment indicates a goal to claim independent artistic identity.",
-      "tier": "strategic",
-      "horizon": "medium",
-      "status": "active",
-      "urgency": 0.85,
-      "need_tier": "SELF_EXPRESSION",
-      "priority": 0.9,
-      "feasibility": 0.65,
-      "subgraph": "goal"
-    },
-    {
       "name": "Participate as intellectual equal in political and artistic circles",
       "subgraph_type": "goal",
       "properties": {},
@@ -2431,31 +2501,6 @@
       "need_tier": "SELF_EXPRESSION",
       "priority": 0.75,
       "feasibility": 0.7,
-      "subgraph": "goal"
-    },
-    {
-      "name": "Maintain artistic independence and creative voice",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-008"
-      ],
-      "confidence": {
-        "origin": "INFERRED",
-        "value": 0.8
-      },
-      "content_domain": "self-actualisation",
-      "content_subdomain": "self-knowledge-and-happiness",
-      "motivation_origin": "intrinsic",
-      "clarity": 0.85,
-      "evidence_basis": "She used painting as her primary vehicle for processing trauma and expressing rage when direct confrontation was impossible ('she painted it instead'). Her art became her means of prosecution and truth-telling.",
-      "tier": "thematic",
-      "horizon": "long",
-      "status": "active",
-      "urgency": 0.9,
-      "need_tier": "SELF_EXPRESSION",
-      "priority": 0.95,
-      "feasibility": 0.85,
       "subgraph": "goal"
     },
     {
@@ -2592,7 +2637,8 @@
       "subgraph_type": "goal",
       "properties": {},
       "source_passages": [
-        "p-009"
+        "p-009",
+        "p-003"
       ],
       "confidence": {
         "origin": "INFERRED",
@@ -2610,6 +2656,10 @@
       "need_tier": "SELF_EXPRESSION",
       "priority": 0.85,
       "feasibility": 0.8,
+      "merged_from": [
+        "Create politically committed art for social transformation",
+        "Fuse personal experience with political commitment"
+      ],
       "subgraph": "goal"
     },
     {
@@ -2617,7 +2667,9 @@
       "subgraph_type": "goal",
       "properties": {},
       "source_passages": [
-        "p-009"
+        "p-009",
+        "p-010",
+        "p-016"
       ],
       "confidence": {
         "origin": "INFERRED",
@@ -2635,6 +2687,9 @@
       "need_tier": "SELF_EXPRESSION",
       "priority": 0.8,
       "feasibility": 0.6,
+      "merged_from": [
+        "Establish and affirm Mexican cultural identity"
+      ],
       "subgraph": "goal"
     },
     {
@@ -2688,36 +2743,12 @@
       "subgraph": "goal"
     },
     {
-      "name": "Explain personal suffering through authentic artistic expression",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-009"
-      ],
-      "confidence": {
-        "origin": "STATED",
-        "value": 0.88
-      },
-      "content_domain": "self-actualisation",
-      "content_subdomain": "self-knowledge-and-happiness",
-      "motivation_origin": "intrinsic",
-      "clarity": 0.85,
-      "evidence_basis": "She vehemently rejected the surrealist classification: 'I never painted dreams. I painted my own reality.' The distinction was not semantic. When she painted herself with a broken spinal column, she was not dreaming \u2014 she was describing. Her paintings were the most rational possible response to irrational circumstances.",
-      "tier": "thematic",
-      "horizon": "long",
-      "status": "active",
-      "urgency": 0.65,
-      "need_tier": "SELF_EXPRESSION",
-      "priority": 0.85,
-      "feasibility": 0.85,
-      "subgraph": "goal"
-    },
-    {
       "name": "Explore complex identity through familial and biological imagery",
       "subgraph_type": "goal",
       "properties": {},
       "source_passages": [
-        "p-009"
+        "p-009",
+        "p-013"
       ],
       "confidence": {
         "origin": "INFERRED",
@@ -2735,34 +2766,8 @@
       "need_tier": "SELF_EXPRESSION",
       "priority": 0.75,
       "feasibility": 0.9,
-      "subgraph": "goal"
-    },
-    {
-      "name": "Establish and affirm Mexican cultural identity",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-010",
-        "p-016"
-      ],
-      "confidence": {
-        "origin": "INFERRED",
-        "value": 0.85
-      },
-      "content_domain": "self-actualisation",
-      "content_subdomain": "self-knowledge-and-happiness",
-      "motivation_origin": "intrinsic",
-      "clarity": 0.8,
-      "evidence_basis": "She was more certain than ever that her identity was Mexican, not cosmopolitan \u2014 that the Tehuana dress was not costume but conviction, that the pre-Columbian imagery in her paintings was not decoration but declaration.",
-      "tier": "thematic",
-      "horizon": "long",
-      "status": "active",
-      "urgency": 0.85,
-      "need_tier": "SELF_EXPRESSION",
-      "priority": 0.95,
-      "feasibility": 0.75,
       "merged_from": [
-        "Preserve Mexican cultural identity and legacy"
+        "Integrate personal biography into visual representation"
       ],
       "subgraph": "goal"
     },
@@ -2814,31 +2819,6 @@
       "need_tier": "SELF_EXPRESSION",
       "priority": 0.75,
       "feasibility": 0.7,
-      "subgraph": "goal"
-    },
-    {
-      "name": "Return to Mexico and re-establish rootedness",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-010"
-      ],
-      "confidence": {
-        "origin": "INFERRED",
-        "value": 0.9
-      },
-      "content_domain": "self-actualisation",
-      "content_subdomain": "enjoy-life",
-      "motivation_origin": "intrinsic",
-      "clarity": 0.9,
-      "evidence_basis": "She missed Mexico with a physical ache. She returned to Mexico in late March 1939, exhausted, angry, and more certain than ever that her identity was Mexican, not cosmopolitan.",
-      "tier": "tactical",
-      "horizon": "immediate",
-      "status": "completed",
-      "urgency": 0.9,
-      "need_tier": "SOCIAL",
-      "priority": 0.9,
-      "feasibility": 0.95,
       "subgraph": "goal"
     },
     {
@@ -3309,7 +3289,9 @@
       "properties": {},
       "source_passages": [
         "p-011",
-        "p-006"
+        "p-006",
+        "p-008",
+        "p-014"
       ],
       "confidence": {
         "origin": "INFERRED",
@@ -3328,7 +3310,9 @@
       "priority": 0.9,
       "feasibility": 0.7,
       "merged_from": [
-        "Achieve artistic independence and originality"
+        "Achieve artistic independence and originality",
+        "Maintain artistic independence and creative voice",
+        "Maintain painting as life's primary meaningful activity"
       ],
       "subgraph": "goal"
     },
@@ -3338,7 +3322,9 @@
       "properties": {},
       "source_passages": [
         "p-011",
-        "p-008"
+        "p-008",
+        "p-009",
+        "p-013"
       ],
       "confidence": {
         "origin": "STATED",
@@ -3357,7 +3343,9 @@
       "priority": 0.95,
       "feasibility": 0.85,
       "merged_from": [
-        "Process and externalize emotional trauma through art"
+        "Process and externalize emotional trauma through art",
+        "Explain personal suffering through authentic artistic expression",
+        "Create intimate self-examination through art"
       ],
       "subgraph": "goal"
     },
@@ -3416,31 +3404,6 @@
       "subgraph": "goal"
     },
     {
-      "name": "Overcome dependence on Diego for access to art world recognition",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-011"
-      ],
-      "confidence": {
-        "origin": "INFERRED",
-        "value": 0.8
-      },
-      "content_domain": "mastery-and-competence",
-      "content_subdomain": "self-efficacy",
-      "motivation_origin": "identified",
-      "clarity": 0.75,
-      "evidence_basis": "She worried that 'without Diego she would lose access to the art world's attention \u2014 a fear that revealed how deeply she had internalised the belief that her significance depended on his.' This fear demonstrates the goal's inverse: establishing independent significance.",
-      "tier": "strategic",
-      "horizon": "long",
-      "status": "active",
-      "urgency": 0.75,
-      "need_tier": "SELF_EXPRESSION",
-      "priority": 0.85,
-      "feasibility": 0.65,
-      "subgraph": "goal"
-    },
-    {
       "name": "Manage chronic physical pain through medical care",
       "subgraph_type": "goal",
       "properties": {},
@@ -3491,36 +3454,12 @@
       "subgraph": "goal"
     },
     {
-      "name": "Assert authentic self-identity against internalized shame",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-011"
-      ],
-      "confidence": {
-        "origin": "INFERRED",
-        "value": 0.75
-      },
-      "content_domain": "self-actualisation",
-      "content_subdomain": "self-knowledge-and-happiness",
-      "motivation_origin": "intrinsic",
-      "clarity": 0.7,
-      "evidence_basis": "'This was shame: the recognition that her self-reliance was performative, that underneath the bravado she was still the girl in the bed, waiting for someone to validate the image in the mirror.' The paintings represent attempts to move beyond this shame.",
-      "tier": "thematic",
-      "horizon": "aspirational",
-      "status": "active",
-      "urgency": 0.85,
-      "need_tier": "SELF_EXPRESSION",
-      "priority": 0.95,
-      "feasibility": 0.6,
-      "subgraph": "goal"
-    },
-    {
       "name": "Create a comprehensive Mexican cultural sanctuary",
       "subgraph_type": "goal",
       "properties": {},
       "source_passages": [
-        "p-012"
+        "p-012",
+        "p-010"
       ],
       "confidence": {
         "origin": "INFERRED",
@@ -3538,34 +3477,8 @@
       "need_tier": "SELF_EXPRESSION",
       "priority": 0.9,
       "feasibility": 0.95,
-      "subgraph": "goal"
-    },
-    {
-      "name": "Establish artistic independence from Diego's influence",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-012",
-        "p-009"
-      ],
-      "confidence": {
-        "origin": "INFERRED",
-        "value": 0.85
-      },
-      "content_domain": "self-actualisation",
-      "content_subdomain": "self-knowledge-and-happiness",
-      "motivation_origin": "identified",
-      "clarity": 0.8,
-      "evidence_basis": "La Casa Azul became Frida's domain. Teaching gave her a sense of competence that was independent of Diego's approval \u2014 a source of self-worth rooted in her own knowledge and the visible progress of her students.",
-      "tier": "thematic",
-      "horizon": "long",
-      "status": "active",
-      "urgency": 0.75,
-      "need_tier": "SELF_EXPRESSION",
-      "priority": 0.85,
-      "feasibility": 0.75,
       "merged_from": [
-        "Establish artistic independence from Diego's shadow"
+        "Return to Mexico and re-establish rootedness"
       ],
       "subgraph": "goal"
     },
@@ -3592,31 +3505,9 @@
       "need_tier": "SELF_EXPRESSION",
       "priority": 0.75,
       "feasibility": 0.9,
-      "subgraph": "goal"
-    },
-    {
-      "name": "Achieve recognition and competence as an educator",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-012"
+      "merged_from": [
+        "Achieve recognition and competence as an educator"
       ],
-      "confidence": {
-        "origin": "INFERRED",
-        "value": 0.9
-      },
-      "content_domain": "mastery-and-competence",
-      "content_subdomain": "achievement",
-      "motivation_origin": "identified",
-      "clarity": 0.9,
-      "evidence_basis": "She was popular with students \u2014 informal, generous, and willing to hold classes at La Casa Azul when her health prevented her from travelling to the school. Her students called themselves 'Los Fridos.' Teaching gave her a sense of competence that was independent of Diego's approval.",
-      "tier": "tactical",
-      "horizon": "short",
-      "status": "completed",
-      "urgency": 0.6,
-      "need_tier": "SELF_EXPRESSION",
-      "priority": 0.7,
-      "feasibility": 0.95,
       "subgraph": "goal"
     },
     {
@@ -3649,7 +3540,8 @@
       "subgraph_type": "goal",
       "properties": {},
       "source_passages": [
-        "p-012"
+        "p-012",
+        "p-011"
       ],
       "confidence": {
         "origin": "INFERRED",
@@ -3667,6 +3559,9 @@
       "need_tier": "SELF_EXPRESSION",
       "priority": 0.9,
       "feasibility": 0.9,
+      "merged_from": [
+        "Assert authentic self-identity against internalized shame"
+      ],
       "subgraph": "goal"
     },
     {
@@ -4060,36 +3955,6 @@
       "subgraph": "concept"
     },
     {
-      "name": "Create intimate self-examination through art",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-013"
-      ],
-      "confidence": {
-        "origin": "STATED",
-        "value": 0.95
-      },
-      "content_domain": "self-actualisation",
-      "content_subdomain": "self-knowledge-and-happiness",
-      "motivation_origin": "intrinsic",
-      "clarity": 0.9,
-      "evidence_basis": "She painted on small formats 'not public declarations but private examinations, meant to be viewed at arm's length, the way you would look at your own face.' 55 self-portraits of approximately 200 paintings demonstrates sustained commitment to self-examination.",
-      "tier": "thematic",
-      "horizon": "long",
-      "status": "completed",
-      "urgency": 0.9,
-      "need_tier": "SELF_EXPRESSION",
-      "priority": 0.95,
-      "feasibility": 0.95,
-      "pad": {
-        "pleasure": 0.57,
-        "arousal": 0.58,
-        "dominance": 0.63
-      },
-      "subgraph": "goal"
-    },
-    {
       "name": "Merge emotional expression with medical precision and anatomical accuracy",
       "subgraph_type": "goal",
       "properties": {},
@@ -4117,31 +3982,9 @@
         "arousal": 0.63,
         "dominance": 0.58
       },
-      "subgraph": "goal"
-    },
-    {
-      "name": "Represent pain as pre-linguistic, embodied experience",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-013"
+      "merged_from": [
+        "Represent pain as pre-linguistic, embodied experience"
       ],
-      "confidence": {
-        "origin": "INFERRED",
-        "value": 0.85
-      },
-      "content_domain": "self-actualisation",
-      "content_subdomain": "self-knowledge-and-happiness",
-      "motivation_origin": "intrinsic",
-      "clarity": 0.8,
-      "evidence_basis": "In 'The Wounded Deer,' she 'merged human consciousness and animal suffering that suggested she understood pain as something pre-linguistic, something the body knows before the mind can name it.' Her artistic method focused on 'proximity: the closeness of pain, the intimacy of the body.'",
-      "tier": "thematic",
-      "horizon": "long",
-      "status": "completed",
-      "urgency": 0.85,
-      "need_tier": "SELF_EXPRESSION",
-      "priority": 0.9,
-      "feasibility": 0.85,
       "subgraph": "goal"
     },
     {
@@ -4245,31 +4088,6 @@
       "subgraph": "goal"
     },
     {
-      "name": "Integrate personal biography into visual representation",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-013"
-      ],
-      "confidence": {
-        "origin": "INFERRED",
-        "value": 0.9
-      },
-      "content_domain": "self-actualisation",
-      "content_subdomain": "self-knowledge-and-happiness",
-      "motivation_origin": "intrinsic",
-      "clarity": 0.85,
-      "evidence_basis": "Her subjects were 'her body, her relationships, her pain, her desires, and her political convictions.' In 'What the Water Gave Me,' 'her entire biography were dissolving in warm water' \u2014 the accident, Diego, her dead children, her parents \u2014 integrated as floating imagery.",
-      "tier": "strategic",
-      "horizon": "long",
-      "status": "completed",
-      "urgency": 0.8,
-      "need_tier": "SELF_EXPRESSION",
-      "priority": 0.85,
-      "feasibility": 0.85,
-      "subgraph": "goal"
-    },
-    {
       "name": "Paint from inner vision rather than external observation",
       "subgraph_type": "goal",
       "properties": {},
@@ -4292,36 +4110,6 @@
       "need_tier": "SELF_EXPRESSION",
       "priority": 0.75,
       "feasibility": 0.9,
-      "subgraph": "goal"
-    },
-    {
-      "name": "Maintain painting as life's primary meaningful activity",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-014"
-      ],
-      "confidence": {
-        "origin": "STATED",
-        "value": 0.95
-      },
-      "content_domain": "self-actualisation",
-      "content_subdomain": "self-knowledge-and-happiness",
-      "motivation_origin": "intrinsic",
-      "clarity": 0.9,
-      "evidence_basis": "She feared losing 'the one capacity that still made her life meaningful' and wanted to live 'because painting required living'",
-      "tier": "thematic",
-      "horizon": "long",
-      "status": "active",
-      "urgency": 0.95,
-      "need_tier": "SELF_EXPRESSION",
-      "priority": 0.95,
-      "feasibility": 0.3,
-      "pad": {
-        "pleasure": 0.44,
-        "arousal": 0.62,
-        "dominance": 0.56
-      },
       "subgraph": "goal"
     },
     {
@@ -4379,7 +4167,8 @@
       "subgraph_type": "goal",
       "properties": {},
       "source_passages": [
-        "p-014"
+        "p-014",
+        "p-011"
       ],
       "confidence": {
         "origin": "INFERRED",
@@ -4397,31 +4186,9 @@
       "need_tier": "SELF_EXPRESSION",
       "priority": 0.88,
       "feasibility": 0.25,
-      "subgraph": "goal"
-    },
-    {
-      "name": "Paint continuously despite pain and hospitalization",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-014"
+      "merged_from": [
+        "Overcome dependence on Diego for access to art world recognition"
       ],
-      "confidence": {
-        "origin": "STATED",
-        "value": 0.95
-      },
-      "content_domain": "self-actualisation",
-      "content_subdomain": "exploration-and-passions",
-      "motivation_origin": "intrinsic",
-      "clarity": 0.85,
-      "evidence_basis": "She decorated her hospital room with a ceiling mirror 'so she could paint in bed' and 'painted constantly when the pain permitted'",
-      "tier": "tactical",
-      "horizon": "immediate",
-      "status": "active",
-      "urgency": 0.9,
-      "need_tier": "SELF_EXPRESSION",
-      "priority": 0.9,
-      "feasibility": 0.65,
       "subgraph": "goal"
     },
     {
@@ -4450,40 +4217,14 @@
       "subgraph": "goal"
     },
     {
-      "name": "Achieve recognition as an independent artist in Mexico",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-015",
-        "p-010"
-      ],
-      "confidence": {
-        "origin": "STATED",
-        "value": 0.95
-      },
-      "content_domain": "self-actualisation",
-      "content_subdomain": "self-knowledge-and-happiness",
-      "motivation_origin": "intrinsic",
-      "clarity": 0.95,
-      "evidence_basis": "Frida had waited her entire career for recognition in her own country, from her own people, on her own terms. The exhibition was described as achieving exactly this: 'Mexico had recognised her, not as Diego's wife, not as a surrealist curiosity, but as Frida Kahlo, painter.'",
-      "tier": "strategic",
-      "horizon": "long",
-      "status": "completed",
-      "urgency": 0.9,
-      "need_tier": "SELF_EXPRESSION",
-      "priority": 0.95,
-      "feasibility": 0.9,
-      "merged_from": [
-        "Achieve Mexican artistic recognition and validation"
-      ],
-      "subgraph": "goal"
-    },
-    {
       "name": "Escape the shadow of Diego Rivera and establish artistic identity",
       "subgraph_type": "goal",
       "properties": {},
       "source_passages": [
-        "p-015"
+        "p-015",
+        "p-006",
+        "p-012",
+        "p-009"
       ],
       "confidence": {
         "origin": "INFERRED",
@@ -4501,6 +4242,10 @@
       "need_tier": "SELF_EXPRESSION",
       "priority": 0.9,
       "feasibility": 0.8,
+      "merged_from": [
+        "Establish herself as artist rather than merely Diego's wife",
+        "Establish artistic independence from Diego's influence"
+      ],
       "subgraph": "goal"
     },
     {
@@ -4508,7 +4253,8 @@
       "subgraph_type": "goal",
       "properties": {},
       "source_passages": [
-        "p-015"
+        "p-015",
+        "p-010"
       ],
       "confidence": {
         "origin": "STATED",
@@ -4526,6 +4272,9 @@
       "need_tier": "SELF_EXPRESSION",
       "priority": 0.95,
       "feasibility": 0.6,
+      "merged_from": [
+        "Achieve recognition as an independent artist in Mexico"
+      ],
       "subgraph": "goal"
     },
     {
@@ -4535,7 +4284,8 @@
       "source_passages": [
         "p-015",
         "p-012",
-        "p-004"
+        "p-004",
+        "p-014"
       ],
       "confidence": {
         "origin": "INFERRED",
@@ -4555,7 +4305,8 @@
       "feasibility": 0.6,
       "merged_from": [
         "Transform physical pain into artistic truth",
-        "Transform physical suffering into artistic expression"
+        "Transform physical suffering into artistic expression",
+        "Paint continuously despite pain and hospitalization"
       ],
       "subgraph": "goal"
     },
@@ -4589,7 +4340,8 @@
       "subgraph_type": "goal",
       "properties": {},
       "source_passages": [
-        "p-015"
+        "p-015",
+        "p-016"
       ],
       "confidence": {
         "origin": "STATED",
@@ -4607,6 +4359,9 @@
       "need_tier": "SAFETY",
       "priority": 0.8,
       "feasibility": 0.5,
+      "merged_from": [
+        "Defy physical suffering and medical limitations"
+      ],
       "subgraph": "goal"
     },
     {
@@ -4686,31 +4441,6 @@
       "need_tier": "SELF_EXPRESSION",
       "priority": 0.98,
       "feasibility": 0.95,
-      "subgraph": "goal"
-    },
-    {
-      "name": "Defy physical suffering and medical limitations",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-016"
-      ],
-      "confidence": {
-        "origin": "INFERRED",
-        "value": 0.9
-      },
-      "content_domain": "health",
-      "content_subdomain": "self-efficacy",
-      "motivation_origin": "intrinsic",
-      "clarity": 0.85,
-      "evidence_basis": "Despite 29 years of pain, 32 surgeries, amputation, and multiple miscarriages, she continued creating art and attending political demonstrations 'against her doctors' orders.' She was photographed 'gaunt and defiant.'",
-      "tier": "thematic",
-      "horizon": "long",
-      "status": "active",
-      "urgency": 0.85,
-      "need_tier": "SELF_EXPRESSION",
-      "priority": 0.9,
-      "feasibility": 0.65,
       "subgraph": "goal"
     },
     {
@@ -4864,7 +4594,7 @@
     },
     {
       "source": "Frida Kahlo",
-      "target": "Achieve mastery of photography",
+      "target": "Develop artistic mastery and authentic visual expression",
       "type": "pursues",
       "source_passage": "p-002",
       "confidence_origin": "INFERRED",
@@ -4912,7 +4642,7 @@
     },
     {
       "source": "Frida's father",
-      "target": "Achieve mastery of photography",
+      "target": "Develop artistic mastery and authentic visual expression",
       "type": "pursues",
       "source_passage": "p-002",
       "confidence_origin": "INFERRED",
@@ -4992,7 +4722,7 @@
     },
     {
       "source": "Cultivate intellectual curiosity and scientific observation",
-      "target": "Achieve mastery of photography",
+      "target": "Develop artistic mastery and authentic visual expression",
       "type": "decomposes-into",
       "source_passage": "p-002",
       "confidence_origin": "INFERRED",
@@ -5016,7 +4746,7 @@
     },
     {
       "source": "Frida Kahlo",
-      "target": "Create politically committed art for social transformation",
+      "target": "Create work that integrates personal and political identity",
       "type": "pursues",
       "source_passage": "p-003",
       "confidence_origin": "INFERRED",
@@ -5024,7 +4754,7 @@
     },
     {
       "source": "Frida Kahlo",
-      "target": "Fuse personal experience with political commitment",
+      "target": "Create work that integrates personal and political identity",
       "type": "pursues",
       "source_passage": "p-003",
       "confidence_origin": "STATED",
@@ -5056,7 +4786,7 @@
     },
     {
       "source": "Frida Kahlo",
-      "target": "Engage in revolutionary socialist politics",
+      "target": "Assert political commitment and engagement with Mexican revolutionary ideals",
       "type": "pursues",
       "source_passage": "p-003",
       "confidence_origin": "INFERRED",
@@ -5096,7 +4826,7 @@
     },
     {
       "source": "Diego Rivera",
-      "target": "Create politically committed art for social transformation",
+      "target": "Create work that integrates personal and political identity",
       "type": "pursues",
       "source_passage": "p-003",
       "confidence_origin": "INFERRED",
@@ -5119,8 +4849,8 @@
       "validation_tier": "REGISTERED"
     },
     {
-      "source": "Fuse personal experience with political commitment",
-      "target": "Create politically committed art for social transformation",
+      "source": "Create work that integrates personal and political identity",
+      "target": "Create work that integrates personal and political identity",
       "type": "contributes-to",
       "source_passage": "p-003",
       "confidence_origin": "INFERRED",
@@ -5128,15 +4858,15 @@
     },
     {
       "source": "Develop raw emotional honesty in expression",
-      "target": "Create politically committed art for social transformation",
+      "target": "Create work that integrates personal and political identity",
       "type": "contributes-to",
       "source_passage": "p-003",
       "confidence_origin": "INFERRED",
       "validation_tier": "REGISTERED"
     },
     {
-      "source": "Engage in revolutionary socialist politics",
-      "target": "Create politically committed art for social transformation",
+      "source": "Assert political commitment and engagement with Mexican revolutionary ideals",
+      "target": "Create work that integrates personal and political identity",
       "type": "contributes-to",
       "source_passage": "p-003",
       "confidence_origin": "INFERRED",
@@ -5496,7 +5226,7 @@
     },
     {
       "source": "Frida Kahlo",
-      "target": "Recover physical mobility and health",
+      "target": "Survive recovery from catastrophic injury",
       "type": "pursues",
       "source_passage": "p-005",
       "confidence_origin": "INFERRED",
@@ -5511,7 +5241,7 @@
       "validation_tier": "REGISTERED"
     },
     {
-      "source": "Recover physical mobility and health",
+      "source": "Survive recovery from catastrophic injury",
       "target": "Integrate into artistic and intellectual community",
       "type": "enables",
       "source_passage": "p-005",
@@ -5584,7 +5314,7 @@
     },
     {
       "source": "Frida Kahlo",
-      "target": "Establish herself as artist rather than merely Diego's wife",
+      "target": "Escape the shadow of Diego Rivera and establish artistic identity",
       "type": "pursues",
       "source_passage": "p-006",
       "confidence_origin": "STATED",
@@ -5880,7 +5610,7 @@
     },
     {
       "source": "Frida Kahlo",
-      "target": "Maintain artistic independence and creative voice",
+      "target": "Achieve artistic independence from Diego's aesthetic validation",
       "type": "pursues",
       "source_passage": "p-008",
       "confidence_origin": "INFERRED",
@@ -6055,7 +5785,7 @@
       "validation_tier": "REGISTERED"
     },
     {
-      "source": "Establish artistic independence from Diego's influence",
+      "source": "Establish artistic independence from Diego's shadow",
       "target": "Achieve financial self-sufficiency and economic independence",
       "type": "requires",
       "source_passage": "p-009",
@@ -6064,7 +5794,7 @@
     },
     {
       "source": "Frida Kahlo",
-      "target": "Establish artistic independence from Diego's influence",
+      "target": "Establish artistic independence from Diego's shadow",
       "type": "pursues",
       "source_passage": "p-009",
       "confidence_origin": "STATED",
@@ -6176,7 +5906,7 @@
     },
     {
       "source": "Frida Kahlo",
-      "target": "Explain personal suffering through authentic artistic expression",
+      "target": "Process emotional trauma and betrayal through artistic expression",
       "type": "pursues",
       "source_passage": "p-009",
       "confidence_origin": "STATED",
@@ -6224,7 +5954,7 @@
     },
     {
       "source": "Frida Kahlo",
-      "target": "Achieve recognition as an independent artist in Mexico",
+      "target": "Achieve Mexican artistic recognition and validation",
       "type": "pursues",
       "source_passage": "p-010",
       "confidence_origin": "STATED",
@@ -6232,7 +5962,7 @@
     },
     {
       "source": "Frida Kahlo",
-      "target": "Establish and affirm Mexican cultural identity",
+      "target": "Preserve authentic representation of Mexican identity against European appropriation",
       "type": "pursues",
       "source_passage": "p-010",
       "confidence_origin": "STATED",
@@ -6256,7 +5986,7 @@
     },
     {
       "source": "Frida Kahlo",
-      "target": "Return to Mexico and re-establish rootedness",
+      "target": "Create a comprehensive Mexican cultural sanctuary",
       "type": "pursues",
       "source_passage": "p-010",
       "confidence_origin": "STATED",
@@ -6279,8 +6009,8 @@
       "validation_tier": "REGISTERED"
     },
     {
-      "source": "Achieve recognition as an independent artist in Mexico",
-      "target": "Establish and affirm Mexican cultural identity",
+      "source": "Achieve Mexican artistic recognition and validation",
+      "target": "Preserve authentic representation of Mexican identity against European appropriation",
       "type": "concurrent-with",
       "source_passage": "p-010",
       "confidence_origin": "INFERRED",
@@ -6288,7 +6018,7 @@
     },
     {
       "source": "Reject European cosmopolitan art world validation",
-      "target": "Establish and affirm Mexican cultural identity",
+      "target": "Preserve authentic representation of Mexican identity against European appropriation",
       "type": "concurrent-with",
       "source_passage": "p-010",
       "confidence_origin": "INFERRED",
@@ -6296,7 +6026,7 @@
     },
     {
       "source": "Secure international artistic recognition and institutional validation",
-      "target": "Achieve recognition as an independent artist in Mexico",
+      "target": "Achieve Mexican artistic recognition and validation",
       "type": "contradicts",
       "source_passage": "p-010",
       "confidence_origin": "INFERRED",
@@ -6504,7 +6234,7 @@
     },
     {
       "source": "Frida Kahlo",
-      "target": "Assert authentic self-identity against internalized shame",
+      "target": "Forge a distinctive artistic voice centered on Mexican identity",
       "type": "pursues",
       "source_passage": "p-011",
       "confidence_origin": "INFERRED",
@@ -6536,7 +6266,7 @@
     },
     {
       "source": "Frida Kahlo",
-      "target": "Overcome dependence on Diego for access to art world recognition",
+      "target": "Preserve artistic capacity and technical precision despite drug-induced deterioration",
       "type": "pursues",
       "source_passage": "p-011",
       "confidence_origin": "INFERRED",
@@ -6584,7 +6314,7 @@
     },
     {
       "source": "Frida Kahlo",
-      "target": "Establish artistic independence from Diego's influence",
+      "target": "Escape the shadow of Diego Rivera and establish artistic identity",
       "type": "pursues",
       "source_passage": "p-012",
       "confidence_origin": "INFERRED",
@@ -6624,7 +6354,7 @@
     },
     {
       "source": "Frida Kahlo",
-      "target": "Achieve recognition and competence as an educator",
+      "target": "Build a teaching practice rooted in authentic Mexican subjects",
       "type": "pursues",
       "source_passage": "p-012",
       "confidence_origin": "STATED",
@@ -6672,7 +6402,7 @@
     },
     {
       "source": "Diego Rivera",
-      "target": "Establish artistic independence from Diego's influence",
+      "target": "Escape the shadow of Diego Rivera and establish artistic identity",
       "type": "blocks",
       "source_passage": "p-012",
       "confidence_origin": "INFERRED",
@@ -6760,7 +6490,7 @@
     },
     {
       "source": "Frida Kahlo",
-      "target": "Create intimate self-examination through art",
+      "target": "Process emotional trauma and betrayal through artistic expression",
       "type": "pursues",
       "source_passage": "p-013",
       "confidence_origin": "INFERRED",
@@ -6776,7 +6506,7 @@
     },
     {
       "source": "Frida Kahlo",
-      "target": "Represent pain as pre-linguistic, embodied experience",
+      "target": "Merge emotional expression with medical precision and anatomical accuracy",
       "type": "pursues",
       "source_passage": "p-013",
       "confidence_origin": "INFERRED",
@@ -6816,7 +6546,7 @@
     },
     {
       "source": "Frida Kahlo",
-      "target": "Integrate personal biography into visual representation",
+      "target": "Explore complex identity through familial and biological imagery",
       "type": "pursues",
       "source_passage": "p-013",
       "confidence_origin": "INFERRED",
@@ -6960,7 +6690,7 @@
     },
     {
       "source": "Create proximity and intimacy through small-scale painting format",
-      "target": "Create intimate self-examination through art",
+      "target": "Process emotional trauma and betrayal through artistic expression",
       "type": "contributes-to",
       "source_passage": "p-013",
       "confidence_origin": "INFERRED",
@@ -6968,7 +6698,7 @@
     },
     {
       "source": "Perfect technical execution through slow, obsessive revision",
-      "target": "Create intimate self-examination through art",
+      "target": "Process emotional trauma and betrayal through artistic expression",
       "type": "contributes-to",
       "source_passage": "p-013",
       "confidence_origin": "INFERRED",
@@ -6984,15 +6714,15 @@
     },
     {
       "source": "Paint from inner vision rather than external observation",
-      "target": "Create intimate self-examination through art",
+      "target": "Process emotional trauma and betrayal through artistic expression",
       "type": "contributes-to",
       "source_passage": "p-013",
       "confidence_origin": "INFERRED",
       "validation_tier": "REGISTERED"
     },
     {
-      "source": "Integrate personal biography into visual representation",
-      "target": "Create intimate self-examination through art",
+      "source": "Explore complex identity through familial and biological imagery",
+      "target": "Process emotional trauma and betrayal through artistic expression",
       "type": "contributes-to",
       "source_passage": "p-013",
       "confidence_origin": "INFERRED",
@@ -7008,7 +6738,7 @@
     },
     {
       "source": "Frida Kahlo",
-      "target": "Maintain painting as life's primary meaningful activity",
+      "target": "Achieve artistic independence from Diego's aesthetic validation",
       "type": "pursues",
       "source_passage": "p-014",
       "confidence_origin": "INFERRED",
@@ -7016,7 +6746,7 @@
     },
     {
       "source": "Frida Kahlo",
-      "target": "Paint continuously despite pain and hospitalization",
+      "target": "Transcend bodily suffering through artistic expression",
       "type": "pursues",
       "source_passage": "p-014",
       "confidence_origin": "STATED",
@@ -7080,15 +6810,15 @@
     },
     {
       "source": "Preserve artistic capacity and technical precision despite drug-induced deterioration",
-      "target": "Maintain painting as life's primary meaningful activity",
+      "target": "Achieve artistic independence from Diego's aesthetic validation",
       "type": "contributes-to",
       "source_passage": "p-014",
       "confidence_origin": "INFERRED",
       "validation_tier": "REGISTERED"
     },
     {
-      "source": "Paint continuously despite pain and hospitalization",
-      "target": "Maintain painting as life's primary meaningful activity",
+      "source": "Transcend bodily suffering through artistic expression",
+      "target": "Achieve artistic independence from Diego's aesthetic validation",
       "type": "contributes-to",
       "source_passage": "p-014",
       "confidence_origin": "INFERRED",
@@ -7104,7 +6834,7 @@
     },
     {
       "source": "Document mortality and dependency through portraiture",
-      "target": "Maintain painting as life's primary meaningful activity",
+      "target": "Achieve artistic independence from Diego's aesthetic validation",
       "type": "contributes-to",
       "source_passage": "p-014",
       "confidence_origin": "INFERRED",
@@ -7112,7 +6842,7 @@
     },
     {
       "source": "Transcend physical limitations through symbolic transformation",
-      "target": "Maintain painting as life's primary meaningful activity",
+      "target": "Achieve artistic independence from Diego's aesthetic validation",
       "type": "contributes-to",
       "source_passage": "p-014",
       "confidence_origin": "INFERRED",
@@ -7144,7 +6874,7 @@
     },
     {
       "source": "Frida Kahlo",
-      "target": "Achieve recognition as an independent artist in Mexico",
+      "target": "Attend her first solo exhibition despite physical illness",
       "type": "pursues",
       "source_passage": "p-015",
       "confidence_origin": "STATED",
@@ -7192,7 +6922,7 @@
     },
     {
       "source": "Attend her first solo exhibition despite physical illness",
-      "target": "Achieve recognition as an independent artist in Mexico",
+      "target": "Attend her first solo exhibition despite physical illness",
       "type": "contributes-to",
       "source_passage": "p-015",
       "confidence_origin": "STATED",
@@ -7208,7 +6938,7 @@
     },
     {
       "source": "Lola \u00c1lvarez Bravo",
-      "target": "Achieve recognition as an independent artist in Mexico",
+      "target": "Attend her first solo exhibition despite physical illness",
       "type": "enabled",
       "source_passage": "p-015",
       "confidence_origin": "STATED",
@@ -7312,7 +7042,7 @@
     },
     {
       "source": "Political activism and anti-imperialism",
-      "target": "Defy physical suffering and medical limitations",
+      "target": "Recover mobility after amputation through prosthetics and retraining",
       "type": "requires",
       "source_passage": "p-016",
       "confidence_origin": "INFERRED",
@@ -7328,7 +7058,7 @@
     },
     {
       "source": "Maintain intimate connection with Diego despite romantic relationship failure",
-      "target": "Defy physical suffering and medical limitations",
+      "target": "Recover mobility after amputation through prosthetics and retraining",
       "type": "concurrent-with",
       "source_passage": "p-016",
       "confidence_origin": "INFERRED",
@@ -7336,14 +7066,14 @@
     },
     {
       "source": "Assert autonomy over end-of-life circumstances",
-      "target": "Defy physical suffering and medical limitations",
+      "target": "Recover mobility after amputation through prosthetics and retraining",
       "type": "motivated-by",
       "source_passage": "p-016",
       "confidence_origin": "INFERRED",
       "validation_tier": "REGISTERED"
     },
     {
-      "source": "Establish and affirm Mexican cultural identity",
+      "source": "Preserve Mexican cultural identity and legacy",
       "target": "Political activism and anti-imperialism",
       "type": "concurrent-with",
       "source_passage": "p-016",
@@ -7352,7 +7082,7 @@
     },
     {
       "source": "Artistic expression and documentation of lived experience",
-      "target": "Establish and affirm Mexican cultural identity",
+      "target": "Preserve Mexican cultural identity and legacy",
       "type": "concurrent-with",
       "source_passage": "p-016",
       "confidence_origin": "INFERRED",

@@ -2,7 +2,7 @@
   "format": "cognitive-workbench-corpus/v2",
   "subject": "unknown",
   "stats": {
-    "nodes": 248,
+    "nodes": 225,
     "edges": 493,
     "memories": 386,
     "enriched_memories": 386,
@@ -253,7 +253,7 @@
       "after": 140
     },
     "llm_dedup": {
-      "llm_merged": 15,
+      "llm_merged": 38,
       "llm_clusters": [
         {
           "canonical": "Maintain collaborative scientific relationship despite competition",
@@ -276,13 +276,13 @@
         {
           "canonical": "Maintain intellectual integrity through continued work despite physical decline",
           "merged": [
-            "Maintain personal intellectual integrity against public attack"
+            "Maintain focus and discipline despite physical limitations"
           ]
         },
         {
-          "canonical": "Maintain scientific competitiveness while exercising generosity toward peers",
+          "canonical": "Maintain personal intellectual integrity against public attack",
           "merged": [
-            "Maintain focus and discipline despite physical limitations"
+            "Maintain intellectual integrity while protecting reputation"
           ]
         },
         {
@@ -329,6 +329,130 @@
           "merged": [
             "Pursue natural history as life's work"
           ]
+        },
+        {
+          "canonical": "Cultivate precise observation and systematic thinking in natural science",
+          "merged": [
+            "Understand and classify the natural world"
+          ]
+        },
+        {
+          "canonical": "Pursue a career in natural history and scientific exploration",
+          "merged": [
+            "Pursue natural history collecting and observation"
+          ]
+        },
+        {
+          "canonical": "Overcome self-doubt about life purpose and parental disapproval",
+          "merged": [
+            "Gain paternal approval and avoid disappointing father"
+          ]
+        },
+        {
+          "canonical": "Develop and validate a comprehensive theory of species transmutation",
+          "merged": [
+            "Understand the mechanisms of geological and biological change"
+          ]
+        },
+        {
+          "canonical": "Gather empirical evidence of species variation and adaptation across geographic regions",
+          "merged": [
+            "Understand variation within species as foundation for natural selection theory"
+          ]
+        },
+        {
+          "canonical": "Manage the personal and social risk of publishing a radical theory",
+          "merged": [
+            "Manage and control the publication of dangerous scientific ideas"
+          ]
+        },
+        {
+          "canonical": "Establish uncontroversial scientific credibility before publishing evolutionary theory",
+          "merged": [
+            "Establish reputation as a credible naturalist",
+            "Establish credibility as systematic scientist rather than speculative theorist"
+          ]
+        },
+        {
+          "canonical": "Avoid public conflict and manage personal anxiety about reception",
+          "merged": [
+            "Protect reputation and avoid professional destruction"
+          ]
+        },
+        {
+          "canonical": "Respond to Wallace's challenge with priority publication",
+          "merged": [
+            "Manage priority of publication and avoid being scooped"
+          ]
+        },
+        {
+          "canonical": "Ensure Hooker's safety and wellbeing during dangerous expedition",
+          "merged": [
+            "Support Hooker's botanical expedition success"
+          ]
+        },
+        {
+          "canonical": "Maintain collaborative scientific relationship despite competition",
+          "merged": [
+            "Maintain deep, candid friendship with trusted confidant"
+          ]
+        },
+        {
+          "canonical": "Secure scientific allies to defend the theory publicly",
+          "merged": [
+            "Secure public advocacy allies for scientific ideas"
+          ]
+        },
+        {
+          "canonical": "Avoid direct public confrontation and controversy",
+          "merged": [
+            "Defend evolutionary theory in public discourse"
+          ]
+        },
+        {
+          "canonical": "Support Wallace's scientific recognition and professional standing",
+          "merged": [
+            "Secure financial stability for Wallace through government pension"
+          ]
+        },
+        {
+          "canonical": "Develop and refine theory of natural selection through patient observation and courageous inference",
+          "merged": [
+            "Provide empirical foundation for evolutionary theory",
+            "Extend evolutionary theory to human origins and ancestry",
+            "Demonstrate unity of biological principles across diverse organisms"
+          ]
+        },
+        {
+          "canonical": "Conduct specialized empirical research on botanical and zoological phenomena",
+          "merged": [
+            "Expand science beyond academic circles into community engagement",
+            "Conduct scientific research and publish findings"
+          ]
+        },
+        {
+          "canonical": "Conduct specialized empirical research on botanical and zoological phenomena",
+          "merged": [
+            "Conduct scientific research and publish findings"
+          ]
+        },
+        {
+          "canonical": "Practice intellectual generosity and honesty in scientific endeavor",
+          "merged": [
+            "Recognize and honor exemplary human character and virtue"
+          ]
+        },
+        {
+          "canonical": "Prove lifelong adequacy and self-worth through sustained intellectual contribution",
+          "merged": [
+            "Witness and affirm lives of authentic purpose and social contribution"
+          ]
+        },
+        {
+          "canonical": "Accept agnostic position on God's existence",
+          "merged": [
+            "Reconcile faith with scientific evidence"
+          ]
         }
       ],
       "cluster_count": 9,
@@ -342,6 +466,133 @@
         2,
         2,
         2
+      ],
+      "semantic_merged": 23,
+      "semantic_clusters": [
+        {
+          "canonical": "Cultivate precise observation and systematic thinking in natural science",
+          "merged": [
+            "Understand and classify the natural world"
+          ]
+        },
+        {
+          "canonical": "Pursue a career in natural history and scientific exploration",
+          "merged": [
+            "Pursue natural history collecting and observation"
+          ]
+        },
+        {
+          "canonical": "Overcome self-doubt about life purpose and parental disapproval",
+          "merged": [
+            "Gain paternal approval and avoid disappointing father"
+          ]
+        },
+        {
+          "canonical": "Develop and validate a comprehensive theory of species transmutation",
+          "merged": [
+            "Understand the mechanisms of geological and biological change"
+          ]
+        },
+        {
+          "canonical": "Gather empirical evidence of species variation and adaptation across geographic regions",
+          "merged": [
+            "Understand variation within species as foundation for natural selection theory"
+          ]
+        },
+        {
+          "canonical": "Manage the personal and social risk of publishing a radical theory",
+          "merged": [
+            "Manage and control the publication of dangerous scientific ideas"
+          ]
+        },
+        {
+          "canonical": "Establish uncontroversial scientific credibility before publishing evolutionary theory",
+          "merged": [
+            "Establish reputation as a credible naturalist",
+            "Establish credibility as systematic scientist rather than speculative theorist"
+          ]
+        },
+        {
+          "canonical": "Avoid public conflict and manage personal anxiety about reception",
+          "merged": [
+            "Protect reputation and avoid professional destruction"
+          ]
+        },
+        {
+          "canonical": "Respond to Wallace's challenge with priority publication",
+          "merged": [
+            "Manage priority of publication and avoid being scooped"
+          ]
+        },
+        {
+          "canonical": "Ensure Hooker's safety and wellbeing during dangerous expedition",
+          "merged": [
+            "Support Hooker's botanical expedition success"
+          ]
+        },
+        {
+          "canonical": "Maintain collaborative scientific relationship despite competition",
+          "merged": [
+            "Maintain deep, candid friendship with trusted confidant"
+          ]
+        },
+        {
+          "canonical": "Secure scientific allies to defend the theory publicly",
+          "merged": [
+            "Secure public advocacy allies for scientific ideas"
+          ]
+        },
+        {
+          "canonical": "Avoid direct public confrontation and controversy",
+          "merged": [
+            "Defend evolutionary theory in public discourse"
+          ]
+        },
+        {
+          "canonical": "Support Wallace's scientific recognition and professional standing",
+          "merged": [
+            "Secure financial stability for Wallace through government pension"
+          ]
+        },
+        {
+          "canonical": "Develop and refine theory of natural selection through patient observation and courageous inference",
+          "merged": [
+            "Provide empirical foundation for evolutionary theory",
+            "Extend evolutionary theory to human origins and ancestry",
+            "Demonstrate unity of biological principles across diverse organisms"
+          ]
+        },
+        {
+          "canonical": "Conduct specialized empirical research on botanical and zoological phenomena",
+          "merged": [
+            "Expand science beyond academic circles into community engagement",
+            "Conduct scientific research and publish findings"
+          ]
+        },
+        {
+          "canonical": "Conduct specialized empirical research on botanical and zoological phenomena",
+          "merged": [
+            "Conduct scientific research and publish findings"
+          ]
+        },
+        {
+          "canonical": "Practice intellectual generosity and honesty in scientific endeavor",
+          "merged": [
+            "Recognize and honor exemplary human character and virtue"
+          ]
+        },
+        {
+          "canonical": "Prove lifelong adequacy and self-worth through sustained intellectual contribution",
+          "merged": [
+            "Witness and affirm lives of authentic purpose and social contribution"
+          ]
+        },
+        {
+          "canonical": "Accept agnostic position on God's existence",
+          "merged": [
+            "Reconcile faith with scientific evidence"
+          ]
+        }
       ]
     },
     "edge_correction": {
@@ -676,15 +927,15 @@
       ]
     },
     "edge_resolution": {
-      "resolved": 157,
-      "unresolved_unique": 39,
-      "unresolved_total": 83,
+      "resolved": 195,
+      "unresolved_unique": 43,
+      "unresolved_total": 91,
       "resolution_methods": {
         "explicit-alias": 59,
-        "dedup-alias": 46,
+        "dedup-alias": 88,
         "case-insensitive": 35,
-        "paren-strip": 13,
-        "paren-strip+alias": 4
+        "paren-strip+alias": 3,
+        "paren-strip": 10
       },
       "unresolved_names": [
         {
@@ -705,6 +956,10 @@
         },
         {
           "name": "Develop and validate theory of natural selection",
+          "count": 4
+        },
+        {
+          "name": "Understand nature's mechanisms truthfully (goal, thematic, mastery-and-competence)",
           "count": 4
         },
         {
@@ -736,6 +991,10 @@
           "count": 2
         },
         {
+          "name": "Understand the natural world deeply",
+          "count": 2
+        },
+        {
           "name": "emma wedgwood",
           "count": 2
         },
@@ -758,17 +1017,9 @@
         {
           "name": "shrewsbury",
           "count": 2
-        },
-        {
-          "name": "Patagonia",
-          "count": 2
-        },
-        {
-          "name": "Andes",
-          "count": 2
         }
       ],
-      "alias_map_size": 261
+      "alias_map_size": 256
     },
     "pad_distribution": {
       "pleasure": {
@@ -1055,62 +1306,6 @@
   },
   "nodes": [
     {
-      "name": "Understand and classify the natural world",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-002",
-        "p-018",
-        "p-004"
-      ],
-      "confidence": {
-        "origin": "INFERRED",
-        "value": 0.85
-      },
-      "content_domain": "mastery-and-competence",
-      "content_subdomain": "intellectual-competence",
-      "motivation_origin": "intrinsic",
-      "clarity": 0.8,
-      "evidence_basis": "He was classifying specimens, comparing them, noticing variations. He spent hours alone observing, categorising, and feeling 'a joy in the natural order that he could not articulate but that was more real to him than anything that happened indoors.'",
-      "tier": "thematic",
-      "horizon": "long",
-      "status": "active",
-      "urgency": 0.9,
-      "need_tier": "SELF_EXPRESSION",
-      "priority": 0.95,
-      "feasibility": 0.9,
-      "merged_from": [
-        "Understand nature's mechanisms truthfully",
-        "Understand the natural world deeply"
-      ],
-      "subgraph": "goal"
-    },
-    {
-      "name": "Gain paternal approval and avoid disappointing father",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-002"
-      ],
-      "confidence": {
-        "origin": "INFERRED",
-        "value": 0.9
-      },
-      "content_domain": "social-relating",
-      "content_subdomain": "relate-and-belong",
-      "motivation_origin": "introjected",
-      "clarity": 0.9,
-      "evidence_basis": "Charles grew up 'acutely sensitive to his father's opinion and anxious about failing to meet it \u2014 a pattern that would persist long after he had surpassed anything his father could have imagined for him.' His father's warning stung and 'Charles remembered them verbatim for the rest of his life.'",
-      "tier": "thematic",
-      "horizon": "long",
-      "status": "active",
-      "urgency": 0.95,
-      "need_tier": "SOCIAL",
-      "priority": 0.9,
-      "feasibility": 0.4,
-      "subgraph": "goal"
-    },
-    {
       "name": "Establish emotional independence from family constraints",
       "subgraph_type": "goal",
       "properties": {},
@@ -1133,35 +1328,6 @@
       "need_tier": "SELF_EXPRESSION",
       "priority": 0.75,
       "feasibility": 0.6,
-      "subgraph": "goal"
-    },
-    {
-      "name": "Pursue natural history collecting and observation",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-002",
-        "p-003"
-      ],
-      "confidence": {
-        "origin": "STATED",
-        "value": 0.95
-      },
-      "content_domain": "mastery-and-competence",
-      "content_subdomain": "exploration-and-passions",
-      "motivation_origin": "intrinsic",
-      "clarity": 0.95,
-      "evidence_basis": "He 'collected beetles, minerals, shells, and birds' eggs with an intensity that baffled his family' and 'spent hours alone in the countryside around Shrewsbury, observing, categorising'.",
-      "tier": "tactical",
-      "horizon": "immediate",
-      "status": "active",
-      "urgency": 0.9,
-      "need_tier": "SELF_EXPRESSION",
-      "priority": 0.95,
-      "feasibility": 0.95,
-      "merged_from": [
-        "Pursue natural history as life's work"
-      ],
       "subgraph": "goal"
     },
     {
@@ -1680,7 +1846,10 @@
       "subgraph_type": "goal",
       "properties": {},
       "source_passages": [
-        "p-003"
+        "p-003",
+        "p-002",
+        "p-018",
+        "p-004"
       ],
       "confidence": {
         "origin": "INFERRED",
@@ -1698,6 +1867,9 @@
       "need_tier": "UNDERSTANDING",
       "priority": 0.85,
       "feasibility": 0.9,
+      "merged_from": [
+        "Understand and classify the natural world"
+      ],
       "subgraph": "goal"
     },
     {
@@ -2089,7 +2261,9 @@
       "subgraph_type": "goal",
       "properties": {},
       "source_passages": [
-        "p-004"
+        "p-004",
+        "p-002",
+        "p-003"
       ],
       "confidence": {
         "origin": "INFERRED",
@@ -2107,6 +2281,9 @@
       "need_tier": "SELF_EXPRESSION",
       "priority": 0.9,
       "feasibility": 0.75,
+      "merged_from": [
+        "Pursue natural history collecting and observation"
+      ],
       "subgraph": "goal"
     },
     {
@@ -2114,7 +2291,8 @@
       "subgraph_type": "goal",
       "properties": {},
       "source_passages": [
-        "p-004"
+        "p-004",
+        "p-002"
       ],
       "confidence": {
         "origin": "INFERRED",
@@ -2132,6 +2310,9 @@
       "need_tier": "SELF_EXPRESSION",
       "priority": 0.8,
       "feasibility": 0.7,
+      "merged_from": [
+        "Gain paternal approval and avoid disappointing father"
+      ],
       "subgraph": "goal"
     },
     {
@@ -2265,36 +2446,12 @@
       "subgraph": "goal"
     },
     {
-      "name": "Understand the mechanisms of geological and biological change",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-005"
-      ],
-      "confidence": {
-        "origin": "INFERRED",
-        "value": 0.9
-      },
-      "content_domain": "mastery-and-competence",
-      "content_subdomain": "intellectual-competence",
-      "motivation_origin": "intrinsic",
-      "clarity": 0.85,
-      "evidence_basis": "Darwin's sustained investigation across South America, absorption of Lyell's gradualism, and systematic collection and analysis of specimens across the Gal\u00e1pagos Islands demonstrate a driving intellectual quest to understand how the earth and its life forms change over time.",
-      "tier": "thematic",
-      "horizon": "long",
-      "status": "active",
-      "urgency": 0.9,
-      "need_tier": "UNDERSTANDING",
-      "priority": 0.95,
-      "feasibility": 0.7,
-      "subgraph": "goal"
-    },
-    {
       "name": "Gather empirical evidence of species variation and adaptation across geographic regions",
       "subgraph_type": "goal",
       "properties": {},
       "source_passages": [
-        "p-005"
+        "p-005",
+        "p-009"
       ],
       "confidence": {
         "origin": "STATED",
@@ -2312,6 +2469,9 @@
       "need_tier": "TASKS",
       "priority": 0.9,
       "feasibility": 0.95,
+      "merged_from": [
+        "Understand variation within species as foundation for natural selection theory"
+      ],
       "subgraph": "goal"
     },
     {
@@ -2344,7 +2504,8 @@
       "subgraph_type": "goal",
       "properties": {},
       "source_passages": [
-        "p-005"
+        "p-005",
+        "p-007"
       ],
       "confidence": {
         "origin": "STATED",
@@ -2362,6 +2523,9 @@
       "need_tier": "SAFETY",
       "priority": 0.8,
       "feasibility": 0.6,
+      "merged_from": [
+        "Manage and control the publication of dangerous scientific ideas"
+      ],
       "subgraph": "goal"
     },
     {
@@ -2702,31 +2866,6 @@
       "subgraph": "activity"
     },
     {
-      "name": "Establish reputation as a credible naturalist",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-006"
-      ],
-      "confidence": {
-        "origin": "INFERRED",
-        "value": 0.9
-      },
-      "content_domain": "mastery-and-competence",
-      "content_subdomain": "achievement",
-      "motivation_origin": "identified",
-      "clarity": 0.85,
-      "evidence_basis": "Darwin was 'suddenly a promising young naturalist' with collection and ideas that 'commanded respect.' He felt 'justified, exhilarating pride that he had done something worthy.' His work was being read to the Cambridge Philosophical Society and attracted serious attention.",
-      "tier": "strategic",
-      "horizon": "medium",
-      "status": "active",
-      "urgency": 0.8,
-      "need_tier": "SELF_EXPRESSION",
-      "priority": 0.95,
-      "feasibility": 0.85,
-      "subgraph": "goal"
-    },
-    {
       "name": "Develop and validate a comprehensive theory of species transmutation",
       "subgraph_type": "goal",
       "properties": {},
@@ -2751,33 +2890,9 @@
       "priority": 0.98,
       "feasibility": 0.6,
       "merged_from": [
-        "Develop a comprehensive theory of species modification and origin"
+        "Develop a comprehensive theory of species modification and origin",
+        "Understand the mechanisms of geological and biological change"
       ],
-      "subgraph": "goal"
-    },
-    {
-      "name": "Maintain intellectual integrity while protecting reputation",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-006"
-      ],
-      "confidence": {
-        "origin": "INFERRED",
-        "value": 0.9
-      },
-      "content_domain": "morality-and-virtue",
-      "content_subdomain": "personal-morals",
-      "motivation_origin": "identified",
-      "clarity": 0.8,
-      "evidence_basis": "Darwin 'oscillated between confidence and dread, writing expansively about geology in public while privately filling Notebook B with speculations about the transmutation of species that he dared not share.' The 'dangerous idea' was kept secret due to anxiety 'about whether his work would hold up to scrutiny and whether the dangerous idea...would destroy the reputation he was building.'",
-      "tier": "strategic",
-      "horizon": "long",
-      "status": "active",
-      "urgency": 0.85,
-      "need_tier": "SAFETY",
-      "priority": 0.9,
-      "feasibility": 0.5,
       "subgraph": "goal"
     },
     {
@@ -2956,31 +3071,6 @@
       "subgraph": "goal"
     },
     {
-      "name": "Manage and control the publication of dangerous scientific ideas",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-007"
-      ],
-      "confidence": {
-        "origin": "STATED",
-        "value": 0.95
-      },
-      "content_domain": "avoidance",
-      "content_subdomain": "avoid-stress-harm-rejection-conflict",
-      "motivation_origin": "identified",
-      "clarity": 0.85,
-      "evidence_basis": "Darwin showed his theory sketch 'to no one except Emma, with instructions that she should publish it in the event of his sudden death. The secrecy was deliberate and agonised. He knew the theory would be attacked as materalist, atheist, and destructive of the moral order. He compared the prospect of publishing to 'confessing a murder.'",
-      "tier": "strategic",
-      "horizon": "long",
-      "status": "active",
-      "urgency": 0.85,
-      "need_tier": "SAFETY",
-      "priority": 0.85,
-      "feasibility": 0.6,
-      "subgraph": "goal"
-    },
-    {
       "name": "Preserve intellectual and emotional support within marriage",
       "subgraph_type": "goal",
       "properties": {},
@@ -3006,38 +3096,15 @@
       "subgraph": "goal"
     },
     {
-      "name": "Protect reputation and avoid professional destruction",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-008"
-      ],
-      "confidence": {
-        "origin": "STATED",
-        "value": 0.95
-      },
-      "content_domain": "avoidance",
-      "content_subdomain": "avoid-stress-harm-rejection-conflict",
-      "motivation_origin": "identified",
-      "clarity": 0.9,
-      "evidence_basis": "Darwin read reviews of Chambers' book with horror and feared viciously attack if he published; lived with terror that publishing would destroy him; developed elaborate coping mechanisms to manage anxiety",
-      "tier": "strategic",
-      "horizon": "long",
-      "status": "active",
-      "urgency": 0.95,
-      "need_tier": "SAFETY",
-      "priority": 0.95,
-      "feasibility": 0.6,
-      "subgraph": "goal"
-    },
-    {
       "name": "Establish uncontroversial scientific credibility before publishing evolutionary theory",
       "subgraph_type": "goal",
       "properties": {},
       "source_passages": [
         "p-008",
         "p-014",
-        "p-015"
+        "p-015",
+        "p-006",
+        "p-009"
       ],
       "confidence": {
         "origin": "INFERRED",
@@ -3057,33 +3124,10 @@
       "feasibility": 0.8,
       "merged_from": [
         "Establish scientific credibility and acceptance for natural selection theory",
-        "Establish scientific legitimacy for the theory of evolution"
+        "Establish scientific legitimacy for the theory of evolution",
+        "Establish reputation as a credible naturalist",
+        "Establish credibility as systematic scientist rather than speculative theorist"
       ],
-      "subgraph": "goal"
-    },
-    {
-      "name": "Manage priority of publication and avoid being scooped",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-008"
-      ],
-      "confidence": {
-        "origin": "STATED",
-        "value": 0.9
-      },
-      "content_domain": "mastery-and-competence",
-      "content_subdomain": "achievement",
-      "motivation_origin": "identified",
-      "clarity": 0.8,
-      "evidence_basis": "Darwin lived with constant anxiety that someone else would publish first and his life's work would be scooped",
-      "tier": "tactical",
-      "horizon": "medium",
-      "status": "active",
-      "urgency": 0.85,
-      "need_tier": "SELF_EXPRESSION",
-      "priority": 0.8,
-      "feasibility": 0.4,
       "subgraph": "goal"
     },
     {
@@ -3525,31 +3569,6 @@
       "subgraph": "goal"
     },
     {
-      "name": "Establish credibility as systematic scientist rather than speculative theorist",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-009"
-      ],
-      "confidence": {
-        "origin": "INFERRED",
-        "value": 0.8
-      },
-      "content_domain": "mastery-and-competence",
-      "content_subdomain": "intellectual-competence",
-      "motivation_origin": "identified",
-      "clarity": 0.85,
-      "evidence_basis": "The barnacle project was 'strategically useful' and 'established his credentials as a meticulous systematist, not merely a speculative theorist'",
-      "tier": "strategic",
-      "horizon": "medium",
-      "status": "completed",
-      "urgency": 0.6,
-      "need_tier": "SELF_EXPRESSION",
-      "priority": 0.8,
-      "feasibility": 0.85,
-      "subgraph": "goal"
-    },
-    {
       "name": "Maintain health and cure mysterious chronic illness",
       "subgraph_type": "goal",
       "properties": {},
@@ -3597,31 +3616,6 @@
       "need_tier": "SAFETY",
       "priority": 0.85,
       "feasibility": 0.2,
-      "subgraph": "goal"
-    },
-    {
-      "name": "Understand variation within species as foundation for natural selection theory",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-009"
-      ],
-      "confidence": {
-        "origin": "INFERRED",
-        "value": 0.85
-      },
-      "content_domain": "mastery-and-competence",
-      "content_subdomain": "intellectual-competence",
-      "motivation_origin": "intrinsic",
-      "clarity": 0.85,
-      "evidence_basis": "'The barnacles taught him about variation within species \u2014 the raw material of natural selection'",
-      "tier": "strategic",
-      "horizon": "medium",
-      "status": "completed",
-      "urgency": 0.7,
-      "need_tier": "UNDERSTANDING",
-      "priority": 0.85,
-      "feasibility": 0.9,
       "subgraph": "goal"
     },
     {
@@ -4507,31 +4501,6 @@
       "subgraph": "person"
     },
     {
-      "name": "Support Hooker's botanical expedition success",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-011"
-      ],
-      "confidence": {
-        "origin": "INFERRED",
-        "value": 0.9
-      },
-      "content_domain": "social-relating",
-      "content_subdomain": "intimacy",
-      "motivation_origin": "intrinsic",
-      "clarity": 0.85,
-      "evidence_basis": "Darwin followed Hooker's journey 'with an intensity that went beyond professional interest' and was 'elated' at specimens arriving, caring about 'Hooker's happiness as much as he cared about his botanical findings.' His delight was 'not because the specimens advanced his own work...but because Hooker's expedition was succeeding.'",
-      "tier": "strategic",
-      "horizon": "medium",
-      "status": "active",
-      "urgency": 0.8,
-      "need_tier": "SOCIAL",
-      "priority": 0.95,
-      "feasibility": 0.7,
-      "subgraph": "goal"
-    },
-    {
       "name": "Ensure Hooker's safety and wellbeing during dangerous expedition",
       "subgraph_type": "goal",
       "properties": {},
@@ -4554,6 +4523,9 @@
       "need_tier": "SAFETY",
       "priority": 0.95,
       "feasibility": 0.4,
+      "merged_from": [
+        "Support Hooker's botanical expedition success"
+      ],
       "subgraph": "goal"
     },
     {
@@ -4834,35 +4806,6 @@
       "subgraph": "concept"
     },
     {
-      "name": "Maintain deep, candid friendship with trusted confidant",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-012",
-        "p-011"
-      ],
-      "confidence": {
-        "origin": "STATED",
-        "value": 0.95
-      },
-      "content_domain": "social-relating",
-      "content_subdomain": "intimacy",
-      "motivation_origin": "intrinsic",
-      "clarity": 0.85,
-      "evidence_basis": "Darwin and Hooker 'exchanged thousands of letters \u2014 discussing botany, geology, family matters, health complaints, and the endless anxiety of scientific ambition \u2014 with a candour that neither showed to anyone else. Hooker was the person Darwin trusted absolutely, and the trust was reciprocated.'",
-      "tier": "thematic",
-      "horizon": "long",
-      "status": "active",
-      "urgency": 0.8,
-      "need_tier": "SOCIAL",
-      "priority": 0.9,
-      "feasibility": 0.95,
-      "merged_from": [
-        "Maintain intimate friendship with Hooker as confidant"
-      ],
-      "subgraph": "goal"
-    },
-    {
       "name": "Celebrate friends' scientific achievements and honours without personal diminishment",
       "subgraph_type": "goal",
       "properties": {},
@@ -4892,8 +4835,7 @@
       "subgraph_type": "goal",
       "properties": {},
       "source_passages": [
-        "p-012",
-        "p-019"
+        "p-012"
       ],
       "confidence": {
         "origin": "STATED",
@@ -4911,9 +4853,6 @@
       "need_tier": "SELF_EXPRESSION",
       "priority": 0.8,
       "feasibility": 0.85,
-      "merged_from": [
-        "Maintain focus and discipline despite physical limitations"
-      ],
       "subgraph": "goal"
     },
     {
@@ -5403,7 +5342,8 @@
       "subgraph_type": "goal",
       "properties": {},
       "source_passages": [
-        "p-014"
+        "p-014",
+        "p-015"
       ],
       "confidence": {
         "origin": "INFERRED",
@@ -5426,6 +5366,9 @@
         "arousal": 0.62,
         "dominance": 0.65
       },
+      "merged_from": [
+        "Secure public advocacy allies for scientific ideas"
+      ],
       "subgraph": "goal"
     },
     {
@@ -5433,7 +5376,8 @@
       "subgraph_type": "goal",
       "properties": {},
       "source_passages": [
-        "p-014"
+        "p-014",
+        "p-008"
       ],
       "confidence": {
         "origin": "INFERRED",
@@ -5451,6 +5395,9 @@
       "need_tier": "SAFETY",
       "priority": 0.75,
       "feasibility": 0.4,
+      "merged_from": [
+        "Protect reputation and avoid professional destruction"
+      ],
       "subgraph": "goal"
     },
     {
@@ -5458,7 +5405,8 @@
       "subgraph_type": "goal",
       "properties": {},
       "source_passages": [
-        "p-014"
+        "p-014",
+        "p-008"
       ],
       "confidence": {
         "origin": "STATED",
@@ -5476,6 +5424,9 @@
       "need_tier": "SELF_EXPRESSION",
       "priority": 0.95,
       "feasibility": 0.9,
+      "merged_from": [
+        "Manage priority of publication and avoid being scooped"
+      ],
       "subgraph": "goal"
     },
     {
@@ -5821,28 +5772,32 @@
       "subgraph": "concept"
     },
     {
-      "name": "Defend evolutionary theory in public discourse",
+      "name": "Maintain personal intellectual integrity against public attack",
       "subgraph_type": "goal",
       "properties": {},
       "source_passages": [
-        "p-015"
+        "p-015",
+        "p-006"
       ],
       "confidence": {
         "origin": "INFERRED",
-        "value": 0.85
+        "value": 0.8
       },
-      "content_domain": "mastery-and-competence",
-      "content_subdomain": "intellectual-competence",
-      "motivation_origin": "identified",
+      "content_domain": "morality-and-virtue",
+      "content_subdomain": "personal-morals",
+      "motivation_origin": "intrinsic",
       "clarity": 0.8,
-      "evidence_basis": "Darwin was 'thrilled and relieved' by Huxley's public defense of the Origin; he felt 'the relief of a man who had expected execution and received a reprieve'; the passage notes that after Oxford 'it was possible to defend evolution in public without being laughed out of the room'",
-      "tier": "strategic",
-      "horizon": "medium",
+      "evidence_basis": "Huxley's statement about preferring descent from an ape 'than from a man who used his gifts to obscure the truth' reflects the shared value; Darwin's gratitude was 'profound' and 'tinged with something close to awe' at Huxley's willingness to defend truth publicly",
+      "tier": "thematic",
+      "horizon": "long",
       "status": "active",
-      "urgency": 0.85,
+      "urgency": 0.75,
       "need_tier": "SELF_EXPRESSION",
-      "priority": 0.95,
-      "feasibility": 0.6,
+      "priority": 0.85,
+      "feasibility": 0.7,
+      "merged_from": [
+        "Maintain intellectual integrity while protecting reputation"
+      ],
       "subgraph": "goal"
     },
     {
@@ -5868,31 +5823,9 @@
       "need_tier": "SAFETY",
       "priority": 0.65,
       "feasibility": 0.85,
-      "subgraph": "goal"
-    },
-    {
-      "name": "Secure public advocacy allies for scientific ideas",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-015"
+      "merged_from": [
+        "Defend evolutionary theory in public discourse"
       ],
-      "confidence": {
-        "origin": "STATED",
-        "value": 0.9
-      },
-      "content_domain": "social-relating",
-      "content_subdomain": "relate-and-belong",
-      "motivation_origin": "identified",
-      "clarity": 0.9,
-      "evidence_basis": "Darwin was 'profoundly grateful' to Huxley and 'said so repeatedly in letters'; the passage emphasizes that 'Huxley had done what Darwin could not do: stand up in public and fight'",
-      "tier": "tactical",
-      "horizon": "medium",
-      "status": "completed",
-      "urgency": 0.8,
-      "need_tier": "SOCIAL",
-      "priority": 0.8,
-      "feasibility": 0.9,
       "subgraph": "goal"
     },
     {
@@ -6186,7 +6119,9 @@
       "properties": {},
       "source_passages": [
         "p-016",
-        "p-008"
+        "p-008",
+        "p-012",
+        "p-011"
       ],
       "confidence": {
         "origin": "STATED",
@@ -6205,7 +6140,8 @@
       "priority": 0.85,
       "feasibility": 0.95,
       "merged_from": [
-        "Maintain professional relationships and intellectual trust"
+        "Maintain professional relationships and intellectual trust",
+        "Maintain deep, candid friendship with trusted confidant"
       ],
       "subgraph": "goal"
     },
@@ -6233,32 +6169,9 @@
       "priority": 0.8,
       "feasibility": 0.85,
       "original_content_domain": "help-others",
-      "subgraph": "goal"
-    },
-    {
-      "name": "Secure financial stability for Wallace through government pension",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-016"
+      "merged_from": [
+        "Secure financial stability for Wallace through government pension"
       ],
-      "confidence": {
-        "origin": "STATED",
-        "value": 0.98
-      },
-      "content_domain": null,
-      "content_subdomain": "help-others",
-      "motivation_origin": "identified",
-      "clarity": 0.95,
-      "evidence_basis": "Darwin 'without being asked and without making a performance of it \u2014 quietly lobbied for a government pension for Wallace. In 1879, he organised a petition to Prime Minister Gladstone...The pension was granted in 1881 \u2014 \u00a3200 per year'",
-      "tier": "tactical",
-      "horizon": "medium",
-      "status": "completed",
-      "urgency": 0.8,
-      "need_tier": "SOCIAL",
-      "priority": 0.9,
-      "feasibility": 0.75,
-      "original_content_domain": "help-others",
       "subgraph": "goal"
     },
     {
@@ -6620,81 +6533,6 @@
       "subgraph": "goal"
     },
     {
-      "name": "Recognize and honor exemplary human character and virtue",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-017"
-      ],
-      "confidence": {
-        "origin": "STATED",
-        "value": 0.9
-      },
-      "content_domain": "morality-and-virtue",
-      "content_subdomain": "personal-morals",
-      "motivation_origin": "intrinsic",
-      "clarity": 0.85,
-      "evidence_basis": "Upon Henslow's death, Darwin wrote to Hooker: 'I fully believe a better man never walked on this earth.' This explicit declaration reveals Darwin's deep commitment to recognizing moral excellence. The passage states 'The grief was for the loss of a friend, but it was also for the end of a life that Darwin had watched with uncomplicated pleasure \u2014 a life that had been, in Darwin's view, beautifully and usefully lived.'",
-      "tier": "thematic",
-      "horizon": "long",
-      "status": "active",
-      "urgency": 0.8,
-      "need_tier": "SELF_EXPRESSION",
-      "priority": 0.85,
-      "feasibility": 0.9,
-      "subgraph": "goal"
-    },
-    {
-      "name": "Witness and affirm lives of authentic purpose and social contribution",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-017"
-      ],
-      "confidence": {
-        "origin": "INFERRED",
-        "value": 0.85
-      },
-      "content_domain": "self-actualisation",
-      "content_subdomain": "appreciating-beauty",
-      "motivation_origin": "intrinsic",
-      "clarity": 0.8,
-      "evidence_basis": "Darwin took 'uncomplicated pleasure' in observing Henslow's parish work, which involved 'establishing village schools, organising agricultural shows, and teaching his parishioners natural history.' Darwin viewed this as work 'that mattered on its own terms' and 'beautifully and usefully lived.' The passage emphasizes Darwin's pleasure was 'entirely disinterested' \u2014 motivated by appreciation of meaningful life rather than professional benefit.",
-      "tier": "thematic",
-      "horizon": "long",
-      "status": "active",
-      "urgency": 0.7,
-      "need_tier": "SELF_EXPRESSION",
-      "priority": 0.8,
-      "feasibility": 0.85,
-      "subgraph": "goal"
-    },
-    {
-      "name": "Expand science beyond academic circles into community engagement",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-017"
-      ],
-      "confidence": {
-        "origin": "INFERRED",
-        "value": 0.8
-      },
-      "content_domain": "mastery-and-competence",
-      "content_subdomain": "intellectual-competence",
-      "motivation_origin": "identified",
-      "clarity": 0.75,
-      "evidence_basis": "The passage describes Henslow's work in Hitcham as 'an expansion' of science rather than retreat, involving 'establishing village schools, organising agricultural shows, and teaching his parishioners natural history with hands-on fieldwork that was decades ahead of its time.' Darwin observed and affirmed this as 'a model of community engagement with science that had no precedent.'",
-      "tier": "strategic",
-      "horizon": "medium",
-      "status": "completed",
-      "urgency": 0.5,
-      "need_tier": "UNDERSTANDING",
-      "priority": 0.7,
-      "feasibility": 0.9,
-      "subgraph": "goal"
-    },
-    {
       "name": "Annie Darwin",
       "subgraph_type": "person",
       "properties": {
@@ -6943,31 +6781,6 @@
       "subgraph": "concept"
     },
     {
-      "name": "Reconcile faith with scientific evidence",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-018"
-      ],
-      "confidence": {
-        "origin": "INFERRED",
-        "value": 0.75
-      },
-      "content_domain": "religion-and-spirituality",
-      "content_subdomain": "religion-and-spirituality",
-      "motivation_origin": "intrinsic",
-      "clarity": 0.7,
-      "evidence_basis": "The erosion of Darwin's religious faith was not a single event but a long, painful process that played out over decades and was never fully resolved. The Beagle voyage introduced the first cracks: the suffering he witnessed, the cruelty of nature, the implausibility of a Flood that could account for the geological record.",
-      "tier": "thematic",
-      "horizon": "long",
-      "status": "abandoned",
-      "urgency": 0.8,
-      "need_tier": "UNDERSTANDING",
-      "priority": 0.9,
-      "feasibility": 0.1,
-      "subgraph": "goal"
-    },
-    {
       "name": "Accept agnostic position on God's existence",
       "subgraph_type": "goal",
       "properties": {},
@@ -6990,6 +6803,9 @@
       "need_tier": "SELF_EXPRESSION",
       "priority": 0.8,
       "feasibility": 0.9,
+      "merged_from": [
+        "Reconcile faith with scientific evidence"
+      ],
       "subgraph": "goal"
     },
     {
@@ -7343,31 +7159,6 @@
       "need_tier": "SAFETY",
       "priority": 0.95,
       "feasibility": 0.85,
-      "subgraph": "goal"
-    },
-    {
-      "name": "Conduct scientific research and publish findings",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-019"
-      ],
-      "confidence": {
-        "origin": "INFERRED",
-        "value": 0.9
-      },
-      "content_domain": "mastery-and-competence",
-      "content_subdomain": "intellectual-competence",
-      "motivation_origin": "intrinsic",
-      "clarity": 0.9,
-      "evidence_basis": "Darwin 'corresponded with hundreds of naturalists worldwide, conducted experiments in his greenhouse and garden, and published at a steady rate'; 'His working methods were extraordinarily productive'",
-      "tier": "strategic",
-      "horizon": "long",
-      "status": "active",
-      "urgency": 0.85,
-      "need_tier": "SELF_EXPRESSION",
-      "priority": 0.9,
-      "feasibility": 0.9,
       "subgraph": "goal"
     },
     {
@@ -7783,56 +7574,6 @@
       "subgraph": "concept"
     },
     {
-      "name": "Provide empirical foundation for evolutionary theory",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-020"
-      ],
-      "confidence": {
-        "origin": "INFERRED",
-        "value": 0.8
-      },
-      "content_domain": "mastery-and-competence",
-      "content_subdomain": "intellectual-competence",
-      "motivation_origin": "identified",
-      "clarity": 0.85,
-      "evidence_basis": "The Variation of Animals and Plants under Domestication (1868) provided the detailed evidence the Origin had only sketched.",
-      "tier": "strategic",
-      "horizon": "long",
-      "status": "completed",
-      "urgency": 0.3,
-      "need_tier": "SELF_EXPRESSION",
-      "priority": 0.95,
-      "feasibility": 0.9,
-      "subgraph": "goal"
-    },
-    {
-      "name": "Extend evolutionary theory to human origins and ancestry",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-020"
-      ],
-      "confidence": {
-        "origin": "STATED",
-        "value": 0.9
-      },
-      "content_domain": "mastery-and-competence",
-      "content_subdomain": "intellectual-competence",
-      "motivation_origin": "identified",
-      "clarity": 0.9,
-      "evidence_basis": "The Descent of Man (1871) extended natural selection to human evolution, arguing that humans and apes shared a common ancestor \u2014 the claim that had terrified him more than any other and that he had deliberately omitted from the Origin.",
-      "tier": "strategic",
-      "horizon": "medium",
-      "status": "completed",
-      "urgency": 0.4,
-      "need_tier": "SELF_EXPRESSION",
-      "priority": 0.9,
-      "feasibility": 0.75,
-      "subgraph": "goal"
-    },
-    {
       "name": "Overcome anxiety and dread associated with publication",
       "subgraph_type": "goal",
       "properties": {},
@@ -7855,31 +7596,6 @@
       "need_tier": "SAFETY",
       "priority": 0.7,
       "feasibility": 0.6,
-      "subgraph": "goal"
-    },
-    {
-      "name": "Demonstrate unity of biological principles across diverse organisms",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-020"
-      ],
-      "confidence": {
-        "origin": "INFERRED",
-        "value": 0.8
-      },
-      "content_domain": "mastery-and-competence",
-      "content_subdomain": "intellectual-competence",
-      "motivation_origin": "intrinsic",
-      "clarity": 0.8,
-      "evidence_basis": "The earthworms demonstrated the same principle that the Origin had articulated \u2014 that small, gradual, cumulative processes could produce enormous effects over time.",
-      "tier": "thematic",
-      "horizon": "aspirational",
-      "status": "active",
-      "urgency": 0.5,
-      "need_tier": "UNDERSTANDING",
-      "priority": 0.85,
-      "feasibility": 0.8,
       "subgraph": "goal"
     },
     {
@@ -7912,7 +7628,9 @@
       "subgraph_type": "goal",
       "properties": {},
       "source_passages": [
-        "p-020"
+        "p-020",
+        "p-017",
+        "p-019"
       ],
       "confidence": {
         "origin": "INFERRED",
@@ -7930,6 +7648,11 @@
       "need_tier": "SELF_EXPRESSION",
       "priority": 0.75,
       "feasibility": 0.85,
+      "merged_from": [
+        "Expand science beyond academic circles into community engagement",
+        "Conduct scientific research and publish findings",
+        "Conduct scientific research and publish findings"
+      ],
       "subgraph": "goal"
     },
     {
@@ -8147,7 +7870,7 @@
       "properties": {},
       "source_passages": [
         "p-021",
-        "p-015"
+        "p-019"
       ],
       "confidence": {
         "origin": "INFERRED",
@@ -8166,7 +7889,7 @@
       "priority": 0.9,
       "feasibility": 0.8,
       "merged_from": [
-        "Maintain personal intellectual integrity against public attack"
+        "Maintain focus and discipline despite physical limitations"
       ],
       "subgraph": "goal"
     },
@@ -8200,7 +7923,8 @@
       "subgraph_type": "goal",
       "properties": {},
       "source_passages": [
-        "p-021"
+        "p-021",
+        "p-017"
       ],
       "confidence": {
         "origin": "STATED",
@@ -8218,6 +7942,9 @@
       "need_tier": "SELF_EXPRESSION",
       "priority": 0.95,
       "feasibility": 0.9,
+      "merged_from": [
+        "Witness and affirm lives of authentic purpose and social contribution"
+      ],
       "subgraph": "goal"
     },
     {
@@ -8229,7 +7956,8 @@
         "p-013",
         "p-007",
         "p-008",
-        "p-009"
+        "p-009",
+        "p-020"
       ],
       "confidence": {
         "origin": "INFERRED",
@@ -8249,7 +7977,10 @@
       "feasibility": 0.85,
       "merged_from": [
         "Develop a comprehensive theory of natural selection",
-        "Develop and articulate theory of natural selection"
+        "Develop and articulate theory of natural selection",
+        "Provide empirical foundation for evolutionary theory",
+        "Extend evolutionary theory to human origins and ancestry",
+        "Demonstrate unity of biological principles across diverse organisms"
       ],
       "subgraph": "goal"
     },
@@ -8283,7 +8014,8 @@
       "subgraph_type": "goal",
       "properties": {},
       "source_passages": [
-        "p-021"
+        "p-021",
+        "p-017"
       ],
       "confidence": {
         "origin": "INFERRED",
@@ -8301,6 +8033,9 @@
       "need_tier": "SELF_EXPRESSION",
       "priority": 0.9,
       "feasibility": 0.85,
+      "merged_from": [
+        "Recognize and honor exemplary human character and virtue"
+      ],
       "subgraph": "goal"
     },
     {
@@ -8428,7 +8163,7 @@
     },
     {
       "source": "Charles Darwin",
-      "target": "Pursue natural history collecting and observation",
+      "target": "Pursue a career in natural history and scientific exploration",
       "type": "pursues",
       "source_passage": "p-002",
       "confidence_origin": "STATED",
@@ -8436,7 +8171,7 @@
     },
     {
       "source": "Charles Darwin",
-      "target": "Understand and classify the natural world",
+      "target": "Cultivate precise observation and systematic thinking in natural science",
       "type": "pursues",
       "source_passage": "p-002",
       "confidence_origin": "INFERRED",
@@ -8444,7 +8179,7 @@
     },
     {
       "source": "Charles Darwin",
-      "target": "Gain paternal approval and avoid disappointing father",
+      "target": "Overcome self-doubt about life purpose and parental disapproval",
       "type": "pursues",
       "source_passage": "p-002",
       "confidence_origin": "INFERRED",
@@ -8467,15 +8202,15 @@
       "validation_tier": "REGISTERED"
     },
     {
-      "source": "Pursue natural history collecting and observation",
-      "target": "Understand and classify the natural world",
+      "source": "Pursue a career in natural history and scientific exploration",
+      "target": "Cultivate precise observation and systematic thinking in natural science",
       "type": "contributes-to",
       "source_passage": "p-002",
       "confidence_origin": "INFERRED",
       "validation_tier": "REGISTERED"
     },
     {
-      "source": "Gain paternal approval and avoid disappointing father",
+      "source": "Overcome self-doubt about life purpose and parental disapproval",
       "target": "Establish emotional independence from family constraints",
       "type": "contradicts",
       "source_passage": "p-002",
@@ -8484,7 +8219,7 @@
     },
     {
       "source": "Robert Darwin",
-      "target": "Gain paternal approval and avoid disappointing father",
+      "target": "Overcome self-doubt about life purpose and parental disapproval",
       "type": "enables",
       "source_passage": "p-002",
       "confidence_origin": "INFERRED",
@@ -8508,7 +8243,7 @@
     },
     {
       "source": "Reconcile apparent deficiency in emotional memory and self-awareness",
-      "target": "Understand and classify the natural world",
+      "target": "Cultivate precise observation and systematic thinking in natural science",
       "type": "contradicts",
       "source_passage": "p-002",
       "confidence_origin": "INFERRED",
@@ -8731,7 +8466,7 @@
       "validation_tier": "REGISTERED"
     },
     {
-      "source": "Pursue natural history collecting and observation",
+      "source": "Pursue natural history as life's work",
       "target": "natural history writing",
       "type": "pursues",
       "source_passage": "p-003",
@@ -8820,7 +8555,7 @@
     },
     {
       "source": "Charles Darwin",
-      "target": "Understand and classify the natural world",
+      "target": "Understand the natural world deeply",
       "type": "pursues",
       "source_passage": "p-004",
       "confidence_origin": "INFERRED",
@@ -8892,7 +8627,7 @@
     },
     {
       "source": "Conduct extensive biological and geological field research during the voyage",
-      "target": "Understand and classify the natural world",
+      "target": "Understand the natural world deeply",
       "type": "contributes-to",
       "source_passage": "p-004",
       "confidence_origin": "INFERRED",
@@ -8988,7 +8723,7 @@
     },
     {
       "source": "Charles Darwin",
-      "target": "Understand the mechanisms of geological and biological change",
+      "target": "Develop and validate a comprehensive theory of species transmutation",
       "type": "pursues",
       "source_passage": "p-005",
       "confidence_origin": "INFERRED",
@@ -9164,7 +8899,7 @@
     },
     {
       "source": "Charles Darwin",
-      "target": "Establish reputation as a credible naturalist",
+      "target": "Establish uncontroversial scientific credibility before publishing evolutionary theory",
       "type": "pursues",
       "source_passage": "p-006",
       "confidence_origin": "INFERRED",
@@ -9180,7 +8915,7 @@
     },
     {
       "source": "Charles Darwin",
-      "target": "Maintain intellectual integrity while protecting reputation",
+      "target": "Maintain personal intellectual integrity against public attack",
       "type": "pursues",
       "source_passage": "p-006",
       "confidence_origin": "INFERRED",
@@ -9228,14 +8963,14 @@
     },
     {
       "source": "Develop and validate a comprehensive theory of species transmutation",
-      "target": "Maintain intellectual integrity while protecting reputation",
+      "target": "Maintain personal intellectual integrity against public attack",
       "type": "concurrent-with",
       "source_passage": "p-006",
       "confidence_origin": "INFERRED",
       "validation_tier": "REGISTERED"
     },
     {
-      "source": "Establish reputation as a credible naturalist",
+      "source": "Establish uncontroversial scientific credibility before publishing evolutionary theory",
       "target": "Overcome family legacy of underestimation",
       "type": "contributes-to",
       "source_passage": "p-006",
@@ -9340,7 +9075,7 @@
     },
     {
       "source": "Charles Darwin",
-      "target": "Manage and control the publication of dangerous scientific ideas",
+      "target": "Manage the personal and social risk of publishing a radical theory",
       "type": "pursues",
       "source_passage": "p-007",
       "confidence_origin": "INFERRED",
@@ -9412,7 +9147,7 @@
     },
     {
       "source": "Charles Darwin",
-      "target": "Protect reputation and avoid professional destruction",
+      "target": "Avoid public conflict and manage personal anxiety about reception",
       "type": "pursues",
       "source_passage": "p-008",
       "confidence_origin": "INFERRED",
@@ -9420,7 +9155,7 @@
     },
     {
       "source": "Charles Darwin",
-      "target": "Manage priority of publication and avoid being scooped",
+      "target": "Respond to Wallace's challenge with priority publication",
       "type": "pursues",
       "source_passage": "p-008",
       "confidence_origin": "STATED",
@@ -9443,7 +9178,7 @@
       "validation_tier": "REGISTERED"
     },
     {
-      "source": "Protect reputation and avoid professional destruction",
+      "source": "Avoid public conflict and manage personal anxiety about reception",
       "target": "Develop and validate theory of natural selection",
       "type": "blocks",
       "source_passage": "p-008",
@@ -9459,8 +9194,8 @@
       "validation_tier": "REGISTERED"
     },
     {
-      "source": "Manage priority of publication and avoid being scooped",
-      "target": "Protect reputation and avoid professional destruction",
+      "source": "Respond to Wallace's challenge with priority publication",
+      "target": "Avoid public conflict and manage personal anxiety about reception",
       "type": "contributes-to",
       "source_passage": "p-008",
       "confidence_origin": "INFERRED",
@@ -9540,7 +9275,7 @@
     },
     {
       "source": "Charles Darwin",
-      "target": "Establish credibility as systematic scientist rather than speculative theorist",
+      "target": "Establish uncontroversial scientific credibility before publishing evolutionary theory",
       "type": "pursues",
       "source_passage": "p-009",
       "confidence_origin": "INFERRED",
@@ -9556,7 +9291,7 @@
     },
     {
       "source": "Charles Darwin",
-      "target": "Understand variation within species as foundation for natural selection theory",
+      "target": "Gather empirical evidence of species variation and adaptation across geographic regions",
       "type": "pursues",
       "source_passage": "p-009",
       "confidence_origin": "STATED",
@@ -9604,7 +9339,7 @@
     },
     {
       "source": "Barnacle study",
-      "target": "Understand variation within species as foundation for natural selection theory",
+      "target": "Gather empirical evidence of species variation and adaptation across geographic regions",
       "type": "contributed-to",
       "source_passage": "p-009",
       "confidence_origin": "STATED",
@@ -9612,7 +9347,7 @@
     },
     {
       "source": "Barnacle study",
-      "target": "Establish credibility as systematic scientist rather than speculative theorist",
+      "target": "Establish uncontroversial scientific credibility before publishing evolutionary theory",
       "type": "contributes-to",
       "source_passage": "p-009",
       "confidence_origin": "STATED",
@@ -9636,7 +9371,7 @@
     },
     {
       "source": "Develop and advance theory of natural selection",
-      "target": "Understand variation within species as foundation for natural selection theory",
+      "target": "Gather empirical evidence of species variation and adaptation across geographic regions",
       "type": "requires",
       "source_passage": "p-009",
       "confidence_origin": "INFERRED",
@@ -9996,7 +9731,7 @@
     },
     {
       "source": "Charles Darwin",
-      "target": "Support Hooker's botanical expedition success",
+      "target": "Ensure Hooker's safety and wellbeing during dangerous expedition",
       "type": "pursues",
       "source_passage": "p-011",
       "confidence_origin": "INFERRED",
@@ -10012,7 +9747,7 @@
     },
     {
       "source": "Charles Darwin",
-      "target": "Maintain deep, candid friendship with trusted confidant",
+      "target": "Maintain intimate friendship with Hooker as confidant",
       "type": "pursues",
       "source_passage": "p-011",
       "confidence_origin": "STATED",
@@ -10156,7 +9891,7 @@
     },
     {
       "source": "Charles Darwin",
-      "target": "Maintain deep, candid friendship with trusted confidant",
+      "target": "Maintain collaborative scientific relationship despite competition",
       "type": "pursues",
       "source_passage": "p-012",
       "confidence_origin": "INFERRED",
@@ -10652,7 +10387,7 @@
     },
     {
       "source": "Thomas Henry Huxley",
-      "target": "Defend evolutionary theory in public discourse",
+      "target": "Avoid direct public confrontation and controversy",
       "type": "pursues",
       "source_passage": "p-015",
       "confidence_origin": "INFERRED",
@@ -10676,14 +10411,14 @@
     },
     {
       "source": "Charles Darwin",
-      "target": "Secure public advocacy allies for scientific ideas",
+      "target": "Secure scientific allies to defend the theory publicly",
       "type": "pursues",
       "source_passage": "p-015",
       "confidence_origin": "INFERRED",
       "validation_tier": "REGISTERED"
     },
     {
-      "source": "Defend evolutionary theory in public discourse",
+      "source": "Avoid direct public confrontation and controversy",
       "target": "Establish uncontroversial scientific credibility before publishing evolutionary theory",
       "type": "contributes-to",
       "source_passage": "p-015",
@@ -10691,8 +10426,8 @@
       "validation_tier": "REGISTERED"
     },
     {
-      "source": "Secure public advocacy allies for scientific ideas",
-      "target": "Defend evolutionary theory in public discourse",
+      "source": "Secure scientific allies to defend the theory publicly",
+      "target": "Avoid direct public confrontation and controversy",
       "type": "enables",
       "source_passage": "p-015",
       "confidence_origin": "INFERRED",
@@ -10772,7 +10507,7 @@
     },
     {
       "source": "Charles Darwin",
-      "target": "Secure financial stability for Wallace through government pension",
+      "target": "Support Wallace's scientific recognition and professional standing",
       "type": "pursues",
       "source_passage": "p-016",
       "confidence_origin": "STATED",
@@ -10811,7 +10546,7 @@
       "validation_tier": "REGISTERED"
     },
     {
-      "source": "Secure financial stability for Wallace through government pension",
+      "source": "Support Wallace's scientific recognition and professional standing",
       "target": "Alleviate friend's financial burden and anxiety",
       "type": "contributes-to",
       "source_passage": "p-016",
@@ -10940,7 +10675,7 @@
     },
     {
       "source": "Charles Darwin",
-      "target": "Recognize and honor exemplary human character and virtue",
+      "target": "Practice intellectual generosity and honesty in scientific endeavor",
       "type": "pursues",
       "source_passage": "p-017",
       "confidence_origin": "INFERRED",
@@ -10948,7 +10683,7 @@
     },
     {
       "source": "Charles Darwin",
-      "target": "Witness and affirm lives of authentic purpose and social contribution",
+      "target": "Prove lifelong adequacy and self-worth through sustained intellectual contribution",
       "type": "pursues",
       "source_passage": "p-017",
       "confidence_origin": "INFERRED",
@@ -11012,7 +10747,7 @@
     },
     {
       "source": "Charles Darwin",
-      "target": "Reconcile faith with scientific evidence",
+      "target": "Accept agnostic position on God's existence",
       "type": "pursues",
       "source_passage": "p-018",
       "confidence_origin": "INFERRED",
@@ -11020,7 +10755,7 @@
     },
     {
       "source": "Charles Darwin",
-      "target": "Understand and classify the natural world",
+      "target": "Understand nature's mechanisms truthfully (goal, thematic, mastery-and-competence)",
       "type": "pursues",
       "source_passage": "p-018",
       "confidence_origin": "INFERRED",
@@ -11108,7 +10843,7 @@
     },
     {
       "source": "Natural selection",
-      "target": "Reconcile faith with scientific evidence",
+      "target": "Accept agnostic position on God's existence",
       "type": "contributed-to",
       "source_passage": "p-018",
       "confidence_origin": "INFERRED",
@@ -11116,7 +10851,7 @@
     },
     {
       "source": "Natural selection",
-      "target": "Understand and classify the natural world",
+      "target": "Understand nature's mechanisms truthfully (goal, thematic, mastery-and-competence)",
       "type": "enables",
       "source_passage": "p-018",
       "confidence_origin": "INFERRED",
@@ -11124,7 +10859,7 @@
     },
     {
       "source": "HMS Beagle voyage",
-      "target": "Understand and classify the natural world",
+      "target": "Understand nature's mechanisms truthfully (goal, thematic, mastery-and-competence)",
       "type": "contributed-to",
       "source_passage": "p-018",
       "confidence_origin": "INFERRED",
@@ -11148,7 +10883,7 @@
     },
     {
       "source": "Accept agnostic position on God's existence",
-      "target": "Reconcile faith with scientific evidence",
+      "target": "Accept agnostic position on God's existence",
       "type": "decomposes-into",
       "source_passage": "p-018",
       "confidence_origin": "INFERRED",
@@ -11156,7 +10891,7 @@
     },
     {
       "source": "Document the cruelty and suffering in nature",
-      "target": "Understand and classify the natural world",
+      "target": "Understand nature's mechanisms truthfully (goal, thematic, mastery-and-competence)",
       "type": "contributes-to",
       "source_passage": "p-018",
       "confidence_origin": "INFERRED",
@@ -11212,7 +10947,7 @@
     },
     {
       "source": "Charles Darwin",
-      "target": "Conduct scientific research and publish findings",
+      "target": "Conduct specialized empirical research on botanical and zoological phenomena",
       "type": "pursues",
       "source_passage": "p-019",
       "confidence_origin": "INFERRED",
@@ -11236,7 +10971,7 @@
     },
     {
       "source": "Charles Darwin",
-      "target": "Maintain scientific competitiveness while exercising generosity toward peers",
+      "target": "Maintain intellectual integrity through continued work despite physical decline",
       "type": "pursues",
       "source_passage": "p-019",
       "confidence_origin": "INFERRED",
@@ -11332,7 +11067,7 @@
     },
     {
       "source": "Manage chronic illness through structured daily routine",
-      "target": "Conduct scientific research and publish findings",
+      "target": "Conduct specialized empirical research on botanical and zoological phenomena",
       "type": "enables",
       "source_passage": "p-019",
       "confidence_origin": "INFERRED",
@@ -11428,7 +11163,7 @@
     },
     {
       "source": "Charles Darwin",
-      "target": "Provide empirical foundation for evolutionary theory",
+      "target": "Develop and refine theory of natural selection through patient observation and courageous inference",
       "type": "pursues",
       "source_passage": "p-020",
       "confidence_origin": "INFERRED",
@@ -11436,7 +11171,7 @@
     },
     {
       "source": "Charles Darwin",
-      "target": "Extend evolutionary theory to human origins and ancestry",
+      "target": "Develop and refine theory of natural selection through patient observation and courageous inference",
       "type": "pursues",
       "source_passage": "p-020",
       "confidence_origin": "INFERRED",
@@ -11452,7 +11187,7 @@
     },
     {
       "source": "Charles Darwin",
-      "target": "Demonstrate unity of biological principles across diverse organisms",
+      "target": "Develop and refine theory of natural selection through patient observation and courageous inference",
       "type": "pursues",
       "source_passage": "p-020",
       "confidence_origin": "INFERRED",
@@ -11484,7 +11219,7 @@
     },
     {
       "source": "The Variation of Animals and Plants under Domestication",
-      "target": "Provide empirical foundation for evolutionary theory",
+      "target": "Develop and refine theory of natural selection through patient observation and courageous inference",
       "type": "contributes-to",
       "source_passage": "p-020",
       "confidence_origin": "STATED",
@@ -11500,7 +11235,7 @@
     },
     {
       "source": "The Descent of Man",
-      "target": "Extend evolutionary theory to human origins and ancestry",
+      "target": "Develop and refine theory of natural selection through patient observation and courageous inference",
       "type": "contributes-to",
       "source_passage": "p-020",
       "confidence_origin": "STATED",
@@ -11548,7 +11283,7 @@
     },
     {
       "source": "The Formation of Vegetable Mould Through the Action of Worms",
-      "target": "Demonstrate unity of biological principles across diverse organisms",
+      "target": "Develop and refine theory of natural selection through patient observation and courageous inference",
       "type": "contributes-to",
       "source_passage": "p-020",
       "confidence_origin": "INFERRED",
@@ -11603,15 +11338,15 @@
       "validation_tier": "REGISTERED"
     },
     {
-      "source": "Provide empirical foundation for evolutionary theory",
-      "target": "Extend evolutionary theory to human origins and ancestry",
+      "source": "Develop and refine theory of natural selection through patient observation and courageous inference",
+      "target": "Develop and refine theory of natural selection through patient observation and courageous inference",
       "type": "requires",
       "source_passage": "p-020",
       "confidence_origin": "INFERRED",
       "validation_tier": "REGISTERED"
     },
     {
-      "source": "Extend evolutionary theory to human origins and ancestry",
+      "source": "Develop and refine theory of natural selection through patient observation and courageous inference",
       "target": "Overcome anxiety and dread associated with publication",
       "type": "concurrent-with",
       "source_passage": "p-020",

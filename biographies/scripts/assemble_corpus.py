@@ -1140,6 +1140,36 @@ def cluster_near_misses(near_misses: list[dict], nodes: list[dict],
     return clusters
 
 
+def _parse_json_response(text: str) -> dict | None:
+    """Extract the first valid JSON object from an LLM response.
+
+    Handles cases where the LLM produces text before/after the JSON,
+    or multiple JSON objects (takes the first one with merge_groups).
+    """
+    start = text.find('{')
+    if start < 0:
+        return None
+    depth = 0
+    for i in range(start, len(text)):
+        if text[i] == '{':
+            depth += 1
+        elif text[i] == '}':
+            depth -= 1
+            if depth == 0:
+                try:
+                    result = json.loads(text[start:i + 1])
+                    if 'merge_groups' in result or 'verdicts' in result:
+                        return result
+                except json.JSONDecodeError:
+                    pass
+                start = text.find('{', i + 1)
+                if start < 0:
+                    return None
+                depth = 0
+                i = start - 1
+    return None
+
+
 def union_find_merge(verdicts: list[dict]) -> list[list[str]]:
     """Merge DUPLICATE pairs transitively via union-find."""
     parent = {}
@@ -1243,10 +1273,8 @@ def llm_semantic_dedup(nodes: list[dict], near_misses: list[dict],
                 messages=[{'role': 'user', 'content': user_prompt}],
             )
             text = response.content[0].text
-            start = text.find('{')
-            end = text.rfind('}') + 1
-            if start >= 0 and end > start:
-                result = json.loads(text[start:end])
+            result = _parse_json_response(text)
+            if result:
                 for group in result.get('merge_groups', []):
                     indices = group.get('members', [])
                     valid = [idx for idx in indices if isinstance(idx, int) and 0 <= idx < len(cluster)]
@@ -1259,7 +1287,85 @@ def llm_semantic_dedup(nodes: list[dict], near_misses: list[dict],
     result_nodes, report = apply_llm_dedup_verdicts(nodes, all_merge_groups)
     report['cluster_count'] = len(clusters)
     report['cluster_sizes'] = [len(c) for c in clusters]
-    return result_nodes, report
+
+    semantic_nodes, semantic_report = llm_semantic_sweep(result_nodes, client)
+    report['llm_merged'] += semantic_report.get('semantic_merged', 0)
+    report['llm_clusters'].extend(semantic_report.get('semantic_clusters', []))
+    report['semantic_merged'] = semantic_report.get('semantic_merged', 0)
+    report['semantic_clusters'] = semantic_report.get('semantic_clusters', [])
+
+    return semantic_nodes, report
+
+
+LLM_SEMANTIC_SWEEP_SYSTEM = """You are a knowledge graph deduplication expert doing a final semantic sweep. You will receive ALL goals from a biography. Many have already been deduplicated by text similarity. Your job is to find remaining duplicates that differ in wording but express the same intent.
+
+Rules:
+- Two goals about the SAME intent with different wording are DUPLICATES — merge them.
+- A specific goal and a broader goal that fully subsumes it are DUPLICATES — the specific one is canonical.
+- Goals about the same TOPIC but with genuinely different intent or scope are DISTINCT.
+- Be conservative — only merge when the goals are clearly the same intent.
+
+Respond with JSON:
+{"merge_groups": [{"members": [0, 5], "reason": "..."}, {"members": [3, 12, 17], "reason": "..."}]}
+
+Each merge_group lists the indices of goals that should be merged into one. Goals not in any group are kept. A group must have at least 2 members. If no duplicates remain, return {"merge_groups": []}."""
+
+
+def llm_semantic_sweep(nodes: list[dict], client=None,
+                       max_goals_per_call: int = 80) -> tuple[list[dict], dict]:
+    """Second-pass semantic sweep: send all goals to LLM to catch duplicates
+    that text similarity missed (different wording, same intent).
+
+    Runs after the text-similarity clustering pass. Processes goals in
+    batches if there are more than max_goals_per_call.
+    """
+    if client is None:
+        return nodes, {'semantic_merged': 0, 'semantic_clusters': []}
+
+    goals = [(i, n) for i, n in enumerate(nodes) if n.get('subgraph_type') == 'goal']
+    if len(goals) < 2:
+        return nodes, {'semantic_merged': 0, 'semantic_clusters': []}
+
+    from llm_client import model_id
+    all_merge_groups: list[list[str]] = []
+
+    for batch_start in range(0, len(goals), max_goals_per_call):
+        batch = goals[batch_start:batch_start + max_goals_per_call]
+        goals_text = '\n'.join(
+            f"  [{i}] \"{g['name']}\" (domain: {g.get('content_domain', '?')})"
+            for i, (_, g) in enumerate(batch)
+        )
+        user_prompt = (f"Final semantic sweep over {len(batch)} goals. "
+                       f"Find any remaining duplicates that differ in wording "
+                       f"but express the same intent:\n{goals_text}")
+
+        try:
+            response = client.messages.create(
+                model=model_id(),
+                max_tokens=4096,
+                system=LLM_SEMANTIC_SWEEP_SYSTEM,
+                messages=[{'role': 'user', 'content': user_prompt}],
+            )
+            text = response.content[0].text
+            result = _parse_json_response(text)
+            if result:
+                for group in result.get('merge_groups', []):
+                    indices = group.get('members', [])
+                    valid = [idx for idx in indices if isinstance(idx, int) and 0 <= idx < len(batch)]
+                    if len(valid) >= 2:
+                        names = [batch[idx][1]['name'] for idx in valid]
+                        all_merge_groups.append(names)
+        except Exception as e:
+            print(f"    Warning: semantic sweep failed: {e}", file=sys.stderr)
+
+    if not all_merge_groups:
+        return nodes, {'semantic_merged': 0, 'semantic_clusters': []}
+
+    result_nodes, merge_report = apply_llm_dedup_verdicts(nodes, all_merge_groups)
+    return result_nodes, {
+        'semantic_merged': merge_report['llm_merged'],
+        'semantic_clusters': merge_report['llm_clusters'],
+    }
 
 
 def assemble(enriched: dict, llm_client=None, alias_file: str = None) -> dict:
@@ -1588,11 +1694,16 @@ def main():
 
     ld = corpus['stats'].get('llm_dedup', {})
     if ld.get('llm_merged', 0) > 0:
+        cluster_merged = ld['llm_merged'] - ld.get('semantic_merged', 0)
+        semantic_merged = ld.get('semantic_merged', 0)
         print(f"\n--- LLM Cluster Dedup ---")
         print(f"  Clusters examined: {ld.get('cluster_count', '?')}")
         if ld.get('cluster_sizes'):
             print(f"  Cluster sizes: {ld['cluster_sizes']}")
-        print(f"  Goals merged: {ld['llm_merged']}")
+        print(f"  Text-cluster merges: {cluster_merged}")
+        if semantic_merged > 0:
+            print(f"  Semantic sweep merges: {semantic_merged}")
+        print(f"  Total LLM merges: {ld['llm_merged']}")
         final_goals = sum(1 for n in corpus['nodes'] if n.get('subgraph_type') == 'goal')
         print(f"  Final goal count: {final_goals}")
         for c in ld.get('llm_clusters', []):
