@@ -1,0 +1,117 @@
+{
+  "enriched_memories": 144,
+  "pad_coverage": 144,
+  "occ_emotions": {
+    "total": 22,
+    "present": 18,
+    "missing": [
+      "fears-confirmed",
+      "gloating",
+      "hate",
+      "pity"
+    ],
+    "coverage_pct": 81.8,
+    "counts": {
+      "admiration": 62,
+      "anger": 4,
+      "disappointment": 18,
+      "distress": 50,
+      "fear": 62,
+      "gratification": 18,
+      "gratitude": 39,
+      "happy-for": 13,
+      "hope": 16,
+      "joy": 37,
+      "love": 20,
+      "pride": 36,
+      "relief": 29,
+      "remorse": 4,
+      "reproach": 14,
+      "resentment": 1,
+      "satisfaction": 28,
+      "shame": 28
+    }
+  },
+  "action_tendencies": {
+    "total": 9,
+    "present": 8,
+    "missing": [],
+    "coverage_pct": 88.9,
+    "counts": {
+      "antagonism": 3,
+      "approach": 107,
+      "attendance": 121,
+      "avoidance": 67,
+      "dominance": 59,
+      "nonattendance": 11,
+      "rejection": 4,
+      "submission": 56
+    },
+    "rare_missing": [
+      "interruption"
+    ]
+  },
+  "drive_axes": {
+    "total": 4,
+    "present": 4,
+    "missing": [],
+    "coverage_pct": 100.0,
+    "counts": {
+      "affiliation": 144,
+      "autonomy": 144,
+      "competence": 144,
+      "curiosity": 144
+    }
+  },
+  "sec_dimensions": {
+    "total": 8,
+    "present": 8,
+    "missing": [],
+    "coverage_pct": 100.0,
+    "counts": {
+      "adjustability": 144,
+      "conduciveness": 144,
+      "controllability": 144,
+      "external_standards": 144,
+      "internal_standards": 144,
+      "novelty": 144,
+      "relevance": 144,
+      "urgency": 144
+    }
+  },
+  "sub_thought_types": {
+    "total": 7,
+    "present": 7,
+    "missing": [],
+    "coverage_pct": 100.0,
+    "counts": {
+      "affect-observation": 158,
+      "association": 145,
+      "causal-inference": 155,
+      "concern": 153,
+      "evaluative": 158,
+      "intention": 152,
+      "self-reflection": 156
+    }
+  },
+  "cognitive_distortions": {
+    "total": 12,
+    "present": 12,
+    "missing": [],
+    "coverage_pct": 100.0,
+    "counts": {
+      "all_or_nothing": 57,
+      "catastrophizing": 57,
+      "disqualifying_positive": 30,
+      "emotional_reasoning": 51,
+      "fortune_telling": 31,
+      "labelling": 8,
+      "magnification": 9,
+      "mental_filter": 6,
+      "mind_reading": 16,
+      "overgeneralization": 1,
+      "personalization": 26,
+      "should_statements": 8
+    }
+  }
+}

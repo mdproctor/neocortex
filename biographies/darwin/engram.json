@@ -2,7 +2,7 @@
   "format": "cognitive-workbench-corpus/v2",
   "subject": "unknown",
   "stats": {
-    "nodes": 257,
+    "nodes": 248,
     "edges": 493,
     "memories": 386,
     "enriched_memories": 386,
@@ -215,7 +215,7 @@
           "tier_b": ""
         }
       ],
-      "needs_llm": 362
+      "needs_llm": 364
     },
     "entity_dedup": {
       "merged": 4,
@@ -253,24 +253,18 @@
       "after": 140
     },
     "llm_dedup": {
-      "llm_merged": 6,
+      "llm_merged": 15,
       "llm_clusters": [
         {
-          "canonical": "Understand and classify the natural world",
+          "canonical": "Maintain collaborative scientific relationship despite competition",
           "merged": [
-            "Understand the natural world deeply"
+            "Maintain professional relationships and intellectual trust"
           ]
         },
         {
-          "canonical": "Pursue natural history collecting and observation",
+          "canonical": "Maintain cordial relationship with Captain FitzRoy despite ideological differences",
           "merged": [
-            "Pursue natural history as life's work"
-          ]
-        },
-        {
-          "canonical": "Develop and validate a comprehensive theory of species transmutation",
-          "merged": [
-            "Develop a comprehensive theory of species modification and origin"
+            "Maintain intimate connection with Emma despite religious difference"
           ]
         },
         {
@@ -280,17 +274,74 @@
           ]
         },
         {
-          "canonical": "Establish scientific credibility and acceptance for natural selection theory",
+          "canonical": "Maintain intellectual integrity through continued work despite physical decline",
           "merged": [
+            "Maintain personal intellectual integrity against public attack"
+          ]
+        },
+        {
+          "canonical": "Maintain scientific competitiveness while exercising generosity toward peers",
+          "merged": [
+            "Maintain focus and discipline despite physical limitations"
+          ]
+        },
+        {
+          "canonical": "Establish uncontroversial scientific credibility before publishing evolutionary theory",
+          "merged": [
+            "Establish scientific credibility and acceptance for natural selection theory",
             "Establish scientific legitimacy for the theory of evolution"
           ]
         },
         {
-          "canonical": "Develop a comprehensive theory of natural selection",
+          "canonical": "Establish priority and original credit for natural selection theory",
           "merged": [
+            "Publish natural selection theory before losing priority"
+          ]
+        },
+        {
+          "canonical": "Develop and refine theory of natural selection through patient observation and courageous inference",
+          "merged": [
+            "Develop a comprehensive theory of natural selection",
             "Develop and articulate theory of natural selection"
           ]
+        },
+        {
+          "canonical": "Develop and validate a comprehensive theory of species transmutation",
+          "merged": [
+            "Develop a comprehensive theory of species modification and origin"
+          ]
+        },
+        {
+          "canonical": "Secure position as Director of Royal Botanic Gardens at Kew",
+          "merged": [
+            "Secure position as gentleman naturalist on voyage"
+          ]
+        },
+        {
+          "canonical": "Understand and classify the natural world",
+          "merged": [
+            "Understand nature's mechanisms truthfully",
+            "Understand the natural world deeply"
+          ]
+        },
+        {
+          "canonical": "Pursue natural history collecting and observation",
+          "merged": [
+            "Pursue natural history as life's work"
+          ]
         }
+      ],
+      "cluster_count": 9,
+      "cluster_sizes": [
+        14,
+        7,
+        6,
+        5,
+        4,
+        2,
+        2,
+        2,
+        2
       ]
     },
     "edge_correction": {
@@ -625,24 +676,17 @@
       ]
     },
     "edge_resolution": {
-      "resolved": 86,
-      "unresolved_unique": 45,
-      "unresolved_total": 136,
+      "resolved": 157,
+      "unresolved_unique": 39,
+      "unresolved_total": 83,
       "resolution_methods": {
-        "dedup-alias": 31,
+        "explicit-alias": 59,
+        "dedup-alias": 46,
         "case-insensitive": 35,
-        "paren-strip": 17,
-        "paren-strip+alias": 3
+        "paren-strip": 13,
+        "paren-strip+alias": 4
       },
       "unresolved_names": [
-        {
-          "name": "Darwin",
-          "count": 32
-        },
-        {
-          "name": "Charles",
-          "count": 13
-        },
         {
           "name": "darwin",
           "count": 9
@@ -660,10 +704,6 @@
           "count": 4
         },
         {
-          "name": "Emma",
-          "count": 4
-        },
-        {
           "name": "Develop and validate theory of natural selection",
           "count": 4
         },
@@ -672,11 +712,11 @@
           "count": 3
         },
         {
-          "name": "Lyell",
+          "name": "Develop and advance theory of natural selection",
           "count": 3
         },
         {
-          "name": "Develop and advance theory of natural selection",
+          "name": "Maintain intimate connection with Emma despite theological disagreement (goal, strategic, social-relating)",
           "count": 3
         },
         {
@@ -696,10 +736,6 @@
           "count": 2
         },
         {
-          "name": "Huxley",
-          "count": 2
-        },
-        {
           "name": "emma wedgwood",
           "count": 2
         },
@@ -714,9 +750,25 @@
         {
           "name": "origin",
           "count": 2
+        },
+        {
+          "name": "adam sedgwick",
+          "count": 2
+        },
+        {
+          "name": "shrewsbury",
+          "count": 2
+        },
+        {
+          "name": "Patagonia",
+          "count": 2
+        },
+        {
+          "name": "Andes",
+          "count": 2
         }
       ],
-      "alias_map_size": 239
+      "alias_map_size": 261
     },
     "pad_distribution": {
       "pleasure": {
@@ -814,6 +866,26 @@
             "present": 93,
             "total": 101,
             "pct": 92.1
+          },
+          "belief_extraction": {
+            "present": 0,
+            "total": 101,
+            "pct": 0.0
+          },
+          "expectation_violation": {
+            "present": 0,
+            "total": 101,
+            "pct": 0.0
+          },
+          "caps_training_labels": {
+            "present": 0,
+            "total": 101,
+            "pct": 0.0
+          },
+          "belief_entrenchment": {
+            "present": 0,
+            "total": 101,
+            "pct": 0.0
           }
         }
       },
@@ -940,501 +1012,45 @@
             "present": 29,
             "total": 29,
             "pct": 100.0
+          },
+          "bdi_beliefs": {
+            "present": 0,
+            "total": 29,
+            "pct": 0.0
+          },
+          "bdi_desires": {
+            "present": 0,
+            "total": 29,
+            "pct": 0.0
+          },
+          "bdi_intentions": {
+            "present": 0,
+            "total": 29,
+            "pct": 0.0
+          },
+          "tom_beliefs": {
+            "present": 0,
+            "total": 29,
+            "pct": 0.0
+          },
+          "tom_desires": {
+            "present": 0,
+            "total": 29,
+            "pct": 0.0
+          },
+          "tom_knowledge": {
+            "present": 0,
+            "total": 29,
+            "pct": 0.0
+          },
+          "tom_accuracy": {
+            "present": 0,
+            "total": 29,
+            "pct": 0.0
           }
         }
       },
       "warnings": []
-    },
-    "dangling_resolution": {
-      "total_dangling": 45,
-      "passages_checked": 7,
-      "matched": 34,
-      "created": 19,
-      "dropped": 0,
-      "dropped_edges": 0,
-      "match_failed": 0,
-      "details": [
-        {
-          "passage_id": "p-002",
-          "dangling_names": [
-            "Charles",
-            "The Mount",
-            "Susannah Wedgwood Darwin",
-            "Caroline",
-            "Shrewsbury",
-            "Josiah Wedgwood",
-            "Erasmus",
-            "Marianne",
-            "Susan",
-            "Emily Catherine",
-            "the River Severn"
-          ],
-          "resolutions": [
-            {
-              "name": "Charles",
-              "action": "matched",
-              "match_to": "Charles Robert Darwin"
-            },
-            {
-              "name": "The Mount",
-              "action": "created",
-              "created_as": "The Mount",
-              "type": "place"
-            },
-            {
-              "name": "Susannah Wedgwood Darwin",
-              "action": "created",
-              "created_as": "Susannah Wedgwood Darwin",
-              "type": "person"
-            },
-            {
-              "name": "Caroline",
-              "action": "created",
-              "created_as": "Caroline Darwin",
-              "type": "person"
-            },
-            {
-              "name": "Shrewsbury",
-              "action": "matched",
-              "match_to": "Shropshire"
-            },
-            {
-              "name": "Josiah Wedgwood",
-              "action": "matched",
-              "match_to": "Josiah Wedgwood II"
-            },
-            {
-              "name": "Erasmus",
-              "action": "created",
-              "created_as": "Erasmus Darwin",
-              "type": "person"
-            },
-            {
-              "name": "Marianne",
-              "action": "created",
-              "created_as": "Marianne Darwin",
-              "type": "person"
-            },
-            {
-              "name": "Susan",
-              "action": "created",
-              "created_as": "Susan Darwin",
-              "type": "person"
-            },
-            {
-              "name": "Emily Catherine",
-              "action": "created",
-              "created_as": "Emily Catherine Darwin",
-              "type": "person"
-            },
-            {
-              "name": "the River Severn",
-              "action": "created",
-              "created_as": "River Severn",
-              "type": "place"
-            }
-          ]
-        },
-        {
-          "passage_id": "p-005",
-          "dangling_names": [
-            "Darwin",
-            "South America",
-            "Beagle",
-            "Lyell",
-            "John Gould",
-            "The Gal\u00e1pagos Islands"
-          ],
-          "resolutions": [
-            {
-              "name": "Darwin",
-              "action": "matched",
-              "match_to": "Charles Darwin"
-            },
-            {
-              "name": "South America",
-              "action": "created",
-              "created_as": "South America",
-              "type": "place"
-            },
-            {
-              "name": "Beagle",
-              "action": "matched",
-              "match_to": "HMS Beagle voyage"
-            },
-            {
-              "name": "Lyell",
-              "action": "matched",
-              "match_to": "Charles Lyell"
-            },
-            {
-              "name": "John Gould",
-              "action": "created",
-              "created_as": "John Gould",
-              "type": "person"
-            },
-            {
-              "name": "The Gal\u00e1pagos Islands",
-              "action": "created",
-              "created_as": "Gal\u00e1pagos Islands",
-              "type": "place"
-            }
-          ]
-        },
-        {
-          "passage_id": "p-007",
-          "dangling_names": [
-            "Darwin",
-            "Emma",
-            "Emma Wedgwood",
-            "Kent",
-            "Gal\u00e1pagos",
-            "religious faith"
-          ],
-          "resolutions": [
-            {
-              "name": "Darwin",
-              "action": "matched",
-              "match_to": "Charles Darwin"
-            },
-            {
-              "name": "Emma",
-              "action": "matched",
-              "match_to": "Emma Darwin"
-            },
-            {
-              "name": "Emma Wedgwood",
-              "action": "matched",
-              "match_to": "Emma Wedgwood Darwin"
-            },
-            {
-              "name": "Kent",
-              "action": "created",
-              "created_as": "Kent",
-              "type": "place"
-            },
-            {
-              "name": "Gal\u00e1pagos",
-              "action": "matched",
-              "match_to": "Gal\u00e1pagos Islands"
-            },
-            {
-              "name": "religious faith",
-              "action": "matched",
-              "match_to": "Darwin's religious faith"
-            }
-          ]
-        },
-        {
-          "passage_id": "p-008",
-          "dangling_names": [
-            "Darwin",
-            "Hooker",
-            "Emma",
-            "Develop and validate theory of natural selection",
-            "Lyell",
-            "Huxley",
-            "Robert Chambers"
-          ],
-          "resolutions": [
-            {
-              "name": "Darwin",
-              "action": "matched",
-              "match_to": "Charles Darwin"
-            },
-            {
-              "name": "Hooker",
-              "action": "matched",
-              "match_to": "Joseph Dalton Hooker"
-            },
-            {
-              "name": "Emma",
-              "action": "matched",
-              "match_to": "Emma Darwin"
-            },
-            {
-              "name": "Develop and validate theory of natural selection",
-              "action": "matched",
-              "match_to": "Develop and validate a comprehensive theory of species transmutation"
-            },
-            {
-              "name": "Lyell",
-              "action": "matched",
-              "match_to": "Charles Lyell"
-            },
-            {
-              "name": "Huxley",
-              "action": "matched",
-              "match_to": "Thomas Henry Huxley"
-            },
-            {
-              "name": "Robert Chambers",
-              "action": "created",
-              "created_as": "Robert Chambers",
-              "type": "person"
-            }
-          ]
-        },
-        {
-          "passage_id": "p-009",
-          "dangling_names": [
-            "Develop and advance theory of natural selection"
-          ],
-          "resolutions": [
-            {
-              "name": "Develop and advance theory of natural selection",
-              "action": "matched",
-              "match_to": "Develop a comprehensive theory of natural selection"
-            }
-          ]
-        },
-        {
-          "passage_id": "p-014",
-          "dangling_names": [
-            "Darwin",
-            "Hooker",
-            "Lyell",
-            "Huxley",
-            "Wallace",
-            "Asa Gray",
-            "Adam Sedgwick"
-          ],
-          "resolutions": [
-            {
-              "name": "Darwin",
-              "action": "matched",
-              "match_to": "Charles Darwin"
-            },
-            {
-              "name": "Hooker",
-              "action": "matched",
-              "match_to": "Joseph Dalton Hooker"
-            },
-            {
-              "name": "Lyell",
-              "action": "matched",
-              "match_to": "Charles Lyell"
-            },
-            {
-              "name": "Huxley",
-              "action": "matched",
-              "match_to": "Thomas Henry Huxley"
-            },
-            {
-              "name": "Wallace",
-              "action": "matched",
-              "match_to": "Alfred Russel Wallace"
-            },
-            {
-              "name": "Asa Gray",
-              "action": "created",
-              "created_as": "Asa Gray",
-              "type": "person"
-            },
-            {
-              "name": "Adam Sedgwick",
-              "action": "created",
-              "created_as": "Adam Sedgwick",
-              "type": "person"
-            }
-          ]
-        },
-        {
-          "passage_id": "unknown",
-          "dangling_names": [
-            "darwin",
-            "robert waring darwin",
-            "emma wedgwood",
-            "lyell",
-            "huxley",
-            "origin",
-            "adam sedgwick",
-            "shrewsbury",
-            "Patagonia",
-            "Andes",
-            "Chile",
-            "the mount",
-            "hooker",
-            "hms beagle",
-            "Gal\u00e1pagos Islands"
-          ],
-          "resolutions": [
-            {
-              "name": "darwin",
-              "action": "matched",
-              "match_to": "Charles Darwin"
-            },
-            {
-              "name": "robert waring darwin",
-              "action": "matched",
-              "match_to": "Robert Darwin"
-            },
-            {
-              "name": "emma wedgwood",
-              "action": "matched",
-              "match_to": "Emma Wedgwood Darwin"
-            },
-            {
-              "name": "lyell",
-              "action": "matched",
-              "match_to": "Charles Lyell"
-            },
-            {
-              "name": "huxley",
-              "action": "matched",
-              "match_to": "Thomas Huxley"
-            },
-            {
-              "name": "origin",
-              "action": "matched",
-              "match_to": "On the Origin of Species"
-            },
-            {
-              "name": "adam sedgwick",
-              "action": "matched",
-              "match_to": "Adam Sedgwick"
-            },
-            {
-              "name": "shrewsbury",
-              "action": "created",
-              "created_as": "Shrewsbury",
-              "type": "place"
-            },
-            {
-              "name": "Patagonia",
-              "action": "created",
-              "created_as": "Patagonia",
-              "type": "place"
-            },
-            {
-              "name": "Andes",
-              "action": "created",
-              "created_as": "Andes",
-              "type": "place"
-            },
-            {
-              "name": "Chile",
-              "action": "created",
-              "created_as": "Chile",
-              "type": "place"
-            },
-            {
-              "name": "the mount",
-              "action": "matched",
-              "match_to": "The Mount"
-            },
-            {
-              "name": "hooker",
-              "action": "matched",
-              "match_to": "Joseph Dalton Hooker"
-            },
-            {
-              "name": "hms beagle",
-              "action": "matched",
-              "match_to": "HMS Beagle voyage"
-            },
-            {
-              "name": "Gal\u00e1pagos Islands",
-              "action": "matched",
-              "match_to": "Gal\u00e1pagos Islands"
-            }
-          ]
-        }
-      ],
-      "orphan_backfills_removed": 0
-    },
-    "gap_closure": {
-      "total_orphans": 6,
-      "passages_checked": 9,
-      "gap_entities_found": 20,
-      "edges_added": 29,
-      "standalone": 0,
-      "failed_passages": 0,
-      "details": [
-        {
-          "passage_id": "p-002",
-          "total_entities": 6,
-          "gap_entities": [
-            "Escape oppressive domestic expectations through solitude in nature"
-          ],
-          "edges_added": 2
-        },
-        {
-          "passage_id": "p-005",
-          "total_entities": 6,
-          "gap_entities": [
-            "Understand the mechanisms of geological and biological change",
-            "Manage the personal and social risk of publishing a radical theory"
-          ],
-          "edges_added": 3
-        },
-        {
-          "passage_id": "p-007",
-          "total_entities": 8,
-          "gap_entities": [
-            "Secure companionship and domestic stability through marriage",
-            "Establish a family and have children",
-            "Create an optimal intellectual environment for scientific work",
-            "Escape London and secure health through environmental relocation",
-            "Manage and control the publication of dangerous scientific ideas",
-            "Develop a comprehensive theory of natural selection"
-          ],
-          "edges_added": 6
-        },
-        {
-          "passage_id": "p-008",
-          "total_entities": 6,
-          "gap_entities": [
-            "Establish uncontroversial scientific credibility before publishing evolutionary theory",
-            "Secure legacy and intellectual preservation through trusted confidants",
-            "Maintain professional relationships and intellectual trust",
-            "Develop a comprehensive theory of natural selection"
-          ],
-          "edges_added": 4
-        },
-        {
-          "passage_id": "p-014",
-          "total_entities": 6,
-          "gap_entities": [
-            "Avoid public conflict and manage personal anxiety about reception",
-            "Achieve rapid publication and market success"
-          ],
-          "edges_added": 3
-        },
-        {
-          "passage_id": "p-015",
-          "total_entities": 19,
-          "gap_entities": [
-            "Maintain personal intellectual integrity against public attack"
-          ],
-          "edges_added": 3
-        },
-        {
-          "passage_id": "p-016",
-          "total_entities": 18,
-          "gap_entities": [
-            "Advance natural history and biogeography knowledge"
-          ],
-          "edges_added": 3
-        },
-        {
-          "passage_id": "p-017",
-          "total_entities": 17,
-          "gap_entities": [
-            "Maintain meaningful mentoring relationships across time and distance",
-            "Expand science beyond academic circles into community engagement"
-          ],
-          "edges_added": 3
-        },
-        {
-          "passage_id": "p-020",
-          "total_entities": 21,
-          "gap_entities": [
-            "earthworms"
-          ],
-          "edges_added": 2
-        }
-      ]
     }
   },
   "nodes": [
@@ -1444,6 +1060,7 @@
       "properties": {},
       "source_passages": [
         "p-002",
+        "p-018",
         "p-004"
       ],
       "confidence": {
@@ -1463,6 +1080,7 @@
       "priority": 0.95,
       "feasibility": 0.9,
       "merged_from": [
+        "Understand nature's mechanisms truthfully",
         "Understand the natural world deeply"
       ],
       "subgraph": "goal"
@@ -2005,31 +1623,6 @@
       "need_tier": "SELF_EXPRESSION",
       "priority": 0.85,
       "feasibility": 0.9,
-      "subgraph": "goal"
-    },
-    {
-      "name": "Secure position as gentleman naturalist on voyage",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-003"
-      ],
-      "confidence": {
-        "origin": "STATED",
-        "value": 0.95
-      },
-      "content_domain": "mastery-and-competence",
-      "content_subdomain": "achievement",
-      "motivation_origin": "intrinsic",
-      "clarity": 0.95,
-      "evidence_basis": "Henslow recommended Darwin for the HMS Beagle position in August 1831; Darwin was 'ecstatic' upon receiving permission and 'began packing'\u2014demonstrating goal achievement",
-      "tier": "tactical",
-      "horizon": "immediate",
-      "status": "completed",
-      "urgency": 1.0,
-      "need_tier": "SELF_EXPRESSION",
-      "priority": 0.95,
-      "feasibility": 0.95,
       "subgraph": "goal"
     },
     {
@@ -2646,7 +2239,9 @@
       "subgraph_type": "goal",
       "properties": {},
       "source_passages": [
-        "p-004"
+        "p-004",
+        "p-007",
+        "p-018"
       ],
       "confidence": {
         "origin": "INFERRED",
@@ -2664,6 +2259,9 @@
       "need_tier": "SOCIAL",
       "priority": 0.65,
       "feasibility": 0.6,
+      "merged_from": [
+        "Maintain intimate connection with Emma despite religious difference"
+      ],
       "subgraph": "goal"
     },
     {
@@ -3383,35 +2981,6 @@
       "subgraph": "goal"
     },
     {
-      "name": "Maintain intimate connection with Emma despite religious difference",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-007",
-        "p-018"
-      ],
-      "confidence": {
-        "origin": "INFERRED",
-        "value": 0.9
-      },
-      "content_domain": "social-relating",
-      "content_subdomain": "intimacy",
-      "motivation_origin": "intrinsic",
-      "clarity": 0.8,
-      "evidence_basis": "Emma was 'devout' while 'Darwin was losing his faith.' Emma wrote expressing 'her fear that his doubts would separate them in eternity.' 'The religious divide caused both of them quiet, persistent pain \u2014 not conflict, but a sorrow at the unbridgeable gap between their deepest convictions.' Darwin 'kept the letter for the rest of his life and wrote on it: \"When I am dead, know that many times, I have kissed and cried over this.\"'",
-      "tier": "thematic",
-      "horizon": "long",
-      "status": "blocked",
-      "urgency": 0.9,
-      "need_tier": "SOCIAL",
-      "priority": 0.9,
-      "feasibility": 0.4,
-      "merged_from": [
-        "Maintain intimate connection with Emma despite theological disagreement"
-      ],
-      "subgraph": "goal"
-    },
-    {
       "name": "Preserve intellectual and emotional support within marriage",
       "subgraph_type": "goal",
       "properties": {},
@@ -3466,7 +3035,9 @@
       "subgraph_type": "goal",
       "properties": {},
       "source_passages": [
-        "p-008"
+        "p-008",
+        "p-014",
+        "p-015"
       ],
       "confidence": {
         "origin": "INFERRED",
@@ -3484,6 +3055,10 @@
       "need_tier": "SELF_EXPRESSION",
       "priority": 0.85,
       "feasibility": 0.8,
+      "merged_from": [
+        "Establish scientific credibility and acceptance for natural selection theory",
+        "Establish scientific legitimacy for the theory of evolution"
+      ],
       "subgraph": "goal"
     },
     {
@@ -3533,31 +3108,6 @@
       "urgency": 0.7,
       "need_tier": "SELF_EXPRESSION",
       "priority": 0.75,
-      "feasibility": 0.85,
-      "subgraph": "goal"
-    },
-    {
-      "name": "Maintain professional relationships and intellectual trust",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-008"
-      ],
-      "confidence": {
-        "origin": "INFERRED",
-        "value": 0.75
-      },
-      "content_domain": "social-relating",
-      "content_subdomain": "relate-and-belong",
-      "motivation_origin": "intrinsic",
-      "clarity": 0.75,
-      "evidence_basis": "Confided in Hooker, Lyell, and Huxley; friendship with Hooker deepened after he heard full argument and did not betray confidence",
-      "tier": "thematic",
-      "horizon": "long",
-      "status": "active",
-      "urgency": 0.6,
-      "need_tier": "SOCIAL",
-      "priority": 0.65,
       "feasibility": 0.85,
       "subgraph": "goal"
     },
@@ -5342,7 +4892,8 @@
       "subgraph_type": "goal",
       "properties": {},
       "source_passages": [
-        "p-012"
+        "p-012",
+        "p-019"
       ],
       "confidence": {
         "origin": "STATED",
@@ -5360,6 +4911,9 @@
       "need_tier": "SELF_EXPRESSION",
       "priority": 0.8,
       "feasibility": 0.85,
+      "merged_from": [
+        "Maintain focus and discipline despite physical limitations"
+      ],
       "subgraph": "goal"
     },
     {
@@ -5392,7 +4946,8 @@
       "subgraph_type": "goal",
       "properties": {},
       "source_passages": [
-        "p-012"
+        "p-012",
+        "p-003"
       ],
       "confidence": {
         "origin": "INFERRED",
@@ -5411,6 +4966,9 @@
       "priority": 0.85,
       "feasibility": 0.9,
       "original_content_domain": "occupational-and-financial",
+      "merged_from": [
+        "Secure position as gentleman naturalist on voyage"
+      ],
       "subgraph": "goal"
     },
     {
@@ -5713,37 +5271,6 @@
       "subgraph": "activity"
     },
     {
-      "name": "Develop a comprehensive theory of natural selection",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-013",
-        "p-007",
-        "p-008",
-        "p-009"
-      ],
-      "confidence": {
-        "origin": "STATED",
-        "value": 0.95
-      },
-      "content_domain": "mastery-and-competence",
-      "content_subdomain": "intellectual-competence",
-      "motivation_origin": "intrinsic",
-      "clarity": 0.9,
-      "evidence_basis": "Darwin had been 'developing in secret for twenty years' a theory of natural selection supported by 'thousands of observations' and 'careful construction of an argument.'",
-      "tier": "strategic",
-      "horizon": "long",
-      "status": "completed",
-      "urgency": 0.3,
-      "need_tier": "SELF_EXPRESSION",
-      "priority": 0.95,
-      "feasibility": 0.9,
-      "merged_from": [
-        "Develop and articulate theory of natural selection"
-      ],
-      "subgraph": "goal"
-    },
-    {
       "name": "Establish priority and original credit for natural selection theory",
       "subgraph_type": "goal",
       "properties": {},
@@ -5766,31 +5293,9 @@
       "need_tier": "SELF_EXPRESSION",
       "priority": 0.85,
       "feasibility": 0.4,
-      "subgraph": "goal"
-    },
-    {
-      "name": "Publish natural selection theory before losing priority",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-013"
+      "merged_from": [
+        "Publish natural selection theory before losing priority"
       ],
-      "confidence": {
-        "origin": "INFERRED",
-        "value": 0.8
-      },
-      "content_domain": "mastery-and-competence",
-      "content_subdomain": "occupational-success",
-      "motivation_origin": "identified",
-      "clarity": 0.8,
-      "evidence_basis": "Darwin had been 'too fearful to publish' his theory for twenty years; Wallace's simultaneous discovery now threatens publication prospects and originality.",
-      "tier": "tactical",
-      "horizon": "immediate",
-      "status": "blocked",
-      "urgency": 0.95,
-      "need_tier": "SELF_EXPRESSION",
-      "priority": 0.9,
-      "feasibility": 0.2,
       "subgraph": "goal"
     },
     {
@@ -5891,40 +5396,6 @@
       "need_tier": "SELF_EXPRESSION",
       "priority": 0.95,
       "feasibility": 0.85,
-      "subgraph": "goal"
-    },
-    {
-      "name": "Establish scientific credibility and acceptance for natural selection theory",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-014",
-        "p-015"
-      ],
-      "confidence": {
-        "origin": "INFERRED",
-        "value": 0.85
-      },
-      "content_domain": "mastery-and-competence",
-      "content_subdomain": "achievement",
-      "motivation_origin": "identified",
-      "clarity": 0.85,
-      "evidence_basis": "Darwin monitored the debate through letters and newspapers, reading every review and marking reviewers as 'for' or 'against.' His emotional investment in whether his theory would be accepted suggests this was a core goal. 'The tide, slowly, turned' indicates ongoing effort to shift acceptance.",
-      "tier": "strategic",
-      "horizon": "medium",
-      "status": "active",
-      "urgency": 0.9,
-      "need_tier": "SELF_EXPRESSION",
-      "priority": 0.9,
-      "feasibility": 0.65,
-      "pad": {
-        "pleasure": 0.33,
-        "arousal": 0.67,
-        "dominance": 0.05
-      },
-      "merged_from": [
-        "Establish scientific legitimacy for the theory of evolution"
-      ],
       "subgraph": "goal"
     },
     {
@@ -6375,31 +5846,6 @@
       "subgraph": "goal"
     },
     {
-      "name": "Maintain personal intellectual integrity against public attack",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-015"
-      ],
-      "confidence": {
-        "origin": "INFERRED",
-        "value": 0.8
-      },
-      "content_domain": "morality-and-virtue",
-      "content_subdomain": "personal-morals",
-      "motivation_origin": "intrinsic",
-      "clarity": 0.8,
-      "evidence_basis": "Huxley's statement about preferring descent from an ape 'than from a man who used his gifts to obscure the truth' reflects the shared value; Darwin's gratitude was 'profound' and 'tinged with something close to awe' at Huxley's willingness to defend truth publicly",
-      "tier": "thematic",
-      "horizon": "long",
-      "status": "active",
-      "urgency": 0.75,
-      "need_tier": "SELF_EXPRESSION",
-      "priority": 0.85,
-      "feasibility": 0.7,
-      "subgraph": "goal"
-    },
-    {
       "name": "Avoid direct public confrontation and controversy",
       "subgraph_type": "goal",
       "properties": {},
@@ -6739,7 +6185,8 @@
       "subgraph_type": "goal",
       "properties": {},
       "source_passages": [
-        "p-016"
+        "p-016",
+        "p-008"
       ],
       "confidence": {
         "origin": "STATED",
@@ -6757,6 +6204,9 @@
       "need_tier": "SOCIAL",
       "priority": 0.85,
       "feasibility": 0.95,
+      "merged_from": [
+        "Maintain professional relationships and intellectual trust"
+      ],
       "subgraph": "goal"
     },
     {
@@ -7518,31 +6968,6 @@
       "subgraph": "goal"
     },
     {
-      "name": "Understand nature's mechanisms truthfully",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-018"
-      ],
-      "confidence": {
-        "origin": "INFERRED",
-        "value": 0.8
-      },
-      "content_domain": "mastery-and-competence",
-      "content_subdomain": "intellectual-competence",
-      "motivation_origin": "intrinsic",
-      "clarity": 0.85,
-      "evidence_basis": "He had watched nature too closely to believe it was benevolent, and the tension between the beauty he perceived and the cruelty he documented was a permanent source of intellectual and emotional discomfort.",
-      "tier": "thematic",
-      "horizon": "long",
-      "status": "active",
-      "urgency": 0.9,
-      "need_tier": "UNDERSTANDING",
-      "priority": 0.95,
-      "feasibility": 0.85,
-      "subgraph": "goal"
-    },
-    {
       "name": "Accept agnostic position on God's existence",
       "subgraph_type": "goal",
       "properties": {},
@@ -7993,31 +7418,6 @@
       "need_tier": "SOCIAL",
       "priority": 0.8,
       "feasibility": 0.85,
-      "subgraph": "goal"
-    },
-    {
-      "name": "Maintain focus and discipline despite physical limitations",
-      "subgraph_type": "goal",
-      "properties": {},
-      "source_passages": [
-        "p-019"
-      ],
-      "confidence": {
-        "origin": "STATED",
-        "value": 0.9
-      },
-      "content_domain": "mastery-and-competence",
-      "content_subdomain": "self-efficacy",
-      "motivation_origin": "identified",
-      "clarity": 0.85,
-      "evidence_basis": "'The constraint of limited working hours forced him to be disciplined and focused \u2014 he could not waste time, because he had so little of it'",
-      "tier": "tactical",
-      "horizon": "short",
-      "status": "active",
-      "urgency": 0.8,
-      "need_tier": "SELF_EXPRESSION",
-      "priority": 0.85,
-      "feasibility": 0.8,
       "subgraph": "goal"
     },
     {
@@ -8746,7 +8146,8 @@
       "subgraph_type": "goal",
       "properties": {},
       "source_passages": [
-        "p-021"
+        "p-021",
+        "p-015"
       ],
       "confidence": {
         "origin": "INFERRED",
@@ -8764,6 +8165,9 @@
       "need_tier": "SELF_EXPRESSION",
       "priority": 0.9,
       "feasibility": 0.8,
+      "merged_from": [
+        "Maintain personal intellectual integrity against public attack"
+      ],
       "subgraph": "goal"
     },
     {
@@ -8821,7 +8225,11 @@
       "subgraph_type": "goal",
       "properties": {},
       "source_passages": [
-        "p-021"
+        "p-021",
+        "p-013",
+        "p-007",
+        "p-008",
+        "p-009"
       ],
       "confidence": {
         "origin": "INFERRED",
@@ -8839,6 +8247,10 @@
       "need_tier": "SELF_EXPRESSION",
       "priority": 0.95,
       "feasibility": 0.85,
+      "merged_from": [
+        "Develop a comprehensive theory of natural selection",
+        "Develop and articulate theory of natural selection"
+      ],
       "subgraph": "goal"
     },
     {
@@ -8915,210 +8327,11 @@
       "priority": 0.9,
       "feasibility": 0.9,
       "subgraph": "goal"
-    },
-    {
-      "name": "The Mount",
-      "subgraph_type": "place",
-      "properties": {
-        "description": "Large Georgian house overlooking the River Severn in Shrewsbury, Shropshire",
-        "significance": "Darwin's birthplace",
-        "location": "Shrewsbury, Shropshire"
-      },
-      "source_passages": [],
-      "extraction_method": "entity-backfill"
-    },
-    {
-      "name": "Susannah Wedgwood Darwin",
-      "subgraph_type": "person",
-      "properties": {
-        "relationship": "Charles Darwin's mother",
-        "father": "Josiah Wedgwood",
-        "died": "when Charles was eight years old",
-        "significance": "Her death and Darwin's suppressed memory of it troubled him as evidence of emotional deficiency"
-      },
-      "source_passages": [],
-      "extraction_method": "entity-backfill"
-    },
-    {
-      "name": "Caroline Darwin",
-      "subgraph_type": "person",
-      "properties": {
-        "relationship": "Charles Darwin's sister",
-        "role": "Took on maternal role after mother's death",
-        "significance": "Corrected and instructed Charles with thoroughness he found oppressive"
-      },
-      "source_passages": [],
-      "extraction_method": "entity-backfill"
-    },
-    {
-      "name": "Erasmus Darwin",
-      "subgraph_type": "person",
-      "properties": {
-        "relationship": "Charles Darwin's older brother",
-        "characteristics": "Clever, languid, and unambitious",
-        "significance": "Charles admired him but did not compete with him"
-      },
-      "source_passages": [],
-      "extraction_method": "entity-backfill"
-    },
-    {
-      "name": "Marianne Darwin",
-      "subgraph_type": "person",
-      "properties": {
-        "relationship": "Charles Darwin's sister",
-        "role": "Participated in collectively raising Charles after mother's death"
-      },
-      "source_passages": [],
-      "extraction_method": "entity-backfill"
-    },
-    {
-      "name": "Susan Darwin",
-      "subgraph_type": "person",
-      "properties": {
-        "relationship": "Charles Darwin's sister",
-        "role": "Participated in collectively raising Charles after mother's death"
-      },
-      "source_passages": [],
-      "extraction_method": "entity-backfill"
-    },
-    {
-      "name": "Emily Catherine Darwin",
-      "subgraph_type": "person",
-      "properties": {
-        "relationship": "Charles Darwin's sister",
-        "role": "Participated in collectively raising Charles after mother's death"
-      },
-      "source_passages": [],
-      "extraction_method": "entity-backfill"
-    },
-    {
-      "name": "River Severn",
-      "subgraph_type": "place",
-      "properties": {
-        "description": "River overlooked by The Mount",
-        "location": "Shrewsbury, Shropshire"
-      },
-      "source_passages": [],
-      "extraction_method": "entity-backfill"
-    },
-    {
-      "name": "South America",
-      "subgraph_type": "place",
-      "properties": {
-        "description": "Continent where Darwin conducted field research during HMS Beagle voyage, including regions in Patagonia, Chile, and the Gal\u00e1pagos Islands"
-      },
-      "source_passages": [],
-      "extraction_method": "entity-backfill"
-    },
-    {
-      "name": "John Gould",
-      "subgraph_type": "person",
-      "properties": {
-        "role": "ornithologist",
-        "description": "Examined Darwin's bird collections from the Gal\u00e1pagos Islands and identified thirteen distinct finch species, each with beaks adapted to different food sources"
-      },
-      "source_passages": [],
-      "extraction_method": "entity-backfill"
-    },
-    {
-      "name": "Gal\u00e1pagos Islands",
-      "subgraph_type": "place",
-      "properties": {
-        "description": "Archipelago visited by HMS Beagle in September 1835, where Darwin observed variation in mockingbirds, tortoises, and finches across different islands, providing crucial evidence for species transmutation"
-      },
-      "source_passages": [],
-      "extraction_method": "entity-backfill"
-    },
-    {
-      "name": "Kent",
-      "subgraph_type": "place",
-      "properties": {
-        "country": "England",
-        "region_type": "county",
-        "significance": "Location of Down House and the village of Downe where Darwin relocated in 1842"
-      },
-      "source_passages": [],
-      "extraction_method": "entity-backfill"
-    },
-    {
-      "name": "Robert Chambers",
-      "subgraph_type": "person",
-      "properties": {
-        "role": "naturalist and publisher",
-        "work": "Vestiges of the Natural History of Creation",
-        "time_period": "19th century",
-        "relevance": "Published anonymous work on evolutionary development that influenced Darwin's caution about publishing his own theory"
-      },
-      "source_passages": [],
-      "extraction_method": "entity-backfill"
-    },
-    {
-      "name": "Asa Gray",
-      "subgraph_type": "person",
-      "properties": {
-        "role": "American botanist and naturalist",
-        "significance": "Championed the Origin of Species in America",
-        "period": "19th century"
-      },
-      "source_passages": [],
-      "extraction_method": "entity-backfill"
-    },
-    {
-      "name": "Adam Sedgwick",
-      "subgraph_type": "person",
-      "properties": {
-        "role": "Geology professor at Cambridge University",
-        "relationship_to_darwin": "Darwin's old geology professor",
-        "response_to_origin": "Criticized the book as abandoning inductive methods; wrote that it caused him 'more pain than pleasure'",
-        "period": "19th century"
-      },
-      "source_passages": [],
-      "extraction_method": "entity-backfill"
-    },
-    {
-      "name": "Shrewsbury",
-      "subgraph_type": "place",
-      "properties": {
-        "region": "England",
-        "significance": "Darwin's birthplace and childhood home"
-      },
-      "source_passages": [],
-      "extraction_method": "entity-backfill"
-    },
-    {
-      "name": "Patagonia",
-      "subgraph_type": "place",
-      "properties": {
-        "region": "South America",
-        "significance": "Region explored during HMS Beagle voyage"
-      },
-      "source_passages": [],
-      "extraction_method": "entity-backfill"
-    },
-    {
-      "name": "Andes",
-      "subgraph_type": "place",
-      "properties": {
-        "region": "South America",
-        "significance": "Mountain range explored during HMS Beagle voyage"
-      },
-      "source_passages": [],
-      "extraction_method": "entity-backfill"
-    },
-    {
-      "name": "Chile",
-      "subgraph_type": "place",
-      "properties": {
-        "region": "South America",
-        "significance": "Country visited during HMS Beagle voyage"
-      },
-      "source_passages": [],
-      "extraction_method": "entity-backfill"
     }
   ],
   "edges": [
     {
-      "source": "Charles Robert Darwin",
+      "source": "Charles Darwin",
       "target": "Robert Darwin",
       "type": "parent-of",
       "source_passage": "p-002",
@@ -9135,54 +8348,54 @@
     },
     {
       "source": "Susannah Wedgwood Darwin",
-      "target": "Josiah Wedgwood II",
+      "target": "Josiah Wedgwood",
       "type": "child-of",
       "source_passage": "p-002",
       "confidence_origin": "STATED",
       "validation_tier": "REGISTERED"
     },
     {
-      "source": "Charles Robert Darwin",
-      "target": "Erasmus Darwin",
+      "source": "Charles Darwin",
+      "target": "Erasmus",
       "type": "sibling-of",
       "source_passage": "p-002",
       "confidence_origin": "STATED",
       "validation_tier": "REGISTERED"
     },
     {
-      "source": "Charles Robert Darwin",
-      "target": "Marianne Darwin",
+      "source": "Charles Darwin",
+      "target": "Marianne",
       "type": "sibling-of",
       "source_passage": "p-002",
       "confidence_origin": "STATED",
       "validation_tier": "REGISTERED"
     },
     {
-      "source": "Charles Robert Darwin",
-      "target": "Susan Darwin",
+      "source": "Charles Darwin",
+      "target": "Susan",
       "type": "sibling-of",
       "source_passage": "p-002",
       "confidence_origin": "STATED",
       "validation_tier": "REGISTERED"
     },
     {
-      "source": "Charles Robert Darwin",
-      "target": "Emily Catherine Darwin",
+      "source": "Charles Darwin",
+      "target": "Emily Catherine",
       "type": "sibling-of",
       "source_passage": "p-002",
       "confidence_origin": "STATED",
       "validation_tier": "REGISTERED"
     },
     {
-      "source": "Caroline Darwin",
-      "target": "Charles Robert Darwin",
+      "source": "Caroline",
+      "target": "Charles Darwin",
       "type": "sibling-of",
       "source_passage": "p-002",
       "confidence_origin": "INFERRED",
       "validation_tier": "REGISTERED"
     },
     {
-      "source": "Charles Robert Darwin",
+      "source": "Charles Darwin",
       "target": "The Mount",
       "type": "lives-at",
       "source_passage": "p-002",
@@ -9191,14 +8404,14 @@
     },
     {
       "source": "The Mount",
-      "target": "Shropshire",
+      "target": "Shrewsbury",
       "type": "located-in",
       "source_passage": "p-002",
       "confidence_origin": "STATED",
       "validation_tier": "REGISTERED"
     },
     {
-      "source": "Shropshire",
+      "source": "Shrewsbury",
       "target": "Shropshire",
       "type": "located-in",
       "source_passage": "p-002",
@@ -9207,14 +8420,14 @@
     },
     {
       "source": "The Mount",
-      "target": "River Severn",
+      "target": "the River Severn",
       "type": "at",
       "source_passage": "p-002",
       "confidence_origin": "STATED",
       "validation_tier": "REGISTERED"
     },
     {
-      "source": "Charles Robert Darwin",
+      "source": "Charles Darwin",
       "target": "Pursue natural history collecting and observation",
       "type": "pursues",
       "source_passage": "p-002",
@@ -9222,7 +8435,7 @@
       "validation_tier": "REGISTERED"
     },
     {
-      "source": "Charles Robert Darwin",
+      "source": "Charles Darwin",
       "target": "Understand and classify the natural world",
       "type": "pursues",
       "source_passage": "p-002",
@@ -9230,7 +8443,7 @@
       "validation_tier": "REGISTERED"
     },
     {
-      "source": "Charles Robert Darwin",
+      "source": "Charles Darwin",
       "target": "Gain paternal approval and avoid disappointing father",
       "type": "pursues",
       "source_passage": "p-002",
@@ -9238,7 +8451,7 @@
       "validation_tier": "REGISTERED"
     },
     {
-      "source": "Charles Robert Darwin",
+      "source": "Charles Darwin",
       "target": "Establish emotional independence from family constraints",
       "type": "pursues",
       "source_passage": "p-002",
@@ -9246,7 +8459,7 @@
       "validation_tier": "REGISTERED"
     },
     {
-      "source": "Charles Robert Darwin",
+      "source": "Charles Darwin",
       "target": "Escape oppressive domestic expectations through solitude in nature",
       "type": "pursues",
       "source_passage": "p-002",
@@ -9286,7 +8499,7 @@
       "validation_tier": "REGISTERED"
     },
     {
-      "source": "Caroline Darwin",
+      "source": "Caroline",
       "target": "Escape oppressive domestic expectations through solitude in nature",
       "type": "blocks",
       "source_passage": "p-002",
@@ -9302,7 +8515,7 @@
       "validation_tier": "REGISTERED"
     },
     {
-      "source": "Charles Robert Darwin",
+      "source": "Charles Darwin",
       "target": "Reconcile apparent deficiency in emotional memory and self-awareness",
       "type": "pursues",
       "source_passage": "p-002",
@@ -9383,7 +8596,7 @@
     },
     {
       "source": "Charles Darwin",
-      "target": "Secure position as gentleman naturalist on voyage",
+      "target": "Secure position as Director of Royal Botanic Gardens at Kew",
       "type": "pursues",
       "source_passage": "p-003",
       "confidence_origin": "INFERRED",
@@ -9502,7 +8715,7 @@
       "validation_tier": "REGISTERED"
     },
     {
-      "source": "Secure position as gentleman naturalist on voyage",
+      "source": "Secure position as Director of Royal Botanic Gardens at Kew",
       "target": "John Stevens Henslow",
       "type": "enabled-by",
       "source_passage": "p-003",
@@ -9839,7 +9052,7 @@
     },
     {
       "source": "Charles Darwin",
-      "target": "HMS Beagle voyage",
+      "target": "Beagle",
       "type": "participated",
       "source_passage": "p-005",
       "confidence_origin": "STATED",
@@ -9854,7 +9067,7 @@
       "validation_tier": "REGISTERED"
     },
     {
-      "source": "HMS Beagle voyage",
+      "source": "Beagle",
       "target": "South America",
       "type": "at",
       "source_passage": "p-005",
@@ -9862,8 +9075,8 @@
       "validation_tier": "REGISTERED"
     },
     {
-      "source": "HMS Beagle voyage",
-      "target": "Gal\u00e1pagos Islands",
+      "source": "Beagle",
+      "target": "The Gal\u00e1pagos Islands",
       "type": "at",
       "source_passage": "p-005",
       "confidence_origin": "STATED",
@@ -10063,7 +9276,7 @@
     },
     {
       "source": "Emma Darwin",
-      "target": "Emma Wedgwood Darwin",
+      "target": "Emma Darwin",
       "type": "exemplifies",
       "source_passage": "p-007",
       "confidence_origin": "INFERRED",
@@ -10095,7 +9308,7 @@
     },
     {
       "source": "Down House",
-      "target": "Downe churchyard",
+      "target": "Down House",
       "type": "located-in",
       "source_passage": "p-007",
       "confidence_origin": "STATED",
@@ -10111,15 +9324,15 @@
     },
     {
       "source": "Charles Darwin",
-      "target": "Develop a comprehensive theory of natural selection",
+      "target": "Develop and refine theory of natural selection through patient observation and courageous inference",
       "type": "pursues",
       "source_passage": "p-007",
       "confidence_origin": "STATED",
       "validation_tier": "REGISTERED"
     },
     {
-      "source": "Develop a comprehensive theory of natural selection",
-      "target": "Gal\u00e1pagos Islands",
+      "source": "Develop and refine theory of natural selection through patient observation and courageous inference",
+      "target": "Gal\u00e1pagos",
       "type": "inspired-by",
       "source_passage": "p-007",
       "confidence_origin": "STATED",
@@ -10135,7 +9348,7 @@
     },
     {
       "source": "Charles Darwin",
-      "target": "Maintain intimate connection with Emma despite religious difference",
+      "target": "Maintain cordial relationship with Captain FitzRoy despite ideological differences",
       "type": "pursues",
       "source_passage": "p-007",
       "confidence_origin": "INFERRED",
@@ -10158,7 +9371,7 @@
       "validation_tier": "REGISTERED"
     },
     {
-      "source": "Maintain intimate connection with Emma despite religious difference",
+      "source": "Maintain cordial relationship with Captain FitzRoy despite ideological differences",
       "target": "Preserve intellectual and emotional support within marriage",
       "type": "requires",
       "source_passage": "p-007",
@@ -10166,8 +9379,8 @@
       "validation_tier": "REGISTERED"
     },
     {
-      "source": "Darwin's religious faith",
-      "target": "Maintain intimate connection with Emma despite religious difference",
+      "source": "religious faith",
+      "target": "Maintain cordial relationship with Captain FitzRoy despite ideological differences",
       "type": "blocks",
       "source_passage": "p-007",
       "confidence_origin": "INFERRED",
@@ -10191,7 +9404,7 @@
     },
     {
       "source": "Charles Darwin",
-      "target": "Develop and validate a comprehensive theory of species transmutation",
+      "target": "Develop and validate theory of natural selection",
       "type": "pursues",
       "source_passage": "p-008",
       "confidence_origin": "STATED",
@@ -10231,7 +9444,7 @@
     },
     {
       "source": "Protect reputation and avoid professional destruction",
-      "target": "Develop and validate a comprehensive theory of species transmutation",
+      "target": "Develop and validate theory of natural selection",
       "type": "blocks",
       "source_passage": "p-008",
       "confidence_origin": "INFERRED",
@@ -10239,7 +9452,7 @@
     },
     {
       "source": "Establish uncontroversial scientific credibility before publishing evolutionary theory",
-      "target": "Develop and validate a comprehensive theory of species transmutation",
+      "target": "Develop and validate theory of natural selection",
       "type": "enables",
       "source_passage": "p-008",
       "confidence_origin": "INFERRED",
@@ -10262,7 +9475,7 @@
       "validation_tier": "REGISTERED"
     },
     {
-      "source": "Joseph Dalton Hooker",
+      "source": "Hooker",
       "target": "Secure legacy and intellectual preservation through trusted confidants",
       "type": "participates",
       "source_passage": "p-008",
@@ -10287,15 +9500,15 @@
     },
     {
       "source": "Charles Darwin",
-      "target": "Maintain professional relationships and intellectual trust",
+      "target": "Maintain collaborative scientific relationship despite competition",
       "type": "pursues",
       "source_passage": "p-008",
       "confidence_origin": "INFERRED",
       "validation_tier": "REGISTERED"
     },
     {
-      "source": "Joseph Dalton Hooker",
-      "target": "Maintain professional relationships and intellectual trust",
+      "source": "Hooker",
+      "target": "Maintain collaborative scientific relationship despite competition",
       "type": "participates",
       "source_passage": "p-008",
       "confidence_origin": "INFERRED",
@@ -10303,7 +9516,7 @@
     },
     {
       "source": "Robert Chambers",
-      "target": "Develop and validate a comprehensive theory of species transmutation",
+      "target": "Develop and validate theory of natural selection",
       "type": "motivated-by",
       "source_passage": "p-008",
       "confidence_origin": "INFERRED",
@@ -10335,7 +9548,7 @@
     },
     {
       "source": "Charles Darwin",
-      "target": "Develop a comprehensive theory of natural selection",
+      "target": "Develop and advance theory of natural selection",
       "type": "pursues",
       "source_passage": "p-009",
       "confidence_origin": "STATED",
@@ -10422,7 +9635,7 @@
       "validation_tier": "REGISTERED"
     },
     {
-      "source": "Develop a comprehensive theory of natural selection",
+      "source": "Develop and advance theory of natural selection",
       "target": "Understand variation within species as foundation for natural selection theory",
       "type": "requires",
       "source_passage": "p-009",
@@ -10431,7 +9644,7 @@
     },
     {
       "source": "Complete comprehensive taxonomic study of barnacles",
-      "target": "Develop a comprehensive theory of natural selection",
+      "target": "Develop and advance theory of natural selection",
       "type": "blocks",
       "source_passage": "p-009",
       "confidence_origin": "INFERRED",
@@ -11103,7 +10316,7 @@
     },
     {
       "source": "Charles Darwin",
-      "target": "Develop a comprehensive theory of natural selection",
+      "target": "Develop and refine theory of natural selection through patient observation and courageous inference",
       "type": "pursues",
       "source_passage": "p-013",
       "confidence_origin": "INFERRED",
@@ -11119,7 +10332,7 @@
     },
     {
       "source": "Charles Darwin",
-      "target": "Publish natural selection theory before losing priority",
+      "target": "Establish priority and original credit for natural selection theory",
       "type": "pursues",
       "source_passage": "p-013",
       "confidence_origin": "INFERRED",
@@ -11151,7 +10364,7 @@
     },
     {
       "source": "Alfred Russel Wallace",
-      "target": "Develop a comprehensive theory of natural selection",
+      "target": "Develop and refine theory of natural selection through patient observation and courageous inference",
       "type": "pursues",
       "source_passage": "p-013",
       "confidence_origin": "INFERRED",
@@ -11159,7 +10372,7 @@
     },
     {
       "source": "Establish priority and original credit for natural selection theory",
-      "target": "Publish natural selection theory before losing priority",
+      "target": "Establish priority and original credit for natural selection theory",
       "type": "requires",
       "source_passage": "p-013",
       "confidence_origin": "INFERRED",
@@ -11199,7 +10412,7 @@
     },
     {
       "source": "Charles Darwin",
-      "target": "Establish scientific credibility and acceptance for natural selection theory",
+      "target": "Establish uncontroversial scientific credibility before publishing evolutionary theory",
       "type": "pursues",
       "source_passage": "p-014",
       "confidence_origin": "INFERRED",
@@ -11238,7 +10451,7 @@
       "validation_tier": "REGISTERED"
     },
     {
-      "source": "Joseph Dalton Hooker",
+      "source": "Hooker",
       "target": "Secure scientific allies to defend the theory publicly",
       "type": "enables",
       "source_passage": "p-014",
@@ -11263,7 +10476,7 @@
     },
     {
       "source": "Richard Owen",
-      "target": "Establish scientific credibility and acceptance for natural selection theory",
+      "target": "Establish uncontroversial scientific credibility before publishing evolutionary theory",
       "type": "blocks",
       "source_passage": "p-014",
       "confidence_origin": "INFERRED",
@@ -11271,7 +10484,7 @@
     },
     {
       "source": "Adam Sedgwick",
-      "target": "Establish scientific credibility and acceptance for natural selection theory",
+      "target": "Establish uncontroversial scientific credibility before publishing evolutionary theory",
       "type": "blocks",
       "source_passage": "p-014",
       "confidence_origin": "INFERRED",
@@ -11279,7 +10492,7 @@
     },
     {
       "source": "Samuel Wilberforce",
-      "target": "Establish scientific credibility and acceptance for natural selection theory",
+      "target": "Establish uncontroversial scientific credibility before publishing evolutionary theory",
       "type": "blocks",
       "source_passage": "p-014",
       "confidence_origin": "INFERRED",
@@ -11295,7 +10508,7 @@
     },
     {
       "source": "Publish comprehensive theory of species origin",
-      "target": "Establish scientific credibility and acceptance for natural selection theory",
+      "target": "Establish uncontroversial scientific credibility before publishing evolutionary theory",
       "type": "contributes-to",
       "source_passage": "p-014",
       "confidence_origin": "INFERRED",
@@ -11303,7 +10516,7 @@
     },
     {
       "source": "Secure scientific allies to defend the theory publicly",
-      "target": "Establish scientific credibility and acceptance for natural selection theory",
+      "target": "Establish uncontroversial scientific credibility before publishing evolutionary theory",
       "type": "contributes-to",
       "source_passage": "p-014",
       "confidence_origin": "INFERRED",
@@ -11447,7 +10660,7 @@
     },
     {
       "source": "Charles Darwin",
-      "target": "Establish scientific credibility and acceptance for natural selection theory",
+      "target": "Establish uncontroversial scientific credibility before publishing evolutionary theory",
       "type": "pursues",
       "source_passage": "p-015",
       "confidence_origin": "INFERRED",
@@ -11471,7 +10684,7 @@
     },
     {
       "source": "Defend evolutionary theory in public discourse",
-      "target": "Establish scientific credibility and acceptance for natural selection theory",
+      "target": "Establish uncontroversial scientific credibility before publishing evolutionary theory",
       "type": "contributes-to",
       "source_passage": "p-015",
       "confidence_origin": "INFERRED",
@@ -11807,7 +11020,7 @@
     },
     {
       "source": "Charles Darwin",
-      "target": "Understand nature's mechanisms truthfully",
+      "target": "Understand and classify the natural world",
       "type": "pursues",
       "source_passage": "p-018",
       "confidence_origin": "INFERRED",
@@ -11815,7 +11028,7 @@
     },
     {
       "source": "Charles Darwin",
-      "target": "Maintain intimate connection with Emma despite religious difference",
+      "target": "Maintain intimate connection with Emma despite theological disagreement (goal, strategic, social-relating)",
       "type": "pursues",
       "source_passage": "p-018",
       "confidence_origin": "INFERRED",
@@ -11879,7 +11092,7 @@
     },
     {
       "source": "Emma Darwin",
-      "target": "Maintain intimate connection with Emma despite religious difference",
+      "target": "Maintain intimate connection with Emma despite theological disagreement (goal, strategic, social-relating)",
       "type": "pursues",
       "source_passage": "p-018",
       "confidence_origin": "INFERRED",
@@ -11903,7 +11116,7 @@
     },
     {
       "source": "Natural selection",
-      "target": "Understand nature's mechanisms truthfully",
+      "target": "Understand and classify the natural world",
       "type": "enables",
       "source_passage": "p-018",
       "confidence_origin": "INFERRED",
@@ -11911,7 +11124,7 @@
     },
     {
       "source": "HMS Beagle voyage",
-      "target": "Understand nature's mechanisms truthfully",
+      "target": "Understand and classify the natural world",
       "type": "contributed-to",
       "source_passage": "p-018",
       "confidence_origin": "INFERRED",
@@ -11943,7 +11156,7 @@
     },
     {
       "source": "Document the cruelty and suffering in nature",
-      "target": "Understand nature's mechanisms truthfully",
+      "target": "Understand and classify the natural world",
       "type": "contributes-to",
       "source_passage": "p-018",
       "confidence_origin": "INFERRED",
@@ -11951,7 +11164,7 @@
     },
     {
       "source": "Emma's letter about the afterlife",
-      "target": "Maintain intimate connection with Emma despite religious difference",
+      "target": "Maintain intimate connection with Emma despite theological disagreement (goal, strategic, social-relating)",
       "type": "enables",
       "source_passage": "p-018",
       "confidence_origin": "STATED",
@@ -12023,7 +11236,7 @@
     },
     {
       "source": "Charles Darwin",
-      "target": "Maintain focus and discipline despite physical limitations",
+      "target": "Maintain scientific competitiveness while exercising generosity toward peers",
       "type": "pursues",
       "source_passage": "p-019",
       "confidence_origin": "INFERRED",
@@ -12407,7 +11620,7 @@
     },
     {
       "source": "Charles Darwin",
-      "target": "Downe churchyard",
+      "target": "Down House",
       "type": "located-in",
       "source_passage": "p-021",
       "confidence_origin": "STATED",
@@ -12415,7 +11628,7 @@
     },
     {
       "source": "Downe churchyard",
-      "target": "Downe churchyard",
+      "target": "Down House",
       "type": "located-in",
       "source_passage": "p-021",
       "confidence_origin": "STATED",
@@ -12566,48 +11779,48 @@
       "validation_tier": "REGISTERED"
     },
     {
-      "source": "Charles Darwin",
-      "target": "Emma Wedgwood Darwin",
+      "source": "darwin",
+      "target": "emma wedgwood",
       "type": "married-to",
       "source_passage": null,
       "confidence_origin": "INFERRED",
       "validation_tier": "UNVALIDATED"
     },
     {
-      "source": "Charles Darwin",
-      "target": "Charles Lyell",
+      "source": "darwin",
+      "target": "lyell",
       "type": "influenced-by",
       "source_passage": null,
       "confidence_origin": "INFERRED",
       "validation_tier": "UNVALIDATED"
     },
     {
-      "source": "Charles Darwin",
-      "target": "Charles Lyell",
+      "source": "darwin",
+      "target": "lyell",
       "type": "collaborated-with",
       "source_passage": null,
       "confidence_origin": "INFERRED",
       "validation_tier": "UNVALIDATED"
     },
     {
-      "source": "Charles Darwin",
-      "target": "Joseph Dalton Hooker",
+      "source": "darwin",
+      "target": "hooker",
       "type": "collaborated-with",
       "source_passage": null,
       "confidence_origin": "INFERRED",
       "validation_tier": "UNVALIDATED"
     },
     {
-      "source": "Charles Darwin",
-      "target": "Thomas Huxley",
+      "source": "darwin",
+      "target": "huxley",
       "type": "collaborated-with",
       "source_passage": null,
       "confidence_origin": "INFERRED",
       "validation_tier": "UNVALIDATED"
     },
     {
-      "source": "Thomas Huxley",
-      "target": "Charles Darwin",
+      "source": "huxley",
+      "target": "darwin",
       "type": "championed",
       "source_passage": null,
       "confidence_origin": "INFERRED",
@@ -12623,7 +11836,7 @@
     },
     {
       "source": "Samuel Wilberforce",
-      "target": "Charles Darwin",
+      "target": "darwin",
       "type": "contradicts",
       "source_passage": null,
       "confidence_origin": "INFERRED",
@@ -12655,7 +11868,7 @@
     },
     {
       "source": "Charles Robert Darwin",
-      "target": "Robert Darwin",
+      "target": "robert waring darwin",
       "type": "child-of",
       "source_passage": null,
       "confidence_origin": "INFERRED",
@@ -12670,24 +11883,24 @@
       "validation_tier": "UNVALIDATED"
     },
     {
-      "source": "Charles Darwin",
-      "target": "On the Origin of Species",
+      "source": "darwin",
+      "target": "origin",
       "type": "created-by",
       "source_passage": null,
       "confidence_origin": "INFERRED",
       "validation_tier": "UNVALIDATED"
     },
     {
-      "source": "Adam Sedgwick",
-      "target": "Charles Darwin",
+      "source": "adam sedgwick",
+      "target": "darwin",
       "type": "contradicts",
       "source_passage": null,
       "confidence_origin": "INFERRED",
       "validation_tier": "UNVALIDATED"
     },
     {
-      "source": "Adam Sedgwick",
-      "target": "On the Origin of Species",
+      "source": "adam sedgwick",
+      "target": "origin",
       "type": "contradicts",
       "source_passage": null,
       "confidence_origin": "INFERRED",
@@ -12719,14 +11932,14 @@
     },
     {
       "source": "Charles Robert Darwin",
-      "target": "Shrewsbury",
+      "target": "shrewsbury",
       "type": "lives-at",
       "source_passage": null,
       "confidence_origin": "INFERRED",
       "validation_tier": "UNVALIDATED"
     },
     {
-      "source": "HMS Beagle voyage",
+      "source": "hms beagle",
       "target": "Charles Darwin",
       "type": "at",
       "source_passage": null,
@@ -12750,7 +11963,7 @@
       "validation_tier": "UNVALIDATED"
     },
     {
-      "source": "Emma Wedgwood Darwin",
+      "source": "emma wedgwood",
       "target": "Josiah Wedgwood II",
       "type": "child-of",
       "source_passage": null,
@@ -12814,7 +12027,7 @@
       "validation_tier": "UNVALIDATED"
     },
     {
-      "source": "HMS Beagle voyage",
+      "source": "Beagle",
       "target": "Charles Lyell",
       "type": "concurrent-with",
       "source_passage": null,
@@ -12862,7 +12075,7 @@
       "validation_tier": "UNVALIDATED"
     },
     {
-      "source": "Joseph Dalton Hooker",
+      "source": "Hooker",
       "target": "Charles Lyell",
       "type": "collaborated-with",
       "source_passage": null,
@@ -12871,14 +12084,14 @@
     },
     {
       "source": "Charles Darwin",
-      "target": "Joseph Dalton Hooker",
+      "target": "Hooker",
       "type": "collaborated-with",
       "source_passage": null,
       "confidence_origin": "INFERRED",
       "validation_tier": "UNVALIDATED"
     },
     {
-      "source": "Joseph Dalton Hooker",
+      "source": "Hooker",
       "target": "Royal Medal",
       "type": "pursued",
       "source_passage": null,
@@ -12934,7 +12147,7 @@
       "validation_tier": "UNVALIDATED"
     },
     {
-      "source": "Joseph Dalton Hooker",
+      "source": "Hooker",
       "target": "Royal Botanic Gardens at Kew",
       "type": "at",
       "source_passage": null,
@@ -13039,259 +12252,27 @@
     },
     {
       "source": "Charles Robert Darwin",
-      "target": "The Mount",
+      "target": "the mount",
       "type": "lives-at",
       "source_passage": null,
       "confidence_origin": "INFERRED",
       "validation_tier": "UNVALIDATED"
     },
     {
-      "source": "Robert Darwin",
-      "target": "The Mount",
+      "source": "robert waring darwin",
+      "target": "the mount",
       "type": "lives-at",
       "source_passage": null,
       "confidence_origin": "INFERRED",
       "validation_tier": "UNVALIDATED"
     },
     {
-      "source": "Robert Darwin",
-      "target": "Shrewsbury",
+      "source": "robert waring darwin",
+      "target": "shrewsbury",
       "type": "lives-at",
       "source_passage": null,
       "confidence_origin": "INFERRED",
       "validation_tier": "UNVALIDATED"
-    },
-    {
-      "source": "Escape oppressive domestic expectations through solitude in nature",
-      "target": "Pursue natural history collecting and observation",
-      "type": "associated-with",
-      "confidence_origin": "INFERRED",
-      "extraction_method": "gap-closure",
-      "validation_tier": "REGISTERED"
-    },
-    {
-      "source": "Escape oppressive domestic expectations through solitude in nature",
-      "target": "Establish emotional independence from family constraints",
-      "type": "enables",
-      "confidence_origin": "INFERRED",
-      "extraction_method": "gap-closure",
-      "validation_tier": "REGISTERED"
-    },
-    {
-      "source": "Understand the mechanisms of geological and biological change",
-      "target": "Absorb and integrate Lyell's gradualist framework into a biological context",
-      "type": "contributes-to",
-      "confidence_origin": "INFERRED",
-      "extraction_method": "gap-closure",
-      "validation_tier": "REGISTERED"
-    },
-    {
-      "source": "Understand the mechanisms of geological and biological change",
-      "target": "Gather empirical evidence of species variation and adaptation across geographic regions",
-      "type": "contributes-to",
-      "confidence_origin": "INFERRED",
-      "extraction_method": "gap-closure",
-      "validation_tier": "REGISTERED"
-    },
-    {
-      "source": "Manage the personal and social risk of publishing a radical theory",
-      "target": "Develop and validate a comprehensive theory of species transmutation",
-      "type": "blocks",
-      "confidence_origin": "INFERRED",
-      "extraction_method": "gap-closure",
-      "validation_tier": "REGISTERED"
-    },
-    {
-      "source": "Secure companionship and domestic stability through marriage",
-      "target": "Preserve intellectual and emotional support within marriage",
-      "type": "contributes-to",
-      "confidence_origin": "INFERRED",
-      "extraction_method": "gap-closure",
-      "validation_tier": "REGISTERED"
-    },
-    {
-      "source": "Establish a family and have children",
-      "target": "Secure companionship and domestic stability through marriage",
-      "type": "contributes-to",
-      "confidence_origin": "INFERRED",
-      "extraction_method": "gap-closure",
-      "validation_tier": "REGISTERED"
-    },
-    {
-      "source": "Escape London and secure health through environmental relocation",
-      "target": "Create an optimal intellectual environment for scientific work",
-      "type": "enables",
-      "confidence_origin": "INFERRED",
-      "extraction_method": "gap-closure",
-      "validation_tier": "REGISTERED"
-    },
-    {
-      "source": "Create an optimal intellectual environment for scientific work",
-      "target": "Develop a comprehensive theory of natural selection",
-      "type": "enables",
-      "confidence_origin": "INFERRED",
-      "extraction_method": "gap-closure",
-      "validation_tier": "REGISTERED"
-    },
-    {
-      "source": "Develop a comprehensive theory of natural selection",
-      "target": "Manage and control the publication of dangerous scientific ideas",
-      "type": "requires",
-      "confidence_origin": "INFERRED",
-      "extraction_method": "gap-closure",
-      "validation_tier": "REGISTERED"
-    },
-    {
-      "source": "Manage and control the publication of dangerous scientific ideas",
-      "target": "Preserve intellectual and emotional support within marriage",
-      "type": "requires",
-      "confidence_origin": "INFERRED",
-      "extraction_method": "gap-closure",
-      "validation_tier": "REGISTERED"
-    },
-    {
-      "source": "Develop a comprehensive theory of natural selection",
-      "target": "Manage priority of publication and avoid being scooped",
-      "type": "contributes-to",
-      "confidence_origin": "INFERRED",
-      "extraction_method": "gap-closure",
-      "validation_tier": "REGISTERED"
-    },
-    {
-      "source": "Establish uncontroversial scientific credibility before publishing evolutionary theory",
-      "target": "Protect reputation and avoid professional destruction",
-      "type": "enables",
-      "confidence_origin": "INFERRED",
-      "extraction_method": "gap-closure",
-      "validation_tier": "REGISTERED"
-    },
-    {
-      "source": "Maintain professional relationships and intellectual trust",
-      "target": "Secure legacy and intellectual preservation through trusted confidants",
-      "type": "contributes-to",
-      "confidence_origin": "INFERRED",
-      "extraction_method": "gap-closure",
-      "validation_tier": "REGISTERED"
-    },
-    {
-      "source": "Develop a comprehensive theory of natural selection",
-      "target": "Establish uncontroversial scientific credibility before publishing evolutionary theory",
-      "type": "requires",
-      "confidence_origin": "INFERRED",
-      "extraction_method": "gap-closure",
-      "validation_tier": "REGISTERED"
-    },
-    {
-      "source": "Respond to Wallace's challenge with priority publication",
-      "target": "Achieve rapid publication and market success",
-      "type": "decomposes-into",
-      "confidence_origin": "INFERRED",
-      "extraction_method": "gap-closure",
-      "validation_tier": "REGISTERED"
-    },
-    {
-      "source": "Publish comprehensive theory of species origin",
-      "target": "Avoid public conflict and manage personal anxiety about reception",
-      "type": "enables",
-      "confidence_origin": "INFERRED",
-      "extraction_method": "gap-closure",
-      "validation_tier": "REGISTERED"
-    },
-    {
-      "source": "Secure scientific allies to defend the theory publicly",
-      "target": "Avoid public conflict and manage personal anxiety about reception",
-      "type": "contributes-to",
-      "confidence_origin": "INFERRED",
-      "extraction_method": "gap-closure",
-      "validation_tier": "REGISTERED"
-    },
-    {
-      "source": "Thomas Henry Huxley",
-      "target": "Maintain personal intellectual integrity against public attack",
-      "type": "pursues",
-      "confidence_origin": "INFERRED",
-      "extraction_method": "gap-closure",
-      "validation_tier": "REGISTERED"
-    },
-    {
-      "source": "Maintain personal intellectual integrity against public attack",
-      "target": "Defend evolutionary theory in public discourse",
-      "type": "contributes-to",
-      "confidence_origin": "INFERRED",
-      "extraction_method": "gap-closure",
-      "validation_tier": "REGISTERED"
-    },
-    {
-      "source": "Samuel Wilberforce",
-      "target": "Maintain personal intellectual integrity against public attack",
-      "type": "blocks",
-      "confidence_origin": "INFERRED",
-      "extraction_method": "gap-closure",
-      "validation_tier": "REGISTERED"
-    },
-    {
-      "source": "Alfred Russel Wallace",
-      "target": "Advance natural history and biogeography knowledge",
-      "type": "pursues",
-      "confidence_origin": "INFERRED",
-      "extraction_method": "gap-closure",
-      "validation_tier": "REGISTERED"
-    },
-    {
-      "source": "The Geographical Distribution of Animals",
-      "target": "Advance natural history and biogeography knowledge",
-      "type": "contributes-to",
-      "confidence_origin": "INFERRED",
-      "extraction_method": "gap-closure",
-      "validation_tier": "REGISTERED"
-    },
-    {
-      "source": "the Malay Archipelago",
-      "target": "Advance natural history and biogeography knowledge",
-      "type": "contributes-to",
-      "confidence_origin": "INFERRED",
-      "extraction_method": "gap-closure",
-      "validation_tier": "REGISTERED"
-    },
-    {
-      "source": "John Stevens Henslow",
-      "target": "Maintain meaningful mentoring relationships across time and distance",
-      "type": "pursues",
-      "confidence_origin": "INFERRED",
-      "extraction_method": "gap-closure",
-      "validation_tier": "REGISTERED"
-    },
-    {
-      "source": "Charles Darwin",
-      "target": "Maintain meaningful mentoring relationships across time and distance",
-      "type": "pursues",
-      "confidence_origin": "INFERRED",
-      "extraction_method": "gap-closure",
-      "validation_tier": "REGISTERED"
-    },
-    {
-      "source": "John Stevens Henslow",
-      "target": "Expand science beyond academic circles into community engagement",
-      "type": "pursues",
-      "confidence_origin": "INFERRED",
-      "extraction_method": "gap-closure",
-      "validation_tier": "REGISTERED"
-    },
-    {
-      "source": "The Formation of Vegetable Mould Through the Action of Worms",
-      "target": "earthworms",
-      "type": "associated-with",
-      "confidence_origin": "INFERRED",
-      "extraction_method": "gap-closure",
-      "validation_tier": "REGISTERED"
-    },
-    {
-      "source": "earthworms",
-      "target": "small cumulative processes producing enormous effects",
-      "type": "evidence-for",
-      "confidence_origin": "INFERRED",
-      "extraction_method": "gap-closure",
-      "validation_tier": "REGISTERED"
     }
   ],
   "memories": [

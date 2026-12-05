@@ -1,0 +1,147 @@
+{
+  "format": "coverage-gate-report/v1",
+  "category_breakdown": {
+    "node_fields": {
+      "populated": 16,
+      "total": 25,
+      "pct": 64.0,
+      "threshold": 60,
+      "gate": "PASS"
+    },
+    "memory_fields": {
+      "populated": 13,
+      "total": 17,
+      "pct": 76.5,
+      "threshold": 50,
+      "gate": "PASS"
+    },
+    "enrichment_fields": {
+      "populated": 19,
+      "total": 24,
+      "pct": 79.2,
+      "threshold": 70,
+      "gate": "PASS"
+    }
+  },
+  "gaps": {
+    "node_fields": [
+      {
+        "id": "N3",
+        "name": "properties",
+        "missing": 113,
+        "total": 184
+      },
+      {
+        "id": "N4",
+        "name": "traits",
+        "missing": 118,
+        "total": 184
+      },
+      {
+        "id": "N5",
+        "name": "trait_properties",
+        "missing": 125,
+        "total": 184
+      },
+      {
+        "id": "N6",
+        "name": "pad",
+        "missing": 109,
+        "total": 184
+      },
+      {
+        "id": "N10",
+        "name": "valid_from",
+        "missing": 113,
+        "total": 184
+      },
+      {
+        "id": "N11",
+        "name": "valid_until",
+        "missing": 173,
+        "total": 184
+      },
+      {
+        "id": "N12",
+        "name": "lifecycle_events",
+        "missing": 113,
+        "total": 184
+      },
+      {
+        "id": "N19",
+        "name": "goal_target_date",
+        "missing": 113,
+        "total": 113
+      },
+      {
+        "id": "N21",
+        "name": "goal_pad_affect",
+        "missing": 113,
+        "total": 113
+      }
+    ],
+    "memory_fields": [
+      {
+        "id": "M6",
+        "name": "related_entities",
+        "missing": 185,
+        "total": 327
+      },
+      {
+        "id": "M7",
+        "name": "source_provenance",
+        "missing": 327,
+        "total": 327
+      },
+      {
+        "id": "M10",
+        "name": "passage_id",
+        "missing": 185,
+        "total": 327
+      },
+      {
+        "id": "M17",
+        "name": "mentioned_entities",
+        "missing": 185,
+        "total": 327
+      }
+    ],
+    "enrichment_fields": [
+      {
+        "id": "E2",
+        "name": "pad_justification",
+        "missing": 187,
+        "total": 327
+      },
+      {
+        "id": "E10",
+        "name": "drive_justification",
+        "missing": 185,
+        "total": 327
+      },
+      {
+        "id": "E14",
+        "name": "confidence_justification",
+        "missing": 187,
+        "total": 327
+      },
+      {
+        "id": "E18",
+        "name": "caps_expected_outputs",
+        "missing": 327,
+        "total": 327
+      },
+      {
+        "id": "E24",
+        "name": "trait_assignment",
+        "missing": 327,
+        "total": 327
+      }
+    ]
+  },
+  "overall": {
+    "populated": 48,
+    "total": 66,
+    "pct": 72.7
+  }
+}

@@ -2,9 +2,9 @@
   "format": "coverage-gate-report/v1",
   "category_breakdown": {
     "node_fields": {
-      "populated": 18,
-      "total": 28,
-      "pct": 64.3,
+      "populated": 16,
+      "total": 25,
+      "pct": 64.0,
       "threshold": 60,
       "gate": "PASS"
     },
@@ -28,62 +28,56 @@
       {
         "id": "N3",
         "name": "properties",
-        "missing": 97,
-        "total": 190
+        "missing": 88,
+        "total": 136
       },
       {
         "id": "N4",
         "name": "traits",
-        "missing": 143,
-        "total": 190
+        "missing": 90,
+        "total": 136
       },
       {
         "id": "N5",
         "name": "trait_properties",
-        "missing": 151,
-        "total": 190
+        "missing": 98,
+        "total": 136
       },
       {
         "id": "N6",
         "name": "pad",
-        "missing": 136,
-        "total": 190
-      },
-      {
-        "id": "N8",
-        "name": "confidence_decay_ref",
-        "missing": 190,
-        "total": 190
+        "missing": 83,
+        "total": 136
       },
       {
         "id": "N10",
         "name": "valid_from",
-        "missing": 141,
-        "total": 190
+        "missing": 88,
+        "total": 136
       },
       {
         "id": "N11",
         "name": "valid_until",
-        "missing": 184,
-        "total": 190
+        "missing": 130,
+        "total": 136
       },
       {
         "id": "N12",
         "name": "lifecycle_events",
-        "missing": 141,
-        "total": 190
+        "missing": 88,
+        "total": 136
       },
       {
         "id": "N19",
         "name": "goal_target_date",
-        "missing": 98,
-        "total": 98
+        "missing": 88,
+        "total": 88
       },
       {
         "id": "N21",
         "name": "goal_pad_affect",
-        "missing": 98,
-        "total": 98
+        "missing": 88,
+        "total": 88
       }
     ],
     "memory_fields": [
@@ -150,5 +144,10 @@
         "total": 256
       }
     ]
+  },
+  "overall": {
+    "populated": 47,
+    "total": 66,
+    "pct": 71.2
   }
 }

@@ -1,59 +1,117 @@
 {
+  "enriched_memories": 123,
+  "pad_coverage": 123,
   "occ_emotions": {
-    "covered": 19,
     "total": 22,
-    "pct": 86.4,
+    "present": 19,
     "missing": [
       "fears-confirmed",
       "gloating",
       "happy-for"
-    ]
+    ],
+    "coverage_pct": 86.4,
+    "counts": {
+      "admiration": 39,
+      "anger": 27,
+      "disappointment": 14,
+      "distress": 53,
+      "fear": 28,
+      "gratification": 31,
+      "gratitude": 17,
+      "hate": 3,
+      "hope": 16,
+      "joy": 9,
+      "love": 15,
+      "pity": 1,
+      "pride": 59,
+      "relief": 12,
+      "remorse": 8,
+      "reproach": 24,
+      "resentment": 15,
+      "satisfaction": 22,
+      "shame": 31
+    }
   },
   "action_tendencies": {
-    "covered": 5,
     "total": 9,
-    "pct": 55.6,
-    "missing": [
-      "agonistic",
-      "attending",
-      "being-with",
-      "interrupting"
+    "present": 8,
+    "missing": [],
+    "coverage_pct": 88.9,
+    "counts": {
+      "antagonism": 44,
+      "approach": 86,
+      "attendance": 52,
+      "avoidance": 42,
+      "dominance": 80,
+      "nonattendance": 2,
+      "rejection": 12,
+      "submission": 33
+    },
+    "rare_missing": [
+      "interruption"
     ]
   },
   "drive_axes": {
-    "covered": 4,
     "total": 4,
-    "pct": 100.0,
-    "missing": []
+    "present": 4,
+    "missing": [],
+    "coverage_pct": 100.0,
+    "counts": {
+      "affiliation": 123,
+      "autonomy": 123,
+      "competence": 123,
+      "curiosity": 123
+    }
   },
   "sec_dimensions": {
-    "covered": 6,
     "total": 8,
-    "pct": 75.0,
-    "missing": [
-      "external-standards",
-      "internal-standards"
-    ]
+    "present": 8,
+    "missing": [],
+    "coverage_pct": 100.0,
+    "counts": {
+      "adjustability": 123,
+      "conduciveness": 123,
+      "controllability": 123,
+      "external_standards": 123,
+      "internal_standards": 123,
+      "novelty": 123,
+      "relevance": 123,
+      "urgency": 123
+    }
   },
   "sub_thought_types": {
-    "covered": 7,
     "total": 7,
-    "pct": 100.0,
-    "missing": []
+    "present": 7,
+    "missing": [],
+    "coverage_pct": 100.0,
+    "counts": {
+      "affect-observation": 136,
+      "association": 122,
+      "causal-inference": 129,
+      "concern": 127,
+      "evaluative": 132,
+      "intention": 132,
+      "self-reflection": 128
+    }
   },
   "cognitive_distortions": {
-    "covered": 4,
     "total": 12,
-    "pct": 33.3,
-    "missing": [
-      "all-or-nothing",
-      "disqualifying-positive",
-      "emotional-reasoning",
-      "jumping-to-conclusions",
-      "labeling",
-      "mental-filter",
-      "minimization",
-      "should-statements"
-    ]
+    "present": 12,
+    "missing": [],
+    "coverage_pct": 100.0,
+    "counts": {
+      "all_or_nothing": 66,
+      "catastrophizing": 35,
+      "disqualifying_positive": 18,
+      "emotional_reasoning": 56,
+      "fortune_telling": 6,
+      "labelling": 17,
+      "magnification": 12,
+      "mental_filter": 3,
+      "mind_reading": 19,
+      "overgeneralization": 16,
+      "personalization": 38,
+      "should_statements": 2
+    }
   }
 }

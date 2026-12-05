@@ -1,0 +1,111 @@
+{
+  "format": "coverage-gate-report/v1",
+  "category_breakdown": {
+    "node_fields": {
+      "populated": 22,
+      "total": 25,
+      "pct": 88.0,
+      "threshold": 60,
+      "gate": "PASS"
+    },
+    "memory_fields": {
+      "populated": 13,
+      "total": 17,
+      "pct": 76.5,
+      "threshold": 50,
+      "gate": "PASS"
+    },
+    "enrichment_fields": {
+      "populated": 19,
+      "total": 24,
+      "pct": 79.2,
+      "threshold": 70,
+      "gate": "PASS"
+    }
+  },
+  "gaps": {
+    "node_fields": [
+      {
+        "id": "N11",
+        "name": "valid_until",
+        "missing": 232,
+        "total": 248
+      },
+      {
+        "id": "N19",
+        "name": "goal_target_date",
+        "missing": 108,
+        "total": 108
+      },
+      {
+        "id": "N21",
+        "name": "goal_pad_affect",
+        "missing": 108,
+        "total": 108
+      }
+    ],
+    "memory_fields": [
+      {
+        "id": "M6",
+        "name": "related_entities",
+        "missing": 242,
+        "total": 386
+      },
+      {
+        "id": "M7",
+        "name": "source_provenance",
+        "missing": 386,
+        "total": 386
+      },
+      {
+        "id": "M10",
+        "name": "passage_id",
+        "missing": 242,
+        "total": 386
+      },
+      {
+        "id": "M17",
+        "name": "mentioned_entities",
+        "missing": 242,
+        "total": 386
+      }
+    ],
+    "enrichment_fields": [
+      {
+        "id": "E2",
+        "name": "pad_justification",
+        "missing": 242,
+        "total": 386
+      },
+      {
+        "id": "E10",
+        "name": "drive_justification",
+        "missing": 221,
+        "total": 386
+      },
+      {
+        "id": "E14",
+        "name": "confidence_justification",
+        "missing": 242,
+        "total": 386
+      },
+      {
+        "id": "E18",
+        "name": "caps_expected_outputs",
+        "missing": 386,
+        "total": 386
+      },
+      {
+        "id": "E24",
+        "name": "trait_assignment",
+        "missing": 386,
+        "total": 386
+      }
+    ]
+  },
+  "overall": {
+    "populated": 54,
+    "total": 66,
+    "pct": 81.8
+  }
+}
