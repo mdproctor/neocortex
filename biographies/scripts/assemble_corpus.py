@@ -657,7 +657,7 @@ def dedup_goals(nodes: list[dict], jw_threshold: float = 0.90,
                 for pid in b.get('source_passages', []):
                     if pid not in a.get('source_passages', []):
                         a.setdefault('source_passages', []).append(pid)
-            elif jw >= 0.75 or jac >= 0.6:
+            elif jw >= 0.75 or jac >= 0.4:
                 near_misses.append({
                     'a': a['name'], 'b': b['name'],
                     'jw_score': round(jw, 3), 'jaccard': round(jac, 3),
@@ -1083,12 +1083,15 @@ def build_dedup_batches(near_misses: list[dict], batch_size: int = 20) -> list[l
 
 
 def cluster_near_misses(near_misses: list[dict], nodes: list[dict],
-                        jw_threshold: float = 0.85) -> list[list[dict]]:
+                        jw_threshold: float = 0.85,
+                        jaccard_threshold: float = 0.4) -> list[list[dict]]:
     """Cluster near-miss pairs into connected components for LLM judgment.
 
-    Builds a graph where goal nodes are vertices and near-miss pairs with
-    JW >= jw_threshold are edges. Returns connected components as lists of
-    goal node dicts, each component having >= 2 members.
+    Builds a graph where goal nodes are vertices and near-miss pairs are
+    edges when JW >= jw_threshold OR Jaccard >= jaccard_threshold.
+    Returns connected components as lists of goal node dicts, each
+    component having >= 2 members. Broad clustering is safe because the
+    LLM still decides what actually merges.
     """
     if not near_misses:
         return []
@@ -1107,13 +1110,17 @@ def cluster_near_misses(near_misses: list[dict], nodes: list[dict],
             parent[rb] = ra
 
     for pair in near_misses:
-        if pair.get('jw_score', 0) >= jw_threshold:
+        jw = pair.get('jw_score', 0)
+        jac = pair.get('jaccard', 0)
+        if jw >= jw_threshold or jac >= jaccard_threshold:
             union(pair['a'], pair['b'])
 
     groups: dict[str, set[str]] = {}
     all_names: set[str] = set()
     for pair in near_misses:
-        if pair.get('jw_score', 0) >= jw_threshold:
+        jw = pair.get('jw_score', 0)
+        jac = pair.get('jaccard', 0)
+        if jw >= jw_threshold or jac >= jaccard_threshold:
             all_names.add(pair['a'])
             all_names.add(pair['b'])
     for name in all_names:

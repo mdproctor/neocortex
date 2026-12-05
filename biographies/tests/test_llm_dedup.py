@@ -157,13 +157,21 @@ class TestClusterNearMisses:
         clusters = cluster_near_misses(near_misses, nodes)
         assert len(clusters) == 2
 
-    def test_filters_below_threshold(self):
+    def test_filters_below_both_thresholds(self):
         nodes = [self._goal('Goal A'), self._goal('Goal B')]
         near_misses = [
-            {'a': 'Goal A', 'b': 'Goal B', 'jw_score': 0.80},
+            {'a': 'Goal A', 'b': 'Goal B', 'jw_score': 0.80, 'jaccard': 0.3},
         ]
         clusters = cluster_near_misses(near_misses, nodes)
         assert len(clusters) == 0
+
+    def test_clusters_on_jaccard_alone(self):
+        nodes = [self._goal('Goal A'), self._goal('Goal B')]
+        near_misses = [
+            {'a': 'Goal A', 'b': 'Goal B', 'jw_score': 0.70, 'jaccard': 0.5},
+        ]
+        clusters = cluster_near_misses(near_misses, nodes)
+        assert len(clusters) == 1
 
     def test_empty_near_misses(self):
         clusters = cluster_near_misses([], [])
