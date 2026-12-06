@@ -338,6 +338,11 @@ if [ $VERIFY_EXIT -eq 1 ]; then
 fi
 echo ""
 
+echo "--- Step 9: Dimensional Richness ---"
+$VENV "$SCRIPT_DIR/dimensional_richness.py" "$OUTDIR/engram.json" \
+    -o "$OUTDIR/richness-report.json"
+echo ""
+
 # Print convergence summary
 echo "=== Pipeline Complete ==="
 $VENV -c "
@@ -361,3 +366,4 @@ echo "  $CORPUS/coverage-report.json — coverage audit"
 echo "  $OUTDIR/dangling-resolution-report.json — dangling edge resolution"
 echo "  $OUTDIR/orphan-closure-report.json — co-location gap closure"
 echo "  $OUTDIR/verification-report.json — import readiness"
+echo "  $OUTDIR/richness-report.json    — dimensional richness scores"
