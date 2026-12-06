@@ -183,7 +183,37 @@ If no clear category, omit this field.
   ONLY record when the passage explicitly describes a belief being tested or changed.
 If no belief entrenchment present, omit this field.
 
-Respond with JSON: {"enrichments": [{"memory_index": 0, "pad": {...}, "pad_justification": "...", "occ_emotions": [...], "sec": {...}, "action_tendencies": {...}, "sub_thoughts": [...], "cognitive_distortions": [...], "drive_impact": {...}, "drive_justification": "...", "confidence": {...}, "confidence_justification": "...", "habituation": {...}, "caps_inputs": {...}, "goal_impacts": [...], "relationship": {...}, "gut_feeling": {...}, "temporal_period": "...", "belief_extraction": {...}, "expectation_violation": {...}, "caps_training_labels": {...}, "belief_entrenchment": {...}}]}"""
+### 19. Defense Mechanisms [strength 0.0-1.0]
+- defense_mechanisms: [{"type": "sublimation", "strength": 0.80, "trigger": "...", "protected_from": "..."}]
+Types: sublimation, intellectualization, denial, projection, displacement, repression,
+rationalization, reaction_formation, compartmentalization, regression, dissociation,
+humor, identification, undoing, isolation
+  trigger: what activated the defense ("physical pain", "betrayal by Diego")
+  protected_from: what the defense shields against ("awareness of mortality", "rage at abandonment")
+If none present, omit this field.
+
+### 20. Moral Reasoning [strength 0.0-1.0]
+- moral_reasoning: [{"foundation": "care", "direction": "uphold|violate", "strength": 0.80, "reasoning": "..."}]
+Foundations (Haidt): care, fairness, loyalty, authority, sanctity, liberty
+  direction: uphold (acting in accordance with the foundation) or violate (acting against it)
+  reasoning: one sentence describing the moral logic
+If none present, omit this field.
+
+### 21. Theory of Mind (when the subject attributes mental states to others)
+- theory_of_mind: [{"target": "person name", "attribution": "...", "accuracy": "accurate|inaccurate|unknown", "confidence": 0.0-1.0}]
+  target: the person whose mind is being read
+  attribution: what the subject believes the other person thinks/feels/intends
+  accuracy: whether the attribution turned out to be correct (if knowable from context)
+If none present, omit this field.
+
+### 22. Cultural Context (norms, expectations, social structures shaping behavior)
+- cultural_context: [{"norm_type": "expectation|prohibition|value|custom", "description": "...", "subject_stance": "conforming|resisting|unaware|conflicted"}]
+  norm_type: what kind of cultural element is at play
+  description: the specific norm, expectation, or cultural force
+  subject_stance: how the subject relates to this cultural element
+If none present, omit this field.
+
+Respond with JSON: {"enrichments": [{"memory_index": 0, "pad": {...}, "pad_justification": "...", "occ_emotions": [...], "sec": {...}, "action_tendencies": {...}, "sub_thoughts": [...], "cognitive_distortions": [...], "drive_impact": {...}, "drive_justification": "...", "confidence": {...}, "confidence_justification": "...", "habituation": {...}, "caps_inputs": {...}, "goal_impacts": [...], "relationship": {...}, "gut_feeling": {...}, "temporal_period": "...", "belief_extraction": {...}, "expectation_violation": {...}, "caps_training_labels": {...}, "belief_entrenchment": {...}, "defense_mechanisms": [...], "moral_reasoning": [...], "theory_of_mind": [...], "cultural_context": [...]}]}"""
 
 
 def enrich_single_memory(client, passage_text, memory):
@@ -250,6 +280,18 @@ def validate_enrichment(enrichment):
     if isinstance(be, dict):
         check_range(be.get('resistance'), 0.0, 1.0, "entrenchment resistance")
 
+    for dm in enrichment.get('defense_mechanisms', []):
+        if isinstance(dm, dict):
+            check_range(dm.get('strength'), 0.0, 1.0, "defense mechanism strength")
+
+    for mr in enrichment.get('moral_reasoning', []):
+        if isinstance(mr, dict):
+            check_range(mr.get('strength'), 0.0, 1.0, "moral reasoning strength")
+
+    for tom in enrichment.get('theory_of_mind', []):
+        if isinstance(tom, dict):
+            check_range(tom.get('confidence'), 0.0, 1.0, "theory of mind confidence")
+
     return len(errors) == 0, errors
 
 
@@ -266,6 +308,8 @@ def apply_enrichment(memory, enrichment):
                       'goal_impacts', 'relationship', 'gut_feeling', 'temporal_period',
                       'belief_extraction', 'expectation_violation',
                       'caps_training_labels', 'belief_entrenchment',
+                      'defense_mechanisms', 'moral_reasoning',
+                      'theory_of_mind', 'cultural_context',
                       'trait_assignment'):
         if extra_key in enrichment:
             memory[extra_key] = enrichment[extra_key]

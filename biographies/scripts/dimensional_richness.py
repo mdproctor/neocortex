@@ -365,56 +365,77 @@ def _keyword_count(texts: list[str], keywords: list[str]) -> int:
 
 
 def score_moral_reasoning(engram: dict) -> DimensionScore:
-    """Moral reasoning — no dedicated field; uses keyword detection in memory text."""
+    """Moral reasoning — structured field (moral_reasoning) + keyword fallback."""
     mems = _experience_memories(engram["memories"])
     total = len(mems)
     if total == 0:
         return DimensionScore("moral_reasoning", THIN_THRESHOLD, 0, 0, 0.0, "No experience memories")
 
+    structured_count = sum(1 for m in mems if m.get("moral_reasoning"))
+    foundations = set()
+    for m in mems:
+        for mr in m.get("moral_reasoning", []):
+            f = mr.get("foundation", "")
+            if f:
+                foundations.add(f)
+
     texts = [m.get("text", "") for m in mems]
-    count = _keyword_count(texts, _MORAL_KEYWORDS)
+    keyword_count = _keyword_count(texts, _MORAL_KEYWORDS)
+
+    count = max(structured_count, keyword_count)
     pct = count / total
 
-    if count >= 10 and pct >= 0.15:
+    if (structured_count >= 8 and len(foundations) >= 3) or (count >= 10 and pct >= 0.15):
         grade = RICH_THRESHOLD
-    elif count >= 4 and pct >= 0.05:
+    elif (structured_count >= 3 and len(foundations) >= 2) or (count >= 4 and pct >= 0.05):
         grade = ADEQUATE_THRESHOLD
     else:
         grade = THIN_THRESHOLD
 
     return DimensionScore("moral_reasoning", grade, count, total, pct,
-                          f"{count}/{total} memories reference moral/ethical content")
+                          f"{structured_count} structured + {keyword_count} keyword hits, "
+                          f"{len(foundations)} moral foundations")
 
 
 def score_defense_mechanisms(engram: dict) -> DimensionScore:
-    """Defense mechanisms — keyword detection in memory text + sub-thoughts."""
+    """Defense mechanisms — structured field (defense_mechanisms) + keyword fallback."""
     mems = _experience_memories(engram["memories"])
     total = len(mems)
     if total == 0:
         return DimensionScore("defense_mechanisms", THIN_THRESHOLD, 0, 0, 0.0, "No experience memories")
+
+    structured_count = sum(1 for m in mems if m.get("defense_mechanisms"))
+    types_seen = set()
+    for m in mems:
+        for dm in m.get("defense_mechanisms", []):
+            t = dm.get("type", "")
+            if t:
+                types_seen.add(t)
 
     texts = []
     for m in mems:
         texts.append(m.get("text", ""))
         for st in m.get("sub_thoughts", []):
             texts.append(st.get("text", ""))
+    keyword_count = _keyword_count(texts, _DEFENSE_KEYWORDS)
 
-    count = _keyword_count(texts, _DEFENSE_KEYWORDS)
+    count = max(structured_count, keyword_count)
 
-    if count >= 8:
+    if (structured_count >= 5 and len(types_seen) >= 3) or count >= 8:
         grade = RICH_THRESHOLD
-    elif count >= 3:
+    elif (structured_count >= 2 and len(types_seen) >= 2) or count >= 3:
         grade = ADEQUATE_THRESHOLD
     else:
         grade = THIN_THRESHOLD
 
     return DimensionScore("defense_mechanisms", grade, count, total,
                           count / total if total else 0,
-                          f"{count} defense mechanism references across memories and sub-thoughts")
+                          f"{structured_count} structured ({len(types_seen)} types) + "
+                          f"{keyword_count} keyword hits")
 
 
 def score_theory_of_mind(engram: dict) -> DimensionScore:
-    """Theory of mind — entity enrichments with BDI + keyword detection."""
+    """Theory of mind — structured field + entity enrichments with BDI + keyword detection."""
     ee = engram.get("entity_enrichments", {})
     tom_entities = sum(1 for e in ee.values()
                        if e.get("theory_of_mind") and len(e["theory_of_mind"]) > 0)
@@ -423,27 +444,44 @@ def score_theory_of_mind(engram: dict) -> DimensionScore:
 
     mems = _experience_memories(engram["memories"])
     total = len(mems)
+
+    structured_count = sum(1 for m in mems if m.get("theory_of_mind"))
+    targets = set()
+    for m in mems:
+        for tom in m.get("theory_of_mind", []):
+            t = tom.get("target", "")
+            if t:
+                targets.add(t)
+
     texts = [m.get("text", "") for m in mems]
     keyword_hits = _keyword_count(texts, _TOM_KEYWORDS)
 
-    combined = tom_entities + (1 if bdi_entries >= 5 else 0) + (1 if keyword_hits >= 5 else 0)
-
-    if tom_entities >= 5 and bdi_entries >= 5:
+    if (structured_count >= 8 and len(targets) >= 3) or (tom_entities >= 5 and bdi_entries >= 5):
         grade = RICH_THRESHOLD
-    elif tom_entities >= 2 or bdi_entries >= 3 or keyword_hits >= 5:
+    elif (structured_count >= 3 or tom_entities >= 2 or bdi_entries >= 3 or keyword_hits >= 5):
         grade = ADEQUATE_THRESHOLD
     else:
         grade = THIN_THRESHOLD
 
-    return DimensionScore("theory_of_mind", grade, tom_entities, total, 0.0,
-                          f"{tom_entities} entities with ToM data, {bdi_entries} BDI entries, "
+    return DimensionScore("theory_of_mind", grade, max(structured_count, tom_entities),
+                          total, 0.0,
+                          f"{structured_count} structured ({len(targets)} targets), "
+                          f"{tom_entities} entity enrichments, {bdi_entries} BDI entries, "
                           f"{keyword_hits} keyword hits")
 
 
 def score_cultural_context(engram: dict) -> DimensionScore:
-    """Cultural context — keyword detection + concept/organisation nodes."""
+    """Cultural context — structured field + keyword detection + concept/org nodes."""
     mems = _experience_memories(engram["memories"])
     total = len(mems)
+
+    structured_count = sum(1 for m in mems if m.get("cultural_context"))
+    stances = set()
+    for m in mems:
+        for cc in m.get("cultural_context", []):
+            s = cc.get("subject_stance", "")
+            if s:
+                stances.add(s)
 
     cultural_nodes = [n for n in engram.get("nodes", [])
                       if n.get("subgraph_type") in ("concept", "organisation")]
@@ -452,16 +490,19 @@ def score_cultural_context(engram: dict) -> DimensionScore:
     texts = [m.get("text", "") for m in mems]
     keyword_hits = _keyword_count(texts, _CULTURAL_KEYWORDS)
 
-    if keyword_hits >= 15 and node_count >= 5:
+    count = max(structured_count, keyword_hits)
+
+    if (structured_count >= 10 and len(stances) >= 3) or (keyword_hits >= 15 and node_count >= 5):
         grade = RICH_THRESHOLD
-    elif keyword_hits >= 5 and node_count >= 2:
+    elif (structured_count >= 4 and len(stances) >= 2) or (keyword_hits >= 5 and node_count >= 2):
         grade = ADEQUATE_THRESHOLD
     else:
         grade = THIN_THRESHOLD
 
-    return DimensionScore("cultural_context", grade, keyword_hits, total,
-                          keyword_hits / total if total else 0,
-                          f"{keyword_hits} cultural keyword hits, {node_count} concept/org nodes")
+    return DimensionScore("cultural_context", grade, count, total,
+                          count / total if total else 0,
+                          f"{structured_count} structured ({len(stances)} stances), "
+                          f"{keyword_hits} keyword hits, {node_count} concept/org nodes")
 
 
 def score_sub_thoughts(engram: dict) -> DimensionScore:

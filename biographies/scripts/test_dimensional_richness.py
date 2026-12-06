@@ -183,6 +183,14 @@ class TestMoralReasoning(unittest.TestCase):
         result = score_moral_reasoning(_make_engram(memories=mems))
         self.assertEqual(result.grade, RICH_THRESHOLD)
 
+    def test_rich_with_structured_fields(self):
+        foundations = ["care", "fairness", "loyalty", "authority"]
+        mems = [_exp_memory(moral_reasoning=[
+            {"foundation": f, "direction": "uphold", "strength": 0.7, "reasoning": "test"}
+        ]) for f in foundations for _ in range(2)]
+        result = score_moral_reasoning(_make_engram(memories=mems))
+        self.assertEqual(result.grade, RICH_THRESHOLD)
+
     def test_thin_without_keywords(self):
         mems = [_exp_memory(text="She walked to the market and bought apples.")
                 for _ in range(10)]
@@ -206,6 +214,14 @@ class TestDefenseMechanisms(unittest.TestCase):
         result = score_defense_mechanisms(_make_engram(memories=mems))
         self.assertEqual(result.grade, RICH_THRESHOLD)
 
+    def test_rich_with_structured_fields(self):
+        types = ["sublimation", "denial", "projection", "displacement", "intellectualization"]
+        mems = [_exp_memory(defense_mechanisms=[
+            {"type": t, "strength": 0.7, "trigger": "pain", "protected_from": "rage"}
+        ]) for t in types]
+        result = score_defense_mechanisms(_make_engram(memories=mems))
+        self.assertEqual(result.grade, RICH_THRESHOLD)
+
 
 class TestTheoryOfMind(unittest.TestCase):
     def test_rich_with_tom_and_bdi(self):
@@ -214,6 +230,14 @@ class TestTheoryOfMind(unittest.TestCase):
             "relationship_bdi": [{"belief": "test"}],
         } for i in range(6)}
         result = score_theory_of_mind(_make_engram(entity_enrichments=ee))
+        self.assertEqual(result.grade, RICH_THRESHOLD)
+
+    def test_rich_with_structured_fields(self):
+        mems = [_exp_memory(theory_of_mind=[
+            {"target": f"person_{i}", "attribution": "thought X",
+             "accuracy": "accurate", "confidence": 0.8}
+        ]) for i in range(10)]
+        result = score_theory_of_mind(_make_engram(memories=mems))
         self.assertEqual(result.grade, RICH_THRESHOLD)
 
     def test_thin_with_nothing(self):
@@ -228,6 +252,15 @@ class TestCulturalContext(unittest.TestCase):
         nodes = [{"subgraph_type": "concept"} for _ in range(5)] + \
                 [{"subgraph_type": "organisation"} for _ in range(3)]
         result = score_cultural_context(_make_engram(memories=mems, nodes=nodes))
+        self.assertEqual(result.grade, RICH_THRESHOLD)
+
+    def test_rich_with_structured_fields(self):
+        stances = ["conforming", "resisting", "conflicted", "unaware"]
+        mems = [_exp_memory(cultural_context=[
+            {"norm_type": "expectation", "description": "test",
+             "subject_stance": s}
+        ]) for s in stances for _ in range(3)]
+        result = score_cultural_context(_make_engram(memories=mems))
         self.assertEqual(result.grade, RICH_THRESHOLD)
 
 

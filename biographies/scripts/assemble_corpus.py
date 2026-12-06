@@ -962,7 +962,9 @@ ENRICHMENT_EXPECTATIONS = {
                      'caps_inputs', 'goal_impacts'],
         'recommended': ['cognitive_distortions', 'gut_feeling', 'relationship',
                        'belief_extraction', 'expectation_violation',
-                       'caps_training_labels', 'belief_entrenchment'],
+                       'caps_training_labels', 'belief_entrenchment',
+                       'defense_mechanisms', 'moral_reasoning',
+                       'theory_of_mind', 'cultural_context'],
     },
     'reflection': {
         'required': ['pad', 'occ_emotions', 'sec_appraisal', 'drive_impact', 'confidence'],
@@ -1474,7 +1476,11 @@ def assemble(enriched: dict, llm_client=None, alias_file: str = None) -> dict:
                      'pad_justification', 'drive_justification', 'confidence_justification',
                      'habituation', 'caps_inputs', 'caps_expected_outputs',
                      'goal_impacts', 'relationship', 'gut_feeling', 'temporal_period',
-                     'quality_signal', 'other_agent', 'trust_trajectory'):
+                     'quality_signal', 'other_agent', 'trust_trajectory',
+                     'belief_extraction', 'expectation_violation',
+                     'caps_training_labels', 'belief_entrenchment',
+                     'defense_mechanisms', 'moral_reasoning',
+                     'theory_of_mind', 'cultural_context'):
             if key in mem:
                 memory[key] = mem[key]
 
@@ -1519,7 +1525,9 @@ def assemble(enriched: dict, llm_client=None, alias_file: str = None) -> dict:
             for key in ('pad', 'occ_emotions', 'sec', 'action_tendencies', 'sub_thoughts',
                          'cognitive_distortions', 'drive_impact', 'confidence',
                          'pad_justification', 'drive_justification', 'confidence_justification',
-                         'habituation', 'caps_inputs', 'goal_impacts', 'relationship', 'gut_feeling'):
+                         'habituation', 'caps_inputs', 'goal_impacts', 'relationship', 'gut_feeling',
+                         'defense_mechanisms', 'moral_reasoning',
+                         'theory_of_mind', 'cultural_context'):
                 if key in cognitive:
                     ref_mem[key] = cognitive[key]
             if 'sec' in ref_mem and 'sec_appraisal' not in ref_mem:
