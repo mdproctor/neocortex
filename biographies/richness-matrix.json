@@ -1,0 +1,141 @@
+{
+  "subjects": [
+    "Atticus Finch",
+    "Darwin",
+    "Frida Kahlo",
+    "Marcus Aurelius",
+    "Napoleon"
+  ],
+  "dimensions": [
+    "affect",
+    "occ_emotions",
+    "sec_appraisal",
+    "action_tendencies",
+    "drive_impact",
+    "caps_inputs",
+    "goal_system",
+    "relationships",
+    "cognitive_distortions",
+    "moral_reasoning",
+    "defense_mechanisms",
+    "theory_of_mind",
+    "cultural_context",
+    "sub_thoughts",
+    "habituation"
+  ],
+  "matrix": {
+    "Atticus Finch": {
+      "affect": "RICH",
+      "occ_emotions": "RICH",
+      "sec_appraisal": "RICH",
+      "action_tendencies": "RICH",
+      "drive_impact": "RICH",
+      "caps_inputs": "RICH",
+      "goal_system": "RICH",
+      "relationships": "RICH",
+      "cognitive_distortions": "RICH",
+      "moral_reasoning": "RICH",
+      "defense_mechanisms": "RICH",
+      "theory_of_mind": "RICH",
+      "cultural_context": "RICH",
+      "sub_thoughts": "RICH",
+      "habituation": "ADEQUATE"
+    },
+    "Darwin": {
+      "affect": "RICH",
+      "occ_emotions": "RICH",
+      "sec_appraisal": "RICH",
+      "action_tendencies": "RICH",
+      "drive_impact": "RICH",
+      "caps_inputs": "RICH",
+      "goal_system": "RICH",
+      "relationships": "ADEQUATE",
+      "cognitive_distortions": "RICH",
+      "moral_reasoning": "RICH",
+      "defense_mechanisms": "ADEQUATE",
+      "theory_of_mind": "THIN",
+      "cultural_context": "RICH",
+      "sub_thoughts": "RICH",
+      "habituation": "RICH"
+    },
+    "Frida Kahlo": {
+      "affect": "RICH",
+      "occ_emotions": "RICH",
+      "sec_appraisal": "RICH",
+      "action_tendencies": "RICH",
+      "drive_impact": "RICH",
+      "caps_inputs": "RICH",
+      "goal_system": "RICH",
+      "relationships": "RICH",
+      "cognitive_distortions": "RICH",
+      "moral_reasoning": "RICH",
+      "defense_mechanisms": "THIN",
+      "theory_of_mind": "RICH",
+      "cultural_context": "RICH",
+      "sub_thoughts": "RICH",
+      "habituation": "RICH"
+    },
+    "Marcus Aurelius": {
+      "affect": "RICH",
+      "occ_emotions": "RICH",
+      "sec_appraisal": "RICH",
+      "action_tendencies": "RICH",
+      "drive_impact": "RICH",
+      "caps_inputs": "RICH",
+      "goal_system": "RICH",
+      "relationships": "RICH",
+      "cognitive_distortions": "RICH",
+      "moral_reasoning": "RICH",
+      "defense_mechanisms": "ADEQUATE",
+      "theory_of_mind": "RICH",
+      "cultural_context": "RICH",
+      "sub_thoughts": "RICH",
+      "habituation": "RICH"
+    },
+    "Napoleon": {
+      "affect": "RICH",
+      "occ_emotions": "RICH",
+      "sec_appraisal": "RICH",
+      "action_tendencies": "RICH",
+      "drive_impact": "RICH",
+      "caps_inputs": "RICH",
+      "goal_system": "RICH",
+      "relationships": "ADEQUATE",
+      "cognitive_distortions": "RICH",
+      "moral_reasoning": "RICH",
+      "defense_mechanisms": "RICH",
+      "theory_of_mind": "THIN",
+      "cultural_context": "RICH",
+      "sub_thoughts": "RICH",
+      "habituation": "ADEQUATE"
+    }
+  },
+  "thin_columns": [],
+  "per_subject_summary": {
+    "Atticus Finch": {
+      "rich": 14,
+      "adequate": 1,
+      "thin": 0
+    },
+    "Darwin": {
+      "rich": 12,
+      "adequate": 2,
+      "thin": 1
+    },
+    "Frida Kahlo": {
+      "rich": 14,
+      "adequate": 0,
+      "thin": 1
+    },
+    "Marcus Aurelius": {
+      "rich": 14,
+      "adequate": 1,
+      "thin": 0
+    },
+    "Napoleon": {
+      "rich": 12,
+      "adequate": 2,
+      "thin": 1
+    }
+  }
+}
