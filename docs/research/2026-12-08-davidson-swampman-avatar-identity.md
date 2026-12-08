@@ -560,6 +560,11 @@ correlates with the appraisal output for that tick.
 | Context reset | **Sleep/wake cycle** | This design |
 | The briefing mechanism | **Anchor-and-echo** | This design |
 | The protective framing | **Keeping it alive** | This design |
+| Extracted cognitive data | **Engram** (`engram.json`) | Established usage |
+| Fully processed brain state | **Connectome** (`connectome-{tick}.json`) | Neuroscience — complete connection map |
+| Day-0 brain state | **Inception connectome** (`connectome-0.json`) | Blade Runner + neuroscience |
+| Brain age | **Tick count** (on filename) | CognitionCore tick counter |
+| Brain identity | **SHA** (in metadata) | Content hash for verification |
 
 ## Vision: The Being in the World
 
