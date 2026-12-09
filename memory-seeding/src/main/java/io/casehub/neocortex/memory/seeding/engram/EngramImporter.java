@@ -53,6 +53,8 @@ public class EngramImporter {
                 capsEngine, config.tenantId(), config.agentId(), ctx, subject);
         PersonalityImportPhase.execute(root.get("personality_profile"), mindMapStore,
                 registry, config.agentId(), ctx, config.tenantId(), config.subjectName());
+        TrajectoryImportPhase.execute(root.get("trajectories"), memoryStore,
+                config.tenantId(), ctx, subject);
 
         VocabularyRegistrationPhase.execute(mindMapStore, ctx.edgeTypes());
 
