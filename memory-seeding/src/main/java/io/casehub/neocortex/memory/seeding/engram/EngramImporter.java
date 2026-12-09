@@ -51,6 +51,8 @@ public class EngramImporter {
         MoodBaselinePhase.execute(root.get("memories"), memoryStore, config.tenantId(), config.agentId());
         EntityEnrichmentPhase.execute(root.get("entity_enrichments"), mindMapStore, memoryStore,
                 capsEngine, config.tenantId(), config.agentId(), ctx, subject);
+        PersonalityImportPhase.execute(root.get("personality_profile"), mindMapStore,
+                registry, config.agentId(), ctx, config.tenantId(), config.subjectName());
 
         VocabularyRegistrationPhase.execute(mindMapStore, ctx.edgeTypes());
 
