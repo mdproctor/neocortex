@@ -49,6 +49,8 @@ public class EngramImporter {
         CooccurrenceEdgePhase.execute(root.get("memories"), mindMapStore, config.tenantId(), ctx);
         GoalLinkagePhase.execute(root.get("nodes"), mindMapStore, config.tenantId(), ctx, config.subjectName());
         MoodBaselinePhase.execute(root.get("memories"), memoryStore, config.tenantId(), config.agentId());
+        EntityEnrichmentPhase.execute(root.get("entity_enrichments"), mindMapStore, memoryStore,
+                capsEngine, config.tenantId(), config.agentId(), ctx, subject);
 
         VocabularyRegistrationPhase.execute(mindMapStore, ctx.edgeTypes());
 
