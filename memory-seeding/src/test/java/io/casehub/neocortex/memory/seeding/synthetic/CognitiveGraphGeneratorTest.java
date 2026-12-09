@@ -141,7 +141,7 @@ class CognitiveGraphGeneratorTest {
         var bd = derived.behavioralDefaults();
         var defaults = derived.withBehavioralDefaults(new io.casehub.neocortex.cognitive.index.BehavioralDefaults(
                 bd.curiosity(), bd.temporalFocus(), bd.socialCognition(),
-                bd.cbrStrategy(), bd.habitDefaults(), affinityProfile));
+                bd.cbrStrategy(), bd.habitDefaults(), affinityProfile, bd.beliefResistanceFactor()));
         var request = new GenerationRequest("agent-1", TENANT, defaults, axes,
                                             mindMap, memory, caps, null, GenerationConfig.defaults());
         var generator = new CognitiveGraphGenerator();
