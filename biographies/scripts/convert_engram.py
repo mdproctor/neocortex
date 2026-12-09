@@ -1,6 +1,6 @@
-"""Corpus-to-YAML converter for BiographyLoader import.
+"""Engram-to-YAML converter for BiographyLoader import.
 
-Transforms corpus.json into typed YAML files ready for BiographyLoader.loadAll().
+Transforms engram.json into typed YAML files ready for BiographyLoader.loadAll().
 
 Usage:
   convert_corpus.py <corpus.json> [--schema <path>] [--output <dir>]

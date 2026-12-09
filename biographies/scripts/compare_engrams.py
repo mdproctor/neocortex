@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Compare two corpus files and produce a regression report.
+"""Compare two engram files and produce a regression report.
 
 Usage:
-    python3 compare_corpus.py <baseline.json> <candidate.json> [--json report.json]
+    python3 compare_engrams.py <baseline.json> <candidate.json> [--json report.json]
 """
 import argparse
 import json

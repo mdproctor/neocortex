@@ -386,8 +386,8 @@ $VENV "$SCRIPT_DIR/synthesize_trajectories.py" "$CORPUS/enriched.json" \
     -o "$CORPUS/trajectories.json"
 echo ""
 
-echo "--- Step 7: Assemble Corpus ---"
-$VENV "$SCRIPT_DIR/assemble_corpus.py" "$CORPUS/enriched.json" "$CORPUS/nlp-baseline.json" -o "$OUTDIR/engram.json" -r "$CORPUS/coverage-report.json" --llm-dedup
+echo "--- Step 7: Assemble Engram ---"
+$VENV "$SCRIPT_DIR/assemble_engram.py" "$CORPUS/enriched.json" "$CORPUS/nlp-baseline.json" -o "$OUTDIR/engram.json" -r "$CORPUS/coverage-report.json" --llm-dedup
 echo ""
 
 echo "--- Step 7.5: Dangling Edge Resolution ---"
@@ -402,7 +402,7 @@ $VENV "$SCRIPT_DIR/orphan_closure.py" "$OUTDIR/engram.json" "$CORPUS/passages.js
 echo ""
 
 echo "--- Step 8: Verify Import Readiness ---"
-$VENV "$SCRIPT_DIR/verify_corpus.py" "$OUTDIR/engram.json" \
+$VENV "$SCRIPT_DIR/verify_engram.py" "$OUTDIR/engram.json" \
     --schema "$SCHEMA_PATH" \
     --output "$OUTDIR"
 VERIFY_EXIT=$?
@@ -410,7 +410,7 @@ if [ $VERIFY_EXIT -eq 1 ]; then
     echo ""
     echo "CRITICAL: Import readiness gate failed."
     echo "Run with --fix to attempt auto-repair:"
-    echo "  python3 scripts/verify_corpus.py $OUTDIR/engram.json --fix --output $OUTDIR"
+    echo "  python3 scripts/verify_engram.py $OUTDIR/engram.json --fix --output $OUTDIR"
 fi
 echo ""
 

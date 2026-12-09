@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Step 6: Assemble importable corpus from enriched data.
+"""Step 6: Assemble engram from enriched data.
 
 Input:  enriched.json + nlp-baseline.json
-Output: corpus.json — ready for BiographyHandler import
+Output: engram.json — ready for EngramImporter gestation
 
 Also produces:
 - coverage-report.json — NLP coverage audit with gap classification

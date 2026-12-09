@@ -42,13 +42,13 @@ if [ -f "$OUTDIR/corpus.json" ] && [ -f "$BASELINE" ]; then
     if [ "$LIMIT" -gt 0 ]; then
         PASSAGES_FLAG="--passages $LIMIT"
     fi
-    $VENV "$SCRIPT_DIR/compare_corpus.py" "$BASELINE" "$OUTDIR/corpus.json" $PASSAGES_FLAG
+    $VENV "$SCRIPT_DIR/compare_engrams.py" "$BASELINE" "$OUTDIR/corpus.json" $PASSAGES_FLAG
 
     # Append to log
     echo "" >> "$LOG"
     echo "### $LABEL ($(date '+%Y-%m-%d %H:%M'), limit=$LIMIT)" >> "$LOG"
     echo '```' >> "$LOG"
-    $VENV "$SCRIPT_DIR/compare_corpus.py" "$BASELINE" "$OUTDIR/corpus.json" $PASSAGES_FLAG >> "$LOG"
+    $VENV "$SCRIPT_DIR/compare_engrams.py" "$BASELINE" "$OUTDIR/corpus.json" $PASSAGES_FLAG >> "$LOG"
     echo '```' >> "$LOG"
 else
     echo "ERROR: corpus.json not produced"

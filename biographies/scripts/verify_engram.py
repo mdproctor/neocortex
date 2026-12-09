@@ -1,6 +1,6 @@
-"""Import readiness verification for cognitive corpus output.
+"""Import readiness verification for cognitive engram output.
 
-Validates corpus.json against the Java-side import contract declared in
+Validates engram.json against the Java-side import contract declared in
 verify_schema.yaml. Diagnoses issues, attributes them to pipeline stages,
 and optionally applies safe fixes.
 
