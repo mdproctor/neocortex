@@ -7,6 +7,8 @@ import io.casehub.neocortex.cognitive.index.CognitiveDefaultsRegistry;
 import io.casehub.neocortex.memory.CaseMemoryStore;
 import io.casehub.neocortex.mindmap.MindMapStore;
 
+import io.casehub.neocortex.memory.Subject;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
@@ -41,12 +43,24 @@ public class EngramImporter {
         SubgraphCreationPhase.execute(mindMapStore, config.tenantId(), ctx);
         NodeImportPhase.execute(root.get("nodes"), mindMapStore, config.tenantId(), ctx);
         EdgeImportPhase.execute(root.get("edges"), mindMapStore, config.tenantId(), ctx);
+
+        var subject = resolveSubject(root, config);
+        MemoryImportPhase.execute(root.get("memories"), memoryStore, config.tenantId(), ctx, subject);
+        CooccurrenceEdgePhase.execute(root.get("memories"), mindMapStore, config.tenantId(), ctx);
+        GoalLinkagePhase.execute(root.get("nodes"), mindMapStore, config.tenantId(), ctx, config.subjectName());
+        MoodBaselinePhase.execute(root.get("memories"), memoryStore, config.tenantId(), config.agentId());
+
         VocabularyRegistrationPhase.execute(mindMapStore, ctx.edgeTypes());
 
         var s = ctx.stats();
         return new ImportResult(s.nodeCount, s.edgeCount, s.memoryCount,
                 s.enrichmentsApplied, s.trajectoriesImported,
                 s.personalityDerived, config.subjectName());
+    }
+
+    private static Subject resolveSubject(JsonNode root, ImportConfig config) {
+        String subjectId = root.has("subject") ? root.get("subject").asText() : config.subjectName().toLowerCase();
+        return new Subject("person", subjectId);
     }
 
     MindMapStore mindMapStore() { return mindMapStore; }
