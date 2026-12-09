@@ -2,9 +2,9 @@
   "format": "coverage-gate-report/v1",
   "category_breakdown": {
     "node_fields": {
-      "populated": 20,
+      "populated": 16,
       "total": 26,
-      "pct": 76.9,
+      "pct": 61.5,
       "threshold": 60,
       "gate": "PASS"
     },
@@ -26,134 +26,158 @@
   "gaps": {
     "node_fields": [
       {
+        "id": "N3",
+        "name": "properties",
+        "missing": 122,
+        "total": 190
+      },
+      {
         "id": "N4",
         "name": "traits",
-        "missing": 108,
-        "total": 170
+        "missing": 132,
+        "total": 190
       },
       {
         "id": "N5",
         "name": "trait_properties",
-        "missing": 108,
-        "total": 170
+        "missing": 132,
+        "total": 190
+      },
+      {
+        "id": "N6",
+        "name": "pad",
+        "missing": 121,
+        "total": 190
+      },
+      {
+        "id": "N10",
+        "name": "valid_from",
+        "missing": 122,
+        "total": 190
       },
       {
         "id": "N11",
         "name": "valid_until",
-        "missing": 159,
-        "total": 170
+        "missing": 180,
+        "total": 190
+      },
+      {
+        "id": "N12",
+        "name": "lifecycle_events",
+        "missing": 122,
+        "total": 190
       },
       {
         "id": "N19",
         "name": "goal_target_date",
-        "missing": 80,
-        "total": 80
+        "missing": 122,
+        "total": 122
       },
       {
         "id": "N21",
         "name": "goal_pad_affect",
-        "missing": 80,
-        "total": 80
+        "missing": 122,
+        "total": 122
       },
       {
         "id": "N29",
         "name": "entity_identity",
-        "missing": 17,
-        "total": 17
+        "missing": 16,
+        "total": 16
       }
     ],
     "memory_fields": [
       {
         "id": "M6",
         "name": "related_entities",
-        "missing": 195,
-        "total": 337
+        "missing": 209,
+        "total": 399
       },
       {
         "id": "M7",
         "name": "source_provenance",
-        "missing": 337,
-        "total": 337
+        "missing": 399,
+        "total": 399
       },
       {
         "id": "M10",
         "name": "passage_id",
-        "missing": 195,
-        "total": 337
+        "missing": 209,
+        "total": 399
       },
       {
         "id": "M17",
         "name": "mentioned_entities",
-        "missing": 195,
-        "total": 337
+        "missing": 209,
+        "total": 399
       }
     ],
     "enrichment_fields": [
       {
         "id": "E2",
         "name": "pad_justification",
-        "missing": 202,
-        "total": 337
+        "missing": 219,
+        "total": 399
       },
       {
         "id": "E10",
         "name": "drive_justification",
-        "missing": 208,
-        "total": 337
+        "missing": 227,
+        "total": 399
       },
       {
         "id": "E14",
         "name": "confidence_justification",
-        "missing": 211,
-        "total": 337
+        "missing": 230,
+        "total": 399
       },
       {
         "id": "E16",
         "name": "gut_feeling",
-        "missing": 274,
-        "total": 337
+        "missing": 310,
+        "total": 399
       },
       {
         "id": "E18",
         "name": "caps_expected_outputs",
-        "missing": 211,
-        "total": 337
+        "missing": 232,
+        "total": 399
       },
       {
         "id": "E24",
         "name": "trait_assignment",
-        "missing": 337,
-        "total": 337
+        "missing": 399,
+        "total": 399
       },
       {
         "id": "E25",
         "name": "defense_mechanisms",
-        "missing": 337,
-        "total": 337
+        "missing": 399,
+        "total": 399
       },
       {
         "id": "E26",
         "name": "moral_reasoning",
-        "missing": 337,
-        "total": 337
+        "missing": 399,
+        "total": 399
       },
       {
         "id": "E27",
         "name": "theory_of_mind",
-        "missing": 337,
-        "total": 337
+        "missing": 399,
+        "total": 399
       },
       {
         "id": "E28",
         "name": "cultural_context",
-        "missing": 337,
-        "total": 337
+        "missing": 399,
+        "total": 399
       }
     ]
   },
   "overall": {
-    "populated": 51,
+    "populated": 47,
     "total": 71,
-    "pct": 71.8
+    "pct": 66.2
   }
 }

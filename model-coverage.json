@@ -1,35 +1,35 @@
 {
-  "enriched_memories": 135,
-  "pad_coverage": 135,
+  "enriched_memories": 180,
+  "pad_coverage": 180,
   "occ_emotions": {
     "total": 22,
-    "present": 17,
+    "present": 18,
     "missing": [
       "fears-confirmed",
       "gloating",
       "happy-for",
-      "hate",
       "pity"
     ],
-    "coverage_pct": 77.3,
+    "coverage_pct": 81.8,
     "counts": {
-      "admiration": 12,
-      "anger": 17,
-      "disappointment": 23,
-      "distress": 60,
-      "fear": 69,
-      "gratification": 21,
-      "gratitude": 14,
-      "hope": 13,
-      "joy": 7,
-      "love": 11,
-      "pride": 40,
-      "relief": 10,
-      "remorse": 6,
-      "reproach": 37,
-      "resentment": 6,
+      "admiration": 38,
+      "anger": 46,
+      "disappointment": 36,
+      "distress": 72,
+      "fear": 53,
+      "gratification": 40,
+      "gratitude": 19,
+      "hate": 3,
+      "hope": 23,
+      "joy": 24,
+      "love": 8,
+      "pride": 62,
+      "relief": 19,
+      "remorse": 7,
+      "reproach": 62,
+      "resentment": 17,
       "satisfaction": 24,
-      "shame": 59
+      "shame": 34
     }
   },
   "action_tendencies": {
@@ -38,14 +38,14 @@
     "missing": [],
     "coverage_pct": 88.9,
     "counts": {
-      "antagonism": 47,
-      "approach": 92,
-      "attendance": 61,
-      "avoidance": 62,
-      "dominance": 79,
-      "nonattendance": 2,
-      "rejection": 6,
-      "submission": 35
+      "antagonism": 72,
+      "approach": 110,
+      "attendance": 72,
+      "avoidance": 76,
+      "dominance": 99,
+      "nonattendance": 5,
+      "rejection": 4,
+      "submission": 53
     },
     "rare_missing": [
       "interruption"
@@ -57,10 +57,10 @@
     "missing": [],
     "coverage_pct": 100.0,
     "counts": {
-      "affiliation": 126,
-      "autonomy": 126,
-      "competence": 126,
-      "curiosity": 126
+      "affiliation": 169,
+      "autonomy": 169,
+      "competence": 169,
+      "curiosity": 169
     }
   },
   "sec_dimensions": {
@@ -69,14 +69,14 @@
     "missing": [],
     "coverage_pct": 100.0,
     "counts": {
-      "adjustability": 135,
-      "conduciveness": 135,
-      "controllability": 135,
-      "external_standards": 135,
-      "internal_standards": 135,
-      "novelty": 135,
-      "relevance": 135,
-      "urgency": 135
+      "adjustability": 180,
+      "conduciveness": 180,
+      "controllability": 180,
+      "external_standards": 180,
+      "internal_standards": 180,
+      "novelty": 180,
+      "relevance": 180,
+      "urgency": 180
     }
   },
   "sub_thought_types": {
@@ -85,33 +85,34 @@
     "missing": [],
     "coverage_pct": 100.0,
     "counts": {
-      "affect-observation": 137,
-      "association": 131,
-      "causal-inference": 133,
-      "concern": 132,
-      "evaluative": 136,
-      "intention": 133,
-      "self-reflection": 133
+      "affect-observation": 185,
+      "association": 168,
+      "causal-inference": 182,
+      "concern": 176,
+      "evaluative": 182,
+      "intention": 173,
+      "self-reflection": 176
     }
   },
   "cognitive_distortions": {
     "total": 12,
-    "present": 12,
-    "missing": [],
-    "coverage_pct": 100.0,
+    "present": 11,
+    "missing": [
+      "mental_filter"
+    ],
+    "coverage_pct": 91.7,
     "counts": {
-      "all_or_nothing": 105,
-      "catastrophizing": 41,
-      "disqualifying_positive": 18,
-      "emotional_reasoning": 54,
-      "fortune_telling": 10,
-      "labelling": 11,
-      "magnification": 3,
-      "mental_filter": 5,
-      "mind_reading": 25,
-      "overgeneralization": 16,
-      "personalization": 31,
-      "should_statements": 22
+      "all_or_nothing": 82,
+      "catastrophizing": 39,
+      "disqualifying_positive": 21,
+      "emotional_reasoning": 25,
+      "fortune_telling": 15,
+      "labelling": 4,
+      "magnification": 6,
+      "mind_reading": 20,
+      "overgeneralization": 18,
+      "personalization": 34,
+      "should_statements": 6
     }
   }
 }

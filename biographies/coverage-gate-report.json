@@ -2,11 +2,11 @@
   "format": "coverage-gate-report/v1",
   "category_breakdown": {
     "node_fields": {
-      "populated": 12,
-      "total": 27,
-      "pct": 44.4,
+      "populated": 16,
+      "total": 26,
+      "pct": 61.5,
       "threshold": 60,
-      "gate": "WARN"
+      "gate": "PASS"
     },
     "memory_fields": {
       "populated": 13,
@@ -16,168 +16,168 @@
       "gate": "PASS"
     },
     "enrichment_fields": {
-      "populated": 19,
-      "total": 24,
-      "pct": 79.2,
+      "populated": 18,
+      "total": 28,
+      "pct": 64.3,
       "threshold": 70,
-      "gate": "PASS"
+      "gate": "WARN"
     }
   },
   "gaps": {
     "node_fields": [
       {
+        "id": "N3",
+        "name": "properties",
+        "missing": 118,
+        "total": 215
+      },
+      {
         "id": "N4",
         "name": "traits",
-        "missing": 131,
-        "total": 257
+        "missing": 134,
+        "total": 215
       },
       {
         "id": "N5",
         "name": "trait_properties",
-        "missing": 133,
-        "total": 257
+        "missing": 134,
+        "total": 215
       },
       {
-        "id": "N9",
-        "name": "node_ref_provenance",
-        "missing": 257,
-        "total": 257
+        "id": "N6",
+        "name": "pad",
+        "missing": 118,
+        "total": 215
+      },
+      {
+        "id": "N10",
+        "name": "valid_from",
+        "missing": 125,
+        "total": 215
       },
       {
         "id": "N11",
         "name": "valid_until",
-        "missing": 241,
-        "total": 257
+        "missing": 193,
+        "total": 215
       },
       {
-        "id": "N13",
-        "name": "goal_horizon",
-        "missing": 117,
-        "total": 117
-      },
-      {
-        "id": "N14",
-        "name": "goal_status",
-        "missing": 117,
-        "total": 117
-      },
-      {
-        "id": "N15",
-        "name": "goal_urgency",
-        "missing": 117,
-        "total": 117
-      },
-      {
-        "id": "N16",
-        "name": "goal_need_tier",
-        "missing": 117,
-        "total": 117
-      },
-      {
-        "id": "N17",
-        "name": "goal_priority",
-        "missing": 117,
-        "total": 117
-      },
-      {
-        "id": "N18",
-        "name": "goal_feasibility",
-        "missing": 117,
-        "total": 117
+        "id": "N12",
+        "name": "lifecycle_events",
+        "missing": 118,
+        "total": 215
       },
       {
         "id": "N19",
         "name": "goal_target_date",
-        "missing": 117,
-        "total": 117
-      },
-      {
-        "id": "N20",
-        "name": "goal_tier",
-        "missing": 117,
-        "total": 117
+        "missing": 119,
+        "total": 119
       },
       {
         "id": "N21",
         "name": "goal_pad_affect",
-        "missing": 117,
-        "total": 117
+        "missing": 119,
+        "total": 119
       },
       {
-        "id": "N22",
-        "name": "edge_confidence",
-        "missing": 257,
-        "total": 257
-      },
-      {
-        "id": "N23",
-        "name": "edge_validation_tier",
-        "missing": 257,
-        "total": 257
+        "id": "N29",
+        "name": "entity_identity",
+        "missing": 21,
+        "total": 21
       }
     ],
     "memory_fields": [
       {
         "id": "M6",
         "name": "related_entities",
-        "missing": 242,
-        "total": 386
+        "missing": 248,
+        "total": 412
       },
       {
         "id": "M7",
         "name": "source_provenance",
-        "missing": 386,
-        "total": 386
+        "missing": 412,
+        "total": 412
       },
       {
         "id": "M10",
         "name": "passage_id",
-        "missing": 242,
-        "total": 386
+        "missing": 248,
+        "total": 412
       },
       {
         "id": "M17",
         "name": "mentioned_entities",
-        "missing": 242,
-        "total": 386
+        "missing": 248,
+        "total": 412
       }
     ],
     "enrichment_fields": [
       {
         "id": "E2",
         "name": "pad_justification",
-        "missing": 242,
-        "total": 386
+        "missing": 250,
+        "total": 412
       },
       {
         "id": "E10",
         "name": "drive_justification",
-        "missing": 221,
-        "total": 386
+        "missing": 252,
+        "total": 412
       },
       {
         "id": "E14",
         "name": "confidence_justification",
-        "missing": 242,
-        "total": 386
+        "missing": 253,
+        "total": 412
+      },
+      {
+        "id": "E16",
+        "name": "gut_feeling",
+        "missing": 333,
+        "total": 412
       },
       {
         "id": "E18",
         "name": "caps_expected_outputs",
-        "missing": 386,
-        "total": 386
+        "missing": 254,
+        "total": 412
       },
       {
         "id": "E24",
         "name": "trait_assignment",
-        "missing": 386,
-        "total": 386
+        "missing": 412,
+        "total": 412
+      },
+      {
+        "id": "E25",
+        "name": "defense_mechanisms",
+        "missing": 412,
+        "total": 412
+      },
+      {
+        "id": "E26",
+        "name": "moral_reasoning",
+        "missing": 412,
+        "total": 412
+      },
+      {
+        "id": "E27",
+        "name": "theory_of_mind",
+        "missing": 412,
+        "total": 412
+      },
+      {
+        "id": "E28",
+        "name": "cultural_context",
+        "missing": 412,
+        "total": 412
       }
     ]
   },
   "overall": {
-    "populated": 44,
-    "total": 68,
-    "pct": 64.7
+    "populated": 47,
+    "total": 71,
+    "pct": 66.2
   }
 }
