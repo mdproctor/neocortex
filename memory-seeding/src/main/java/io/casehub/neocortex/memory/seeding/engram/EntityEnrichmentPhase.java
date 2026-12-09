@@ -366,20 +366,50 @@ final class EntityEnrichmentPhase {
                                            String agentId, String entityName, ImportContext ctx) {
         JsonNode patterns = data.get("caps_patterns");
         if (patterns == null || !patterns.isArray()) return 0;
-        // CAPS seeding only for the subject entity — patterns need agent state
-        // Non-subject CAPS patterns stored as node properties for reference
-        String nodeId = ctx.getNodeId(entityName);
-        if (nodeId != null) {
-            int count = 0;
-            for (JsonNode pattern : patterns) {
-                String desc = pattern.path("pattern").asText("");
-                double confidence = pattern.path("confidence").asDouble(0.7);
-                if (!desc.isEmpty() && nodeId != null) {
-                    count++;
+
+        var state = engine.loadState(tenantId, agentId);
+        if (state == null) {
+            state = engine.initializeAgent(tenantId, agentId,
+                    new DispositionAxes("cooperative", "moderate", "calculated", "moderate", "cooperative"));
+        }
+
+        var topoNodes = engine.topology().nodes();
+        int patternsApplied = 0;
+        for (JsonNode pattern : patterns) {
+            String desc = pattern.path("pattern").asText("");
+            if (desc.isBlank()) continue;
+            double confidence = pattern.path("confidence").asDouble(0.7);
+            int frequency = pattern.path("frequency").asInt(1);
+
+            var inputMap = new java.util.LinkedHashMap<String, Double>();
+            JsonNode inputActivations = pattern.get("input_activations");
+            if (inputActivations != null && inputActivations.isObject()) {
+                var fields = inputActivations.fields();
+                while (fields.hasNext()) {
+                    var f = fields.next();
+                    if (topoNodes.containsKey(f.getKey())) {
+                        inputMap.put(f.getKey(), f.getValue().asDouble());
+                    }
                 }
             }
-            return count > 0 ? 1 : 0;
+            if (inputMap.isEmpty()) {
+                for (var nodeId : topoNodes.keySet()) {
+                    if (desc.contains(nodeId)) inputMap.put(nodeId, confidence);
+                }
+            }
+            if (inputMap.isEmpty()) continue;
+
+            for (int i = 0; i < frequency; i++) {
+                var context = new io.casehub.neocortex.caps.WeightUpdateContext(
+                        inputMap, confidence, 0.0, 1.0, "continuous");
+                state = engine.updateWeights(state, context);
+            }
+            patternsApplied++;
         }
-        return 0;
+
+        if (patternsApplied > 0) {
+            engine.saveState(state);
+        }
+        return patternsApplied > 0 ? 1 : 0;
     }
 }

@@ -69,8 +69,5 @@ public class EngramImporter {
         return new Subject("person", subjectId);
     }
 
-    MindMapStore mindMapStore() { return mindMapStore; }
-    CaseMemoryStore memoryStore() { return memoryStore; }
-    CapsEngine capsEngine() { return capsEngine; }
-    CognitiveDefaultsRegistry registry() { return registry; }
+
 }
