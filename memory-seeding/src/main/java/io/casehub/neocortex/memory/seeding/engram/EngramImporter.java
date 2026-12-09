@@ -38,7 +38,10 @@ public class EngramImporter {
         }
         var ctx = new ImportContext();
 
-        // Phases execute in dependency order — added in subsequent tasks
+        SubgraphCreationPhase.execute(mindMapStore, config.tenantId(), ctx);
+        NodeImportPhase.execute(root.get("nodes"), mindMapStore, config.tenantId(), ctx);
+        EdgeImportPhase.execute(root.get("edges"), mindMapStore, config.tenantId(), ctx);
+        VocabularyRegistrationPhase.execute(mindMapStore, ctx.edgeTypes());
 
         var s = ctx.stats();
         return new ImportResult(s.nodeCount, s.edgeCount, s.memoryCount,
