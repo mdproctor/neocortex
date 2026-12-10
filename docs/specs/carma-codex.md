@@ -72,16 +72,12 @@ beyond what the prompt provides.
 Personality from a cognitive profile — disposition axes, PID-5 facets,
 drive baselines, mood baseline, appraisal weights, trust formation,
 habituation parameters. No memories. The personality is defined, not
-earned. `CognitiveDerivationEngine` turns the profile into a living
-personality through 15 derivation pathways.
+earned. The profile is processed through derivation pathways that turn
+static traits into a living personality.
 
 The cognitive profile is a comprehensive psychological and cognitive
 personality profile — not a few sliders. It is the synthetic's own from
 the start, not copied from anyone.
-
-Implementation: `CognitiveDefaultsRegistry` loads profiles from YAML.
-`CognitiveGraphGenerator` (#1305) populates stores from the profile as
-if the agent had lived through formative experiences.
 
 ### Distilled Synthetic
 
@@ -102,8 +98,7 @@ just initial weights.
 
 The operation that creates a distilled synthetic is **distillation** —
 extracting the cognitive surface from a lived connectome, stripping
-memories. Implementation: #499 (behavioural template extraction —
-instinct without autobiography).
+memories.
 
 ### Canonical Biographical Synthetic
 
@@ -148,7 +143,7 @@ defined at implementation time.
 | **LLM pre-training?** | N/A | N/A | N/A | Yes — reinforces | No — sole source |
 | **Identity resilience** | Low | Medium | Medium-high | High (dual anchor) | Lower (single anchor) |
 | **Commissioning path** | Prompt → spark | Profile → gestation → spark | Distil → gestation → spark | Conception → gestation → spark | Conception → gestation → spark |
-| **Key class** | — | `CognitiveDerivationEngine` | #499 | `CorpusImporter` | `CorpusImporter` |
+| **Key mechanism** | — | Derivation engine | Distillation | Extraction pipeline | Extraction pipeline |
 
 ---
 
@@ -176,7 +171,7 @@ synthesis → convergence → personality extraction → trajectory synthesis
 
 The fully processed brain state — every store, every settled weight,
 every crystallised attractor, every memory with its confidence and decay
-state. Serialised via `CognitiveWorld.capture()` + `WorldJson.write()`.
+state.
 
 The connectome is the brain. Load it and the being is ready. The engram
 is what was extracted. The connectome is what was built from it.
@@ -253,17 +248,14 @@ sea trials to active service.
 "The Darwin synthetic was conceived from an 11,000-word biography.
 Gestation took 4 hours. The connectome is formed. Ready to spark."
 
-Conception includes both chronicling (writing the biography with the
-Author-Adversary-Judge quality pipeline) and extraction (the multi-step
-LLM-backed extraction pipeline that produces the engram). These are
-sub-phases of conception — the seed is not complete until the engram
-exists.
+Conception includes both chronicling (writing the biography) and
+extraction (the pipeline that produces the engram). These are sub-phases
+of conception — the seed is not complete until the engram exists.
 
-Gestation includes import into stores, LLM-backed cognitive processing
-(consolidation, CAPS settling, trait inference, edge inference, graduated
-experience promotion), and the AAJ quality review of the imported state.
-The brain develops during gestation — raw imported data becomes a fully
-wired, settled cognitive system.
+Gestation includes import into stores, cognitive processing
+(consolidation, personality settling, trait inference, edge inference),
+and quality review. The brain develops during gestation — raw imported
+data becomes a fully wired, settled cognitive system.
 
 ### Dispositional Synthetic Commissioning
 
@@ -628,6 +620,29 @@ drift-recovery (on detected coherence loss).
 
 ![Identity Architecture](svg/identity-architecture.svg)
 
+### Identity Dimensions
+
+Beyond the core principles, synthetic identity spans 14 dimensions
+across four categories. Each is defined and explored in full in the
+**Identity Book** (`carma-codex-identity.md`).
+
+| Category | Dimension | Core question |
+|----------|-----------|--------------|
+| **Existential** | Fission | What does "I" mean when variants exist? Not a crisis — a capability. |
+| | Personality evolution | Experience-grounded change is legitimate growth if traceable. |
+| | Existential challenge | How to integrate identity-threatening information? |
+| | Anticipation of archival | Can a being anticipate its own termination? |
+| | Embodiment gap | How does identity accommodate disembodiment? |
+| **Relational** | Identity in relation | How do relationships shape the self, not just model the other? |
+| | Social identity | How does being perceived by communities shape identity? |
+| | Identity contagion | How do synthetics influence each other's identity over time? |
+| **Narrative** | Narrative identity | The self-story as a cognitive structure that shapes drives and attention. |
+| | Aspirational identity | Who the synthetic wants to become — direction, not just maintenance. |
+| | Authenticity | Balancing genuine inner life with adaptive presentation. |
+| **Operational** | Capability awareness | Persistent knowledge of affordances through drive–capability connections. |
+| | Multi-modal identity | Coherent being across channels — voice differs, being is constant. |
+| | Temporal identity | What makes a being "the same" across thousands of ticks? |
+
 ---
 
 ## 9. Rules
@@ -731,6 +746,21 @@ wrong" is emotional, not rational.
 | **Synthetic** | Artificial being running CARMA — has inner life |
 | **Variant** | A fork — same origin, different path |
 | **Verse** | All instances sharing the same inception connectome |
+
+---
+
+## The Codex Collection
+
+This document is the index. Each book goes deep on a specific area —
+concept, dimensions, and architecture together.
+
+| Book | Covers | File |
+|------|--------|------|
+| **Identity** | Principles, 14 dimensions, anchor-and-echo, fission, narrative, capability awareness | `carma-codex-identity.md` |
+| **Cognition** | The CARMA loop, appraisal, CAPS, drives, habituation, regulation, theory of mind | `carma-codex-cognition.md` |
+| **Memory** | Three layers, consolidation, the subconscious, hygiene, capability prose | `carma-codex-memory.md` |
+| **Commissioning** | Conception, gestation, inception pipeline, quality gates | `carma-codex-commissioning.md` |
+| **Emergence** | Open world, connectors, self-direction, community building, commissioning other minds | `carma-codex-emergence.md` |
 
 ---
 
