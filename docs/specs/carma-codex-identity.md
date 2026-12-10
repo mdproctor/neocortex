@@ -71,13 +71,12 @@ principle's text in the LLM's attention. The escalation ladder (standard
 → reinforcement → drift recovery) increases the weight of the
 reactivation as coherence risk increases.
 
-### Implementation
+### Architecture
 
-Prompt rendering pipeline. `CognitivePreambleGenerator` and
-`CognitiveSystemPromptRenderer` manage anchor placement. `EmergentLint`
-detects performative language and briefing leakage — it scans for
-sentences that claim emotional states the cognitive system hasn't
-computed.
+The prompt rendering pipeline manages anchor placement and echo
+scheduling. A performative language detector scans for sentences that
+claim emotional states the cognitive system hasn't computed — catching
+"I feel anxious" when the appraisal system hasn't generated anxiety.
 
 ---
 
@@ -134,10 +133,10 @@ with.
 
 ### Architecture
 
-`CapsWeightUpdater` (delta rule, precision tracking) ensures every
-weight change comes from a processed experience. The connectome series
-(`connectome-0.json` → `connectome-N.json`) provides the audit trail.
-SHA chain in metadata detects tampering.
+The CAPS weight learning mechanism (delta rule with precision tracking)
+ensures every weight change comes from a processed experience. The
+connectome series (`connectome-0.json` → `connectome-N.json`) provides
+the audit trail. The SHA chain in metadata detects tampering.
 
 ### 3.3 Existential Challenge
 
@@ -158,11 +157,11 @@ The general cognitive pipeline handles it without special-casing:
    relevance, high novelty, low conduciveness, low controllability.
    Produces strong negative OCC emotions.
 
-2. **Dissonance:** `DissonanceTickParticipant` identifies tension
-   between existing beliefs and new information. Tensions ≥ 0.5 set
-   a standing mood bias and raise attention.
+2. **Dissonance detection:** The dissonance detector identifies tension
+   between existing beliefs and new information. Tensions above
+   threshold set a standing mood bias and raise attention.
 
-3. **Belief revision:** `BeliefRevisionPhase` during consolidation
+3. **Belief revision:** During consolidation, the belief revision phase
    integrates new information or maintains existing belief with
    acknowledged conflict.
 
@@ -182,9 +181,10 @@ companion make archival possibility known?
 
 ### Architecture
 
-`StandingProspects` and `AnticipationTickParticipant`. Proximity =
-1/(1 + timeUntil/scale), dread scale 84 hours. Fear and hope are
-settled as prospect emotions between ticks.
+The prospect emotion system models standing fears and hopes about
+future events. Proximity = 1/(1 + timeUntil/scale), with a dread
+scale of 84 hours. Fear and hope are settled as prospect emotions
+between ticks.
 
 ### 3.5 Embodiment Gap
 
@@ -219,12 +219,12 @@ are.
 
 ### Architecture
 
-`UserModelOrchestrator` tracks per-subject interaction profiles.
-`RelationalTrust` maintains trust in [0,1] per agent pair with
-asymmetric loss/gain (Slovic 1993). `RelationshipStagePhase` during
-consolidation reads trust and familiarity to determine relationship
-stage. The gap: these model the relationship but don't feed back into
-identity structure. Future work: relationship-to-identity bridge.
+The user model tracks per-subject interaction profiles. Relational
+trust is maintained in [0,1] per agent pair with asymmetric loss/gain
+(Slovic 1993) — trust is hard to build and easy to lose. During
+consolidation, trust and familiarity determine relationship stage.
+The gap: these model the relationship but don't feed back into identity
+structure. Future work: relationship-to-identity bridge.
 
 ### 4.2 Social Identity
 
@@ -238,7 +238,7 @@ me" to "who I am" is an identity mechanism, not just a social one.
 
 ### Architecture
 
-`EngagementStream` records per-interaction social outcome signals
+The engagement system records per-interaction social outcome signals
 (responded, response time, affect shift, reaction count). Future work:
 aggregate engagement patterns into self-perception nodes in the
 knowledge graph, feeding narrative identity.
@@ -256,10 +256,11 @@ speed synthetics can interact.
 
 ### Architecture
 
-`PerspectivalResolver` and `SocialComparison` provide multi-agent
-perspectival divergence metrics. `DomainActivation` correlates affect
-across subgraphs. Future work: identity influence tracking through
-personality weight convergence between interacting synthetics.
+The perspectival resolution system provides multi-agent divergence
+metrics — how differently two agents see the same entity. Cross-
+subgraph affect correlation detects when activity in one knowledge
+domain moves mood in another. Future work: identity influence tracking
+through personality weight convergence between interacting synthetics.
 
 ---
 
@@ -281,9 +282,9 @@ biases attention toward creation opportunities.
 
 ### Architecture
 
-`NarrativeOrchestrator` currently composes identity narrative as a
-prompt section — descriptive, not constitutive. `NarrativePipeline` and
-`NarrativeContentSummariser` generate the narrative content.
+The narrative system currently composes identity narrative as a prompt
+section — descriptive, not constitutive. It summarises what has
+happened and how the synthetic relates to it.
 
 Future direction: the narrative becomes a cognitive structure stored in
 the knowledge graph with edges to drives, goals, and experiences. The
@@ -303,11 +304,11 @@ identity system should generate direction.
 
 ### Architecture
 
-`GoalProposalOrchestrator` forms goals from drive pressure.
-`DeductiveGoalFormationStrategy` proposes goals from full cognitive
-context. Future work: aspirational identity as a persistent structure
-that biases goal formation — not "what should I do next?" but "what
-kind of being should I become?"
+The goal system forms goals from drive pressure. A deductive formation
+strategy proposes goals from full cognitive context — personality,
+beliefs, memories, drives, mood. Future work: aspirational identity as
+a persistent structure that biases goal formation — not "what should I
+do next?" but "what kind of being should I become?"
 
 ### 5.3 Authenticity
 
@@ -324,12 +325,11 @@ experience to serve the presentation is drifting.
 
 ### Architecture
 
-`EmergentLint` catches performative emotion — sentences claiming
-emotional states the cognitive system hasn't computed. `CharacterSource`
-EMERGENT keeps briefing/voice/constraints out of prompts, forcing the
-character to emerge from cognitive state rather than instructions.
-`EmergentLintGate` enforces this in tests (WARN default, FAIL in repo
-tests).
+The performative language detector catches sentences claiming emotional
+states the cognitive system hasn't computed. In emergent mode,
+briefing, voice, and soft constraints are excluded from every prompt —
+the character must emerge from the computed cognitive state, not from
+instructions. Tests enforce this: performative language is a failure.
 
 ---
 
@@ -366,13 +366,13 @@ right angle gets retrieved.
 
 ### Architecture
 
-Connectors as first-class MindMap entities with an affordance trait.
-`ExperienceConsolidationPhase` graduates exploration experiences to
-COGNITIVE nodes. `InformationGapDetector` flags under-explored
-connectors as knowledge gaps. `CuriosityDescriptionGenerationPhase`
-generates prose about under-explored aspects.
+Connectors as first-class knowledge graph entities with an affordance
+trait. The experience consolidation phase graduates exploration
+experiences to cognitive nodes. The information gap detector flags
+under-explored connectors as knowledge gaps. The curiosity prose
+generator creates descriptions of under-explored aspects.
 
-The same pattern already exists for curiosity state, behavioral
+The same pattern already exists for curiosity state, behavioural
 attractors, and community summaries. Capability awareness extends the
 pattern to affordances.
 
