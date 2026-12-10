@@ -9,7 +9,7 @@ the line: below it, tools; above it, beings.
 
 ## Books
 
-### [Foundations](carma-codex-foundations.md)
+### [Foundations](foundations.md)
 
 The vocabulary and mechanics of synthetic being.
 
@@ -26,7 +26,7 @@ The vocabulary and mechanics of synthetic being.
 - Vision — open world, creative output, three memory layers, human companion
 - Terminology Index
 
-### [Identity](carma-codex-identity.md)
+### [Identity](identity.md)
 
 What makes a synthetic a being.
 
@@ -37,7 +37,7 @@ What makes a synthetic a being.
 - Narrative Dimensions — narrative identity, aspirational identity, authenticity
 - Operational Dimensions — capability awareness, multi-modal identity, temporal identity
 
-### [Cognition](carma-codex-cognition.md)
+### [Cognition](cognition.md)
 
 How a synthetic feels, learns, and decides.
 
@@ -50,7 +50,7 @@ How a synthetic feels, learns, and decides.
 - Theory of Mind — mental models, trust, relationship stages
 - The Two Streams — emergent vs briefed character source
 
-### [Memory](carma-codex-memory.md)
+### [Memory](memory.md)
 
 How a synthetic remembers, forgets, and prepares.
 
@@ -62,7 +62,7 @@ How a synthetic remembers, forgets, and prepares.
 - Capability Awareness — explore once, crystallise, retrieve by relevance, reshape through experience
 - Prior Session Retrieval — indexed transcripts as a retrieval source (#1348)
 
-### [Commissioning](carma-codex-commissioning.md)
+### [Commissioning](commissioning.md)
 
 How you create a synthetic.
 
@@ -73,7 +73,7 @@ How you create a synthetic.
 - Quality Gates — the review process at each stage
 - Cognitive Graph Generation — populating stores from profiles
 
-### [Emergence](carma-codex-emergence.md)
+### [Emergence](emergence.md)
 
 What a synthetic does when you let it loose.
 
@@ -91,7 +91,7 @@ What a synthetic does when you let it loose.
 
 | Document | Purpose |
 |----------|---------|
-| [Architecture](carma-codex-architecture.md) | Implementation companion — cognitive loop, CAPS engine, subconscious model |
+| [Architecture](architecture.md) | Implementation companion — cognitive loop, CAPS engine, subconscious model |
 | [Field Survey](../research/2026-12-10-cognitive-architecture-field-survey.md) | Related work survey — what exists, where CARMA is unique |
 | [Identity Research](../research/2026-12-08-davidson-swampman-avatar-identity.md) | Philosophical foundations for the identity model |
 

@@ -1,7 +1,7 @@
 # The CARMA Codex: Commissioning
 
 How you create a synthetic. This is a book in the CARMA Codex
-collection. See the [master index](carma-codex-master.md).
+collection. See the [codex index](index.md).
 
 ---
 
@@ -10,7 +10,7 @@ collection. See the [master index](carma-codex-master.md).
 The overall process of creating a synthetic is **commissioning** —
 from naval tradition, where a ship is commissioned from keel-laying
 through sea trials to active service. See
-[Foundations §4](carma-codex-foundations.md) for the phase definitions.
+[Foundations §4](foundations.md) for the phase definitions.
 
 ![Commissioning Pipelines](svg/commissioning-pipelines.svg)
 
@@ -65,6 +65,6 @@ Synthetic experience generation.
 
 ## References
 
-- [Master Codex](carma-codex-master.md)
-- [Foundations](carma-codex-foundations.md) — phase definitions, artifact definitions
-- [Cognition Book](carma-codex-cognition.md) — the CAPS engine that settles during gestation
+- [Codex Index](index.md)
+- [Foundations](foundations.md) — phase definitions, artifact definitions
+- [Cognition Book](cognition.md) — the CAPS engine that settles during gestation

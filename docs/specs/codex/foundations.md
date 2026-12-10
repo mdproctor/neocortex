@@ -624,7 +624,7 @@ drift-recovery (on detected coherence loss).
 
 Beyond the core principles, synthetic identity spans 14 dimensions
 across four categories. Each is defined and explored in full in the
-**[Identity Book](carma-codex-identity.md)**.
+**[Identity Book](identity.md)**.
 
 | Category | Dimension | Core question |
 |----------|-----------|--------------|
@@ -756,11 +756,11 @@ concept, dimensions, and architecture together.
 
 | Book | Covers | File |
 |------|--------|------|
-| **[Identity](carma-codex-identity.md)** | Principles, 14 dimensions, anchor-and-echo, fission, narrative, capability awareness | `carma-codex-identity.md` |
-| **[Cognition](carma-codex-cognition.md)** | The CARMA loop, appraisal, CAPS, drives, habituation, regulation, theory of mind | `carma-codex-cognition.md` |
-| **[Memory](carma-codex-memory.md)** | Three layers, consolidation, the subconscious, hygiene, capability prose | `carma-codex-memory.md` |
-| **[Commissioning](carma-codex-commissioning.md)** | Conception, gestation, inception pipeline, quality gates | `carma-codex-commissioning.md` |
-| **[Emergence](carma-codex-emergence.md)** | Open world, connectors, self-direction, community building, commissioning other minds | `carma-codex-emergence.md` |
+| **[Identity](identity.md)** | Principles, 14 dimensions, anchor-and-echo, fission, narrative, capability awareness | `identity.md` |
+| **[Cognition](cognition.md)** | The CARMA loop, appraisal, CAPS, drives, habituation, regulation, theory of mind | `cognition.md` |
+| **[Memory](memory.md)** | Three layers, consolidation, the subconscious, hygiene, capability prose | `memory.md` |
+| **[Commissioning](commissioning.md)** | Conception, gestation, inception pipeline, quality gates | `commissioning.md` |
+| **[Emergence](emergence.md)** | Open world, connectors, self-direction, community building, commissioning other minds | `emergence.md` |
 
 ---
 

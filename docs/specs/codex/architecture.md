@@ -2,7 +2,7 @@
 
 The implementation companion to the CARMA Codex. Where the codex defines
 what a synthetic being IS, this document describes how the architecture
-BUILDS it. Every section anchors to a definition in the [master codex](carma-codex-master.md).
+BUILDS it. Every section anchors to a definition in the [codex index](index.md).
 
 ---
 
@@ -422,7 +422,7 @@ Memories and knowledge graph nodes decay with disuse:
 
 ## References
 
-- [Master Codex](carma-codex-master.md) — definitions (this document anchors to it)
+- [Codex Index](index.md) — definitions (this document anchors to it)
 - `2026-12-10-cognitive-architecture-field-survey.md` — field survey
 - `2026-12-08-davidson-swampman-avatar-identity.md` — identity model
 - McAdams, D. P. (1993). *The Stories We Live By*. Guilford Press.

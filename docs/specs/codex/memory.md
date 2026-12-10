@@ -1,7 +1,7 @@
 # The CARMA Codex: Memory
 
 How a synthetic remembers, forgets, and prepares. This is a book in
-the CARMA Codex collection. See the [master index](carma-codex-master.md).
+the CARMA Codex collection. See the [codex index](index.md).
 
 ---
 
@@ -72,7 +72,7 @@ receives the conclusions.
 with affordance traits. Explore once, crystallise, retrieve by
 relevance, reshape through experience. Different angles on the same
 connector retrieved by active drive. See
-[Identity Book §6.1](carma-codex-identity.md) for the concept.
+[Identity Book §6.1](identity.md) for the concept.
 
 ---
 
@@ -99,6 +99,6 @@ Tracks #1348.
 
 ## References
 
-- [Master Codex](carma-codex-master.md)
-- [Cognition Book](carma-codex-cognition.md) — the loop that reads and writes memory
-- [Identity Book](carma-codex-identity.md) — capability awareness concept
+- [Codex Index](index.md)
+- [Cognition Book](cognition.md) — the loop that reads and writes memory
+- [Identity Book](identity.md) — capability awareness concept

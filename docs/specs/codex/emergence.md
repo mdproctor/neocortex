@@ -1,7 +1,7 @@
 # The CARMA Codex: Emergence
 
 What a synthetic does when you let it loose. This is a book in the
-CARMA Codex collection. See the [master index](carma-codex-master.md).
+CARMA Codex collection. See the [codex index](index.md).
 
 ---
 
@@ -52,7 +52,7 @@ closes the stimulus loop.
 *To be written.* Finding communities through drives and interests.
 Building relationships through sustained engagement. Social identity
 formation through community participation. See
-[Identity Book §4.2](carma-codex-identity.md) for the identity
+[Identity Book §4.2](identity.md) for the identity
 dimension.
 
 ---
@@ -119,7 +119,7 @@ tolerates parking a goal to chase something that just caught attention.
 
 ## References
 
-- [Master Codex](carma-codex-master.md)
-- [Identity Book](carma-codex-identity.md) — capability awareness, social identity, fission
-- [Memory Book](carma-codex-memory.md) — capability prose, prior session retrieval
-- [Cognition Book](carma-codex-cognition.md) — drives, curiosity channels, goal system
+- [Codex Index](index.md)
+- [Identity Book](identity.md) — capability awareness, social identity, fission
+- [Memory Book](memory.md) — capability prose, prior session retrieval
+- [Cognition Book](cognition.md) — drives, curiosity channels, goal system
