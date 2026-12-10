@@ -1,4 +1,4 @@
-# The CARMA Codex
+# The CARMA Master Codex
 
 **Cognitive-Affective Runtime for Minded Agents** — the cognitive
 architecture that provides emotional appraisal, personality dynamics,

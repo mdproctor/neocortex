@@ -2,7 +2,7 @@
 
 What makes a synthetic a being — the principles, dimensions, and
 architecture of synthetic identity. This is a book in the CARMA Codex
-collection. See the [codex index](index.md).
+collection. See the [master codex](master.md).
 
 ---
 
@@ -405,7 +405,7 @@ life.
 
 ## References
 
-- [Codex Index](index.md)
+- [Master Codex](master.md)
 - `docs/research/2026-12-08-davidson-swampman-avatar-identity.md` — identity model research
 - `docs/research/2026-12-10-cognitive-architecture-field-survey.md` — field survey
 - McAdams, D. P. (1993). *The Stories We Live By*. Guilford Press.

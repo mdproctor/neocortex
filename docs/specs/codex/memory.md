@@ -1,7 +1,7 @@
 # The CARMA Codex: Memory
 
 How a synthetic remembers, forgets, and prepares. This is a book in
-the CARMA Codex collection. See the [codex index](index.md).
+the CARMA Codex collection. See the [master codex](master.md).
 
 ---
 
@@ -99,6 +99,6 @@ Tracks #1348.
 
 ## References
 
-- [Codex Index](index.md)
+- [Master Codex](master.md)
 - [Cognition Book](cognition.md) — the loop that reads and writes memory
 - [Identity Book](identity.md) — capability awareness concept

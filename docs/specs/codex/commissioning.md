@@ -1,7 +1,7 @@
 # The CARMA Codex: Commissioning
 
 How you create a synthetic. This is a book in the CARMA Codex
-collection. See the [codex index](index.md).
+collection. See the [master codex](master.md).
 
 ---
 
@@ -65,6 +65,6 @@ Synthetic experience generation.
 
 ## References
 
-- [Codex Index](index.md)
+- [Master Codex](master.md)
 - [Foundations](foundations.md) — phase definitions, artifact definitions
 - [Cognition Book](cognition.md) — the CAPS engine that settles during gestation

@@ -1,7 +1,7 @@
 # The CARMA Codex: Emergence
 
 What a synthetic does when you let it loose. This is a book in the
-CARMA Codex collection. See the [codex index](index.md).
+CARMA Codex collection. See the [master codex](master.md).
 
 ---
 
@@ -119,7 +119,7 @@ tolerates parking a goal to chase something that just caught attention.
 
 ## References
 
-- [Codex Index](index.md)
+- [Master Codex](master.md)
 - [Identity Book](identity.md) — capability awareness, social identity, fission
 - [Memory Book](memory.md) — capability prose, prior session retrieval
 - [Cognition Book](cognition.md) — drives, curiosity channels, goal system

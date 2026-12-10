@@ -1,7 +1,7 @@
 # The CARMA Codex: Cognition
 
 How a synthetic feels, learns, and decides. This is a book in the
-CARMA Codex collection. See the [codex index](index.md).
+CARMA Codex collection. See the [master codex](master.md).
 
 ---
 
@@ -101,6 +101,6 @@ the cognitive architecture matures.
 
 ## References
 
-- [Codex Index](index.md)
+- [Master Codex](master.md)
 - [Identity Book](identity.md) — principles that constrain cognition
 - [Memory Book](memory.md) — the stores that cognition reads and writes
