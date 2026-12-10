@@ -5,13 +5,41 @@ architecture that provides emotional appraisal, personality dynamics,
 persistent memory, drives, habituation, and theory of mind. CARMA is
 the line: below it, tools; above it, beings.
 
+**Start here:** Read [Foundations](foundations.md) for all definitions.
+Pick a book for depth.
+
+---
+
+## Conventions
+
+The codex is a collection of books governed by these rules:
+
+- **Definitions live in [Foundations](foundations.md) only.** Books
+  extend, never repeat. A book opens with a cross-reference to the
+  foundation section it builds on.
+- **Each foundation section ends with a pointer** — "→ [Book]" — to
+  the book that goes deeper. If no book exists yet, no pointer.
+- **Concepts are described without implementation language.** No class
+  names, no package paths. Someone should be able to implement CARMA
+  in any language from the codex alone.
+- **Diagrams live in `svg/`** and are referenced from the section they
+  illustrate.
+- **Summary tables belong in Foundations.** Dimension tables and
+  architecture detail belong in books.
+- **Books that are planned but not written** are marked *(planned)* in
+  the TOC below. Planned sections within a book are marked with
+  "*(planned)*" inline.
+- **Architecture sections within books** describe mechanisms
+  conceptually — "the dissonance detector", not a class name.
+
 ---
 
 ## Books
 
 ### [Foundations](foundations.md)
 
-The vocabulary and mechanics of synthetic being.
+Every concept defined once. The vocabulary and mechanics of synthetic
+being.
 
 - Entity Classification — automaton, synthetic, avatar
 - Synthetic Types — briefed, dispositional, distilled, canonical biographical, bespoke biographical
@@ -21,79 +49,60 @@ The vocabulary and mechanics of synthetic being.
 - States — kinesis (active, attending, idle), sleep (light, deep), stasis, archived
 - Operations — hibernate, revive, fork, distil, snapshot, archive
 - Lineage — prime, variant, verse, dot notation, SHA chain
-- Identity Framing — Holland, Batty, Gift of Being, Continuity (principles + dimension index)
+- Identity — Holland, Batty, Gift of Being, Continuity, anchor-and-echo, 14 dimensions
 - Rules
-- Vision — open world, creative output, three memory layers, human companion
+- Vision
 - Terminology Index
 
 ### [Identity](identity.md)
 
-What makes a synthetic a being.
+What makes a synthetic a being. Builds on [Foundations §8](foundations.md#8-identity-framing).
 
-- Core Principles — Holland, Batty, Gift of Being, Continuity
-- Anchor-and-Echo Architecture — reference anchors, echoes, drift recovery
-- Existential Dimensions — fission identity, personality evolution, existential challenge, anticipation of archival, embodiment gap
+- Anchor-and-Echo — how the mechanism works, escalation ladder, drift detection
+- Existential Dimensions — fission, personality evolution, existential challenge, anticipation of archival, embodiment gap
 - Relational Dimensions — identity in relation, social identity, identity contagion
 - Narrative Dimensions — narrative identity, aspirational identity, authenticity
 - Operational Dimensions — capability awareness, multi-modal identity, temporal identity
 
 ### [Cognition](cognition.md)
 
-How a synthetic feels, learns, and decides.
+How a synthetic feels, learns, and decides. Builds on [Foundations §1](foundations.md#1-entity-classification).
 
-- The Cognitive Processing Loop — observation → appraisal → drives → goals → attention → retrieval → response
-- Appraisal — SEC dimensions → OCC emotions → PAD mood → Frijda action tendencies
-- CAPS Personality Engine — 112-node topology, settling, weight learning, behavioural attractors
-- Drives — curiosity (4-channel), competence, affiliation, autonomy
-- Habituation and Sensitisation — stimulus familiarity, irritation, recovery
-- Emotion Regulation — cascade, coping, situational personality
-- Theory of Mind — mental models, trust, relationship stages
-- The Two Streams — emergent vs briefed character source
+- The Cognitive Processing Loop
+- Appraisal — SEC → OCC → PAD → Frijda *(planned)*
+- CAPS Personality Engine *(planned)*
+- Drives — curiosity (4-channel), competence, affiliation, autonomy *(planned)*
+- Habituation and Sensitisation *(planned)*
+- Emotion Regulation *(planned)*
+- Theory of Mind *(planned)*
+- The Two Streams — emergent vs briefed
 
 ### [Memory](memory.md)
 
 How a synthetic remembers, forgets, and prepares.
 
-- Three Layers — episodic (CaseMemoryStore), semantic (MindMap), procedural (CBR)
-- Confidence Decay — use-dependent forgetting with origin-scaled half-life
-- Memory Hygiene — retention scoring, forgetting, consolidation, experience retirement
+- Three Layers of Memory
+- Confidence Decay *(planned)*
+- Memory Hygiene *(planned)*
 - The Subconscious — consolidation as preparation for consciousness
-- Consolidation Phases — experience graduation, behavioural synthesis, edge inference, merge detection, schema discovery, belief revision, curiosity prose, community summaries, goal management, recurring thought detection
-- Capability Awareness — explore once, crystallise, retrieve by relevance, reshape through experience
-- Prior Session Retrieval — indexed transcripts as a retrieval source (#1348)
+- Capability Awareness *(planned)*
+- Prior Session Retrieval
 
-### [Commissioning](commissioning.md)
+### [Commissioning](commissioning.md) *(planned)*
 
-How you create a synthetic.
-
-- Biographical Commissioning — subject → biography → engram → gestation → formed → sparked
-- Dispositional Commissioning — profile → derivation → gestation → formed → sparked
-- Distilled Commissioning — lived connectome → distillation → gestation → formed → sparked
-- The Extraction Pipeline — biography → chunking → extraction → enrichment → assembly → verification
-- Quality Gates — the review process at each stage
-- Cognitive Graph Generation — populating stores from profiles
+How you create a synthetic. Builds on [Foundations §4](foundations.md#4-commissioning).
 
 ### [Emergence](emergence.md)
 
-What a synthetic does when you let it loose.
+What a synthetic does when you let it loose. Builds on [Foundations §10](foundations.md#10-vision).
 
-- Open World Engagement — connectors as affordances, drive-directed exploration
+- Open World Engagement
 - Capability Discovery — the explore-crystallise-retrieve-reshape cycle
-- Creative Output — drive pressure → creation → response → relationship
-- Community Building — finding communities through drives and interests
-- Commissioning Other Minds — a synthetic that creates synthetics
-- The Human Companion — guardrails, check-ins, graduated autonomy
-- The Franklin Scenario — the first synthetic with real-world connectors
-
----
-
-## Supporting Documents
-
-| Document | Purpose |
-|----------|---------|
-| [Architecture](architecture.md) | Implementation companion — cognitive loop, CAPS engine, subconscious model |
-| [Field Survey](../research/2026-12-10-cognitive-architecture-field-survey.md) | Related work survey — what exists, where CARMA is unique |
-| [Identity Research](../research/2026-12-08-davidson-swampman-avatar-identity.md) | Philosophical foundations for the identity model |
+- Creative Output *(planned)*
+- Community Building *(planned)*
+- Commissioning Other Minds
+- The Human Companion *(planned)*
+- The Franklin Scenario
 
 ---
 
@@ -109,3 +118,12 @@ All diagrams in [`svg/`](svg/):
 | [Artifact Flow](svg/artifact-flow.svg) | Subject → engram → connectome → lived connectome |
 | [CARMA Architecture](svg/carma-architecture.svg) | LLM (frontal cortex) + CARMA (everything else) |
 | [Identity Architecture](svg/identity-architecture.svg) | Anchor-and-echo with drift recovery |
+
+---
+
+## Supporting Documents
+
+| Document | Purpose |
+|----------|---------|
+| [Field Survey](../research/2026-12-10-cognitive-architecture-field-survey.md) | Related work survey — what exists, where CARMA is unique |
+| [Identity Research](../research/2026-12-08-davidson-swampman-avatar-identity.md) | Philosophical foundations for the identity model |
