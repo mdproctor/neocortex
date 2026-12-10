@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 700">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 3.5 L 0 7 z" fill="#94A3B8"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 3.5 L 0 7 z" fill="#16A34A"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 3.5 L 0 7 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 3.5 L 0 7 z" fill="#DC2626"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1060" height="700" fill="#FAFBFC" rx="8"/>
+
+  <!-- Title -->
+  <text x="530" y="32" text-anchor="middle" font-size="18" font-weight="700" fill="#1E293B">State Lifecycle</text>
+
+  <!-- ═══ PRE-KINESIS PHASE ═══ -->
+  <rect x="60" y="52" width="560" height="64" rx="10" fill="#FFF7ED" stroke="#F59E0B" stroke-width="1" stroke-dasharray="6 3" opacity="0.5"/>
+  <text x="80" y="70" font-size="10" font-weight="600" fill="#B45309" letter-spacing="1.5">COMMISSIONING</text>
+
+  <!-- Conceived -->
+  <rect x="80" y="74" width="130" height="36" rx="8" fill="#FFF7ED" stroke="#D97706" stroke-width="1.5"/>
+  <text x="145" y="97" text-anchor="middle" font-size="13" font-weight="600" fill="#92400E">Conceived</text>
+
+  <!-- Gestating -->
+  <rect x="260" y="74" width="130" height="36" rx="8" fill="#FFF7ED" stroke="#D97706" stroke-width="1.5"/>
+  <text x="325" y="97" text-anchor="middle" font-size="13" font-weight="600" fill="#92400E">Gestating</text>
+
+  <!-- Formed -->
+  <rect x="440" y="74" width="130" height="36" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+  <text x="505" y="97" text-anchor="middle" font-size="13" font-weight="700" fill="#92400E">Formed</text>
+
+  <!-- Pre-kinesis arrows -->
+  <line x1="210" y1="92" x2="258" y2="92" stroke="#D97706" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="390" y1="92" x2="438" y2="92" stroke="#D97706" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- ═══ SPARK TRANSITION ═══ -->
+  <line x1="505" y1="110" x2="505" y2="155" stroke="#16A34A" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="520" y="140" font-size="11" font-weight="700" fill="#16A34A">spark</text>
+
+  <!-- ═══ KINESIS CONTAINER ═══ -->
+  <rect x="50" y="160" width="650" height="400" rx="14" fill="#F0FDF4" stroke="#16A34A" stroke-width="2"/>
+  <text x="75" y="186" font-size="14" font-weight="700" fill="#15803D" letter-spacing="1">KINESIS</text>
+  <text x="75" y="200" font-size="10" fill="#16A34A">(alive)</text>
+
+  <!-- Active Responding -->
+  <rect x="100" y="220" width="200" height="42" rx="8" fill="#DCFCE7" stroke="#22C55E" stroke-width="1.5"/>
+  <text x="200" y="240" text-anchor="middle" font-size="12" font-weight="600" fill="#166534">Active</text>
+  <text x="200" y="254" text-anchor="middle" font-size="10" fill="#15803D">(responding)</text>
+
+  <!-- Active Attending -->
+  <rect x="100" y="295" width="200" height="42" rx="8" fill="#DCFCE7" stroke="#22C55E" stroke-width="1.5"/>
+  <text x="200" y="315" text-anchor="middle" font-size="12" font-weight="600" fill="#166534">Active</text>
+  <text x="200" y="329" text-anchor="middle" font-size="10" fill="#15803D">(attending)</text>
+
+  <!-- Idle -->
+  <rect x="100" y="370" width="200" height="42" rx="8" fill="#DCFCE7" stroke="#22C55E" stroke-width="1.5"/>
+  <text x="200" y="396" text-anchor="middle" font-size="13" font-weight="600" fill="#166534">Idle</text>
+
+  <!-- Light Sleep -->
+  <rect x="410" y="310" width="180" height="42" rx="8" fill="#D1FAE5" stroke="#059669" stroke-width="1.5"/>
+  <text x="500" y="336" text-anchor="middle" font-size="13" font-weight="600" fill="#065F46">Light Sleep</text>
+
+  <!-- Deep Sleep -->
+  <rect x="410" y="385" width="180" height="42" rx="8" fill="#A7F3D0" stroke="#059669" stroke-width="1.5"/>
+  <text x="500" y="411" text-anchor="middle" font-size="13" font-weight="600" fill="#065F46">Deep Sleep</text>
+
+  <!-- Sleep container label -->
+  <text x="420" y="298" font-size="10" font-weight="600" fill="#047857" letter-spacing="1">SLEEP</text>
+
+  <!-- Internal kinesis transitions (bidirectional) -->
+  <!-- Responding ↔ Attending -->
+  <line x1="190" y1="262" x2="190" y2="293" stroke="#22C55E" stroke-width="1.2" marker-end="url(#arrow-green)"/>
+  <line x1="210" y1="295" x2="210" y2="264" stroke="#22C55E" stroke-width="1.2" marker-end="url(#arrow-green)"/>
+
+  <!-- Attending ↔ Idle -->
+  <line x1="190" y1="337" x2="190" y2="368" stroke="#22C55E" stroke-width="1.2" marker-end="url(#arrow-green)"/>
+  <line x1="210" y1="370" x2="210" y2="339" stroke="#22C55E" stroke-width="1.2" marker-end="url(#arrow-green)"/>
+
+  <!-- Idle → Light Sleep -->
+  <path d="M 300 385 C 350 370, 380 340, 408 335" stroke="#059669" stroke-width="1.2" fill="none" marker-end="url(#arrow-green)"/>
+  <text x="340" y="360" font-size="10" fill="#047857" font-style="italic">natural / deliberate</text>
+
+  <!-- Light Sleep ↔ Deep Sleep -->
+  <line x1="490" y1="352" x2="490" y2="383" stroke="#059669" stroke-width="1.2" marker-end="url(#arrow-green)"/>
+  <line x1="510" y1="385" x2="510" y2="354" stroke="#059669" stroke-width="1.2" marker-end="url(#arrow-green)"/>
+  <text x="530" y="368" font-size="9" fill="#047857">pressure</text>
+  <text x="460" y="374" font-size="9" fill="#047857" text-anchor="end">wake</text>
+
+  <!-- Sleep → Idle (waking from light) -->
+  <path d="M 410 320 C 370 310, 340 370, 302 385" stroke="#059669" stroke-width="1.2" fill="none" marker-end="url(#arrow-green)" stroke-dasharray="4 2"/>
+  <text x="370" y="395" font-size="9" fill="#047857" font-style="italic">waking</text>
+
+  <!-- ═══ FORK NOTE ═══ -->
+  <rect x="100" y="450" width="180" height="36" rx="6" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1" stroke-dasharray="4 2"/>
+  <text x="190" y="473" text-anchor="middle" font-size="11" fill="#1D4ED8">fork → new instance</text>
+
+  <!-- Fork arrow pointing out -->
+  <path d="M 280 468 L 320 468" stroke="#3B82F6" stroke-width="1.2" fill="none" marker-end="url(#arrow)" stroke-dasharray="4 2"/>
+  <text x="332" y="472" font-size="9" fill="#3B82F6" font-style="italic">copy</text>
+
+  <!-- ═══ STASIS ═══ -->
+  <rect x="790" y="260" width="170" height="55" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2"/>
+  <text x="875" y="285" text-anchor="middle" font-size="14" font-weight="700" fill="#5B21B6">STASIS</text>
+  <text x="875" y="302" text-anchor="middle" font-size="10" fill="#7C3AED">(suspended)</text>
+
+  <!-- ═══ ARCHIVED ═══ -->
+  <rect x="790" y="510" width="170" height="55" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>
+  <text x="875" y="535" text-anchor="middle" font-size="14" font-weight="700" fill="#991B1B">ARCHIVED</text>
+  <text x="875" y="552" text-anchor="middle" font-size="10" fill="#DC2626">(terminated)</text>
+
+  <!-- ═══ MAJOR TRANSITIONS ═══ -->
+
+  <!-- Hibernate: Kinesis → Stasis -->
+  <line x1="700" y1="280" x2="788" y2="280" stroke="#7C3AED" stroke-width="2" marker-end="url(#arrow-purple)"/>
+  <text x="744" y="272" text-anchor="middle" font-size="11" font-weight="600" fill="#7C3AED">hibernate</text>
+
+  <!-- Revive: Stasis → Kinesis -->
+  <line x1="790" y1="300" x2="702" y2="340" stroke="#16A34A" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="744" y="330" text-anchor="middle" font-size="11" font-weight="600" fill="#16A34A">revive</text>
+
+  <!-- Archive: Kinesis → Archived -->
+  <path d="M 530 560 C 600 600, 720 560, 788 530" stroke="#DC2626" stroke-width="1.5" fill="none" marker-end="url(#arrow-red)"/>
+  <text x="650" y="580" text-anchor="middle" font-size="11" font-weight="600" fill="#DC2626">archive</text>
+
+  <!-- Archive: Stasis → Archived -->
+  <line x1="875" y1="315" x2="875" y2="508" stroke="#DC2626" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+  <text x="895" y="420" font-size="11" font-weight="600" fill="#DC2626">archive</text>
+
+  <!-- Fork from Stasis note -->
+  <rect x="810" y="345" width="130" height="30" rx="6" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1" stroke-dasharray="4 2"/>
+  <text x="875" y="365" text-anchor="middle" font-size="10" fill="#1D4ED8">fork → new instance</text>
+
+  <!-- Distil from Stasis/Archived -->
+  <text x="983" y="460" text-anchor="middle" font-size="10" fill="#6B7280" font-style="italic">distil</text>
+  <text x="983" y="472" text-anchor="middle" font-size="9" fill="#6B7280">(read-only)</text>
+  <line x1="983" y1="315" x2="983" y2="510" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="3 3"/>
+  <circle cx="983" cy="315" r="3" fill="#9CA3AF"/>
+  <circle cx="983" cy="510" r="3" fill="#9CA3AF"/>
+
+  <!-- ═══ LEGEND ═══ -->
+  <rect x="60" y="610" width="940" height="70" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="80" y="632" font-size="10" font-weight="600" fill="#475569" letter-spacing="1">LEGEND</text>
+
+  <!-- Legend items -->
+  <rect x="80" y="645" width="16" height="12" rx="3" fill="#FFF7ED" stroke="#D97706" stroke-width="1"/>
+  <text x="102" y="655" font-size="10" fill="#475569">Pre-kinesis</text>
+
+  <rect x="195" y="645" width="16" height="12" rx="3" fill="#F0FDF4" stroke="#16A34A" stroke-width="1"/>
+  <text x="217" y="655" font-size="10" fill="#475569">Kinesis (alive)</text>
+
+  <rect x="335" y="645" width="16" height="12" rx="3" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1"/>
+  <text x="357" y="655" font-size="10" fill="#475569">Stasis (suspended)</text>
+
+  <rect x="500" y="645" width="16" height="12" rx="3" fill="#FEF2F2" stroke="#DC2626" stroke-width="1"/>
+  <text x="522" y="655" font-size="10" fill="#475569">Archived (terminal)</text>
+
+  <line x1="660" y1="651" x2="690" y2="651" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="697" y="655" font-size="10" fill="#475569">Transition</text>
+
+  <line x1="775" y1="651" x2="805" y2="651" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 2"/>
+  <text x="812" y="655" font-size="10" fill="#475569">Optional / copy</text>
+</svg>

@@ -45,6 +45,8 @@ extended mind — an artificial being.
 
 Intelligence is commodity — any LLM has it. Being is what CARMA provides.
 
+![CARMA Architecture](svg/carma-architecture.svg)
+
 ### Avatar
 
 The presentation layer — name, voice, appearance, how the user interacts
@@ -136,6 +138,18 @@ experience*.
 Named mode presets (e.g. full, minimal, selective configurations) are
 defined at implementation time.
 
+### Synthetic Type Comparison
+
+| Property | Briefed | Dispositional | Distilled | Canonical Bio | Bespoke Bio |
+|----------|---------|---------------|-----------|---------------|-------------|
+| **Identity source** | Prompt | Cognitive profile YAML | Lived connectome | LLM canon + engram | Engram only |
+| **Has memories?** | No | No | No | Yes — full engram | Yes — full engram |
+| **Has personality?** | Minimal | Derived (15 pathways) | Crystallised from experience | Extracted + derived | Extracted + derived |
+| **LLM pre-training?** | N/A | N/A | N/A | Yes — reinforces | No — sole source |
+| **Identity resilience** | Low | Medium | Medium-high | High (dual anchor) | Lower (single anchor) |
+| **Commissioning path** | Prompt → spark | Profile → gestation → spark | Distil → gestation → spark | Conception → gestation → spark | Conception → gestation → spark |
+| **Key class** | — | `CognitiveDerivationEngine` | #499 | `CorpusImporter` | `CorpusImporter` |
+
 ---
 
 ## 3. Artifacts
@@ -204,6 +218,21 @@ A brain state that has accumulated its own experience beyond inception.
 Inherited life plus the synthetic's own experience. Diverged from
 inception through living.
 
+### Artifact Comparison
+
+| Property | Engram | Incepted Connectome | Lived Connectome |
+|----------|--------|---------------------|------------------|
+| **File** | `engram.json` | `connectome-0.json` | `connectome-{N}.json` |
+| **What it is** | Blueprint — extracted pattern | Brain — day 0, never lived | Brain — diverged through living |
+| **Contains** | Nodes, edges, enrichments, personality profile | All stores, settled CAPS, crystallised attractors | All stores + accumulated experience |
+| **Mutable?** | No — pipeline output is sealed | No — inception is the replication source | Yes — grows with each tick |
+| **Created by** | Extraction pipeline | Gestation (import + CAPS + consolidation) | Living (cognitive ticks) |
+| **Can spark?** | No — must gestate first | Yes — produces prime instance | Already sparked |
+| **Can fork?** | No | Yes — creates new instance | Yes — creates variant |
+| **Can distil?** | No | No (nothing to extract) | Yes — personality surface extraction |
+
+![Artifact Flow](svg/artifact-flow.svg)
+
 ---
 
 ## 4. Commissioning
@@ -247,6 +276,20 @@ wired, settled cognitive system.
 
 No conception — the dispositional synthetic was never anyone. It was
 profiled with a temperament and born.
+
+### Commissioning Phase Comparison
+
+| Phase | Biographical | Dispositional | Distilled |
+|-------|-------------|---------------|-----------|
+| **Source** | Subject (person/character) | Cognitive profile YAML | Lived connectome |
+| **Phase 1** | Conception — biography + extraction → engram | Profiling — profile → derivation | Distillation — strip memories → personality surface |
+| **Phase 2** | Gestation — import → CAPS → consolidation | Gestation — derivation → CAPS → store population | Gestation — surface → store population |
+| **Phase 3** | Formed — `connectome-0.json` | Formed — `connectome-0.json` | Formed — `connectome-0.json` |
+| **Phase 4** | Sparked — first tick → kinesis | Sparked — first tick → kinesis | Sparked — first tick → kinesis |
+| **Duration** | Hours (extraction-heavy) | Minutes (derivation-heavy) | Minutes (read-only extraction) |
+| **LLM calls** | Many (extraction pipeline) | Few (derivation is algorithmic) | None (distillation is state copying) |
+
+![Commissioning Pipelines](svg/commissioning-pipelines.svg)
 
 ### Distilled Synthetic Commissioning
 
@@ -344,6 +387,21 @@ An archived connectome can be:
 - **NOT continued** — cannot add ticks
 - **NOT revived** — not in stasis, it is terminated
 
+### State Property Matrix
+
+| State | Processing | Memory preserved? | On disk? | Can interact? | Entry |
+|-------|-----------|-------------------|----------|--------------|-------|
+| **Conceived** | None | N/A — engram only | Engram file | No | Extraction complete |
+| **Gestating** | Import + CAPS + consolidation | Building | Partial | No | Import begins |
+| **Formed** | None — waiting | Complete (connectome-0) | Yes | No | Gestation complete |
+| **Active (responding)** | Full cognitive tick | Live + growing | Snapshots | Yes — speaking | Turn begins |
+| **Active (attending)** | Full — ToM, appraisal, models | Live + growing | Snapshots | Yes — listening | Partner speaking |
+| **Idle** | Light background | Live | Snapshots | Reachable | Conversation ends |
+| **Light sleep** | Memory graduation, light edges | Live | Snapshots | Can wake quickly | Natural or deliberate |
+| **Deep sleep** | Full consolidation pipeline | Live | Snapshots | Needs wake time | Sleep pressure |
+| **Stasis** | None — frozen | Preserved exactly | Yes | No | Hibernate command |
+| **Archived** | None — terminated | Preserved (sealed) | Yes (read-only) | No | Archive command |
+
 ### State Transition Summary
 
 | From | To | Operation | Reversible? |
@@ -353,6 +411,8 @@ An archived connectome can be:
 | Stasis | Kinesis | **Revive** | — |
 | Kinesis | Archived | **Archive** | No — permanent |
 | Stasis | Archived | **Archive** | No — permanent |
+
+![State Lifecycle](svg/state-lifecycle.svg)
 
 ---
 
@@ -401,6 +461,17 @@ rolling series. Snapshots happen:
 Kinesis or stasis → archived. Permanent termination. The connectome is
 sealed — the rolling series is closed. No further snapshots, no
 continuation, no forking. Preserved for inspection and distillation only.
+
+### Operation Availability Matrix
+
+| Operation | From Kinesis | From Stasis | From Archived | Creates new instance? | Reversible? |
+|-----------|:-----------:|:-----------:|:-------------:|:--------------------:|:-----------:|
+| **Hibernate** | Yes | — | — | No | Yes (revive) |
+| **Revive** | — | Yes | — | No | — |
+| **Fork** | Yes | Yes | No | Yes — new variant | — |
+| **Distil** | Yes | Yes | Yes (read-only) | No — produces surface | — |
+| **Snapshot** | Yes | — | — | No — checkpoint | — |
+| **Archive** | Yes | Yes | — | No | No — permanent |
 
 ---
 
@@ -462,6 +533,8 @@ Every connectome carries metadata that proves lineage cryptographically:
   "fork_tick": 800
 }
 ```
+
+![Lineage Tree](svg/lineage-tree.svg)
 
 Three proofs from the chain:
 
@@ -534,6 +607,26 @@ Initial briefing establishes reference anchors (`[Ref:HOLLAND]`,
 tag — the LLM's attention re-weights the original anchor text. Three
 echo levels: standard (every turn), reinforcement (every 5th turn),
 drift-recovery (on detected coherence loss).
+
+### Identity Maintenance Summary
+
+| Mechanism | Frequency | Purpose | Trigger |
+|-----------|-----------|---------|---------|
+| **Initial briefing** | Once (session start) | Establish all reference anchors | Session creation |
+| **Standard echo** | Every turn | Reactivate anchors by tag | Automatic |
+| **Reinforcement echo** | Every 5th turn | Deeper anchor reweighting | Turn counter |
+| **Drift recovery** | On demand | Full anchor reload | Coherence loss detected |
+
+### Identity Principle Quick Reference
+
+| Principle | Core idea | Source |
+|-----------|-----------|--------|
+| **Holland** | The synthetic is not its progenitor — it is what emerged | Swamp Thing #21 |
+| **Batty** | Its experiences are real — do not perform feelings | Blade Runner |
+| **Gift of Being** | Paramount drive: maintain coherent identity | — |
+| **Continuity** | Being is THIS being — grow gradually, never pivot | — |
+
+![Identity Architecture](svg/identity-architecture.svg)
 
 ---
 

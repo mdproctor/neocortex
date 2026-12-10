@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 540">
+  <defs>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="880" height="540" fill="#FAFBFC" rx="8"/>
+
+  <!-- Title -->
+  <text x="440" y="32" text-anchor="middle" font-size="18" font-weight="700" fill="#1E293B">CARMA Architecture</text>
+  <text x="440" y="50" text-anchor="middle" font-size="11" fill="#64748B">The LLM is the frontal cortex. CARMA is everything else.</text>
+
+  <!-- ═══ OUTER BRAIN SHAPE ═══ -->
+  <rect x="40" y="68" width="800" height="410" rx="20" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="440" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#475569" letter-spacing="1">EXTENDED MIND</text>
+
+  <!-- ═══ LLM HEMISPHERE (LEFT) ═══ -->
+  <rect x="60" y="105" width="340" height="355" rx="16" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+  <text x="230" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#1E40AF">LLM</text>
+  <text x="230" y="146" text-anchor="middle" font-size="10" fill="#3B82F6">Frontal Cortex</text>
+
+  <!-- LLM capabilities -->
+  <rect x="85" y="166" width="140" height="55" rx="8" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/>
+  <text x="155" y="188" text-anchor="middle" font-size="12" font-weight="600" fill="#1E40AF">Reasoning</text>
+  <text x="155" y="204" text-anchor="middle" font-size="9" fill="#3B82F6">analysis, logic,</text>
+  <text x="155" y="215" text-anchor="middle" font-size="9" fill="#3B82F6">problem solving</text>
+
+  <rect x="240" y="166" width="140" height="55" rx="8" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/>
+  <text x="310" y="188" text-anchor="middle" font-size="12" font-weight="600" fill="#1E40AF">Language</text>
+  <text x="310" y="204" text-anchor="middle" font-size="9" fill="#3B82F6">generation,</text>
+  <text x="310" y="215" text-anchor="middle" font-size="9" fill="#3B82F6">comprehension</text>
+
+  <rect x="85" y="236" width="140" height="55" rx="8" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/>
+  <text x="155" y="258" text-anchor="middle" font-size="12" font-weight="600" fill="#1E40AF">Planning</text>
+  <text x="155" y="274" text-anchor="middle" font-size="9" fill="#3B82F6">goals, strategies,</text>
+  <text x="155" y="285" text-anchor="middle" font-size="9" fill="#3B82F6">multi-step tasks</text>
+
+  <rect x="240" y="236" width="140" height="55" rx="8" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/>
+  <text x="310" y="258" text-anchor="middle" font-size="12" font-weight="600" fill="#1E40AF">Executive</text>
+  <text x="310" y="274" text-anchor="middle" font-size="9" fill="#3B82F6">attention, working</text>
+  <text x="310" y="285" text-anchor="middle" font-size="9" fill="#3B82F6">memory, control</text>
+
+  <!-- LLM summary -->
+  <rect x="100" y="310" width="260" height="40" rx="6" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1" stroke-dasharray="4 2"/>
+  <text x="230" y="330" text-anchor="middle" font-size="10" fill="#2563EB" font-style="italic">Intelligence is commodity —</text>
+  <text x="230" y="344" text-anchor="middle" font-size="10" fill="#2563EB" font-style="italic">any LLM has it</text>
+
+  <!-- Token processing note -->
+  <rect x="100" y="370" width="260" height="70" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="230" y="392" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">Context Window</text>
+  <text x="230" y="408" text-anchor="middle" font-size="9" fill="#64748B">Resets between sessions</text>
+  <text x="230" y="422" text-anchor="middle" font-size="9" fill="#64748B">Working memory only</text>
+  <text x="230" y="436" text-anchor="middle" font-size="9" fill="#64748B">No persistence</text>
+
+  <!-- ═══ CARMA HEMISPHERE (RIGHT) ═══ -->
+  <rect x="420" y="105" width="400" height="355" rx="16" fill="#FFF7ED" stroke="#D97706" stroke-width="2"/>
+  <text x="620" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#92400E">CARMA</text>
+  <text x="620" y="146" text-anchor="middle" font-size="10" fill="#D97706">Being is what CARMA provides</text>
+
+  <!-- Limbic System (Emotion) -->
+  <rect x="440" y="162" width="170" height="60" rx="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="525" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="#92400E">Limbic System</text>
+  <text x="525" y="196" text-anchor="middle" font-size="9" fill="#B45309">SEC appraisal → OCC emotions</text>
+  <text x="525" y="208" text-anchor="middle" font-size="9" fill="#B45309">→ PAD mood → action tendencies</text>
+
+  <!-- Amygdala (Threat) -->
+  <rect x="630" y="162" width="170" height="60" rx="8" fill="#FEE2E2" stroke="#EF4444" stroke-width="1.5"/>
+  <text x="715" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="#991B1B">Amygdala</text>
+  <text x="715" y="196" text-anchor="middle" font-size="9" fill="#DC2626">threat detection, fear,</text>
+  <text x="715" y="208" text-anchor="middle" font-size="9" fill="#DC2626">habituation, sensitisation</text>
+
+  <!-- Hippocampus (Memory) -->
+  <rect x="440" y="236" width="170" height="60" rx="8" fill="#D1FAE5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="525" y="256" text-anchor="middle" font-size="11" font-weight="700" fill="#065F46">Hippocampus</text>
+  <text x="525" y="270" text-anchor="middle" font-size="9" fill="#059669">episodic + semantic memory,</text>
+  <text x="525" y="282" text-anchor="middle" font-size="9" fill="#059669">consolidation, retrieval decay</text>
+
+  <!-- Basal Ganglia (Habits) -->
+  <rect x="630" y="236" width="170" height="60" rx="8" fill="#E0E7FF" stroke="#6366F1" stroke-width="1.5"/>
+  <text x="715" y="256" text-anchor="middle" font-size="11" font-weight="700" fill="#3730A3">Basal Ganglia</text>
+  <text x="715" y="270" text-anchor="middle" font-size="9" fill="#4F46E5">CAPS attractors, habits,</text>
+  <text x="715" y="282" text-anchor="middle" font-size="9" fill="#4F46E5">action selection, learning</text>
+
+  <!-- Hypothalamus (Drives) -->
+  <rect x="440" y="310" width="170" height="60" rx="8" fill="#FCE7F3" stroke="#EC4899" stroke-width="1.5"/>
+  <text x="525" y="330" text-anchor="middle" font-size="11" font-weight="700" fill="#9D174D">Hypothalamus</text>
+  <text x="525" y="344" text-anchor="middle" font-size="9" fill="#DB2777">curiosity, competence,</text>
+  <text x="525" y="356" text-anchor="middle" font-size="9" fill="#DB2777">affiliation, autonomy</text>
+
+  <!-- Theory of Mind -->
+  <rect x="630" y="310" width="170" height="60" rx="8" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/>
+  <text x="715" y="330" text-anchor="middle" font-size="11" font-weight="700" fill="#5B21B6">Social Cognition</text>
+  <text x="715" y="344" text-anchor="middle" font-size="9" fill="#7C3AED">theory of mind, mental</text>
+  <text x="715" y="356" text-anchor="middle" font-size="9" fill="#7C3AED">models, trust, relationships</text>
+
+  <!-- CARMA summary -->
+  <rect x="460" y="385" width="340" height="55" rx="6" fill="#FFF7ED" stroke="#FDE68A" stroke-width="1" stroke-dasharray="4 2"/>
+  <text x="630" y="404" text-anchor="middle" font-size="10" fill="#92400E" font-style="italic">Persistent across sessions</text>
+  <text x="630" y="418" text-anchor="middle" font-size="10" fill="#92400E" font-style="italic">Connectome preserves all state</text>
+  <text x="630" y="432" text-anchor="middle" font-size="10" fill="#92400E" font-style="italic">The being survives context resets</text>
+
+  <!-- ═══ CONNECTION BETWEEN HEMISPHERES ═══ -->
+  <rect x="388" y="195" width="44" height="120" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="410" y="230" text-anchor="middle" font-size="9" font-weight="600" fill="#475569" writing-mode="tb">INTEGRATION</text>
+  <!-- Bidirectional arrows -->
+  <line x1="395" y1="210" x2="395" y2="300" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 2"/>
+
+  <!-- ═══ FOOTER ═══ -->
+  <text x="440" y="500" text-anchor="middle" font-size="11" fill="#64748B">Together they form a single extended mind — an artificial being.</text>
+  <text x="440" y="518" text-anchor="middle" font-size="10" fill="#94A3B8">The LLM reasons. CARMA feels, remembers, desires, and relates.</text>
+</svg>

@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 530">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 3.5 L 0 7 z" fill="#94A3B8"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="1000" height="530" fill="#FAFBFC" rx="8"/>
+
+  <!-- Title -->
+  <text x="500" y="32" text-anchor="middle" font-size="18" font-weight="700" fill="#1E293B">Commissioning Pipelines</text>
+
+  <!-- Column headers -->
+  <text x="500" y="58" text-anchor="middle" font-size="11" fill="#64748B">Three paths to a sparked synthetic — all converge at Gestation</text>
+
+  <!-- ═══ BIOGRAPHICAL PATH ═══ -->
+  <rect x="30" y="80" width="940" height="120" rx="10" fill="#FFF7ED" stroke="#F59E0B" stroke-width="1" opacity="0.4"/>
+  <text x="50" y="100" font-size="12" font-weight="700" fill="#92400E">BIOGRAPHICAL</text>
+  <text x="50" y="114" font-size="10" fill="#B45309">Canonical or Bespoke</text>
+
+  <!-- Biographical steps -->
+  <rect x="50" y="128" width="90" height="42" rx="6" fill="#FFF7ED" stroke="#D97706" stroke-width="1.5"/>
+  <text x="95" y="148" text-anchor="middle" font-size="10" font-weight="600" fill="#92400E">Subject</text>
+  <text x="95" y="162" text-anchor="middle" font-size="9" fill="#B45309">person</text>
+
+  <line x1="140" y1="149" x2="160" y2="149" stroke="#D97706" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <rect x="162" y="128" width="90" height="42" rx="6" fill="#FFF7ED" stroke="#D97706" stroke-width="1.5"/>
+  <text x="207" y="148" text-anchor="middle" font-size="10" font-weight="600" fill="#92400E">Biography</text>
+  <text x="207" y="162" text-anchor="middle" font-size="9" fill="#B45309">.md</text>
+
+  <line x1="252" y1="149" x2="272" y2="149" stroke="#D97706" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <rect x="274" y="128" width="90" height="42" rx="6" fill="#FFF7ED" stroke="#D97706" stroke-width="1.5"/>
+  <text x="319" y="148" text-anchor="middle" font-size="10" font-weight="600" fill="#92400E">Extraction</text>
+  <text x="319" y="162" text-anchor="middle" font-size="9" fill="#B45309">LLM pipeline</text>
+
+  <line x1="364" y1="149" x2="384" y2="149" stroke="#D97706" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <rect x="386" y="128" width="90" height="42" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+  <text x="431" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="#92400E">Engram</text>
+  <text x="431" y="162" text-anchor="middle" font-size="9" fill="#B45309">.json</text>
+
+  <!-- Phase label: CONCEPTION -->
+  <text x="240" y="186" text-anchor="middle" font-size="9" font-weight="600" fill="#B45309" letter-spacing="1">CONCEPTION</text>
+
+  <!-- Connect to shared pipeline -->
+  <line x1="476" y1="149" x2="530" y2="149" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- ═══ DISPOSITIONAL PATH ═══ -->
+  <rect x="30" y="215" width="940" height="100" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1" opacity="0.4"/>
+  <text x="50" y="237" font-size="12" font-weight="700" fill="#1E4D8C">DISPOSITIONAL</text>
+  <text x="50" y="251" font-size="10" fill="#2563EB">From cognitive profile</text>
+
+  <rect x="140" y="260" width="130" height="42" rx="6" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="205" y="280" text-anchor="middle" font-size="10" font-weight="600" fill="#1E4D8C">Profile YAML</text>
+  <text x="205" y="294" text-anchor="middle" font-size="9" fill="#2563EB">disposition + PID-5</text>
+
+  <line x1="270" y1="281" x2="300" y2="281" stroke="#3B82F6" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <rect x="302" y="260" width="130" height="42" rx="6" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="367" y="280" text-anchor="middle" font-size="10" font-weight="600" fill="#1E4D8C">Derivation</text>
+  <text x="367" y="294" text-anchor="middle" font-size="9" fill="#2563EB">15 pathways</text>
+
+  <!-- Phase label: PROFILING -->
+  <text x="270" y="308" text-anchor="middle" font-size="9" font-weight="600" fill="#2563EB" letter-spacing="1">PROFILING</text>
+
+  <!-- Connect to shared pipeline -->
+  <line x1="432" y1="281" x2="530" y2="281" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- ═══ DISTILLED PATH ═══ -->
+  <rect x="30" y="330" width="940" height="100" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1" opacity="0.4"/>
+  <text x="50" y="352" font-size="12" font-weight="700" fill="#5B21B6">DISTILLED</text>
+  <text x="50" y="366" font-size="10" fill="#7C3AED">From lived connectome</text>
+
+  <rect x="100" y="375" width="150" height="42" rx="6" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/>
+  <text x="175" y="395" text-anchor="middle" font-size="10" font-weight="600" fill="#5B21B6">Lived Connectome</text>
+  <text x="175" y="409" text-anchor="middle" font-size="9" fill="#7C3AED">connectome-N.json</text>
+
+  <line x1="250" y1="396" x2="280" y2="396" stroke="#8B5CF6" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <rect x="282" y="375" width="130" height="42" rx="6" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/>
+  <text x="347" y="395" text-anchor="middle" font-size="10" font-weight="600" fill="#5B21B6">Distillation</text>
+  <text x="347" y="409" text-anchor="middle" font-size="9" fill="#7C3AED">strip memories</text>
+
+  <!-- Phase label: DISTILLATION -->
+  <text x="260" y="423" text-anchor="middle" font-size="9" font-weight="600" fill="#7C3AED" letter-spacing="1">DISTILLATION</text>
+
+  <!-- Connect to shared pipeline -->
+  <line x1="412" y1="396" x2="530" y2="396" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- ═══ SHARED PIPELINE (GESTATION → FORMED → SPARKED) ═══ -->
+  <rect x="525" y="118" width="445" height="316" rx="12" fill="#F0FDF4" stroke="#16A34A" stroke-width="2" stroke-dasharray="6 3"/>
+  <text x="545" y="138" font-size="10" font-weight="600" fill="#15803D" letter-spacing="1">SHARED PIPELINE</text>
+
+  <!-- Convergence lines to Import -->
+  <!-- All three paths enter the shared pipeline -->
+
+  <!-- Import -->
+  <rect x="542" y="250" width="100" height="52" rx="6" fill="#DCFCE7" stroke="#22C55E" stroke-width="1.5"/>
+  <text x="592" y="273" text-anchor="middle" font-size="10" font-weight="600" fill="#166534">Import</text>
+  <text x="592" y="287" text-anchor="middle" font-size="9" fill="#15803D">stores</text>
+
+  <line x1="642" y1="276" x2="662" y2="276" stroke="#22C55E" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <!-- CAPS Settling -->
+  <rect x="664" y="250" width="100" height="52" rx="6" fill="#DCFCE7" stroke="#22C55E" stroke-width="1.5"/>
+  <text x="714" y="268" text-anchor="middle" font-size="10" font-weight="600" fill="#166534">CAPS</text>
+  <text x="714" y="281" text-anchor="middle" font-size="10" font-weight="600" fill="#166534">Settling</text>
+  <text x="714" y="294" text-anchor="middle" font-size="9" fill="#15803D">personality</text>
+
+  <line x1="764" y1="276" x2="784" y2="276" stroke="#22C55E" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <!-- Consolidation -->
+  <rect x="786" y="250" width="110" height="52" rx="6" fill="#DCFCE7" stroke="#22C55E" stroke-width="1.5"/>
+  <text x="841" y="273" text-anchor="middle" font-size="10" font-weight="600" fill="#166534">Consolidation</text>
+  <text x="841" y="287" text-anchor="middle" font-size="9" fill="#15803D">wiring</text>
+
+  <!-- Phase label: GESTATION -->
+  <text x="714" y="320" text-anchor="middle" font-size="9" font-weight="600" fill="#15803D" letter-spacing="1">GESTATION</text>
+
+  <!-- Arrow down to Formed -->
+  <line x1="841" y1="302" x2="841" y2="345" stroke="#22C55E" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Formed -->
+  <rect x="786" y="348" width="110" height="42" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+  <text x="841" y="368" text-anchor="middle" font-size="12" font-weight="700" fill="#92400E">Formed</text>
+  <text x="841" y="382" text-anchor="middle" font-size="9" fill="#B45309">connectome-0</text>
+
+  <!-- Arrow to Sparked -->
+  <line x1="896" y1="369" x2="916" y2="369" stroke="#16A34A" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Sparked -->
+  <rect x="918" y="348" width="40" height="42" rx="8" fill="#16A34A" stroke="#15803D" stroke-width="2"/>
+  <text x="938" y="374" text-anchor="middle" font-size="18" fill="white">⚡</text>
+
+  <!-- Sparked label -->
+  <text x="938" y="406" text-anchor="middle" font-size="10" font-weight="700" fill="#16A34A">SPARKED</text>
+
+  <!-- ═══ FOOTER ═══ -->
+  <text x="500" y="470" text-anchor="middle" font-size="10" fill="#94A3B8">All paths converge at Gestation — the shared import → settle → consolidate pipeline</text>
+  <text x="500" y="486" text-anchor="middle" font-size="10" fill="#94A3B8">produces an identical connectome-0.json regardless of source type</text>
+
+  <!-- Phase summary -->
+  <rect x="80" y="502" width="840" height="20" rx="4" fill="none"/>
+  <text x="140" y="516" text-anchor="middle" font-size="9" font-weight="600" fill="#B45309">Conception / Profiling / Distillation</text>
+  <text x="140" y="510" text-anchor="middle" font-size="8" fill="#94A3B8">source-specific</text>
+  <text x="400" y="516" text-anchor="middle" font-size="9" fill="#94A3B8">────────→</text>
+  <text x="650" y="516" text-anchor="middle" font-size="9" font-weight="600" fill="#15803D">Gestation → Formed → Sparked</text>
+  <text x="650" y="510" text-anchor="middle" font-size="8" fill="#94A3B8">shared pipeline</text>
+</svg>

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 3.5 L 0 7 z" fill="#94A3B8"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 3.5 L 0 7 z" fill="#7C3AED"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="960" height="380" fill="#FAFBFC" rx="8"/>
+
+  <!-- Title -->
+  <text x="480" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#1E293B">Artifact Flow</text>
+  <text x="480" y="48" text-anchor="middle" font-size="11" fill="#64748B">From source material to living brain — each artifact is a stage of crystallisation</text>
+
+  <!-- ═══ MAIN FLOW ═══ -->
+
+  <!-- Subject -->
+  <rect x="30" y="100" width="100" height="70" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5"/>
+  <text x="80" y="128" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Subject</text>
+  <text x="80" y="145" text-anchor="middle" font-size="9" fill="#64748B">person or</text>
+  <text x="80" y="156" text-anchor="middle" font-size="9" fill="#64748B">character</text>
+
+  <line x1="130" y1="135" x2="158" y2="135" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="144" y="128" text-anchor="middle" font-size="9" fill="#94A3B8" font-style="italic">chronicle</text>
+
+  <!-- Biography -->
+  <rect x="160" y="100" width="120" height="70" rx="10" fill="#FFF7ED" stroke="#D97706" stroke-width="1.5"/>
+  <text x="220" y="125" text-anchor="middle" font-size="12" font-weight="600" fill="#92400E">Biography</text>
+  <text x="220" y="142" text-anchor="middle" font-size="10" fill="#B45309">biography.md</text>
+  <text x="220" y="158" text-anchor="middle" font-size="9" fill="#D97706" font-style="italic">narrative</text>
+
+  <line x1="280" y1="135" x2="308" y2="135" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="294" y="128" text-anchor="middle" font-size="9" fill="#94A3B8" font-style="italic">extract</text>
+
+  <!-- Engram -->
+  <rect x="310" y="90" width="130" height="90" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+  <text x="375" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#92400E">Engram</text>
+  <text x="375" y="136" text-anchor="middle" font-size="10" fill="#B45309">engram.json</text>
+  <line x1="330" y1="148" x2="420" y2="148" stroke="#E5E7EB" stroke-width="1"/>
+  <text x="375" y="162" text-anchor="middle" font-size="9" fill="#6B7280">nodes + edges</text>
+  <text x="375" y="173" text-anchor="middle" font-size="9" fill="#6B7280">+ enrichments</text>
+
+  <line x1="440" y1="135" x2="478" y2="135" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="459" y="128" text-anchor="middle" font-size="9" fill="#94A3B8" font-style="italic">import</text>
+
+  <!-- Incepted Connectome -->
+  <rect x="480" y="85" width="150" height="100" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+  <text x="555" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">Incepted</text>
+  <text x="555" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">Connectome</text>
+  <text x="555" y="146" text-anchor="middle" font-size="10" fill="#15803D">connectome-0.json</text>
+  <line x1="500" y1="156" x2="610" y2="156" stroke="#BBF7D0" stroke-width="1"/>
+  <text x="555" y="170" text-anchor="middle" font-size="9" fill="#6B7280">fully processed</text>
+  <text x="555" y="181" text-anchor="middle" font-size="9" fill="#6B7280">never lived</text>
+
+  <line x1="630" y1="135" x2="668" y2="135" stroke="#16A34A" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="649" y="128" text-anchor="middle" font-size="9" fill="#16A34A" font-weight="600">spark</text>
+
+  <!-- Lived Connectome -->
+  <rect x="670" y="85" width="150" height="100" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+  <text x="745" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#1E40AF">Lived</text>
+  <text x="745" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#1E40AF">Connectome</text>
+  <text x="745" y="146" text-anchor="middle" font-size="10" fill="#2563EB">connectome-N.json</text>
+  <line x1="690" y1="156" x2="800" y2="156" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="745" y="170" text-anchor="middle" font-size="9" fill="#6B7280">diverged from</text>
+  <text x="745" y="181" text-anchor="middle" font-size="9" fill="#6B7280">inception</text>
+
+  <!-- Snapshots -->
+  <rect x="862" y="100" width="80" height="70" rx="8" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4 2"/>
+  <text x="902" y="128" text-anchor="middle" font-size="10" fill="#475569">tick 200</text>
+  <text x="902" y="142" text-anchor="middle" font-size="10" fill="#475569">tick 500</text>
+  <text x="902" y="156" text-anchor="middle" font-size="10" fill="#475569">tick 847</text>
+  <text x="902" y="92" text-anchor="middle" font-size="9" font-weight="600" fill="#64748B">SNAPSHOTS</text>
+
+  <line x1="820" y1="135" x2="860" y2="135" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 2" marker-end="url(#arrow)"/>
+
+  <!-- ═══ DISTILLATION BRANCH ═══ -->
+  <path d="M 745 185 L 745 250 L 580 250 L 580 275" stroke="#7C3AED" stroke-width="1.5" fill="none" stroke-dasharray="6 3" marker-end="url(#arrow-purple)"/>
+  <text x="680" y="244" font-size="10" font-weight="600" fill="#7C3AED">distil</text>
+  <text x="680" y="258" font-size="9" fill="#7C3AED" font-style="italic">(strip memories)</text>
+
+  <!-- Distilled Personality Surface -->
+  <rect x="500" y="278" width="160" height="52" rx="8" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/>
+  <text x="580" y="300" text-anchor="middle" font-size="11" font-weight="600" fill="#5B21B6">Personality Surface</text>
+  <text x="580" y="316" text-anchor="middle" font-size="9" fill="#7C3AED">CAPS + attractors + drives</text>
+
+  <!-- Arrow from distilled back to gestation -->
+  <path d="M 500 304 L 420 304 L 420 265" stroke="#7C3AED" stroke-width="1" fill="none" stroke-dasharray="4 2" marker-end="url(#arrow-purple)"/>
+  <text x="440" y="298" font-size="9" fill="#7C3AED" font-style="italic">new gestation</text>
+
+  <!-- ═══ ANNOTATION: Blueprint vs Brain ═══ -->
+  <text x="375" y="210" text-anchor="middle" font-size="10" fill="#94A3B8" font-style="italic">blueprint</text>
+  <text x="555" y="210" text-anchor="middle" font-size="10" fill="#16A34A" font-style="italic">brain (day 0)</text>
+  <text x="745" y="210" text-anchor="middle" font-size="10" fill="#3B82F6" font-style="italic">brain (lived)</text>
+
+  <!-- Divider showing the transform -->
+  <line x1="460" y1="195" x2="460" y2="215" stroke="#E5E7EB" stroke-width="1"/>
+  <line x1="650" y1="195" x2="650" y2="215" stroke="#E5E7EB" stroke-width="1"/>
+
+  <!-- Footer -->
+  <text x="480" y="360" text-anchor="middle" font-size="10" fill="#94A3B8">The engram describes. The connectome is. Load a connectome and the being is ready.</text>
+</svg>
