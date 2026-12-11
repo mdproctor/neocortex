@@ -43,3 +43,4 @@
 | [2026-12-11-mdp01-measuring-the-gap.md](2026-12-11-mdp01-measuring-the-gap.md) | 2026-12-11 | Field survey of cognitive-affective architectures — nobody has built the integration CARMA attempts |
 | [2026-12-11-mdp02-the-session-that-remembers-itself.md](2026-12-11-mdp02-the-session-that-remembers-itself.md) | 2026-12-11 | Session self-debriefing and three-tier retrieval — the session that lived it consolidates itself |
 | [2026-12-11-mdp03-the-first-whole-graph-view.md](2026-12-11-mdp03-the-first-whole-graph-view.md) | 2026-12-11 | Import is the first whole-graph view of the engram — three-layer quality gate, Darwin calibration, Franklin commissioned |
+| [2026-12-11-mdp04-the-volume-trap.md](2026-12-11-mdp04-the-volume-trap.md) | 2026-12-11 | Gestation adds volume but not quality — 70% orphan ratio, zero contradictions fixed, gaps increased. Quality must be gated at creation time. |
