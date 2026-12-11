@@ -22,6 +22,7 @@ class AbstractForwardingMindMapStoreTest {
             @Override public void removeEdge(String id, String t) { calls.add("removeEdge"); }
             @Override public void addAlias(String id, String a, String t) { calls.add("addAlias"); }
             @Override public void removeAlias(String id, String a, String t) { calls.add("removeAlias"); }
+            @Override public Set<String> getAliases(String id, String t) { calls.add("getAliases"); return Set.of(); }
             @Override public MindMapNode resolveNode(String n, String s, String t) { calls.add("resolveNode"); return null; }
             @Override public MergeResult mergeNodes(String k, String r, String t) { calls.add("mergeNodes"); return null; }
             @Override public String createSubgraph(SubgraphInput i, String t) { calls.add("createSubgraph"); return "sg1"; }
@@ -54,6 +55,7 @@ class AbstractForwardingMindMapStoreTest {
         forwarding.removeEdge("e", "t");
         forwarding.addAlias("n", "a", "t");
         forwarding.removeAlias("n", "a", "t");
+        forwarding.getAliases("n", "t");
         forwarding.resolveNode("n", null, "t");
         forwarding.mergeNodes("k", "r", "t");
         forwarding.createSubgraph(null, "t");
@@ -77,7 +79,7 @@ class AbstractForwardingMindMapStoreTest {
         assertThat(calls).containsExactly(
             "registerVocabulary", "addNode", "getNode", "updateNode",
             "addEdge", "getEdge", "removeEdge",
-            "addAlias", "removeAlias", "resolveNode", "mergeNodes",
+            "addAlias", "removeAlias", "getAliases", "resolveNode", "mergeNodes",
             "createSubgraph", "getSubgraph", "updateSubgraph", "listSubgraphs",
             "nodesIn", "bridgeEdges", "neighbors", "neighborsTyped", "search",
             "supersede", "reinstate", "getSupersessionStatus",

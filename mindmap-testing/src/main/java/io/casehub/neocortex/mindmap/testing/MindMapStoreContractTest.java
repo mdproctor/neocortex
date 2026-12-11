@@ -386,6 +386,50 @@ public abstract class MindMapStoreContractTest {
         assertThat(store.resolveNode("Unknown", null, TENANT)).isNull();
     }
 
+    // --- getAliases tests ---
+
+    @Test
+    void getAliases_returnsRegisteredAliases() {
+        String id = store.addNode(nodeInput("Alice Smith"), TENANT);
+        store.addAlias(id, "Dr. Smith", TENANT);
+        store.addAlias(id, "A. Smith", TENANT);
+        Set<String> aliases = store.getAliases(id, TENANT);
+        assertThat(aliases).containsExactlyInAnyOrder("dr. smith", "a. smith");
+    }
+
+    @Test
+    void getAliases_noAliases_returnsEmptySet() {
+        String id = store.addNode(nodeInput("Alice"), TENANT);
+        assertThat(store.getAliases(id, TENANT)).isEmpty();
+    }
+
+    @Test
+    void getAliases_afterRemoveAlias_excludesRemoved() {
+        String id = store.addNode(nodeInput("Alice"), TENANT);
+        store.addAlias(id, "Al", TENANT);
+        store.addAlias(id, "Ali", TENANT);
+        store.removeAlias(id, "Al", TENANT);
+        assertThat(store.getAliases(id, TENANT)).containsExactly("ali");
+    }
+
+    @Test
+    void getAliases_tenantIsolation() {
+        String id = store.addNode(nodeInput("Alice"), TENANT);
+        store.addAlias(id, "Al", TENANT);
+        assertThat(store.getAliases(id, TENANT_2)).isEmpty();
+    }
+
+    @Test
+    void getAliases_mergeTransfersAliases() {
+        String keep = store.addNode(nodeInput("Alice Smith"), TENANT);
+        String remove = store.addNode(nodeInput("A. Smith"), TENANT);
+        store.addAlias(keep, "Dr. Smith", TENANT);
+        store.addAlias(remove, "A.S.", TENANT);
+        store.mergeNodes(keep, remove, TENANT);
+        Set<String> aliases = store.getAliases(keep, TENANT);
+        assertThat(aliases).contains("dr. smith", "a.s.");
+    }
+
     // --- Tenant isolation ---
 
     @Test

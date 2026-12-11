@@ -38,6 +38,7 @@ public abstract class AbstractForwardingMindMapStore implements MindMapStore {
     @Override public void removeEdge(String edgeId, String tenantId) { delegate.removeEdge(edgeId, tenantId); }
     @Override public void addAlias(String nodeId, String alias, String tenantId) { delegate.addAlias(nodeId, alias, tenantId); }
     @Override public void removeAlias(String nodeId, String alias, String tenantId) { delegate.removeAlias(nodeId, alias, tenantId); }
+    @Override public Set<String> getAliases(String nodeId, String tenantId) { return delegate.getAliases(nodeId, tenantId); }
     @Override public MindMapNode resolveNode(String nameOrAlias, String subgraphId, String tenantId) { return delegate.resolveNode(nameOrAlias, subgraphId, tenantId); }
     @Override public MergeResult mergeNodes(String keepNodeId, String removeNodeId, String tenantId) { return delegate.mergeNodes(keepNodeId, removeNodeId, tenantId); }
     @Override public String createSubgraph(SubgraphInput input, String tenantId) { return delegate.createSubgraph(input, tenantId); }

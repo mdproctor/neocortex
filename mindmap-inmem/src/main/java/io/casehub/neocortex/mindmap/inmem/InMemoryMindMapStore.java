@@ -251,6 +251,20 @@ public class InMemoryMindMapStore implements MindMapStore,
     }
 
     @Override
+    public Set<String> getAliases(String nodeId, String tenantId) {
+        Map<String, String> aliases = aliasesByTenant.get(tenantId);
+        if (aliases == null) {return Set.of();}
+        Set<String> result = new java.util.TreeSet<>();
+        for (Map.Entry<String, String> entry : aliases.entrySet()) {
+            if (entry.getValue().equals(nodeId)) {
+                result.add(entry.getKey());
+            }
+        }
+        return Set.copyOf(result);
+    }
+
+
+    @Override
     public MindMapNode resolveNode(String nameOrAlias, String subgraphId, String tenantId) {
         Map<String, String> aliases = aliasesByTenant.get(tenantId);
         if (aliases != null) {

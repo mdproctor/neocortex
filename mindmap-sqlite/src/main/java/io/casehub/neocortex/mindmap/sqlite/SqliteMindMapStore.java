@@ -468,6 +468,25 @@ public class SqliteMindMapStore implements MindMapStore {
     }
 
     @Override
+    public Set<String> getAliases(String nodeId, String tenantId) {
+        try (Connection conn = dataSource.getConnection();
+             PreparedStatement ps = conn.prepareStatement(
+                     "SELECT alias FROM mindmap_alias WHERE node_id = ? AND tenant_id = ?")) {
+            ps.setString(1, nodeId);
+            ps.setString(2, tenantId);
+            ResultSet   rs     = ps.executeQuery();
+            Set<String> result = new java.util.TreeSet<>();
+            while (rs.next()) {
+                result.add(rs.getString("alias"));
+            }
+            return Set.copyOf(result);
+        } catch (SQLException e) {
+            throw new IllegalStateException("getAliases() failed", e);
+        }
+    }
+
+
+    @Override
     public MindMapNode resolveNode(String nameOrAlias, String subgraphId, String tenantId) {
         try (Connection conn = dataSource.getConnection()) {
             PreparedStatement aliasPs = conn.prepareStatement(

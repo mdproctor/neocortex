@@ -39,6 +39,10 @@ public interface MindMapStore {
 
     void removeAlias(String nodeId, String alias, String tenantId);
 
+    default Set<String> getAliases(String nodeId, String tenantId) {
+        return Set.of();
+    }
+
     MindMapNode resolveNode(String nameOrAlias, String subgraphId, String tenantId);
 
     MergeResult mergeNodes(String keepNodeId, String removeNodeId, String tenantId);
