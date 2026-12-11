@@ -2,9 +2,9 @@
   "format": "coverage-gate-report/v1",
   "category_breakdown": {
     "node_fields": {
-      "populated": 16,
+      "populated": 17,
       "total": 26,
-      "pct": 61.5,
+      "pct": 65.4,
       "threshold": 60,
       "gate": "PASS"
     },
@@ -16,9 +16,9 @@
       "gate": "PASS"
     },
     "enrichment_fields": {
-      "populated": 18,
+      "populated": 17,
       "total": 28,
-      "pct": 64.3,
+      "pct": 60.7,
       "threshold": 70,
       "gate": "WARN"
     }
@@ -28,150 +28,150 @@
       {
         "id": "N3",
         "name": "properties",
-        "missing": 122,
-        "total": 190
+        "missing": 134,
+        "total": 263
       },
       {
         "id": "N4",
         "name": "traits",
-        "missing": 132,
-        "total": 190
+        "missing": 178,
+        "total": 263
       },
       {
         "id": "N5",
         "name": "trait_properties",
-        "missing": 132,
-        "total": 190
-      },
-      {
-        "id": "N6",
-        "name": "pad",
-        "missing": 121,
-        "total": 190
+        "missing": 178,
+        "total": 263
       },
       {
         "id": "N10",
         "name": "valid_from",
-        "missing": 122,
-        "total": 190
+        "missing": 134,
+        "total": 263
       },
       {
         "id": "N11",
         "name": "valid_until",
-        "missing": 180,
-        "total": 190
+        "missing": 245,
+        "total": 263
       },
       {
         "id": "N12",
         "name": "lifecycle_events",
-        "missing": 122,
-        "total": 190
+        "missing": 134,
+        "total": 263
       },
       {
         "id": "N19",
         "name": "goal_target_date",
-        "missing": 122,
-        "total": 122
+        "missing": 137,
+        "total": 137
       },
       {
         "id": "N21",
         "name": "goal_pad_affect",
-        "missing": 122,
-        "total": 122
+        "missing": 137,
+        "total": 137
       },
       {
         "id": "N29",
         "name": "entity_identity",
-        "missing": 16,
-        "total": 16
+        "missing": 18,
+        "total": 18
       }
     ],
     "memory_fields": [
       {
         "id": "M6",
         "name": "related_entities",
-        "missing": 209,
-        "total": 399
+        "missing": 242,
+        "total": 424
       },
       {
         "id": "M7",
         "name": "source_provenance",
-        "missing": 399,
-        "total": 399
+        "missing": 424,
+        "total": 424
       },
       {
         "id": "M10",
         "name": "passage_id",
-        "missing": 209,
-        "total": 399
+        "missing": 242,
+        "total": 424
       },
       {
         "id": "M17",
         "name": "mentioned_entities",
-        "missing": 209,
-        "total": 399
+        "missing": 242,
+        "total": 424
       }
     ],
     "enrichment_fields": [
       {
         "id": "E2",
         "name": "pad_justification",
-        "missing": 219,
-        "total": 399
+        "missing": 246,
+        "total": 424
+      },
+      {
+        "id": "E8",
+        "name": "cognitive_distortions_strength",
+        "missing": 232,
+        "total": 424
       },
       {
         "id": "E10",
         "name": "drive_justification",
-        "missing": 227,
-        "total": 399
+        "missing": 248,
+        "total": 424
       },
       {
         "id": "E14",
         "name": "confidence_justification",
-        "missing": 230,
-        "total": 399
+        "missing": 249,
+        "total": 424
       },
       {
         "id": "E16",
         "name": "gut_feeling",
-        "missing": 310,
-        "total": 399
+        "missing": 373,
+        "total": 424
       },
       {
         "id": "E18",
         "name": "caps_expected_outputs",
-        "missing": 232,
-        "total": 399
+        "missing": 250,
+        "total": 424
       },
       {
         "id": "E24",
         "name": "trait_assignment",
-        "missing": 399,
-        "total": 399
+        "missing": 424,
+        "total": 424
       },
       {
         "id": "E25",
         "name": "defense_mechanisms",
-        "missing": 399,
-        "total": 399
+        "missing": 424,
+        "total": 424
       },
       {
         "id": "E26",
         "name": "moral_reasoning",
-        "missing": 399,
-        "total": 399
+        "missing": 424,
+        "total": 424
       },
       {
         "id": "E27",
         "name": "theory_of_mind",
-        "missing": 399,
-        "total": 399
+        "missing": 424,
+        "total": 424
       },
       {
         "id": "E28",
         "name": "cultural_context",
-        "missing": 399,
-        "total": 399
+        "missing": 424,
+        "total": 424
       }
     ]
   },
