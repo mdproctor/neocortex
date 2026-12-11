@@ -28,6 +28,7 @@ biographies/napoleon/biography-output/
 !biographies/*/corpus/nlp-baseline.json
 !biographies/*/corpus/manifest.json
 !biographies/*/corpus/passages.json
+biographies/*/connectome-*.json
 biographies/scripts/.venv/
 biographies/scripts/__pycache__/
 biographies/tests/__pycache__/
