@@ -13,4 +13,8 @@ public final class InceptionConsolidationFactory {
                 new DefaultGraduationScorer(2), new DefaultGraduationClassifier(),
                 0.3, 50, 2);
     }
+
+    public static MergeDetectionPhase mergeDetection(MindMapStore store) {
+        return new MergeDetectionPhase(store, null);
+    }
 }

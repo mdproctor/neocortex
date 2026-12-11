@@ -20,7 +20,7 @@ import io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore;
 import io.casehub.neocortex.mindmap.intelligence.InformationGapDetector;
 import io.casehub.neocortex.mindmap.intelligence.InformationGapScore;
 import io.casehub.neocortex.mindmap.intelligence.consolidation.BehavioralSynthesisPhase;
-import io.casehub.neocortex.mindmap.intelligence.consolidation.GestationConsolidationAccess;
+import io.casehub.neocortex.mindmap.intelligence.consolidation.InceptionConsolidationFactory;
 import io.casehub.neocortex.mindmap.runtime.MindMapAnalyzer;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Nested;
@@ -123,10 +123,10 @@ class DarwinGestationTest {
         }
 
         // Consolidation
-        var experience = GestationConsolidationAccess.experienceConsolidation(memory, mindMap);
+        var experience = InceptionConsolidationFactory.experienceConsolidation(memory, mindMap);
         var classifier = new RuleBasedSituationClassifier(caps.topology());
         var behavioural = new BehavioralSynthesisPhase(mindMap, caps, classifier, 50);
-        var merge = GestationConsolidationAccess.mergeDetection(mindMap);
+        var merge = InceptionConsolidationFactory.mergeDetection(mindMap);
 
         for (int pass = 0; pass < CONSOLIDATION_PASSES; pass++) {
             for (var phase : List.of(experience, behavioural, merge)) {
@@ -138,7 +138,7 @@ class DarwinGestationTest {
         // Post-gestation metrics
         postNodes = mindMap.search(MindMapQuery.of(TENANT, 100_000)).size();
         postEdges = countEdges();
-        postMemories = (int) memory.scan(
+        postMemories = memory.scan(
                 new MemoryScanRequest(TENANT, null, null, null, 100_000, null)).size();
         cognitiveNodes = mindMap.search(MindMapQuery.of(TENANT, 100_000)
                 .withType(SubgraphTypes.COGNITIVE)).size();
