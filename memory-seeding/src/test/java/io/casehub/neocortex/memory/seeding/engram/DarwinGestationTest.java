@@ -457,9 +457,6 @@ class DarwinGestationTest {
     class QualityComparison {
 
         @Test
-        @org.junit.jupiter.api.Disabled("FINDING: orphan ratio increases from 51% to 70% — graduated COGNITIVE "
-                + "and BEHAVIORAL nodes have no edges linking them back to source entities. "
-                + "Fix: add edge creation in ExperienceConsolidationPhase and BehavioralSynthesisPhase.")
         void orphanRatioDoesNotIncrease() {
             assertThat(postQuality.orphanRatio)
                     .as("orphan ratio should not worsen")
@@ -515,6 +512,37 @@ class DarwinGestationTest {
                     preQuality.traitedNodeCount, postQuality.traitedNodeCount);
             System.out.printf("  Mean gap intensity: %.3f → %.3f%n",
                     preQuality.meanGapIntensity, postQuality.meanGapIntensity);
+            System.out.printf("  Edges: %d → %d%n", preEdges, postEdges);
+        }
+
+        @Test
+        void edgeCountIncreases() {
+            assertThat(postEdges).as("post-gestation edges should increase")
+                    .isGreaterThan(preEdges);
+        }
+
+        @Test
+        void edgeTypeDiversityRecorded() {
+            var allNodes = mindMap.search(MindMapQuery.of(TENANT, 100_000));
+            var edgeTypes = new HashSet<String>();
+            for (var node : allNodes) {
+                for (var edge : mindMap.neighbors(node.id(), TENANT)) {
+                    edgeTypes.add(edge.edgeType());
+                }
+            }
+            System.out.printf("  Edge type diversity: %d types — %s%n",
+                    edgeTypes.size(), edgeTypes);
+            assertThat(edgeTypes).as("at least some edge type variety").hasSizeGreaterThan(1);
+        }
+
+        @Test
+        void subgraphDensityRecorded() {
+            System.out.println("  Subgraph densities:");
+            for (var density : postQuality.densities()) {
+                System.out.printf("    %-20s nodes=%d edges=%d density=%.3f%n",
+                        density.name(), density.nodeCount(), density.edgeCount(), density.density());
+            }
+            assertThat(postQuality.densities()).as("subgraph densities recorded").isNotEmpty();
         }
     }
 
