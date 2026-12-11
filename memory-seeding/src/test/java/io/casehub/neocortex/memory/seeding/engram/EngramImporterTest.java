@@ -58,4 +58,31 @@ class EngramImporterTest {
     void importConfig_requiresAllFields() {
         assertThat(new ImportConfig("t", "a", "s", "i").tenantId()).isEqualTo("t");
     }
+
+    @Test
+    void personNode_registersNamePartAliases() {
+        var store = new InMemoryMindMapStore();
+        var importer = new EngramImporter(
+                store, new InMemoryMemoryStore(PRINCIPAL),
+                new InMemoryCapsEngine(), new CognitiveDefaultsRegistry());
+        importJson(importer, """
+                             {"format":"v2","subject":"test","nodes":[
+                               {"name":"Charles Robert Darwin","subgraph_type":"person","confidence":{"origin":"STATED","value":0.9}},
+                               {"name":"Alice","subgraph_type":"person","confidence":{"origin":"STATED","value":0.9}}
+                             ],"edges":[],"memories":[],"entity_enrichments":{},
+                              "personality_profile":{},"trajectories":{},"stats":{}}
+                             """);
+
+        var darwin = store.resolveNode("Charles Robert Darwin", null, "tenant-1");
+        assertThat(darwin).isNotNull();
+        var aliases = store.getAliases(darwin.id(), "tenant-1");
+        assertThat(aliases).contains("darwin", "charles darwin");
+
+        var alice = store.resolveNode("Alice", null, "tenant-1");
+        assertThat(alice).isNotNull();
+        assertThat(store.getAliases(alice.id(), "tenant-1"))
+                .as("Single-word names should not get aliases")
+                .isEmpty();
+    }
+
 }
