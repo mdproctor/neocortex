@@ -10,13 +10,11 @@ tags: [carma, field-survey, cognitive-architecture, identity, research]
 
 # Measuring the Gap
 
-I finally asked the question I'd been avoiding: has anyone already built this?
-
-Not a vague "are there other cognitive architectures" — I know ACT-R and Soar
-exist. The specific question: has anyone built an integrated cognitive-affective
-architecture for LLM agents, with computed appraisal, dynamic personality,
-persistent memory, drives, habituation, and theory of mind wired into a closed
-loop?
+I've asked variations of "has anyone built this?" before — about specific
+subsystems, about CAPS, about appraisal models. But this time I asked the whole
+question: has anyone built an integrated cognitive-affective architecture for
+LLM agents, with computed appraisal, dynamic personality, persistent memory,
+drives, habituation, and theory of mind wired into a closed loop?
 
 Claude ran four parallel research sweeps — classical architectures, commercial
 platforms, academic papers from 2024–2026, and an exhaustive search for CAPS
