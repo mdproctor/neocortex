@@ -16,6 +16,8 @@ import io.casehub.neocortex.cognitive.EmotionType;
 import io.casehub.neocortex.cognitive.index.PersonalityMetadataEnricher;
 import io.casehub.neocortex.memory.cbr.CbrOutcome;
 import io.casehub.neocortex.memory.cbr.CbrRecordStore;
+import io.casehub.neocortex.mindmap.EdgeInput;
+import io.casehub.neocortex.mindmap.MindMapConfidenceDefaults;
 import io.casehub.neocortex.mindmap.MindMapNode;
 import io.casehub.neocortex.mindmap.MindMapQuery;
 import io.casehub.neocortex.mindmap.MindMapStore;
@@ -335,10 +337,12 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
                                .min().orElse(1.0)
                         : 1.0;
 
+                    List<String> sourceNodeIds = partition.stream()
+                                                        .map(nc -> nc.node().id()).toList();
                     for (CapsAttractor attractor : result.attractors()) {
                         createOrStrengthenAttractor(
                                 tenantId, behavioralSgId, agentId, attractor,
-                                existingAttractors, nodeNames, dominantInput,
+                                existingAttractors, nodeNames, sourceNodeIds, dominantInput,
                                 result.convergence(), allPerExperienceActivations,
                                 partitionOutcomeEma);
                     }
@@ -461,6 +465,7 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
                                              CapsAttractor attractor,
                                              Set<String> existingAttractors,
                                              List<String> sourceNodeNames,
+                                             List<String> sourceNodeIds,
                                              String dominantInput,
                                              ConvergenceType convergence,
                                              List<Map<String, Double>> perExperienceActivations,
@@ -524,6 +529,7 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
             store.updateNode(node.id(),
                              NodeUpdate.empty().withPropertiesToSet(props),
                              tenantId);
+            createCrystallisedEdges(node.id(), sourceNodeIds, tenantId);
         } else {
             String names = String.join(", ", sourceNodeNames);
             if (names.length() > 500) {names = names.substring(0, 500);}
@@ -549,13 +555,37 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
                 props.put(SITUATION_FINGERPRINT, serializeFingerprint(fingerprintVector));
             }
 
-            store.addNode(
+            String attractorNodeId = store.addNode(
                     NodeInput.of(attractor.nodeId() + (dominantInput.isEmpty() ? "" : "-" + dominantInput), behavioralSgId)
                              .withTraits(Set.of(CAPS_GENERATED_TRAIT))
                              .withProperties(props),
                     tenantId);
+            createCrystallisedEdges(attractorNodeId, sourceNodeIds, tenantId);
         }
     }
+
+    private void createCrystallisedEdges(String attractorNodeId, List<String> sourceNodeIds,
+                                         String tenantId) {
+        Set<String> existing = new java.util.HashSet<>();
+        for (var edge : store.neighbors(attractorNodeId, tenantId)) {
+            existing.add(edge.targetNodeId());
+            existing.add(edge.sourceNodeId());
+        }
+        for (String sourceId : sourceNodeIds) {
+            if (!existing.contains(sourceId)) {
+                try {
+                    store.addEdge(EdgeInput.of(attractorNodeId, sourceId, "crystallised-from")
+                                           .withProvenance("behavioral-synthesis")
+                                           .withConfidence(MindMapConfidenceDefaults.forOrigin(
+                                                   io.casehub.neocortex.cognitive.ConfidenceOrigin.INFERRED, clock.instant())),
+                                  tenantId);
+                } catch (Exception e) {
+                    LOG.log(Level.FINE, "Failed to create edge from " + attractorNodeId + " to " + sourceId, e);
+                }
+            }
+        }
+    }
+
 
     /**
      * Marks which of the agent's crystallised attractors may reach a prompt: the strongest per

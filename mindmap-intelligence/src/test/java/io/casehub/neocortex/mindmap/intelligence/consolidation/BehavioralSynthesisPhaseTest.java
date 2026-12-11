@@ -170,6 +170,30 @@ class BehavioralSynthesisPhaseTest {
     }
 
     @Test
+    void createsEdgesFromAttractorToSourceCognitiveNodes() {
+        String nodeId = store.addNode(NodeInput.of("Was rewarded for helping", cognitiveSubgraphId)
+                                               .withProperties(Map.of(
+                                                       "source-memory-id", "mem1",
+                                                       "agent-id", AGENT,
+                                                       "event-type", "observation",
+                                                       "graduation-score", "0.7")),
+                                      TENANT);
+
+        phase.run(TENANT, List.of());
+
+        List<MindMapNode> behavioral = store.search(
+                MindMapQuery.of(TENANT, 100).withType(SubgraphTypes.BEHAVIORAL));
+        assertThat(behavioral).isNotEmpty();
+
+        var attractorNode = behavioral.getFirst();
+        var edges         = store.neighbors(attractorNode.id(), TENANT);
+        assertThat(edges).as("edges from attractor to source COGNITIVE nodes")
+                         .anyMatch(e -> e.targetNodeId().equals(nodeId) || e.sourceNodeId().equals(nodeId));
+        assertThat(edges).anyMatch(e -> "crystallised-from".equals(e.edgeType()));
+    }
+
+
+    @Test
     void strengthensExistingAttractor() {
         store.addNode(NodeInput.of("Praised for hard work", cognitiveSubgraphId)
             .withProperties(Map.of(
