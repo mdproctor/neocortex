@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="system-ui, -apple-system, sans-serif">
+  <style>
+    .title { font-size: 16px; font-weight: 600; fill: #1a1a2e; }
+    .label { font-size: 12px; fill: #4a4a6a; }
+    .value { font-size: 13px; font-weight: 600; }
+    .bar-pre { fill: #6366f1; }
+    .bar-post { fill: #f43f5e; }
+    .bar-good { fill: #10b981; }
+    .legend { font-size: 11px; fill: #6b7280; }
+    .metric { font-size: 12px; fill: #1a1a2e; font-weight: 500; }
+    .delta { font-size: 11px; font-weight: 600; }
+    .delta-bad { fill: #ef4444; }
+    .delta-good { fill: #10b981; }
+    .delta-neutral { fill: #9ca3af; }
+    .divider { stroke: #e5e7eb; stroke-width: 1; }
+    .section { font-size: 13px; font-weight: 600; fill: #374151; }
+  </style>
+
+  <text x="360" y="30" text-anchor="middle" class="title">Darwin Gestation — Quality Delta</text>
+
+  <!-- Legend -->
+  <rect x="240" y="42" width="12" height="12" rx="2" class="bar-pre"/>
+  <text x="258" y="53" class="legend">Pre-gestation</text>
+  <rect x="350" y="42" width="12" height="12" rx="2" class="bar-post"/>
+  <text x="368" y="53" class="legend">Post-gestation</text>
+  <rect x="470" y="42" width="12" height="12" rx="2" class="bar-good"/>
+  <text x="488" y="53" class="legend">Improved</text>
+
+  <!-- Section: Volume -->
+  <text x="30" y="85" class="section">Volume</text>
+  <line x1="30" y1="90" x2="690" y2="90" class="divider"/>
+
+  <!-- Nodes -->
+  <text x="30" y="115" class="metric">Nodes</text>
+  <rect x="160" y="102" width="197" height="18" rx="3" class="bar-pre"/>
+  <rect x="160" y="122" width="325" height="18" rx="3" class="bar-post"/>
+  <text x="365" y="116" class="value" fill="white">788</text>
+  <text x="492" y="136" class="value" fill="white">1,302</text>
+  <text x="560" y="136" class="delta delta-good">+514</text>
+
+  <!-- Memories -->
+  <text x="30" y="160" class="metric">Memories</text>
+  <rect x="160" y="147" width="175" height="18" rx="3" class="bar-pre"/>
+  <rect x="160" y="167" width="350" height="18" rx="3" class="bar-post"/>
+  <text x="342" y="161" class="value" fill="white">438</text>
+  <text x="517" y="181" class="value" fill="white">874</text>
+  <text x="560" y="181" class="delta delta-good">+436</text>
+
+  <!-- Section: Quality -->
+  <text x="30" y="215" class="section">Quality</text>
+  <line x1="30" y1="220" x2="690" y2="220" class="divider"/>
+
+  <!-- Orphan ratio -->
+  <text x="30" y="245" class="metric">Orphan ratio</text>
+  <rect x="160" y="232" width="206" height="18" rx="3" class="bar-pre"/>
+  <rect x="160" y="252" width="283" height="18" rx="3" class="bar-post"/>
+  <text x="373" y="246" class="value" fill="white">51.6%</text>
+  <text x="450" y="266" class="value" fill="white">70.7%</text>
+  <text x="560" y="266" class="delta delta-bad">+19.1%</text>
+
+  <!-- Contradictions -->
+  <text x="30" y="290" class="metric">Contradictions</text>
+  <rect x="160" y="277" width="123" height="18" rx="3" class="bar-pre"/>
+  <rect x="160" y="297" width="123" height="18" rx="3" class="bar-post"/>
+  <text x="290" y="291" class="value" fill="white">123</text>
+  <text x="290" y="311" class="value" fill="white">123</text>
+  <text x="560" y="311" class="delta delta-neutral">0</text>
+
+  <!-- Gap intensity -->
+  <text x="30" y="335" class="metric">Gap intensity</text>
+  <rect x="160" y="322" width="75" height="18" rx="3" class="bar-pre"/>
+  <rect x="160" y="342" width="100" height="18" rx="3" class="bar-post"/>
+  <text x="242" y="336" class="value" fill="white">18.7%</text>
+  <text x="267" y="356" class="value" fill="white">25.0%</text>
+  <text x="560" y="356" class="delta delta-bad">+6.3%</text>
+
+  <!-- Trait coverage -->
+  <text x="30" y="380" class="metric">Trait coverage</text>
+  <rect x="160" y="367" width="201" height="18" rx="3" class="bar-pre"/>
+  <rect x="160" y="387" width="349" height="18" rx="3" class="bar-post"/>
+  <text x="368" y="381" class="value" fill="white">503</text>
+  <text x="516" y="401" class="value" fill="white">874</text>
+  <text x="560" y="401" class="delta delta-good">+371</text>
+</svg>
