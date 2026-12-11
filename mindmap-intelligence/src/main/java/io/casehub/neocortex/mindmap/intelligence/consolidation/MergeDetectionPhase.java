@@ -1,10 +1,10 @@
 package io.casehub.neocortex.mindmap.intelligence.consolidation;
 
 import io.casehub.neocortex.mindmap.AttentionSignal;
+import io.casehub.neocortex.mindmap.ConsolidationTraits;
 import io.casehub.neocortex.mindmap.JaroWinkler;
 import io.casehub.neocortex.mindmap.MindMapNode;
 import io.casehub.neocortex.mindmap.MindMapStore;
-import io.casehub.neocortex.mindmap.ConsolidationTraits;
 import io.casehub.neocortex.mindmap.MindMapSubgraph;
 import io.casehub.neocortex.mindmap.NodeUpdate;
 import io.casehub.neocortex.mindmap.SignalCategory;
@@ -13,7 +13,6 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.inject.Instance;
 import jakarta.inject.Inject;
 
-import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -143,35 +142,52 @@ public class MergeDetectionPhase implements ConsolidationPhase {
         }
 
         Map<String, Set<String>> neighborSets = bulkLoadNeighbors(nodes, tenantId);
+        Map<String, Set<String>> aliasSets    = bulkLoadAliases(nodes, tenantId);
 
-        Map<String, List<MindMapNode>> buckets = prefixBucket(nodes);
+        Map<String, List<MindMapNode>> buckets = prefixBucketWithAliases(nodes, aliasSets);
 
+        Set<String>          seenPairs  = new HashSet<>();
         List<MergeCandidate> candidates = new ArrayList<>();
         for (List<MindMapNode> bucket : buckets.values()) {
             for (int i = 0; i < bucket.size(); i++) {
                 for (int j = i + 1; j < bucket.size(); j++) {
-                    MindMapNode a       = bucket.get(i);
-                    MindMapNode b       = bucket.get(j);
-                    double      nameSim = JaroWinkler.similarity(a.name(), b.name());
-                    if (nameSim < nameThreshold()) {continue;}
+                    MindMapNode a = bucket.get(i);
+                    MindMapNode b = bucket.get(j);
+
+                    String pairKey = a.id().compareTo(b.id()) < 0
+                                     ? a.id() + "|" + b.id() : b.id() + "|" + a.id();
+                    if (!seenPairs.add(pairKey)) {continue;}
+
+                    Set<String> aliasesA = aliasSets.getOrDefault(a.id(), Set.of());
+                    Set<String> aliasesB = aliasSets.getOrDefault(b.id(), Set.of());
+                    AliasMatchResult aliasResult = computeAliasSimilarity(
+                            a.name(), aliasesA, b.name(), aliasesB);
+                    if (aliasResult.bestSim < nameThreshold()) {continue;}
 
                     Set<String> neighborsA      = neighborSets.getOrDefault(a.id(), Set.of());
                     Set<String> neighborsB      = neighborSets.getOrDefault(b.id(), Set.of());
                     double      neighborOverlap = jaccard(neighborsA, neighborsB);
 
-                    double combined = nameWeight() * nameSim + neighborWeight() * neighborOverlap;
+                    double combined = nameWeight() * aliasResult.bestSim
+                                      + neighborWeight() * neighborOverlap;
 
-                    int totalNeighborCount = neighborsA.size() + neighborsB.size();
-                    long sharedCount = neighborsA.stream().filter(neighborsB::contains).count();
-                    boolean thinEvidence = nameSim < 0.95 && sharedCount < 2 && totalNeighborCount > 0;
+                    if (aliasResult.exactMatch) {
+                        combined = Math.max(combined, 0.9);
+                    }
+
+                    int  totalNeighborCount = neighborsA.size() + neighborsB.size();
+                    long sharedCount        = neighborsA.stream().filter(neighborsB::contains).count();
+                    boolean thinEvidence = !aliasResult.exactMatch
+                                           && aliasResult.bestSim < 0.95
+                                           && sharedCount < 2 && totalNeighborCount > 0;
                     if (thinEvidence) {
                         combined = Math.min(combined, autoMergeThreshold() - 0.01);
                     }
 
                     if (combined >= candidateMinScore()) {
-                        String reason = thinEvidence
-                                        ? "name-similarity (insufficient neighbors for auto-merge)"
-                                        : neighborOverlap > 0 ? "name+neighbors" : "name-similarity";
+                        String reason = aliasResult.exactMatch ? "alias-match"
+                                                               : thinEvidence ? "name-similarity (insufficient neighbors for auto-merge)"
+                                                                              : neighborOverlap > 0 ? "name+neighbors" : "name-similarity";
                         candidates.add(new MergeCandidate(
                                 a.id(), b.id(), combined, reason, clock.instant()));
                     }
@@ -196,15 +212,68 @@ public class MergeDetectionPhase implements ConsolidationPhase {
         return result;
     }
 
-    private static Map<String, List<MindMapNode>> prefixBucket(List<MindMapNode> nodes) {
+    private Map<String, Set<String>> bulkLoadAliases(List<MindMapNode> nodes, String tenantId) {
+        Map<String, Set<String>> result = new HashMap<>();
+        for (MindMapNode node : nodes) {
+            Set<String> aliases = store.getAliases(node.id(), tenantId);
+            if (!aliases.isEmpty()) {
+                result.put(node.id(), aliases);
+            }
+        }
+        return result;
+    }
+
+    static Map<String, List<MindMapNode>> prefixBucketWithAliases(
+            List<MindMapNode> nodes, Map<String, Set<String>> aliasSets) {
         Map<String, List<MindMapNode>> buckets = new HashMap<>();
         for (MindMapNode node : nodes) {
-            String name = node.name().trim().toLowerCase();
-            String key  = name.length() >= 3 ? name.substring(0, 3) : name;
-            buckets.computeIfAbsent(key, k -> new ArrayList<>()).add(node);
+            Set<String> prefixes = new HashSet<>();
+            prefixes.add(prefixKey(node.name()));
+            Set<String> aliases = aliasSets.getOrDefault(node.id(), Set.of());
+            for (String alias : aliases) {
+                prefixes.add(prefixKey(alias));
+            }
+            for (String prefix : prefixes) {
+                buckets.computeIfAbsent(prefix, k -> new ArrayList<>()).add(node);
+            }
         }
         return buckets;
     }
+
+    private static String prefixKey(String name) {
+        String trimmed = name.trim().toLowerCase();
+        return trimmed.length() >= 3 ? trimmed.substring(0, 3) : trimmed;
+    }
+
+    record AliasMatchResult(double bestSim, boolean exactMatch) {}
+
+    static AliasMatchResult computeAliasSimilarity(String nameA, Set<String> aliasesA,
+                                                    String nameB, Set<String> aliasesB) {
+        List<String> formsA = new ArrayList<>();
+        formsA.add(nameA);
+        formsA.addAll(aliasesA);
+
+        List<String> formsB = new ArrayList<>();
+        formsB.add(nameB);
+        formsB.addAll(aliasesB);
+
+        boolean exactMatch = false;
+        double  bestSim    = 0.0;
+        for (String a : formsA) {
+            for (String b : formsB) {
+                if (a.equalsIgnoreCase(b)) {
+                    exactMatch = true;
+                }
+                double sim = JaroWinkler.similarity(a, b);
+                if (sim > bestSim) {bestSim = sim;}
+            }
+        }
+        if (exactMatch) {
+            bestSim = Math.max(bestSim, 0.95);
+        }
+        return new AliasMatchResult(bestSim, exactMatch);
+    }
+
 
     private double jaccard(Set<String> a, Set<String> b) {
         if (a.isEmpty() && b.isEmpty()) {return 0.0;}

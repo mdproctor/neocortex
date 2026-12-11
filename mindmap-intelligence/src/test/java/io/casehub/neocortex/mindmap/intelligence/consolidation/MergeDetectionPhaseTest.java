@@ -162,6 +162,89 @@ class MergeDetectionPhaseTest {
         assertThat(candidates).isNotEmpty();
     }
 
+
+    @Test
+    void getAliases_returnsRegisteredAlias() {
+        String id = store.addNode(NodeInput.of("Charles Robert Darwin", subgraphId), "t1");
+        store.addAlias(id, "Darwin", "t1");
+        Set<String> aliases = store.getAliases(id, "t1");
+        assertThat(aliases).as("getAliases should return registered alias").containsExactly("darwin");
+    }
+
+    @Test
+    void aliasBucketing_placesNodeInAliasPrefixBucket() {
+        String darwin1 = store.addNode(NodeInput.of("Charles Robert Darwin", subgraphId), "t1");
+        String darwin2 = store.addNode(NodeInput.of("Darwin", subgraphId), "t1");
+        store.addAlias(darwin1, "Darwin", "t1");
+
+        var                      nodes     = store.nodesIn(subgraphId, "t1");
+        Map<String, Set<String>> aliasSets = new java.util.HashMap<>();
+        for (var n : nodes) {
+            var a = store.getAliases(n.id(), "t1");
+            if (!a.isEmpty()) {aliasSets.put(n.id(), a);}
+        }
+        assertThat(aliasSets).as("Alias sets").containsKey(darwin1);
+
+        var buckets = MergeDetectionPhase.prefixBucketWithAliases(nodes, aliasSets);
+        assertThat(buckets.get("dar")).as("dar bucket").hasSizeGreaterThanOrEqualTo(2);
+
+        var result = MergeDetectionPhase.computeAliasSimilarity(
+                "Charles Robert Darwin", aliasSets.getOrDefault(darwin1, Set.of()),
+                "Darwin", Set.of());
+        assertThat(result.bestSim()).as("best name similarity via alias").isGreaterThanOrEqualTo(0.9);
+        assertThat(result.exactMatch()).as("exact alias match").isTrue();
+    }
+
+
+    @Test
+    void detectCandidates_aliasMatchesDifferentPrefixNames() {
+        String darwin1 = store.addNode(NodeInput.of("Charles Robert Darwin", subgraphId), "t1");
+        String darwin2 = store.addNode(NodeInput.of("Darwin", subgraphId), "t1");
+        store.addAlias(darwin1, "Darwin", "t1");
+
+        List<MergeCandidate> candidates = phase.detectCandidates(subgraphId, "t1");
+
+        assertThat(candidates).isNotEmpty();
+        assertThat(candidates.getFirst().score())
+                .as("Shared alias should produce high score")
+                .isGreaterThanOrEqualTo(0.6);
+    }
+
+    @Test
+    void detectCandidates_aliasExactMatch_boostsScore() {
+        String id1 = store.addNode(NodeInput.of("Charles Darwin", subgraphId), "t1");
+        String id2 = store.addNode(NodeInput.of("Charles Robert Darwin", subgraphId), "t1");
+        store.addAlias(id2, "Charles Darwin", "t1");
+
+        List<MergeCandidate> candidates = phase.detectCandidates(subgraphId, "t1");
+
+        assertThat(candidates).isNotEmpty();
+        assertThat(candidates.getFirst().score())
+                .as("Alias matching other node's name should produce auto-merge eligible score")
+                .isGreaterThanOrEqualTo(0.9);
+    }
+
+    @Test
+    void run_autoMergesViaDarwinAliasMatch() {
+        String darwin1 = store.addNode(NodeInput.of("Charles Robert Darwin", subgraphId)
+                                                .withProperties(Map.of("storageStrength", "10")), "t1");
+        String darwin2 = store.addNode(NodeInput.of("Darwin", subgraphId)
+                                                .withProperties(Map.of("storageStrength", "1")), "t1");
+        store.addAlias(darwin1, "Darwin", "t1");
+
+        String shared = store.addNode(NodeInput.of("Evolution", subgraphId), "t1");
+        store.addEdge(EdgeInput.of(darwin1, shared, "related-to"), "t1");
+        store.addEdge(EdgeInput.of(darwin2, shared, "related-to"), "t1");
+
+        phase.run("t1", List.of());
+
+        var nodes = store.nodesIn(subgraphId, "t1");
+        long darwinCount = nodes.stream()
+                                .filter(n -> n.name().contains("Darwin"))
+                                .count();
+        assertThat(darwinCount).as("Should auto-merge Darwin variants").isEqualTo(1);
+    }
+
     @Test
     void name_returnsMergeDetection() {
         assertThat(phase.name()).isEqualTo("merge-detection");
