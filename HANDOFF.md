@@ -1,62 +1,43 @@
 # HANDOFF — casehub-neocortex
 
-## Last Session (2026-12-11)
+## Last Session (2026-12-11, session 2)
 
 ### What Was Done
 
-**Three parallel tracks — Franklin commissioning, Darwin gestation, import quality gate.**
+**Completed #1352 — all 6 remaining items, review, land.**
 
-| Track | Issue | Branch | Status |
-|-------|-------|--------|--------|
-| Franklin commissioning | #1350 | `wip/1350-franklin-commissioning` (worktree) | Engram produced (263 nodes, 555 edges, 424 memories). Ready for quality gate + gestation. |
-| Darwin gestation test | #1351 | worktree `agent-a58cf2c29279321b5` | 23/23 tests green, lossless roundtrip confirmed, connectome-0.json format defined. |
-| Import quality gate | #1352 | `1` (active branch) | Layers B + A implemented. Layer G (gestation findings) not wired. |
+#1352 (import quality gate) is closed. Branch `1` landed on main as `d245d26b`.
 
-#### Import Quality Gate (#1352) — Active Work
+| Item | What was done |
+|------|--------------|
+| Layer G wiring | `collectGestationFindings()` bridges consolidation AttentionSignals (MERGE_CANDIDATE, DECAY_DETECTED, THOUGHT_RECURRENCE) to ImportQualityReport findings |
+| Edge auto-resolve | EdgeImportPhase fuzzy-resolves dangling edges when exactly one node matches at JW >= 0.9 |
+| Goal near-miss re-eval | New `GoalNearMissPhase` reads `goal_dedup.near_misses` from engram, computes combined JW+Jaccard against imported graph, auto-merges >= 0.9, reports [0.7, 0.9) |
+| Dimensional richness | `analyzeRichness()` on ImportQualityGate — THIN/NONE → CRITICAL, ADEQUATE → WARNING |
+| Extract JaroWinkler | Moved to `mindmap-api` as shared public utility. Deleted duplicates from memory-seeding and mindmap-intelligence. Updated 10+ consumers across 5 modules |
+| Darwin re-import | 263 tests green, 131 findings (0 CRITICAL), gate WARN. 1 goal near-miss at combined 0.733 |
 
-Built three-layer quality validation for engram import:
+**Review findings fixed:** dead severity ternary (F1), dead `resolved` counter (F4), NPE guard on near_misses (F6), swallowed merge exception (F7).
 
-**Layer B (inline):** NodeImportPhase JW duplicate detection (auto-merge ≥0.95, flag ≥0.85), EdgeImportPhase dangling edge reporting (CRITICAL when >10%), MemoryImportPhase text dedup by normalised hash.
+**Diary revised:** "The First Whole-Graph View" updated — Layer G complete, Darwin calibration updated to 131 findings, Franklin paragraph reflects gate completion.
 
-**Layer A (post-import):** ImportQualityGate — merge candidates (JW+Jaccard+thin-evidence guard), connectivity gaps, evidence gaps, schema completeness. Wired into EngramImporter after all 11 import phases.
+**casehub-mosaic divergence resolved:** local main had 80 commits with different SHAs from origin (identical trees). Reset to origin/main.
 
-**Darwin calibration:** 130 findings (35 entity ambiguity, 75 evidence gaps, 16 schema gaps, 3 dangling edges, 1 connectivity gap). Gate: WARN. No false CRITICALs. 257/257 tests green.
+### What's Next
 
-**Code review fixes:** C1 wrong subject in memory queries (was hardcoded "unknown", now passes resolved subject). C2 false MERGED action on merge candidates (changed to REPORTED since gate doesn't perform merges).
+**#1351 — Gestation pipeline test — Darwin re-import.** Open, work on worktree `agent-a58cf2c29279321b5`. The gestation test (23/23 green) was built before the quality gate. Next step: rebase onto main (which now has the gate), re-import Darwin through the full gate, gestate, score with ConnectomeScorer, and compare before vs after.
 
-### What Remains on #1352
-
-1. **Layer G wiring** — consolidation phases writing findings to ImportQualityReport
-2. **Edge auto-resolve** — dangling edges with unique JW ≥0.9 name match
-3. **Goal near-miss re-eval** — engram's goal_dedup.near_misses checked against graph
-4. **Dimensional richness check** — richness scorer against imported stores
-5. **Extract JaroWinkler** to shared module (I1 from review — currently duplicated)
-6. **Re-import Darwin** with complete gate, then gestate on quality-checked state
+This is the validation that the quality gate actually improves gestation outcomes.
 
 ### Key Decisions
 
-- Conception determines *what the synthetic knows*; gestation determines *what it understands about what it knows*. Gestation refines but cannot generate.
-- Import is the first whole-graph cross-reference — the natural place for quality gating.
-- Auto-fix above thresholds, report below. Block on CRITICAL, proceed on WARNING.
-- Darwin is the calibration subject — 15/15 RICH, most mature engram.
-
-### Key Files
-
-| File | What it is |
-|------|-----------|
-| `memory-seeding/src/main/java/.../engram/ImportQualityReport.java` | Finding accumulator with PASS/WARN/BLOCK gating |
-| `memory-seeding/src/main/java/.../engram/ImportQualityGate.java` | Post-import whole-graph analysis |
-| `memory-seeding/src/main/java/.../engram/GapReportGenerator.java` | Findings → gap-report/v1 JSON |
-| `memory-seeding/src/main/java/.../engram/FindingCategory.java` | 9-category enum |
-| `memory-seeding/src/main/java/.../engram/JaroWinkler.java` | Name similarity (to be extracted to shared module) |
-| `docs/specs/2026-12-11-import-quality-gate-design.md` | Full design spec |
-| `docs/blog/2026-12-11-mdp03-the-first-whole-graph-view.md` | Diary entry |
+- `collectGestationFindings` and `analyzeRichness` are APIs for the gestation pipeline to call, not wired into EngramImporter (by design — import and gestation are separate pipelines)
+- JaroWinkler lives in `mindmap-api` as the single source of truth for name similarity
+- Goal near-miss auto-merge guarded by MERGE capability check — reports as WARNING when merge not available
 
 ### Worktrees
-
-Two worktrees with uncommitted-to-main work:
 
 | Worktree | Branch | Contains |
 |----------|--------|----------|
 | `.claude/worktrees/agent-a42308191806da63b` | `wip/1350-franklin-commissioning` | Franklin cognitive profile YAML + biography + engram |
-| `.claude/worktrees/agent-a58cf2c29279321b5` | Darwin gestation branch | EngramImporter (already on main), DarwinGestationTest, ConnectomeSerializer |
+| `.claude/worktrees/agent-a58cf2c29279321b5` | Darwin gestation branch (#1351) | DarwinGestationTest, ConnectomeSerializer — needs rebase onto main |
