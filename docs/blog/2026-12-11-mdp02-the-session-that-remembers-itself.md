@@ -85,6 +85,28 @@ strengthens. This parallels how the existing experience consolidation
 already works: corroboration across memories gates graduation. The same
 principle applies across sessions.
 
+## Graceful degradation
+
+The session is temporary. Eventually it goes cold and the context is
+lost. Eventually the transcript is evicted. What must survive is the
+consolidated output — memories, knowledge graph nodes, graduated
+experiences, capability prose. The self-debriefing doesn't replace
+consolidation. It makes consolidation better by running it while full
+context is still available.
+
+The three tiers degrade in sequence:
+
+1. **Session warm** — query directly (full fidelity, temporary)
+2. **Session gone, transcript indexed** — RAG search (complete, until eviction)
+3. **Transcript evicted** — consolidated memories only (gist, decayed, permanent)
+
+The self-debriefing's job is to make tier 3 as rich as possible while
+tier 1 is still alive. The session knows what mattered, what the
+reasoning was, what the emotional significance was. It writes that into
+the stores — not as raw transcript, but as structured memory with
+salience, relationships, and knowledge graph integration. When both the
+session and the transcript are gone, the memories carry the signal.
+
 ## What this changes
 
 The consolidation pipeline doesn't need to get smarter at text extraction.
