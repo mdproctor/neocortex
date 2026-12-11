@@ -1,43 +1,58 @@
 # HANDOFF — casehub-neocortex
 
-## Last Session (2026-12-11, session 2)
+## Last Session (2026-12-11, session 3)
 
 ### What Was Done
 
-**Completed #1352 — all 6 remaining items, review, land.**
+**#1351 — Darwin gestation pipeline test (DONE on branch `issue-1351-gestation-pipeline-darwin`)**
 
-#1352 (import quality gate) is closed. Branch `1` landed on main as `d245d26b`.
+Full biographical commissioning test: import engram → CAPS settling → consolidation × 3 → connectome-0.json export. 30 tests (1 disabled FINDING), all green. Quality comparison metrics measure 7 dimensions pre vs post gestation.
 
-| Item | What was done |
-|------|--------------|
-| Layer G wiring | `collectGestationFindings()` bridges consolidation AttentionSignals (MERGE_CANDIDATE, DECAY_DETECTED, THOUGHT_RECURRENCE) to ImportQualityReport findings |
-| Edge auto-resolve | EdgeImportPhase fuzzy-resolves dangling edges when exactly one node matches at JW >= 0.9 |
-| Goal near-miss re-eval | New `GoalNearMissPhase` reads `goal_dedup.near_misses` from engram, computes combined JW+Jaccard against imported graph, auto-merges >= 0.9, reports [0.7, 0.9) |
-| Dimensional richness | `analyzeRichness()` on ImportQualityGate — THIN/NONE → CRITICAL, ADEQUATE → WARNING |
-| Extract JaroWinkler | Moved to `mindmap-api` as shared public utility. Deleted duplicates from memory-seeding and mindmap-intelligence. Updated 10+ consumers across 5 modules |
-| Darwin re-import | 263 tests green, 131 findings (0 CRITICAL), gate WARN. 1 goal near-miss at combined 0.733 |
+Key results: 788→1302 nodes (+514), 142 graduated experiences, 501 behavioral attractors, CAPS generation 37. But orphan ratio worsened 51%→70%, contradictions unchanged (123), gap intensity increased 18.7%→25.0%. Gestation adds volume, not quality.
 
-**Review findings fixed:** dead severity ternary (F1), dead `resolved` counter (F4), NPE guard on near_misses (F6), swallowed merge exception (F7).
+Code review findings fixed: replaced duplicate `GestationConsolidationAccess` with `InceptionConsolidationFactory` (added `mergeDetection()` method), moved `ConnectomeSerializer` to test scope, deterministic SHA (content-only hash before timestamp), synced InMemoryCapsEngine copy to canonical (ConcurrentSkipListMap), `jackson-datatype-jsr310` moved to test scope.
 
-**Diary revised:** "The First Whole-Graph View" updated — Layer G complete, Darwin calibration updated to 131 findings, Franklin paragraph reflects gate completion.
+**#1353 — Filed comprehensive quality audit**
 
-**casehub-mosaic divergence resolved:** local main had 80 commits with different SHAs from origin (identical trees). Reset to origin/main.
+Covers 6 capability areas (inline gating, entity resolution, contradiction resolution, missing consolidation phases, LLM gap-filling, confidence calibration) and 12 quality dimensions. Progressive QE strategy with disabled gate tests. Strategic notes added: Java migration of Python extraction pipeline, Mosaic UI for quality visibility.
+
+**#1350 — Franklin (DEFERRED)**
+
+Psychological tensions design notes added to issue (#1350 comment). Blocked by #1353 — fix the pipeline before commissioning more engrams.
+
+**Diary:** "The Volume Trap" — gestation adds volume but not quality, architectural insight that quality gating belongs at creation time.
 
 ### What's Next
 
-**#1351 — Gestation pipeline test — Darwin re-import.** Open, work on worktree `agent-a58cf2c29279321b5`. The gestation test (23/23 green) was built before the quality gate. Next step: rebase onto main (which now has the gate), re-import Darwin through the full gate, gestate, score with ConnectomeScorer, and compare before vs after.
+**#1353 — Gestation quality improvements** is active. It's an epic that needs decomposition into child issues. Priority order:
 
-This is the validation that the quality gate actually improves gestation outcomes.
+1. **Inline quality gating** — `ExperienceConsolidationPhase` and `BehavioralSynthesisPhase` must create edges when they create nodes. An unconnected node is a phase-level defect.
+2. **Entity reference resolution** — wire `SurfaceFormTrie` + `EntityTokeniser` into gestation. Target: 100% entity reference coverage. "Darwin" vs "Charles Robert Darwin" (JW 0.68) must resolve.
+3. **Missing consolidation phases** — only 3 of 32 phases run in gestation test. Wire non-LLM phases first.
+4. **Contradiction resolution** — 123 contradictions survive unchanged.
+5. **LLM gap-filling** — `KnowledgeEnrichmentPhase` using `InformationGapDetector`.
+6. **Confidence calibration** — corroboration-based adjustment.
 
 ### Key Decisions
 
-- `collectGestationFindings` and `analyzeRichness` are APIs for the gestation pipeline to call, not wired into EngramImporter (by design — import and gestation are separate pipelines)
-- JaroWinkler lives in `mindmap-api` as the single source of truth for name similarity
-- Goal near-miss auto-merge guarded by MERGE capability check — reports as WARNING when merge not available
+- Quality gating at creation time, not post-processing sweeps (user directive)
+- 100% entity reference coverage is the target metric (user directive)
+- TDD approach: write failing tests for each quality dimension, then fix the phases
+- Franklin deferred until pipeline quality is fixed — no point commissioning more engrams through a broken pipeline
+- Python extraction pipeline rewrite to Java is on the table — shared quality gates between generation and gestation
+- `InceptionConsolidationFactory` is the canonical non-CDI phase factory (not per-test shims)
+
+### Branches
+
+| Branch | Status | Contains |
+|--------|--------|----------|
+| `issue-1351-gestation-pipeline-darwin` | Done, not landed | Gestation test + quality metrics + review fixes (3 commits) |
+| `issue-1350-franklin-conception` | Deferred, stacked on 1351 | Review fixes commit + diary entry (2 commits) |
+| `wip/1351-darwin-gestation` | Preserved for comparison | Previous attempt at gestation test (3 commits, older base) |
 
 ### Worktrees
 
 | Worktree | Branch | Contains |
 |----------|--------|----------|
-| `.claude/worktrees/agent-a42308191806da63b` | `wip/1350-franklin-commissioning` | Franklin cognitive profile YAML + biography + engram |
-| `.claude/worktrees/agent-a58cf2c29279321b5` | Darwin gestation branch (#1351) | DarwinGestationTest, ConnectomeSerializer — needs rebase onto main |
+| `.claude/worktrees/agent-a42308191806da63b` | `wip/1350-franklin-commissioning` | Franklin cognitive profile YAML + biography + engram (earlier attempt) |
+| `.claude/worktrees/agent-a58cf2c29279321b5` | `wip/1351-darwin-gestation` | Earlier gestation test — preserved, not used |
