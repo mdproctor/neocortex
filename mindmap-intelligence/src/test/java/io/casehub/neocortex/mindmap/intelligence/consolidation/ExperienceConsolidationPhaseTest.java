@@ -7,7 +7,10 @@ import io.casehub.neocortex.memory.experience.ExperienceAttributeKeys;
 import io.casehub.neocortex.memory.experience.ExperienceEvents;
 import io.casehub.neocortex.memory.experience.GraduationScorer;
 import io.casehub.neocortex.memory.inmem.InMemoryMemoryStore;
+import io.casehub.neocortex.mindmap.MindMapEdge;
 import io.casehub.neocortex.mindmap.MindMapNode;
+import io.casehub.neocortex.mindmap.NodeInput;
+import io.casehub.neocortex.mindmap.SubgraphInput;
 import io.casehub.neocortex.mindmap.MindMapQuery;
 import io.casehub.neocortex.mindmap.SubgraphTypes;
 import io.casehub.neocortex.mindmap.TranscriptRef;
@@ -89,6 +92,21 @@ class ExperienceConsolidationPhaseTest {
         return mindMapStore.search(
             MindMapQuery.of(TENANT, 1000).withType(SubgraphTypes.COGNITIVE));
     }
+
+    private String createEntityNode(String name, String subgraphType) {
+        String sgId = mindMapStore.listSubgraphs(TENANT).stream()
+                                  .filter(s -> subgraphType.equals(s.type()))
+                                  .map(s -> s.id())
+                                  .findFirst()
+                                  .orElseGet(() -> mindMapStore.createSubgraph(
+                                          new SubgraphInput(subgraphType, subgraphType, null), TENANT));
+        return mindMapStore.addNode(NodeInput.of(name, sgId), TENANT);
+    }
+
+    private List<MindMapEdge> edgesOf(String nodeId) {
+        return mindMapStore.neighbors(nodeId, TENANT);
+    }
+
 
     @Test
     void graduatedEvent_producesCognitiveNode() {
@@ -583,6 +601,91 @@ class ExperienceConsolidationPhaseTest {
         var nodes = cognitiveNodes();
         assertEquals(1, nodes.size());
         assertThat(TranscriptRef.entryPath(nodes.get(0))).isEmpty();
+    }
+
+    @Test
+    void graduatedNode_createsEdgesToRelatedEntities() {
+        String bobId   = createEntityNode("Bob", SubgraphTypes.PERSON);
+        String aliceId = createEntityNode("Alice", SubgraphTypes.PERSON);
+
+        storeExperience("a1", "observation", "Bob talked to Alice about the project",
+                        Map.of("subject", "Bob", "related-entities", "Bob,Alice"), 0.8);
+
+        phase.run(TENANT, List.of());
+
+        var nodes = cognitiveNodes();
+        assertEquals(1, nodes.size());
+        var edges = edgesOf(nodes.get(0).id());
+        assertThat(edges).as("edges from graduated node to related entities")
+                         .hasSizeGreaterThanOrEqualTo(2);
+        var targetIds = edges.stream().map(MindMapEdge::targetNodeId).toList();
+        assertThat(targetIds).contains(bobId, aliceId);
+        assertThat(edges).allMatch(e -> "about".equals(e.edgeType()));
+    }
+
+    @Test
+    void graduatedNode_createsEdgesFromMentionedEntities() {
+        String projectId = createEntityNode("The Project", SubgraphTypes.PROJECT);
+
+        storeExperience("a1", "observation", "Discussed The Project deadline",
+                        Map.of("subject", "Team", "mentioned-entities", "The Project"), 0.8);
+
+        phase.run(TENANT, List.of());
+
+        var nodes = cognitiveNodes();
+        assertEquals(1, nodes.size());
+        var edges     = edgesOf(nodes.get(0).id());
+        var targetIds = edges.stream().map(MindMapEdge::targetNodeId).toList();
+        assertThat(targetIds).as("edge to mentioned entity").contains(projectId);
+    }
+
+    @Test
+    void graduatedNode_noEntitiesInGraph_flaggedAsUnresolved() {
+        storeExperience("a1", "observation", "Unknown person did something",
+                        Map.of("subject", "Unknown", "related-entities", "NonExistent"), 0.8);
+
+        phase.run(TENANT, List.of());
+
+        var nodes = cognitiveNodes();
+        assertEquals(1, nodes.size());
+        assertThat(nodes.get(0).property("unresolved-entities"))
+                .as("flag for unresolved entities").isPresent();
+    }
+
+    @Test
+    void graduatedNode_noEntityAttributes_noEdgesNoFlag() {
+        storeExperience("a1", "observation", "Something happened",
+                        Map.of("subject", "X"), 0.8);
+
+        phase.run(TENANT, List.of());
+
+        var nodes = cognitiveNodes();
+        assertEquals(1, nodes.size());
+        var edges = edgesOf(nodes.get(0).id());
+        assertThat(edges).as("no entity attributes means no edges expected").isEmpty();
+        assertThat(nodes.get(0).property("unresolved-entities"))
+                .as("no flag when no entity attributes").isEmpty();
+    }
+
+    @Test
+    void strengthenedNode_addsEdgesForNewEntities() {
+        String bobId   = createEntityNode("Bob", SubgraphTypes.PERSON);
+        String aliceId = createEntityNode("Alice", SubgraphTypes.PERSON);
+
+        storeExperience("a1", "observation", "Bob is busy",
+                        Map.of("subject", "Bob", "related-entities", "Bob"), 0.8);
+        phase.run(TENANT, List.of());
+
+        storeExperience("a1", "observation", "Bob talked to Alice",
+                        Map.of("subject", "Bob", "related-entities", "Bob,Alice"), 0.8);
+        phase.run(TENANT, List.of());
+
+        var nodes = cognitiveNodes();
+        assertEquals(1, nodes.size());
+        var edges     = edgesOf(nodes.get(0).id());
+        var targetIds = edges.stream().map(MindMapEdge::targetNodeId).collect(java.util.stream.Collectors.toSet());
+        assertThat(targetIds).as("edges after strengthening include both entities")
+                             .contains(bobId, aliceId);
     }
 
 
