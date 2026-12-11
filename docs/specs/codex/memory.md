@@ -68,11 +68,11 @@ receives the conclusions.
 
 ## 5. Capability Awareness
 
-*To be written.* Connectors as first-class knowledge graph entities
-with affordance traits. Explore once, crystallise, retrieve by
-relevance, reshape through experience. Different angles on the same
-connector retrieved by active drive. See
-[Identity Book §6.1](identity.md) for the concept.
+*(planned)* Connectors as first-class knowledge graph entities with
+affordance traits. Explore once, crystallise, retrieve by relevance,
+reshape through experience. Different angles on the same connector
+retrieved by active drive. See [Emergence §2](emergence.md) for the
+discovery concept.
 
 ---
 
@@ -83,17 +83,98 @@ indexed using the existing retrieval infrastructure — dense embeddings,
 sparse search, hybrid fusion, cross-encoder reranking. The same
 pipeline that retrieves documents retrieves past conversation context.
 
-Two-tier retrieval:
+The synthetic's past is just another corpus. The retrieval
+infrastructure doesn't care whether it's searching a research paper or
+a transcript from tick 400.
 
-| Tier | Source | Fidelity | When to use |
-|------|--------|----------|-------------|
-| **Fast path** | Knowledge graph + consolidated memories | Summarised, decayed | Default — what has been internalised |
-| **Full path** | Indexed session transcripts | Complete, no consolidation loss | When fast path returns nothing or low confidence |
+### Three-tier retrieval
 
-The synthetic asks. The retriever resolves. Session boundaries are
-invisible to the cognitive layer.
+The synthetic retrieves the way a human recalls a meeting — try memory
+first, check notes if memory is vague, pull up the recording if notes
+don't cover it.
+
+| Tier | Source | Fidelity | Lifespan | When to use |
+|------|--------|----------|----------|-------------|
+| **Memory** | Knowledge graph + consolidated memories | Gist, decayed | Permanent but lossy | Default — what has been internalised |
+| **Summary** | Handoff / condensed prose | Structured, selective | Long-lived | When memory is thin |
+| **Transcript** | Indexed session transcripts | Complete, no consolidation loss | Until eviction | When reasoning or specifics matter — "why did we decide X?" |
+
+The retriever decides the source, not the cognitive layer. The
+synthetic asks "what happened at tick 847?" and gets the best available
+answer regardless of tier. Session boundaries are invisible to both the
+synthetic and the human.
+
+### Retrieval signals
+
+| Signal | Retriever favours |
+|--------|-------------------|
+| Recent tick, high detail needed | Transcript — full fidelity |
+| Older tick, gist sufficient | Memory — consolidated |
+| Entity-specific question | Knowledge graph — structured, edges, traits |
+| Emotional context | Affect trajectory + mood history |
+| "What did I decide and why?" | Transcript — the reasoning, not just the conclusion |
+
+### Eviction
+
+Eventually transcripts are evicted — nobody keeps every recording
+forever. Eviction policy is a design decision: keep high-significance
+sessions longer, keep sessions that produced decisions longer than
+sessions that were just chat. The retention scoring that exists for
+memories applies to session transcripts too.
 
 Tracks #1348.
+
+---
+
+## 7. Session-as-Consolidation-Participant
+
+The consolidation pipeline (§4) doesn't have to treat past sessions as
+dead text. It can treat them as consultants.
+
+**Current model:** session ends → transcript indexed → consolidation
+reads text → extracts what it can.
+
+**Enhanced model:** session ends → consolidation ASKS the previous
+session directly — "what was important?" "why did you make that
+decision?" "what was the emotional significance of that exchange?"
+
+Text extraction is lossy — it gets WHAT was said but loses WHY it
+mattered, what the drive state was, what the appraisal produced, what
+alternatives were considered. The session that lived it has all of
+that in context. Asking it directly is debriefing someone who was in
+the room, versus reading the meeting minutes.
+
+| Consolidation task | From text (lossy) | From session (full) |
+|---|---|---|
+| Experience graduation | Infer significance from words | "What mattered most and why?" |
+| Edge inference | Keyword co-occurrence | "You discussed X and Y — were they connected?" |
+| Belief revision | Text comparison | "You seemed surprised — what changed?" |
+| Capability prose | Extract from transcript | "Describe what SMS means to you now" |
+| Emotional context | Guess from words | "What did the appraisal produce?" |
+
+### Self-debriefing
+
+When the user leaves a session or starts a new one, the old session
+doesn't just die. It has idle time where it's still warm, context still
+loaded. That is exactly when it should produce its own sleep artifacts
+— consolidated memories, graduated experiences, capability prose —
+while it still has full context.
+
+The session becomes its own sleep worker. The consolidation isn't done
+TO it by an external process — it does it itself, as its last act
+before the context goes cold. This is cleaner and cheaper than a
+separate pipeline reading transcripts. The session that experienced the
+interaction produces the sleep artifacts with full fidelity.
+
+### Cross-session corroboration
+
+Multiple past sessions can be queried. If two sessions independently
+flag something as important, the graduation scorer weights it higher.
+Corroboration across sessions is a consolidation signal — the same way
+corroboration across experience memories strengthens graduation in the
+current architecture.
+
+Tracks #1349.
 
 ---
 
@@ -101,4 +182,4 @@ Tracks #1348.
 
 - [Master Codex](master.md)
 - [Cognition Book](cognition.md) — the loop that reads and writes memory
-- [Identity Book](identity.md) — capability awareness concept
+- [Emergence Book](emergence.md) — capability discovery concept

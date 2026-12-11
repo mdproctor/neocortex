@@ -30,6 +30,37 @@ Each step modulates the next. Mood biases retrieval. Drives bias
 attention. Personality shapes appraisal. The loop is closed — the
 response creates new experience that feeds the next tick.
 
+### Adaptive Cognitive Depth
+
+A full cognitive tick on every turn is the idealised model — it's also
+expensive and slow. A real deployment needs adaptive depth. The
+cognitive mode isn't just what subsystems are active, it's how often
+they fire.
+
+The principle: **recompute only what changed.** If nothing emotionally
+significant happened, the LLM carries continuity from the last tick's
+prompt state. No new appraisal, no CAPS settling. The synthetic
+responds in-character from cached cognitive state — still rich, still
+emotionally coherent, just not recomputed.
+
+This is how humans work. You don't re-evaluate your entire emotional
+state between every sentence. You coast on the current mood until
+something shifts it. The shift is the trigger, not the clock.
+
+| Interaction pattern | Cognitive depth | Why |
+|---|---|---|
+| Routine conversation, nothing charged | LLM carries continuity from last tick | Nothing changed — recomputing gives the same result |
+| Something emotionally significant | Full appraisal tick — SEC, OCC, PAD, mood, drives | The situation changed — the synthetic needs to feel it |
+| Long idle → re-engagement | Full tick + temporal focus + consolidation catch-up | Time passed — reorientation needed |
+| Goal-relevant event | Drive re-evaluation + goal prioritisation | Motivation landscape changed |
+| Novel entity or topic | Knowledge graph query + curiosity evaluation | Something new — gap detection matters |
+
+**Game vs companion:** A game NPC (social deduction, every turn matters)
+needs every tick because every turn IS emotionally significant —
+alliances form, betrayals happen, lies are told. A companion scenario
+(Franklin chatting about what he read today) might go 10 turns between
+full ticks, with the LLM carrying character from cached prompt state.
+
 ---
 
 ## 2. Appraisal
