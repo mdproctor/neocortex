@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320">
+  <style>
+    text { font-family: -apple-system, system-ui, sans-serif; font-size: 12px; fill: #1a1a2e; }
+    .title { font-size: 14px; font-weight: 600; }
+    .label { font-size: 11px; fill: #555; }
+    .edge-label { font-size: 10px; fill: #2d6a4f; }
+  </style>
+
+  <!-- Before -->
+  <text x="180" y="20" text-anchor="middle" class="title">Before — orphan nodes</text>
+  <rect x="20" y="35" width="320" height="260" rx="8" fill="#fafafa" stroke="#ddd"/>
+
+  <!-- Entity nodes -->
+  <circle cx="80" cy="80" r="22" fill="#a8dadc" stroke="#457b9d" stroke-width="1.5"/>
+  <text x="80" y="84" text-anchor="middle" font-size="10">Darwin</text>
+
+  <circle cx="200" cy="80" r="22" fill="#a8dadc" stroke="#457b9d" stroke-width="1.5"/>
+  <text x="200" y="84" text-anchor="middle" font-size="10">Beagle</text>
+
+  <line x1="102" y1="80" x2="178" y2="80" stroke="#457b9d" stroke-width="1.5"/>
+  <text x="140" y="72" text-anchor="middle" class="edge-label">sailed-on</text>
+
+  <!-- Graduated COGNITIVE node — orphaned -->
+  <rect x="60" y="150" width="130" height="40" rx="6" fill="#f4a261" stroke="#e76f51" stroke-width="1.5"/>
+  <text x="125" y="174" text-anchor="middle" font-size="10">belief: voyage shaped</text>
+  <text x="125" y="186" text-anchor="middle" font-size="10">Darwin's thinking</text>
+
+  <!-- BEHAVIORAL node — orphaned -->
+  <rect x="210" y="150" width="110" height="40" rx="6" fill="#e9c46a" stroke="#f4a261" stroke-width="1.5"/>
+  <text x="265" y="174" text-anchor="middle" font-size="10">attractor: curiosity</text>
+
+  <!-- No edges! -->
+  <text x="180" y="230" text-anchor="middle" fill="#e63946" font-size="11" font-weight="600">No edges to entities</text>
+  <text x="180" y="248" text-anchor="middle" class="label">70% orphan ratio</text>
+
+  <!-- After -->
+  <text x="540" y="20" text-anchor="middle" class="title">After — inline gating</text>
+  <rect x="380" y="35" width="320" height="260" rx="8" fill="#fafafa" stroke="#ddd"/>
+
+  <!-- Entity nodes -->
+  <circle cx="440" cy="80" r="22" fill="#a8dadc" stroke="#457b9d" stroke-width="1.5"/>
+  <text x="440" y="84" text-anchor="middle" font-size="10">Darwin</text>
+
+  <circle cx="560" cy="80" r="22" fill="#a8dadc" stroke="#457b9d" stroke-width="1.5"/>
+  <text x="560" y="84" text-anchor="middle" font-size="10">Beagle</text>
+
+  <line x1="462" y1="80" x2="538" y2="80" stroke="#457b9d" stroke-width="1.5"/>
+  <text x="500" y="72" text-anchor="middle" class="edge-label">sailed-on</text>
+
+  <!-- Graduated COGNITIVE node — connected -->
+  <rect x="420" y="150" width="130" height="40" rx="6" fill="#f4a261" stroke="#e76f51" stroke-width="1.5"/>
+  <text x="485" y="174" text-anchor="middle" font-size="10">belief: voyage shaped</text>
+  <text x="485" y="186" text-anchor="middle" font-size="10">Darwin's thinking</text>
+
+  <!-- BEHAVIORAL node — connected -->
+  <rect x="570" y="150" width="110" height="40" rx="6" fill="#e9c46a" stroke="#f4a261" stroke-width="1.5"/>
+  <text x="625" y="174" text-anchor="middle" font-size="10">attractor: curiosity</text>
+
+  <!-- Edges! -->
+  <line x1="460" y1="150" x2="445" y2="102" stroke="#2d6a4f" stroke-width="1.5" stroke-dasharray="4"/>
+  <text x="435" y="128" text-anchor="middle" class="edge-label">about</text>
+
+  <line x1="520" y1="150" x2="555" y2="102" stroke="#2d6a4f" stroke-width="1.5" stroke-dasharray="4"/>
+  <text x="550" y="128" text-anchor="middle" class="edge-label">about</text>
+
+  <line x1="600" y1="150" x2="510" y2="190" stroke="#2d6a4f" stroke-width="1.5" stroke-dasharray="4"/>
+  <text x="560" y="210" text-anchor="middle" class="edge-label">crystallised-from</text>
+
+  <text x="540" y="248" text-anchor="middle" fill="#2d6a4f" font-size="11" font-weight="600">Edges created at node birth</text>
+  <text x="540" y="266" text-anchor="middle" class="label">Quality gated at creation time</text>
+</svg>
