@@ -17,4 +17,10 @@ public final class InceptionConsolidationFactory {
     public static MergeDetectionPhase mergeDetection(MindMapStore store) {
         return new MergeDetectionPhase(store, null);
     }
+
+    public static RetokenisationPhase retokenisation(CaseMemoryStore memory, MindMapStore mindMap) {
+        return new RetokenisationPhase(memory, mindMap,
+                                       tenantId -> RetokenisationPhase.buildTrieFromGraph(mindMap, tenantId), 50);
+    }
+
 }

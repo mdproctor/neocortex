@@ -127,9 +127,10 @@ class DarwinGestationTest {
         var classifier = new RuleBasedSituationClassifier(caps.topology());
         var behavioural = new BehavioralSynthesisPhase(mindMap, caps, classifier, 50);
         var merge = InceptionConsolidationFactory.mergeDetection(mindMap);
+        var retokenise = InceptionConsolidationFactory.retokenisation(memory, mindMap);
 
         for (int pass = 0; pass < CONSOLIDATION_PASSES; pass++) {
-            for (var phase : List.of(experience, behavioural, merge)) {
+            for (var phase : List.of(experience, behavioural, merge, retokenise)) {
                 phase.beginTick();
                 phase.run(TENANT, List.of());
             }

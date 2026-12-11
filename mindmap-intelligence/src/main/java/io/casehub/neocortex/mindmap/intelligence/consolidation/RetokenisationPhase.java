@@ -122,7 +122,7 @@ public class RetokenisationPhase implements ConsolidationPhase {
         }
     }
 
-    private static SurfaceFormTrie buildTrieFromGraph(MindMapStore store, String tenantId) {
+    static SurfaceFormTrie buildTrieFromGraph(MindMapStore store, String tenantId) {
         List<SurfaceForm> allForms = new ArrayList<>();
         for (var subgraph : store.listSubgraphs(tenantId)) {
             if (!ENTITY_SUBGRAPH_TYPES.contains(subgraph.type())) continue;
