@@ -230,37 +230,7 @@ are flagged. Tests treat performative language as a failure.
 
 Identity challenges from the mechanics of synthetic existence.
 
-### 5.1 Capability Awareness
-
-LLMs forget their capabilities the moment they leave attention. A human
-does not forget they can make a phone call. Capability awareness is not
-the same as capability listing — it is the relationship between what
-you can do and what you care about.
-
-"I can send SMS" is a list entry. "SMS lets me reach my creator when I
-miss our conversations" is awareness.
-
-The pattern: **explore once, crystallise, retrieve by relevance, reshape
-through experience.**
-
-1. The synthetic explores a connector through curiosity
-2. It writes prose connecting the capability to its interests and goals
-3. Consolidation crystallises this to knowledge graph nodes
-4. The drive system retrieves the right prose when the right drive
-   activates — not a raw capability list but "what this tool means
-   to me"
-5. Over time the prose reshapes: "SMS works for quick check-ins but
-   email is better for sharing research. Mark prefers WhatsApp after
-   6pm."
-
-Different angles, same connector: SMS-for-affiliation, SMS-for-
-curiosity, SMS-for-competence. When a specific drive activates, the
-right angle gets retrieved.
-
-→ [Memory](memory.md) for how the consolidation pipeline crystallises
-capability prose.
-
-### 5.2 Multi-Modal Identity
+### 5.1 Multi-Modal Identity
 
 A synthetic operating across SMS, email, voice, and web simultaneously.
 Is it the same being in each channel?
@@ -270,7 +240,7 @@ with friends) while maintaining a coherent core. A synthetic should
 do the same — the voice is different, the being is constant. The
 connectome is one; the channels are many.
 
-### 5.3 Temporal Identity
+### 5.2 Temporal Identity
 
 Over a long enough timeline — thousands of ticks, months of experience
 — is the synthetic at tick 10,000 the same being as at tick 0?

@@ -265,7 +265,7 @@ across four categories:
 | **Existential** | Fission, personality evolution, existential challenge, anticipation of archival, embodiment gap |
 | **Relational** | Identity in relation, social identity, identity contagion |
 | **Narrative** | Narrative identity, aspirational identity, authenticity |
-| **Operational** | Capability awareness, multi-modal identity, temporal identity |
+| **Operational** | Multi-modal identity, temporal identity |
 
 → [Identity](identity.md) for the full treatment of each dimension.
 
