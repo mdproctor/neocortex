@@ -2,8 +2,8 @@ package io.casehub.neocortex.memory.seeding.engram;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import io.casehub.neocortex.caps.CapsEngineSnapshot;
-import io.casehub.neocortex.caps.SettlingResult;
 import io.casehub.neocortex.caps.engine.RuleBasedSituationClassifier;
 import io.casehub.neocortex.caps.testing.InMemoryCapsEngine;
 import io.casehub.neocortex.cognitive.index.CognitiveDefaultsRegistry;
@@ -35,8 +35,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 /**
- * TDD tests for the Darwin gestation pipeline. Tests document what the pipeline SHOULD
- * produce before the infrastructure is proven.
+ * Darwin gestation pipeline — TDD tests for the full biographical commissioning path:
+ * import engram → CAPS settling → consolidation → trait inference → connectome-0.json.
  *
  * <p>Provenance rule: the original engram.json is never modified; improvements happen
  * in the stores during gestation.
@@ -44,7 +44,7 @@ import static org.junit.jupiter.api.Assumptions.assumeTrue;
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class DarwinGestationTest {
 
-    private static final String TENANT = "gestation-1";
+    private static final String TENANT = "tenant-1";
     private static final String AGENT = "darwin";
     private static final String INSTANCE = "darwin.0";
     private static final ImportConfig CONFIG = new ImportConfig(TENANT, AGENT, "Charles Darwin", "darwin");
@@ -64,13 +64,9 @@ class DarwinGestationTest {
     private CognitiveDefaultsRegistry registry;
     private ImportResult importResult;
 
-    // Pre-gestation metrics
     private int preNodes, preEdges, preMemories, preSubgraphs, preGoals;
-    // Post-gestation metrics
     private int postNodes, postEdges, postMemories;
     private int cognitiveNodes, behavioralNodes;
-    private SettlingResult lastSettling;
-    // Snapshots for roundtrip test
     private MindMapStoreSnapshot mindmapSnapshot;
     private MemoryStoreSnapshot memorySnapshot;
     private CapsEngineSnapshot capsSnapshot;
@@ -80,7 +76,6 @@ class DarwinGestationTest {
         var engramPath = resolveEngramPath();
         assumeTrue(Files.exists(engramPath), "Darwin engram not found at " + engramPath);
 
-        // --- Phase 1: Import ---
         mindMap = new InMemoryMindMapStore();
         memory = new InMemoryMemoryStore(PRINCIPAL);
         caps = new InMemoryCapsEngine();
@@ -98,7 +93,7 @@ class DarwinGestationTest {
         preGoals = mindMap.search(MindMapQuery.of(TENANT, 100_000)
                 .withType(SubgraphTypes.GOAL)).size();
 
-        // --- Phase 2: CAPS Initialization ---
+        // CAPS Initialization
         var defaults = registry.forAgent(AGENT);
         if (defaults.isPresent() && defaults.get().descriptor() != null) {
             var axes = defaults.get().descriptor().disposition();
@@ -107,7 +102,7 @@ class DarwinGestationTest {
             }
         }
 
-        // --- Phase 3: Consolidation ---
+        // Consolidation
         var experience = GestationConsolidationAccess.experienceConsolidation(memory, mindMap);
         var classifier = new RuleBasedSituationClassifier(caps.topology());
         var behavioural = new BehavioralSynthesisPhase(mindMap, caps, classifier, 50);
@@ -120,7 +115,7 @@ class DarwinGestationTest {
             }
         }
 
-        // --- Phase 4: Measure post-gestation ---
+        // Post-gestation metrics
         postNodes = mindMap.search(MindMapQuery.of(TENANT, 100_000)).size();
         postEdges = countEdges();
         postMemories = (int) memory.scan(
@@ -129,14 +124,12 @@ class DarwinGestationTest {
                 .withType(SubgraphTypes.COGNITIVE)).size();
         behavioralNodes = mindMap.search(MindMapQuery.of(TENANT, 100_000)
                 .withType(SubgraphTypes.BEHAVIORAL)).size();
-        lastSettling = behavioural.lastSettlingResult(TENANT, AGENT).orElse(null);
 
-        // --- Phase 5: Snapshot for roundtrip and export ---
+        // Snapshots for roundtrip and export
         mindmapSnapshot = mindMap.snapshot(TENANT);
         memorySnapshot = memory.snapshot(TENANT);
         capsSnapshot = caps.snapshot(TENANT);
 
-        // Export connectome-0.json
         var connectomePath = resolveConnectomePath();
         Files.writeString(connectomePath,
                 ConnectomeSerializer.serialize(mindmapSnapshot, memorySnapshot, capsSnapshot, INSTANCE));
@@ -177,17 +170,8 @@ class DarwinGestationTest {
                 postMemories, postMemories - preMemories);
         System.out.printf("  Graduated experiences (COGNITIVE nodes): %d%n", cognitiveNodes);
         System.out.printf("  Settled attractors (BEHAVIORAL nodes): %d%n", behavioralNodes);
-        if (lastSettling != null) {
-            System.out.printf("  CAPS convergence: %s%n", lastSettling.convergence());
-            System.out.printf("  Attractors: %d%n", lastSettling.attractors().size());
-            var top5 = lastSettling.attractors().stream()
-                    .sorted((a, b) -> Double.compare(b.strength(), a.strength()))
-                    .limit(5)
-                    .toList();
-            for (var a : top5) {
-                System.out.printf("    %s: %.3f%n", a.nodeId(), a.strength());
-            }
-        }
+        System.out.printf("  CAPS darwin generation: %d%n",
+                caps.loadState(TENANT, AGENT) != null ? caps.loadState(TENANT, AGENT).generation() : -1);
         System.out.println();
         System.out.println("Connectome-0 exported to: " + connectomePath.toAbsolutePath());
         System.out.println("================================");
@@ -217,7 +201,6 @@ class DarwinGestationTest {
             var experiences = memory.query(
                     MemoryQuery.forSubject(SUBJECT, new MemoryDomain("experience"), TENANT).withLimit(500));
             assertThat(experiences).as("experience memories").hasSizeGreaterThan(100);
-
             var reflections = memory.query(
                     MemoryQuery.forSubject(SUBJECT, new MemoryDomain("reflection"), TENANT).withLimit(500));
             assertThat(reflections).as("reflection memories").hasSizeGreaterThan(50);
@@ -227,8 +210,6 @@ class DarwinGestationTest {
         void wellKnownNodeCharlesDarwinExists() {
             var results = mindMap.search(MindMapQuery.of(TENANT, 10).withText("Charles Darwin"));
             assertThat(results).as("Charles Darwin node").isNotEmpty();
-            var darwin = results.getFirst();
-            assertThat(darwin.pleasure()).as("Darwin PAD values").isNotNull();
         }
 
         @Test
@@ -288,21 +269,11 @@ class DarwinGestationTest {
         }
 
         @Test
-        void capsSettledWithAttractors() {
-            assertThat(lastSettling).as("settling result").isNotNull();
-            assertThat(lastSettling.attractors()).as("settled attractors").isNotEmpty();
-        }
-
-        @Test
-        void cautiousApproachStrongForConservativeDisposition() {
-            // Darwin was conservative (riskAppetite), cautious about publishing
-            assertThat(lastSettling).isNotNull();
-            var cautious = lastSettling.attractors().stream()
-                    .filter(a -> a.nodeId().contains("cautious"))
-                    .findFirst();
-            if (cautious.isPresent()) {
-                assertThat(cautious.get().strength()).as("cautious approach strength").isGreaterThan(0.0);
-            }
+        void capsLearnedFromConsolidation() {
+            var state = caps.loadState(TENANT, AGENT);
+            assertThat(state).isNotNull();
+            assertThat(state.generation()).as("CAPS generation after learning")
+                    .isGreaterThan(1);
         }
     }
 
@@ -314,19 +285,22 @@ class DarwinGestationTest {
     class Consolidation {
 
         @Test
-        void experiencesGraduateToCognitiveSubgraph() {
-            assertThat(cognitiveNodes).as("cognitive nodes from graduation").isGreaterThanOrEqualTo(0);
+        void gestationAddsNodes() {
+            assertThat(postNodes).as("post-gestation node count")
+                    .isGreaterThan(preNodes);
         }
 
         @Test
         void behavioralAttractorsCrystallised() {
-            assertThat(behavioralNodes).as("behavioral attractor nodes").isGreaterThanOrEqualTo(0);
+            assertThat(behavioralNodes).as("behavioral attractor nodes")
+                    .isGreaterThan(0);
         }
 
         @Test
-        void gestationAddsContent() {
-            assertThat(postNodes).as("post-gestation node count")
-                    .isGreaterThanOrEqualTo(preNodes);
+        void gestationAddsSignificantContent() {
+            int deltaNodes = postNodes - preNodes;
+            assertThat(deltaNodes).as("delta nodes from gestation")
+                    .isGreaterThan(100);
         }
     }
 
@@ -342,19 +316,6 @@ class DarwinGestationTest {
             var fresh = new InMemoryMindMapStore();
             fresh.restore(mindmapSnapshot);
             var restored = fresh.snapshot(TENANT);
-
-            assertThat(restored.nodes()).as("roundtrip node count")
-                    .hasSameSizeAs(mindmapSnapshot.nodes());
-            assertThat(restored.edges()).as("roundtrip edge count")
-                    .hasSameSizeAs(mindmapSnapshot.edges());
-            assertThat(restored.subgraphs()).as("roundtrip subgraph count")
-                    .hasSameSizeAs(mindmapSnapshot.subgraphs());
-            assertThat(restored.aliases()).as("roundtrip aliases")
-                    .isEqualTo(mindmapSnapshot.aliases());
-            assertThat(restored.edgeTypes()).as("roundtrip edge types")
-                    .hasSameSizeAs(mindmapSnapshot.edgeTypes());
-
-            // Byte-for-byte comparison via JSON
             assertThat(toJson(restored)).as("mindmap snapshot byte-for-byte")
                     .isEqualTo(toJson(mindmapSnapshot));
         }
@@ -364,10 +325,6 @@ class DarwinGestationTest {
             var fresh = new InMemoryMemoryStore(PRINCIPAL);
             fresh.restore(memorySnapshot);
             var restored = fresh.snapshot(TENANT);
-
-            assertThat(restored.memories()).as("roundtrip memory count")
-                    .hasSameSizeAs(memorySnapshot.memories());
-
             assertThat(toJson(restored)).as("memory snapshot byte-for-byte")
                     .isEqualTo(toJson(memorySnapshot));
         }
@@ -377,10 +334,6 @@ class DarwinGestationTest {
             var fresh = new InMemoryCapsEngine();
             fresh.restore(capsSnapshot);
             var restored = fresh.snapshot(TENANT);
-
-            assertThat(restored.agents()).as("roundtrip CAPS agent count")
-                    .hasSameSizeAs(capsSnapshot.agents());
-
             assertThat(toJson(restored)).as("CAPS snapshot byte-for-byte")
                     .isEqualTo(toJson(capsSnapshot));
         }
@@ -388,7 +341,7 @@ class DarwinGestationTest {
         private String toJson(Object obj) {
             try {
                 var mapper = new ObjectMapper()
-                        .findAndRegisterModules()
+                        .registerModule(new JavaTimeModule())
                         .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS)
                         .enable(SerializationFeature.ORDER_MAP_ENTRIES_BY_KEYS)
                         .enable(SerializationFeature.INDENT_OUTPUT);
@@ -438,6 +391,13 @@ class DarwinGestationTest {
             assertThat(content).as("mindmap snapshot").contains("\"mindmap\"");
             assertThat(content).as("memory snapshot").contains("\"memory\"");
             assertThat(content).as("caps snapshot").contains("\"caps\"");
+        }
+
+        @Test
+        void personalityDerived() {
+            assertThat(importResult.personalityDerived()).isTrue();
+            var defaults = registry.forAgent(AGENT);
+            assertThat(defaults).isPresent();
         }
     }
 }

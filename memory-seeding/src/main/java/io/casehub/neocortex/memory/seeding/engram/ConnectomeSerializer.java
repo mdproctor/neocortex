@@ -3,6 +3,7 @@ package io.casehub.neocortex.memory.seeding.engram;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import io.casehub.neocortex.caps.CapsEngineSnapshot;
 import io.casehub.neocortex.memory.MemoryStoreSnapshot;
 import io.casehub.neocortex.mindmap.MindMapStoreSnapshot;
@@ -18,7 +19,7 @@ import java.util.HexFormat;
 public final class ConnectomeSerializer {
 
     private static final ObjectMapper MAPPER = new ObjectMapper()
-            .findAndRegisterModules()
+            .registerModule(new JavaTimeModule())
             .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS)
             .enable(SerializationFeature.INDENT_OUTPUT);
 
