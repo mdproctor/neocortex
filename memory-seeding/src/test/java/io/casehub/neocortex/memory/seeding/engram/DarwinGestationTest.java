@@ -122,15 +122,38 @@ class DarwinGestationTest {
             }
         }
 
-        // Consolidation
+        // Consolidation — phases ordered by @Priority (lower = earlier)
+        var accessFrequency = InceptionConsolidationFactory.accessFrequency(mindMap);
+        var surfacing = InceptionConsolidationFactory.surfacingAggregation(mindMap, memory);
+        var retokenise = InceptionConsolidationFactory.retokenisation(memory, mindMap);
         var experience = InceptionConsolidationFactory.experienceConsolidation(memory, mindMap);
+        var subThought = InceptionConsolidationFactory.subThoughtConsolidation(memory, mindMap);
         var classifier = new RuleBasedSituationClassifier(caps.topology());
         var behavioural = new BehavioralSynthesisPhase(mindMap, caps, classifier, 50);
         var merge = InceptionConsolidationFactory.mergeDetection(mindMap);
-        var retokenise = InceptionConsolidationFactory.retokenisation(memory, mindMap);
+        var recurring = InceptionConsolidationFactory.recurringThought(memory, mindMap);
+        var schema = InceptionConsolidationFactory.schemaDiscovery(mindMap);
+        var goalResolution = InceptionConsolidationFactory.goalResolution(mindMap);
+        var goalAffect = InceptionConsolidationFactory.goalAffect(mindMap);
+        var goalPriority = InceptionConsolidationFactory.goalPrioritization(mindMap);
+
+        var phases = List.of(
+                accessFrequency,  // @Priority(10)
+                surfacing,        // @Priority(12)
+                retokenise,       // @Priority(12)
+                experience,       // @Priority(15)
+                subThought,       // @Priority(16)
+                behavioural,      // @Priority(19)
+                merge,            // @Priority(24)
+                recurring,        // @Priority(25)
+                schema,           // @Priority(26)
+                goalResolution,   // @Priority(35)
+                goalAffect,       // @Priority(37)
+                goalPriority      // @Priority(38)
+        );
 
         for (int pass = 0; pass < CONSOLIDATION_PASSES; pass++) {
-            for (var phase : List.of(experience, behavioural, merge, retokenise)) {
+            for (var phase : phases) {
                 phase.beginTick();
                 phase.run(TENANT, List.of());
             }
