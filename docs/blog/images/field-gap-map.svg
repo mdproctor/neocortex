@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420">
+  <defs>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="920" height="420" fill="#FAFBFC" rx="8"/>
+
+  <!-- Title -->
+  <text x="460" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1E293B">The Integration Gap</text>
+  <text x="460" y="46" text-anchor="middle" font-size="11" fill="#64748B">Individual subsystems exist in isolation — nobody has closed the loop</text>
+
+  <!-- Column headers -->
+  <text x="210" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">Subsystem</text>
+  <text x="420" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">Closest existing work</text>
+  <text x="680" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">What it lacks</text>
+  <text x="870" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#16A34A">CARMA</text>
+
+  <line x1="40" y1="84" x2="880" y2="84" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Row 1: Appraisal -->
+  <rect x="40" y="90" width="840" height="34" rx="4" fill="#F8FAFC"/>
+  <text x="210" y="112" text-anchor="middle" font-size="11" fill="#1E293B">Computed appraisal</text>
+  <text x="420" y="112" text-anchor="middle" font-size="10" fill="#64748B">GARP (2026) — LLM-driven OCC + PAD</text>
+  <text x="680" y="112" text-anchor="middle" font-size="10" fill="#DC2626">No SEC dimensions, no Frijda tendencies</text>
+  <circle cx="870" cy="107" r="8" fill="#16A34A"/>
+
+  <!-- Row 2: CAPS -->
+  <rect x="40" y="128" width="840" height="34" rx="4" fill="white"/>
+  <text x="210" y="150" text-anchor="middle" font-size="11" fill="#1E293B">CAPS personality</text>
+  <text x="420" y="150" text-anchor="middle" font-size="10" fill="#64748B">Shoda (2002) — 20-unit toy demo</text>
+  <text x="680" y="150" text-anchor="middle" font-size="10" fill="#DC2626">No learning, no integration, 20 units</text>
+  <circle cx="870" cy="145" r="8" fill="#16A34A"/>
+
+  <!-- Row 3: Dynamic personality -->
+  <rect x="40" y="166" width="840" height="34" rx="4" fill="#F8FAFC"/>
+  <text x="210" y="188" text-anchor="middle" font-size="11" fill="#1E293B">Dynamic personality</text>
+  <text x="420" y="188" text-anchor="middle" font-size="10" fill="#64748B">Read &amp; Miller (2002) — Leabra network</text>
+  <text x="680" y="188" text-anchor="middle" font-size="10" fill="#DC2626">No LLM, no emotion, no memory</text>
+  <circle cx="870" cy="183" r="8" fill="#16A34A"/>
+
+  <!-- Row 4: Drives -->
+  <rect x="40" y="204" width="840" height="34" rx="4" fill="white"/>
+  <text x="210" y="226" text-anchor="middle" font-size="11" fill="#1E293B">Computed drives</text>
+  <text x="420" y="226" text-anchor="middle" font-size="10" fill="#64748B">Sophia (2025) — curiosity/mastery/relatedness</text>
+  <text x="680" y="226" text-anchor="middle" font-size="10" fill="#DC2626">Label-based, not gap-theory intensities</text>
+  <circle cx="870" cy="221" r="8" fill="#16A34A"/>
+
+  <!-- Row 5: Memory consolidation -->
+  <rect x="40" y="242" width="840" height="34" rx="4" fill="#F8FAFC"/>
+  <text x="210" y="264" text-anchor="middle" font-size="11" fill="#1E293B">Memory + consolidation</text>
+  <text x="420" y="264" text-anchor="middle" font-size="10" fill="#64748B">Microsoft Research (2026) — sleep phases</text>
+  <text x="680" y="264" text-anchor="middle" font-size="10" fill="#DC2626">Memory only — no emotion, personality, drives</text>
+  <circle cx="870" cy="259" r="8" fill="#16A34A"/>
+
+  <!-- Row 6: Habituation -->
+  <rect x="40" y="280" width="840" height="34" rx="4" fill="white"/>
+  <text x="210" y="302" text-anchor="middle" font-size="11" fill="#1E293B">Habituation</text>
+  <text x="420" y="302" text-anchor="middle" font-size="10" fill="#94A3B8" font-style="italic">None found</text>
+  <text x="680" y="302" text-anchor="middle" font-size="10" fill="#DC2626">—</text>
+  <circle cx="870" cy="297" r="8" fill="#16A34A"/>
+
+  <!-- Row 7: Theory of Mind -->
+  <rect x="40" y="318" width="840" height="34" rx="4" fill="#F8FAFC"/>
+  <text x="210" y="340" text-anchor="middle" font-size="11" fill="#1E293B">Persistent ToM</text>
+  <text x="420" y="340" text-anchor="middle" font-size="10" fill="#64748B">ToM-agent (2025) — BDI tracking</text>
+  <text x="680" y="340" text-anchor="middle" font-size="10" fill="#DC2626">Prompting strategy, not persistent models</text>
+  <circle cx="870" cy="335" r="8" fill="#16A34A"/>
+
+  <!-- Row 8: Integration -->
+  <rect x="40" y="356" width="840" height="34" rx="4" fill="#FEF2F2" stroke="#FECACA" stroke-width="1"/>
+  <text x="210" y="378" text-anchor="middle" font-size="11" font-weight="700" fill="#991B1B">Closed loop</text>
+  <text x="420" y="378" text-anchor="middle" font-size="10" fill="#94A3B8" font-style="italic">None</text>
+  <text x="680" y="378" text-anchor="middle" font-size="10" fill="#DC2626">Nobody connects the subsystems</text>
+  <circle cx="870" cy="373" r="8" fill="#16A34A"/>
+
+  <!-- Legend -->
+  <circle cx="830" cy="405" r="6" fill="#16A34A"/>
+  <text x="842" y="409" font-size="10" fill="#475569">Implemented in CARMA</text>
+</svg>

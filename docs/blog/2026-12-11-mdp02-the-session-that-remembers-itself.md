@@ -55,6 +55,8 @@ knows what alternatives were considered because it considered them.
 This extends the memory model. A synthetic remembers the way a human
 recalls a meeting:
 
+![Three-Tier Retrieval](images/three-tier-retrieval.svg)
+
 **Tier 1 — Memory.** Try to remember. Fast, decayed, gist only.
 Consolidated knowledge in the connectome.
 

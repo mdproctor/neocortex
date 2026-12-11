@@ -64,6 +64,8 @@ covering traits, character, cognitive patterns, motivation, self-concept,
 memory, and behaviour with SDT-based drives. But it's a paper series only.
 No released implementation.
 
+![The Integration Gap](images/field-gap-map.svg)
+
 ## What doesn't exist
 
 The integration.

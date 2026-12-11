@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 3.5 L 0 7 z" fill="#94A3B8"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="800" height="380" fill="#FAFBFC" rx="8"/>
+
+  <!-- Title -->
+  <text x="400" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1E293B">Three-Tier Recall</text>
+  <text x="400" y="46" text-anchor="middle" font-size="11" fill="#64748B">The synthetic remembers the way a human recalls a meeting</text>
+
+  <!-- The synthetic asks -->
+  <rect x="280" y="68" width="240" height="40" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+  <text x="400" y="93" text-anchor="middle" font-size="12" font-weight="600" fill="#1E40AF">"What happened at tick 847?"</text>
+
+  <!-- Arrow down to retriever -->
+  <line x1="400" y1="108" x2="400" y2="135" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Retriever box -->
+  <rect x="320" y="138" width="160" height="32" rx="6" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5"/>
+  <text x="400" y="159" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">Retriever decides</text>
+
+  <!-- Three branches -->
+  <!-- Left: Memory -->
+  <line x1="350" y1="170" x2="150" y2="210" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <!-- Center: Notes -->
+  <line x1="400" y1="170" x2="400" y2="210" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <!-- Right: Transcript -->
+  <line x1="450" y1="170" x2="650" y2="210" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Tier 1: Memory -->
+  <rect x="50" y="214" width="200" height="100" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/>
+  <text x="150" y="238" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">Memory</text>
+  <text x="150" y="256" text-anchor="middle" font-size="10" fill="#15803D">Connectome + knowledge graph</text>
+  <line x1="70" y1="266" x2="230" y2="266" stroke="#BBF7D0" stroke-width="1"/>
+  <text x="150" y="282" text-anchor="middle" font-size="10" fill="#6B7280">Fidelity: gist, decayed</text>
+  <text x="150" y="296" text-anchor="middle" font-size="10" fill="#6B7280">Speed: instant</text>
+  <text x="150" y="310" text-anchor="middle" font-size="10" fill="#6B7280">Lifespan: permanent</text>
+
+  <!-- Tier 2: Notes -->
+  <rect x="300" y="214" width="200" height="100" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+  <text x="400" y="238" text-anchor="middle" font-size="13" font-weight="700" fill="#92400E">Notes</text>
+  <text x="400" y="256" text-anchor="middle" font-size="10" fill="#B45309">Self-debriefed summaries</text>
+  <line x1="320" y1="266" x2="480" y2="266" stroke="#FDE68A" stroke-width="1"/>
+  <text x="400" y="282" text-anchor="middle" font-size="10" fill="#6B7280">Fidelity: structured, selective</text>
+  <text x="400" y="296" text-anchor="middle" font-size="10" fill="#6B7280">Speed: fast</text>
+  <text x="400" y="310" text-anchor="middle" font-size="10" fill="#6B7280">Lifespan: long-lived</text>
+
+  <!-- Tier 3: Transcript -->
+  <rect x="550" y="214" width="200" height="100" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="650" y="238" text-anchor="middle" font-size="13" font-weight="700" fill="#1E40AF">Transcript</text>
+  <text x="650" y="256" text-anchor="middle" font-size="10" fill="#2563EB">Full indexed session</text>
+  <line x1="570" y1="266" x2="730" y2="266" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="650" y="282" text-anchor="middle" font-size="10" fill="#6B7280">Fidelity: complete</text>
+  <text x="650" y="296" text-anchor="middle" font-size="10" fill="#6B7280">Speed: slower (RAG search)</text>
+  <text x="650" y="310" text-anchor="middle" font-size="10" fill="#6B7280">Lifespan: until eviction</text>
+
+  <!-- Footer -->
+  <text x="400" y="348" text-anchor="middle" font-size="10" fill="#64748B">Session boundaries are invisible. The synthetic responds as if it has continuous memory.</text>
+  <text x="400" y="364" text-anchor="middle" font-size="10" fill="#94A3B8">The human never hears "that must have been in a prior session."</text>
+</svg>
