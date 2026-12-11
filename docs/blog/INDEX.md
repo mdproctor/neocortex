@@ -40,3 +40,5 @@
 | [2026-12-09-mdp01-the-gestation-bridge.md](2026-12-09-mdp01-the-gestation-bridge.md) | 2026-12-09 | Built InceptionPipeline — the gestation bridge from engram.json to connectome-0.json via import, CAPS init, consolidation, and world capture |
 | [2026-12-09-mdp02-the-quality-mirror.md](2026-12-09-mdp02-the-quality-mirror.md) | 2026-12-09 | Dimensional LLM review pipeline for inception quality — 8 dimensions, cross-cutting analysis, iterative engram improvement loop |
 | [2026-12-09-mdp03-measuring-the-mind.md](2026-12-09-mdp03-measuring-the-mind.md) | 2026-12-09 | Mechanical quality scorer for inception connectomes — 15 dimensions, RICH/ADEQUATE/THIN/NONE grading, cross-subject comparison matrix |
+| [2026-12-11-mdp01-measuring-the-gap.md](2026-12-11-mdp01-measuring-the-gap.md) | 2026-12-11 | Field survey of cognitive-affective architectures — nobody has built the integration CARMA attempts |
+| [2026-12-11-mdp02-the-session-that-remembers-itself.md](2026-12-11-mdp02-the-session-that-remembers-itself.md) | 2026-12-11 | Session self-debriefing and three-tier retrieval — the session that lived it consolidates itself |
