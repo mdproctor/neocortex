@@ -8,6 +8,8 @@ import io.casehub.neocortex.caps.CapsEngineSnapshot;
 import io.casehub.neocortex.memory.MemoryStoreSnapshot;
 import io.casehub.neocortex.mindmap.MindMapStoreSnapshot;
 
+import org.jspecify.annotations.Nullable;
+
 import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
@@ -16,25 +18,33 @@ import java.security.NoSuchAlgorithmException;
 import java.time.Instant;
 import java.util.HexFormat;
 
-public final class ConnectomeSerializer {
+final class ConnectomeSerializer {
 
     private static final ObjectMapper MAPPER = new ObjectMapper()
             .registerModule(new JavaTimeModule())
             .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS)
+            .enable(SerializationFeature.ORDER_MAP_ENTRIES_BY_KEYS)
             .enable(SerializationFeature.INDENT_OUTPUT);
 
     private ConnectomeSerializer() {}
 
-    public static String serialize(MindMapStoreSnapshot mindmap,
-                                   MemoryStoreSnapshot memory,
-                                   CapsEngineSnapshot caps,
-                                   String instanceName) {
+    static String serialize(MindMapStoreSnapshot mindmap,
+                            MemoryStoreSnapshot memory,
+                            @Nullable CapsEngineSnapshot caps,
+                            String instanceName) {
+        return serialize(mindmap, memory, caps, instanceName, Instant.now());
+    }
+
+    static String serialize(MindMapStoreSnapshot mindmap,
+                            MemoryStoreSnapshot memory,
+                            @Nullable CapsEngineSnapshot caps,
+                            String instanceName,
+                            Instant createdAt) {
         try {
             ObjectNode root = MAPPER.createObjectNode();
             root.put("format", "connectome/v1");
             root.put("instance", instanceName);
             root.put("tick", 0);
-            root.put("created_at", Instant.now().toString());
 
             root.set("mindmap", MAPPER.valueToTree(mindmap));
             root.set("memory", MAPPER.valueToTree(memory));
@@ -42,24 +52,25 @@ public final class ConnectomeSerializer {
                 root.set("caps", MAPPER.valueToTree(caps));
             }
 
-            String json = MAPPER.writeValueAsString(root);
+            String contentJson = MAPPER.writeValueAsString(root);
+            String sha = sha256(contentJson);
 
-            String sha = sha256(json);
-            ObjectNode withSha = (ObjectNode) MAPPER.readTree(json);
-            withSha.put("sha", sha);
-            withSha.put("inception_sha", sha);
+            ObjectNode withMeta = (ObjectNode) MAPPER.readTree(contentJson);
+            withMeta.put("created_at", createdAt.toString());
+            withMeta.put("sha", sha);
+            withMeta.put("inception_sha", sha);
 
-            return MAPPER.writeValueAsString(withSha);
+            return MAPPER.writeValueAsString(withMeta);
         } catch (Exception e) {
             throw new RuntimeException("Failed to serialize connectome", e);
         }
     }
 
-    public static void write(OutputStream out,
-                              MindMapStoreSnapshot mindmap,
-                              MemoryStoreSnapshot memory,
-                              CapsEngineSnapshot caps,
-                              String instanceName) throws IOException {
+    static void write(OutputStream out,
+                      MindMapStoreSnapshot mindmap,
+                      MemoryStoreSnapshot memory,
+                      @Nullable CapsEngineSnapshot caps,
+                      String instanceName) throws IOException {
         String json = serialize(mindmap, memory, caps, instanceName);
         out.write(json.getBytes(StandardCharsets.UTF_8));
     }

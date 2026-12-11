@@ -16,7 +16,6 @@ import io.casehub.neocortex.cognitive.index.CopingDefaults;
 import io.casehub.neocortex.cognitive.index.DispositionAxes;
 
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Test copy of caps-testing's {@code InMemoryCapsEngine} (caps-testing depends on memory-seeding, so
@@ -30,7 +29,7 @@ public class InMemoryCapsEngine implements CapsEngine,
     private final CapsSettler settler;
     private final CapsWeightUpdater weightUpdater;
     private final DispositionWeightMapper dispositionMapper;
-    private final Map<String, AgentCapsState> states = new ConcurrentHashMap<>();
+    private final Map<String, AgentCapsState> states = new java.util.concurrent.ConcurrentSkipListMap<>();
 
     public InMemoryCapsEngine() {
         this.topology = new CapsTopologyLoader().loadFromClasspath("caps-topology.yaml");
