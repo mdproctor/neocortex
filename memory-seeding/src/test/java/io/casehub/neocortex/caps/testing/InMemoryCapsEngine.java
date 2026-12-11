@@ -1,12 +1,11 @@
 package io.casehub.neocortex.caps.testing;
 
-import io.casehub.neocortex.caps.StaleCapsStateException;
-import java.util.function.UnaryOperator;
-
 import io.casehub.neocortex.caps.AgentCapsState;
 import io.casehub.neocortex.caps.CapsEngine;
+import io.casehub.neocortex.caps.CapsEngineSnapshot;
 import io.casehub.neocortex.caps.CapsTopology;
 import io.casehub.neocortex.caps.SettlingResult;
+import io.casehub.neocortex.caps.StaleCapsStateException;
 import io.casehub.neocortex.caps.WeightUpdateContext;
 import io.casehub.neocortex.caps.engine.CapsSettler;
 import io.casehub.neocortex.caps.engine.CapsTopologyLoader;
@@ -14,16 +13,14 @@ import io.casehub.neocortex.caps.engine.CapsWeightUpdater;
 import io.casehub.neocortex.caps.engine.DispositionWeightMapper;
 import io.casehub.neocortex.cognitive.index.CopingDefaults;
 import io.casehub.neocortex.cognitive.index.DispositionAxes;
+import io.casehub.neocortex.cognitive.world.Snapshottable;
 
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.UnaryOperator;
 
-/**
- * Test copy of caps-testing's {@code InMemoryCapsEngine} (caps-testing depends on memory-seeding, so
- * it cannot be a dependency here). Keep it in step with the {@link CapsEngine} contract: generation
- * compare-and-set in {@code saveState}, and {@code initializeAgent} saves.
- */
-public class InMemoryCapsEngine implements CapsEngine {
+public class InMemoryCapsEngine implements CapsEngine, Snapshottable<CapsEngineSnapshot> {
 
     private final CapsTopology topology;
     private final CapsSettler settler;
@@ -46,7 +43,6 @@ public class InMemoryCapsEngine implements CapsEngine {
         return states.get(key(tenantId, agentId));
     }
 
-    /** Optimistic compare-and-set on the generation, as specified by {@link CapsEngine}. */
     @Override
     public void saveState(AgentCapsState state) {
         states.compute(key(state.tenantId(), state.agentId()), (k, stored) -> {
@@ -73,25 +69,11 @@ public class InMemoryCapsEngine implements CapsEngine {
         return reset(dispositionMapper.initializeWeights(tenantId, agentId, disposition, copingDefaults));
     }
 
-    /** Atomic per agent: the update is applied to the current state inside the map's compute. */
     @Override
     public AgentCapsState updateAndSave(String tenantId, String agentId,
                                         UnaryOperator<AgentCapsState> update) {
         return states.computeIfPresent(key(tenantId, agentId),
                                        (k, stored) -> withGeneration(update.apply(stored), stored.generation() + 1));
-    }
-
-    private AgentCapsState reset(AgentCapsState initial) {
-        return states.compute(key(initial.tenantId(), initial.agentId()),
-                              (k, stored) -> stored == null ? initial : withGeneration(initial, stored.generation() + 1));
-    }
-
-    private static String key(String tenantId, String agentId) {
-        return tenantId + "/" + agentId;
-    }
-
-    private static AgentCapsState withGeneration(AgentCapsState s, long generation) {
-        return new AgentCapsState(s.agentId(), s.tenantId(), generation, s.weights(), s.nodeStates());
     }
 
     @Override
@@ -105,5 +87,41 @@ public class InMemoryCapsEngine implements CapsEngine {
         return weightUpdater.update(state, context);
     }
 
+    // --- Snapshottable ---
+
+    @Override
+    public Class<CapsEngineSnapshot> snapshotType() { return CapsEngineSnapshot.class; }
+
+    @Override
+    public CapsEngineSnapshot snapshot(String tenantId) {
+        var agents = states.entrySet().stream()
+                .filter(e -> e.getKey().startsWith(tenantId + "/"))
+                .map(Map.Entry::getValue)
+                .sorted(java.util.Comparator.comparing(AgentCapsState::agentId))
+                .toList();
+        return new CapsEngineSnapshot(tenantId, agents);
+    }
+
+    @Override
+    public void restore(CapsEngineSnapshot snapshot) {
+        states.entrySet().removeIf(e -> e.getKey().startsWith(snapshot.tenantId() + "/"));
+        for (var agent : snapshot.agents()) {
+            states.put(key(agent.tenantId(), agent.agentId()), agent);
+        }
+    }
+
     public void clear() { states.clear(); }
+
+    private AgentCapsState reset(AgentCapsState initial) {
+        return states.compute(key(initial.tenantId(), initial.agentId()),
+                              (k, stored) -> stored == null ? initial : withGeneration(initial, stored.generation() + 1));
+    }
+
+    private static String key(String tenantId, String agentId) {
+        return tenantId + "/" + agentId;
+    }
+
+    private static AgentCapsState withGeneration(AgentCapsState s, long generation) {
+        return new AgentCapsState(s.agentId(), s.tenantId(), generation, s.weights(), s.nodeStates());
+    }
 }
