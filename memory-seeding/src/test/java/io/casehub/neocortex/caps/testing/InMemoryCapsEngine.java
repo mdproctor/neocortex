@@ -23,7 +23,8 @@ import java.util.concurrent.ConcurrentHashMap;
  * it cannot be a dependency here). Keep it in step with the {@link CapsEngine} contract: generation
  * compare-and-set in {@code saveState}, and {@code initializeAgent} saves.
  */
-public class InMemoryCapsEngine implements CapsEngine {
+public class InMemoryCapsEngine implements CapsEngine,
+        io.casehub.neocortex.cognitive.world.Snapshottable<io.casehub.neocortex.caps.CapsEngineSnapshot> {
 
     private final CapsTopology topology;
     private final CapsSettler settler;
@@ -106,4 +107,33 @@ public class InMemoryCapsEngine implements CapsEngine {
     }
 
     public void clear() { states.clear(); }
+
+    // --- save point ---
+
+    @Override
+    public Class<io.casehub.neocortex.caps.CapsEngineSnapshot> snapshotType() {
+        return io.casehub.neocortex.caps.CapsEngineSnapshot.class;
+    }
+
+    @Override
+    public io.casehub.neocortex.caps.CapsEngineSnapshot snapshot(String tenantId) {
+        var agents = new java.util.ArrayList<AgentCapsState>();
+        for (var s : states.values()) {
+            if (s.tenantId().equals(tenantId)) {agents.add(s);}
+        }
+        agents.sort(java.util.Comparator.comparing(AgentCapsState::agentId));
+        return new io.casehub.neocortex.caps.CapsEngineSnapshot(tenantId, agents);
+    }
+
+    @Override
+    public void restore(io.casehub.neocortex.caps.CapsEngineSnapshot snapshot) {
+        for (var s : snapshot.agents()) {
+            if (!s.tenantId().equals(snapshot.tenantId())) {
+                throw new IllegalArgumentException("CAPS state of " + s.agentId() + " is for tenant " + s.tenantId()
+                                                   + ", not " + snapshot.tenantId());
+            }
+        }
+        states.values().removeIf(s -> s.tenantId().equals(snapshot.tenantId()));
+        for (var s : snapshot.agents()) {states.put(key(s.tenantId(), s.agentId()), s);}
+    }
 }

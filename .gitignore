@@ -31,4 +31,5 @@ biographies/napoleon/biography-output/
 biographies/scripts/.venv/
 biographies/scripts/__pycache__/
 biographies/tests/__pycache__/
+biographies/*/connectome-*.json
 
