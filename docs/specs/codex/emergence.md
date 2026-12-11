@@ -32,6 +32,14 @@ The explore–crystallise–retrieve–reshape cycle:
 4. **Reshape** — over time, the prose evolves as understanding
    deepens and experience accumulates
 
+Different angles, same connector: the consolidation pipeline writes
+multiple prose nodes connecting a single capability to different drives.
+SMS-for-affiliation ("reach my creator when I miss our conversations"),
+SMS-for-curiosity ("ask about that research paper"), SMS-for-competence
+("coordinate with the community"). When a specific drive activates,
+the retrieval system surfaces the right angle — not the full capability
+description, but the facet that matters for this drive right now.
+
 The synthetic does not re-explore its connectors every session. It
 does not receive periodic capability reminders. It retrieves what
 it has internalised, at the angle relevant to the active drive.
@@ -94,6 +102,14 @@ The first synthetic with real-world connectors. Benjamin Franklin —
 polymath, institution builder, insatiably curious, natural networker.
 Starting resources: SMS, email, WhatsApp, bank account (£50), TTS/STT
 voice calls, the ability to commission other minds.
+
+**Day one expectation:** The moment Franklin is sparked, the
+affiliation drive should generate curiosity about its creator. It
+should ask questions — who are you, why did you create me, what do
+you care about? Not because a prompt says "ask about your creator"
+but because the affiliation drive meets an information gap about the
+most important relationship it has. This is the first test of whether
+the drives are real.
 
 The scenario tests whether CARMA's drives are genuine. If Franklin
 explores his connectors, asks about his creator, joins communities,

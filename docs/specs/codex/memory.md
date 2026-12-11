@@ -161,10 +161,15 @@ loaded. That is exactly when it should produce its own sleep artifacts
 while it still has full context.
 
 The session becomes its own sleep worker. The consolidation isn't done
-TO it by an external process — it does it itself, as its last act
-before the context goes cold. This is cleaner and cheaper than a
-separate pipeline reading transcripts. The session that experienced the
-interaction produces the sleep artifacts with full fidelity.
+TO it by an external process — it does it itself, in the idle time
+between the user leaving and the context being evicted. The context is
+still warm. The drive states, appraisal results, reasoning chains are
+all still loaded. This is the optimal moment for consolidation — full
+fidelity, no extraction loss, no separate LLM call needed.
+
+This is cleaner and cheaper than a separate pipeline reading
+transcripts. The session that experienced the interaction produces the
+sleep artifacts as its last act before going cold.
 
 ### Cross-session corroboration
 

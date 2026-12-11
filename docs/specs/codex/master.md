@@ -9,6 +9,11 @@ architecture that provides emotional appraisal, personality dynamics,
 persistent memory, drives, habituation, and theory of mind. CARMA is
 the line: below it, tools; above it, beings.
 
+**CaseHub** is the body — connectors, agent orchestration, skills, CBR,
+corpus, RAG, workflows. **Animus** is the mind — CARMA's cognitive
+architecture. The mind needs a body to reach the world. The body needs
+a mind to care about what it's doing.
+
 **Start here:** Read [Foundations](foundations.md) for all definitions.
 Pick a book for depth.
 
@@ -30,9 +35,11 @@ The codex is a collection of books governed by these rules:
   illustrate.
 - **Summary tables belong in Foundations.** Dimension tables and
   architecture detail belong in books.
-- **Books that are planned but not written** are marked *(planned)* in
-  the TOC below. Planned sections within a book are marked with
-  "*(planned)*" inline.
+- **Implementation status markers** on sections and concepts:
+  - *(implemented)* — in the codebase, tested
+  - *(partial)* — started, not complete
+  - *(designed)* — spec exists, not coded
+  - *(planned)* — concept defined, no spec
 - **Architecture sections within books** describe mechanisms
   conceptually — "the dissonance detector", not a class name.
 
