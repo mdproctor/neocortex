@@ -11,16 +11,17 @@ import io.casehub.neocortex.memory.experience.GraduationContext;
 import io.casehub.neocortex.memory.experience.GraduationResult;
 import io.casehub.neocortex.memory.experience.GraduationScorer;
 import io.casehub.neocortex.mindmap.AttentionSignal;
+import io.casehub.neocortex.mindmap.EdgeInput;
 import io.casehub.neocortex.mindmap.MindMapConfidenceDefaults;
 import io.casehub.neocortex.mindmap.MindMapNode;
 import io.casehub.neocortex.mindmap.MindMapQuery;
 import io.casehub.neocortex.mindmap.MindMapStore;
 import io.casehub.neocortex.mindmap.NodeInput;
 import io.casehub.neocortex.mindmap.NodeRef;
-import io.casehub.neocortex.mindmap.TranscriptRef;
 import io.casehub.neocortex.mindmap.NodeUpdate;
 import io.casehub.neocortex.mindmap.SignalCategory;
 import io.casehub.neocortex.mindmap.SubgraphTypes;
+import io.casehub.neocortex.mindmap.TranscriptRef;
 import io.casehub.neocortex.mindmap.intelligence.SubgraphUtils;
 import jakarta.annotation.Priority;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -340,8 +341,12 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
             for (Cluster cluster : formed) {
                 graduatedInputs.add(graduatedNode(cluster, tenantId, agentSubgraphs));
             }
-            mindMapStore.addNodes(graduatedInputs, tenantId);
-            for (NodeInput input : graduatedInputs) {
+            List<String> createdIds = mindMapStore.addNodes(graduatedInputs, tenantId);
+            for (int i = 0; i < formed.size(); i++) {
+                NodeInput input = graduatedInputs.get(i);
+                String nodeId = createdIds.get(i);
+                Cluster cluster = formed.get(i);
+                createEntityEdges(nodeId, cluster, tenantId);
                 pendingSignals.add(new AttentionSignal(
                         input.properties().get("agent-id"), tenantId,
                         SignalCategory.EXPERIENCE_GRADUATED,
@@ -353,6 +358,72 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
         String lastId = window.get(window.size() - 1).memoryId();
         savePendingAndCursor(tenantId, pending, lastId.equals(cursor) ? null : lastId);
     }
+
+    private void createEntityEdges(String graduatedNodeId, Cluster cluster, String tenantId) {
+        Set<String> entityNames = extractEntityNames(cluster);
+        if (entityNames.isEmpty()) {return;}
+
+        Set<String> resolved = new java.util.HashSet<>();
+        for (String name : entityNames) {
+            String entityNodeId = resolveEntityNode(name, tenantId);
+            if (entityNodeId != null && !entityNodeId.equals(graduatedNodeId)) {
+                resolved.add(entityNodeId);
+            }
+        }
+
+        for (String entityNodeId : resolved) {
+            try {
+                mindMapStore.addEdge(EdgeInput.of(graduatedNodeId, entityNodeId, "about")
+                                              .withProvenance("experience-consolidation")
+                                              .withConfidence(MindMapConfidenceDefaults.forOrigin(
+                                                      io.casehub.neocortex.cognitive.ConfidenceOrigin.INFERRED, clock.instant())),
+                                     tenantId);
+            } catch (Exception e) {
+                LOG.log(Level.FINE, "Failed to create edge from " + graduatedNodeId + " to " + entityNodeId, e);
+            }
+        }
+
+        if (resolved.isEmpty()) {
+            mindMapStore.updateNode(graduatedNodeId,
+                                    NodeUpdate.empty().withPropertiesToSet(Map.of("unresolved-entities",
+                                                                                  String.join(",", entityNames))),
+                                    tenantId);
+        }
+    }
+
+    private static Set<String> extractEntityNames(Cluster cluster) {
+        Set<String> names = new java.util.LinkedHashSet<>();
+        for (Memory m : cluster.members()) {
+            addCommaList(names, m.attributes().get("related-entities"));
+            addCommaList(names, m.attributes().get("mentioned-entities"));
+        }
+        return names;
+    }
+
+    private String resolveEntityNode(String name, String tenantId) {
+        var results = mindMapStore.search(MindMapQuery.of(tenantId, 5).withText(name));
+        for (var node : results) {
+            if (name.equalsIgnoreCase(node.name())) {return node.id();}
+        }
+        // Fallback: accept first FTS result whose name contains the search term
+        for (var node : results) {
+            if (node.name() != null && node.name().toLowerCase(java.util.Locale.ROOT)
+                                           .contains(name.toLowerCase(java.util.Locale.ROOT))) {
+                return node.id();
+            }
+        }
+        return null;
+    }
+
+
+    private static void addCommaList(Set<String> target, String csv) {
+        if (csv == null || csv.isBlank()) {return;}
+        for (String part : csv.split(",")) {
+            String trimmed = part.strip();
+            if (!trimmed.isEmpty()) {target.add(trimmed);}
+        }
+    }
+
 
     /** Agent + observed subject: the unit of corroborating evidence. */
     record PendingKey(String agentId, String subject) {
@@ -653,6 +724,34 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
         update = update.withConfidence(confidence.withValue(
                 Math.max(confidence.value(), knowledgeConfidence(origin, n))));
         mindMapStore.updateNode(node.id(), update, tenantId);
+        createStrengthenEdges(node.id(), memories, tenantId);
+    }
+
+    private void createStrengthenEdges(String nodeId, List<Memory> memories, String tenantId) {
+        Set<String> existingTargets = new java.util.HashSet<>();
+        for (var edge : mindMapStore.neighbors(nodeId, tenantId)) {
+            existingTargets.add(edge.targetNodeId());
+            existingTargets.add(edge.sourceNodeId());
+        }
+        Set<String> entityNames = new java.util.LinkedHashSet<>();
+        for (Memory m : memories) {
+            addCommaList(entityNames, m.attributes().get("related-entities"));
+            addCommaList(entityNames, m.attributes().get("mentioned-entities"));
+        }
+        for (String name : entityNames) {
+            String entityNodeId = resolveEntityNode(name, tenantId);
+            if (entityNodeId != null && !entityNodeId.equals(nodeId) && !existingTargets.contains(entityNodeId)) {
+                try {
+                    mindMapStore.addEdge(EdgeInput.of(nodeId, entityNodeId, "about")
+                            .withProvenance("experience-consolidation")
+                            .withConfidence(MindMapConfidenceDefaults.forOrigin(
+                                    io.casehub.neocortex.cognitive.ConfidenceOrigin.INFERRED, clock.instant())),
+                            tenantId);
+                } catch (Exception e) {
+                    LOG.log(Level.FINE, "Failed to create strengthen edge from " + nodeId + " to " + entityNodeId, e);
+                }
+            }
+        }
     }
 
     private static int parseCount(String v) {
