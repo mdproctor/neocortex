@@ -1,0 +1,3855 @@
+{
+  "habituation": [
+    {
+      "stimulus": "boston",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1706",
+          "novelty": "familiar",
+          "score": 0.1,
+          "text_preview": "Benjamin Franklin was born on January 17, 1706, in Boston, Massachusetts, the fi"
+        },
+        {
+          "period": "1718",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "At age twelve, Benjamin was apprenticed to his older brother James Franklin, a p"
+        },
+        {
+          "period": "1723",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Benjamin Franklin discovered that Philadelphia's Quaker-influenced tolerance and"
+        },
+        {
+          "period": "1771-1790",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Benjamin Franklin strategically constructed his Autobiography between 1771 and 1"
+        },
+        {
+          "period": "1790 (will)",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Franklin bequeathed \u00a31,000 each to Boston and Philadelphia in his will with inst"
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "1706 \u2192 1790 (will)"
+    },
+    {
+      "stimulus": "josiah franklin",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1706",
+          "novelty": "familiar",
+          "score": 0.1,
+          "text_preview": "Benjamin Franklin was born on January 17, 1706, in Boston, Massachusetts, the fi"
+        },
+        {
+          "period": "1710-1720",
+          "novelty": "familiar",
+          "score": 0.4,
+          "text_preview": "Benjamin Franklin's father Josiah regularly hosted dinner conversations on moral"
+        },
+        {
+          "period": "1716",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "At age ten, Benjamin Franklin was pulled from school after only two years of for"
+        },
+        {
+          "period": "1718",
+          "novelty": "novel",
+          "score": 0.65,
+          "text_preview": "At age twelve, Josiah Franklin took Benjamin to visit various tradesmen to find "
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "1706 \u2192 1718"
+    },
+    {
+      "stimulus": "massachusetts",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1706",
+          "novelty": "familiar",
+          "score": 0.1,
+          "text_preview": "Benjamin Franklin was born on January 17, 1706, in Boston, Massachusetts, the fi"
+        },
+        {
+          "period": "January 1774",
+          "novelty": "novel",
+          "score": 0.9,
+          "text_preview": "In January 1774, Franklin was summoned before the Privy Council over the Hutchin"
+        },
+        {
+          "period": "March 1775",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Franklin returned to America in March 1775, arriving just days before the battle"
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "1706 \u2192 March 1775"
+    },
+    {
+      "stimulus": "james franklin",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1706-1720",
+          "novelty": "novel",
+          "score": 0.8,
+          "text_preview": "James Franklin's domination during their early relationship left Benjamin with a"
+        },
+        {
+          "period": "1718",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "At age twelve, Benjamin was apprenticed to his older brother James Franklin, a p"
+        },
+        {
+          "period": "1718-1723",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "James Franklin was domineering and occasionally violent, beating Benjamin when d"
+        },
+        {
+          "period": "1722",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "At sixteen in 1722, Benjamin wrote letters signed 'Silence Dogood' (a disguised "
+        },
+        {
+          "period": "1722",
+          "novelty": "familiar",
+          "score": 0.35,
+          "text_preview": "When James discovered that Benjamin was the author of the celebrated Silence Dog"
+        },
+        {
+          "period": "1730-1760s",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Benjamin sent his own son to work in James's print shop during James's illness, "
+        }
+      ],
+      "direction": "habituating",
+      "span": "1706-1720 \u2192 1730-1760s"
+    },
+    {
+      "stimulus": "market street",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "October 1723",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Benjamin Franklin arrived in Philadelphia in October 1723 disheveled and hungry,"
+        },
+        {
+          "period": "1789-1790",
+          "novelty": "familiar",
+          "score": 0.2,
+          "text_preview": "Benjamin Franklin spent his final years at his Market Street home in Philadelphi"
+        }
+      ],
+      "direction": "habituating",
+      "span": "October 1723 \u2192 1789-1790"
+    },
+    {
+      "stimulus": "philadelphia",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "October 1723",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Benjamin Franklin arrived in Philadelphia in October 1723 disheveled and hungry,"
+        },
+        {
+          "period": "1723",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Benjamin Franklin discovered that Philadelphia's Quaker-influenced tolerance and"
+        },
+        {
+          "period": "October 1723",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Benjamin Franklin's rapid integration into Philadelphia's social and economic ne"
+        },
+        {
+          "period": "October 1723",
+          "novelty": "novel",
+          "score": 0.9,
+          "text_preview": "Within days of arriving in Philadelphia, Benjamin Franklin found work with Samue"
+        },
+        {
+          "period": "1726",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Franklin returned to Philadelphia in 1726 and worked for Samuel Keimer while qui"
+        },
+        {
+          "period": "1727",
+          "novelty": "novel",
+          "score": 0.9,
+          "text_preview": "At twenty-one, Franklin founded the Junto, a weekly club of twelve tradesmen and"
+        },
+        {
+          "period": "1731",
+          "novelty": "novel",
+          "score": 0.9,
+          "text_preview": "Franklin proposed the Library Company of Philadelphia (1731) as America's first "
+        },
+        {
+          "period": "1736",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Franklin organized the Union Fire Company (1736) in Philadelphia after publishin"
+        },
+        {
+          "period": "1740-1790",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Benjamin Franklin's world expanded through diplomatic career and international t"
+        },
+        {
+          "period": "1749",
+          "novelty": "novel",
+          "score": 0.9,
+          "text_preview": "Franklin proposed the Academy of Philadelphia (1749) with a radical curriculum t"
+        },
+        {
+          "period": "1751",
+          "novelty": "novel",
+          "score": 0.9,
+          "text_preview": "Franklin invented the matching-grant mechanism for the Pennsylvania Hospital (17"
+        },
+        {
+          "period": "1753\u20131756",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "The Royal Society awarded Franklin the Copley Medal in 1753 and elected him Fell"
+        },
+        {
+          "period": "1757-1775",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Franklin served as agent for the Pennsylvania Assembly and other colonies from 1"
+        },
+        {
+          "period": "1771-1790",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Benjamin Franklin strategically constructed his Autobiography between 1771 and 1"
+        },
+        {
+          "period": "1775",
+          "novelty": "novel",
+          "score": 0.7,
+          "text_preview": "At sixty-nine, Benjamin Franklin arrived in Philadelphia during wartime and imme"
+        },
+        {
+          "period": "1776-1785",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Benjamin Franklin spent his seventies in France as a charmer and flirt in Parisi"
+        },
+        {
+          "period": "1785",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Benjamin Franklin returned to Philadelphia in September 1785 at age seventy-nine"
+        },
+        {
+          "period": "1789-1790",
+          "novelty": "familiar",
+          "score": 0.2,
+          "text_preview": "Benjamin Franklin spent his final years at his Market Street home in Philadelphi"
+        },
+        {
+          "period": "April 17, 1790",
+          "novelty": "novel",
+          "score": 0.0,
+          "text_preview": "Benjamin Franklin died on April 17, 1790, at age eighty-four; his funeral proces"
+        },
+        {
+          "period": "1790 (will)",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Franklin bequeathed \u00a31,000 each to Boston and Philadelphia in his will with inst"
+        },
+        {
+          "period": "adulthood (c. 1740s-1750s)",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Benjamin Franklin established the Philadelphia preaching hall as a structure for"
+        },
+        {
+          "period": "1740s-1790s",
+          "novelty": "habituated",
+          "score": 0.05,
+          "text_preview": "Franklin maintained modest, tradesman-like habits despite substantial wealth, re"
+        }
+      ],
+      "direction": "habituating",
+      "span": "October 1723 \u2192 1740s-1790s"
+    },
+    {
+      "stimulus": "deborah read",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "October 1723",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Benjamin Franklin arrived in Philadelphia in October 1723 disheveled and hungry,"
+        },
+        {
+          "period": "October 1723",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Benjamin Franklin's rapid integration into Philadelphia's social and economic ne"
+        },
+        {
+          "period": "October 1723",
+          "novelty": "novel",
+          "score": 0.9,
+          "text_preview": "Within days of arriving in Philadelphia, Benjamin Franklin found work with Samue"
+        },
+        {
+          "period": "1724-1726",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Franklin neglected his promises to Deborah Read and wrote a rationalist pamphlet"
+        },
+        {
+          "period": "1730",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Benjamin Franklin entered into a common-law marriage with Deborah Read in 1730 b"
+        },
+        {
+          "period": "1730",
+          "novelty": "familiar",
+          "score": 0.2,
+          "text_preview": "Benjamin Franklin had an illegitimate son William Franklin born around 1730 to a"
+        },
+        {
+          "period": "1740-1790",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Benjamin Franklin's world expanded through diplomatic career and international t"
+        }
+      ],
+      "direction": "habituating",
+      "span": "October 1723 \u2192 1740-1790"
+    },
+    {
+      "stimulus": "samuel keimer",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "October 1723",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Benjamin Franklin's rapid integration into Philadelphia's social and economic ne"
+        },
+        {
+          "period": "October 1723",
+          "novelty": "novel",
+          "score": 0.9,
+          "text_preview": "Within days of arriving in Philadelphia, Benjamin Franklin found work with Samue"
+        },
+        {
+          "period": "1726",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Franklin returned to Philadelphia in 1726 and worked for Samuel Keimer while qui"
+        },
+        {
+          "period": "1729",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Benjamin Franklin purchased the Pennsylvania Gazette from Samuel Keimer in 1729 "
+        }
+      ],
+      "direction": "fluctuating",
+      "span": "October 1723 \u2192 1729"
+    },
+    {
+      "stimulus": "london",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1724-1726",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Franklin neglected his promises to Deborah Read and wrote a rationalist pamphlet"
+        },
+        {
+          "period": "1724-1726",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Franklin worked as a printer at Palmer's and then Watts's in London, earning rec"
+        },
+        {
+          "period": "1724",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Sir William Keith, Pennsylvania's governor, promised to set Benjamin Franklin up"
+        },
+        {
+          "period": "1740-1790",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Benjamin Franklin's world expanded through diplomatic career and international t"
+        },
+        {
+          "period": "1757-1775",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Franklin gained access to Europe's greatest intellectual minds in London, includ"
+        },
+        {
+          "period": "1757-1775",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Franklin served as agent for the Pennsylvania Assembly and other colonies from 1"
+        },
+        {
+          "period": "1774",
+          "novelty": "novel",
+          "score": 0.0,
+          "text_preview": "Deborah Read Franklin died in December 1774 from a series of strokes while Benja"
+        },
+        {
+          "period": "London years",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Benjamin Franklin demonstrated novel swimming techniques that attracted attentio"
+        }
+      ],
+      "direction": "fluctuating",
+      "span": "1724-1726 \u2192 London years"
+    },
+    {
+      "stimulus": "pennsylvania",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1724",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Sir William Keith, Pennsylvania's governor, promised to set Benjamin Franklin up"
+        },
+        {
+          "period": "1785",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Benjamin Franklin returned to Philadelphia in September 1785 at age seventy-nine"
+        }
+      ],
+      "direction": "habituating",
+      "span": "1724 \u2192 1785"
+    },
+    {
+      "stimulus": "junto",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1726",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Franklin returned to Philadelphia in 1726 and worked for Samuel Keimer while qui"
+        },
+        {
+          "period": "1727",
+          "novelty": "novel",
+          "score": 0.9,
+          "text_preview": "At twenty-one, Franklin founded the Junto, a weekly club of twelve tradesmen and"
+        },
+        {
+          "period": "1727",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Franklin designed the Junto's standing queries as instruments to convert private"
+        },
+        {
+          "period": "1731",
+          "novelty": "novel",
+          "score": 0.9,
+          "text_preview": "Franklin proposed the Library Company of Philadelphia (1731) as America's first "
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "1726 \u2192 1731"
+    },
+    {
+      "stimulus": "pennsylvania gazette",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1729",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Benjamin Franklin purchased the Pennsylvania Gazette from Samuel Keimer in 1729 "
+        },
+        {
+          "period": "1736",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Franklin organized the Union Fire Company (1736) in Philadelphia after publishin"
+        },
+        {
+          "period": "1787-1790",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Benjamin Franklin became president of the Pennsylvania Abolition Society in 1787"
+        },
+        {
+          "period": "1730s",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Franklin used the Pennsylvania Gazette as a platform for civic advocacy starting"
+        }
+      ],
+      "direction": "habituating",
+      "span": "1729 \u2192 1730s"
+    },
+    {
+      "stimulus": "william franklin",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1730",
+          "novelty": "familiar",
+          "score": 0.2,
+          "text_preview": "Benjamin Franklin had an illegitimate son William Franklin born around 1730 to a"
+        },
+        {
+          "period": "1740-1760",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Benjamin Franklin invested heavily in William Franklin's education and career, h"
+        },
+        {
+          "period": "1771-1790",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Benjamin Franklin strategically constructed his Autobiography between 1771 and 1"
+        },
+        {
+          "period": "1776",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Benjamin Franklin chose the revolutionary cause over his son when he did not int"
+        },
+        {
+          "period": "1785",
+          "novelty": "familiar",
+          "score": 0.15,
+          "text_preview": "Benjamin never forgave William for choosing loyalty to the Crown over American i"
+        },
+        {
+          "period": "1790",
+          "novelty": "familiar",
+          "score": 0.15,
+          "text_preview": "Benjamin Franklin died with the wound of his estrangement from William Franklin "
+        },
+        {
+          "period": "1790",
+          "novelty": "familiar",
+          "score": 0.15,
+          "text_preview": "Benjamin Franklin's final will deliberately slighted his son William with only a"
+        },
+        {
+          "period": "1790",
+          "novelty": "familiar",
+          "score": 0.2,
+          "text_preview": "Benjamin's will made permanent the emotional wound with William, demonstrating t"
+        }
+      ],
+      "direction": "fluctuating",
+      "span": "1730 \u2192 1790"
+    },
+    {
+      "stimulus": "america",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1743",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Franklin founded the American Philosophical Society (1743) as a continental netw"
+        },
+        {
+          "period": "1757-1775",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Franklin served as agent for the Pennsylvania Assembly and other colonies from 1"
+        },
+        {
+          "period": "1770-1774",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Franklin experienced a deepening crisis of political identity as colonial tensio"
+        },
+        {
+          "period": "March 1775",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Franklin returned to America in March 1775, arriving just days before the battle"
+        }
+      ],
+      "direction": "fluctuating",
+      "span": "1743 \u2192 March 1775"
+    },
+    {
+      "stimulus": "pennsylvania assembly",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1751",
+          "novelty": "novel",
+          "score": 0.9,
+          "text_preview": "Franklin invented the matching-grant mechanism for the Pennsylvania Hospital (17"
+        },
+        {
+          "period": "1751",
+          "novelty": "familiar",
+          "score": 0.4,
+          "text_preview": "Franklin was elected to the Pennsylvania Assembly in 1751 and became highly effe"
+        },
+        {
+          "period": "1754",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Franklin's Albany Plan of Union was rejected by both colonial assemblies (fearin"
+        }
+      ],
+      "direction": "fluctuating",
+      "span": "1751 \u2192 1754"
+    },
+    {
+      "stimulus": "joseph priestley",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1757-1775",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Franklin gained access to Europe's greatest intellectual minds in London, includ"
+        },
+        {
+          "period": "1760s-1770s",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Franklin and Joseph Priestley engaged in mutual intellectual stimulation, with P"
+        }
+      ],
+      "direction": "habituating",
+      "span": "1757-1775 \u2192 1760s-1770s"
+    },
+    {
+      "stimulus": "david hume",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1757-1775",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Franklin gained access to Europe's greatest intellectual minds in London, includ"
+        },
+        {
+          "period": "1750s-1770s",
+          "novelty": "familiar",
+          "score": 0.4,
+          "text_preview": "Franklin and David Hume exchanged observations, recommendations, and friendly ar"
+        }
+      ],
+      "direction": "habituating",
+      "span": "1757-1775 \u2192 1750s-1770s"
+    },
+    {
+      "stimulus": "the british empire",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1770-1774",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Franklin experienced a deepening crisis of political identity as colonial tensio"
+        },
+        {
+          "period": "1760s-1790s",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Benjamin Franklin changed his mind on slavery, youthful rationalism, the British"
+        }
+      ],
+      "direction": "habituating",
+      "span": "1770-1774 \u2192 1760s-1790s"
+    },
+    {
+      "stimulus": "franky franklin",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1771-1790",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Benjamin Franklin strategically constructed his Autobiography between 1771 and 1"
+        },
+        {
+          "period": "unspecified",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Benjamin Franklin experienced deep grief over the death of Franky, an emotional "
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "1771-1790 \u2192 unspecified"
+    },
+    {
+      "stimulus": "france",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1771-1790",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Benjamin Franklin strategically constructed his Autobiography between 1771 and 1"
+        },
+        {
+          "period": "1776-1785",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Benjamin Franklin spent his seventies in France as a charmer and flirt in Parisi"
+        },
+        {
+          "period": "1776-1785",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Benjamin encountered John Adams's accusations of laziness and dissipation, while"
+        },
+        {
+          "period": "1776",
+          "novelty": "novel",
+          "score": 0.7,
+          "text_preview": "Franklin arrived in France already famous as the man who tamed lightning, and th"
+        },
+        {
+          "period": "1776\u20131785",
+          "novelty": "novel",
+          "score": 0.9,
+          "text_preview": "Franklin conducted a groundbreaking diplomatic mission to France (1776\u20131785), se"
+        },
+        {
+          "period": "1776\u20131785",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Franklin deliberately cultivated his public image by wearing a fur cap instead o"
+        },
+        {
+          "period": "1776\u20131785",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Franklin's diplomatic mission to France (1776\u20131785) was the supreme achievement "
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "1771-1790 \u2192 1776\u20131785"
+    },
+    {
+      "stimulus": "french",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1776-1785",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Benjamin encountered John Adams's accusations of laziness and dissipation, while"
+        },
+        {
+          "period": "1776\u20131785",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Franklin deliberately cultivated his public image by wearing a fur cap instead o"
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "1776-1785 \u2192 1776\u20131785"
+    },
+    {
+      "stimulus": "enlightenment",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1776",
+          "novelty": "novel",
+          "score": 0.7,
+          "text_preview": "Franklin arrived in France already famous as the man who tamed lightning, and th"
+        },
+        {
+          "period": "1750s-1770s",
+          "novelty": "familiar",
+          "score": 0.4,
+          "text_preview": "Franklin and David Hume exchanged observations, recommendations, and friendly ar"
+        }
+      ],
+      "direction": "habituating",
+      "span": "1776 \u2192 1750s-1770s"
+    },
+    {
+      "stimulus": "gout",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "later decades",
+          "novelty": "novel",
+          "score": 0.7,
+          "text_preview": "Benjamin Franklin responded to his chronic illnesses by systematically investiga"
+        },
+        {
+          "period": "later decades",
+          "novelty": "habituated",
+          "score": 0.15,
+          "text_preview": "Benjamin Franklin suffered from chronic illnesses in his later decades including"
+        }
+      ],
+      "direction": "habituating",
+      "span": "later decades \u2192 later decades"
+    },
+    {
+      "stimulus": "kidney stones",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "later decades",
+          "novelty": "novel",
+          "score": 0.7,
+          "text_preview": "Benjamin Franklin responded to his chronic illnesses by systematically investiga"
+        },
+        {
+          "period": "later decades",
+          "novelty": "habituated",
+          "score": 0.15,
+          "text_preview": "Benjamin Franklin suffered from chronic illnesses in his later decades including"
+        }
+      ],
+      "direction": "habituating",
+      "span": "later decades \u2192 later decades"
+    }
+  ],
+  "defense_patterns": [
+    {
+      "defense_type": "sublimation",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 65,
+      "triggers": [
+        "Thwarted diplomatic ambitions and severed relationships with British intellectuals",
+        "potential frustration with Assembly skepticism or funding barriers",
+        "Personal danger involved in conducting a potentially lethal experiment during a thunderstorm",
+        "Potential anxiety about diplomatic mission outcome",
+        "acute grief over Franky's death; inability to control or publicly express the pain",
+        "Franklin's awareness that raw persuasion and argument alone would be insufficient for such a monumental diplomatic task",
+        "shame and moral dissonance over past slaveholding",
+        "self-acknowledged weakness in public speaking",
+        "Adams's public criticism and interpersonal hostility",
+        "need to influence powerful foreign government without formal authority",
+        "desire for fame, wealth, and influence",
+        "tension between belief in Providence and rational skepticism about metaphysics",
+        "Adams's accusations of laziness and dissipation",
+        "Potential anxiety about mortality, limitations of individual human effort",
+        "Denial of sea-based career; paternal constraint on autonomy",
+        "Earlier experience of condescension from the learned toward the self-taught",
+        "Illegitimacy of William's birth and potential social stigma",
+        "Keith's betrayal and sense of powerlessness as a stranded eighteen-year-old",
+        "guilt and remorse about past slaveholding",
+        "tension between his natural wit/pride and social feedback that these traits alienate people",
+        "Chronic pain and progressive physical deterioration",
+        "Physical pain from gout and kidney stones, bodily dependency on sedan chair",
+        "limitations in public oratory and formal position",
+        "emotional pain of rejection and rift",
+        "escape from Boston constraints and loss of security",
+        "Potential frustration with not fighting fires himself; limitation of direct action",
+        "acute distress at family rupture",
+        "powerlessness in relation to James; lack of external recognition",
+        "frustration with James's arbitrary authority and lack of recognition",
+        "Unresolved emotional injury from James's earlier domination; ongoing relational fracture",
+        "Fascination with electrical phenomena and desire to master an unpredictable natural force",
+        "crowding, limited attention from parents, constrained autonomy",
+        "Need to influence an absolute monarchy without direct power or conventional authority",
+        "physical decline (pleurisy) and awareness of approaching death",
+        "withdrawal from commercial life and its daily gratifications",
+        "rejection by Madame Helv\u00e9tius",
+        "awareness of mortality and the finality of death",
+        "powerlessness and humiliation in apprenticeship",
+        "shame and disappointment at educational deprivation",
+        "Experience of condescension from learned men",
+        "loss of son Francis Folger Franklin and estrangement from William",
+        "emotional distance from Deborah, absence from family, diplomatic strain",
+        "potentially anxious uncertainty about whether monarchy would align with republicanism",
+        "physical discomfort (hunger, dishevelment, social embarrassment upon arrival)",
+        "Physical decline (gout, kidney stones, weakened voice) and limited time remaining",
+        "fear of the mob threat and vulnerability of the household",
+        "Rage at Wedderburn and the Privy Council",
+        "constrained ambition and frustrated growth in Boston's rigid system",
+        "Experience of condescension and exclusion by learned elites",
+        "potentially dangerous kite experiment with real risk of electrocution",
+        "Betrayal and abandonment by Keith",
+        "exit from commercial accumulation and business expansion",
+        "need to establish authority and control in a foreign power's territory",
+        "drive for wealth and status",
+        "physical decline and mortality awareness",
+        "frustration with colonial educational institutions and their limited practical focus",
+        "early termination of formal education and resulting intellectual hunger",
+        "Chronic pain and bodily dysfunction across decades",
+        "Aging and awareness of mortality at sixty-nine (the passage notes 'an age when most men of his era were dead or infirm')",
+        "failure at Order reframed as philosophical wisdom",
+        "shame about illegitimacy; social stigma",
+        "Emotional pain and relational failure",
+        "Franklin's earlier experience of condescension from learned gentlemen toward the self-taught",
+        "social marginalization as provincial autodidact",
+        "Thwarted diplomatic ambitions and intellectual pursuits"
+      ],
+      "strength_trend": "stable",
+      "avg_strength": 0.68,
+      "span": "1706-1790 \u2192 1730s",
+      "instances": [
+        {
+          "period": "1706-1790",
+          "strength": 0.7,
+          "trigger": "Potential anxiety about mortality, limitations of individual human effort",
+          "protected_from": "Confrontation with the limits of human agency and lifetime productivity",
+          "text_preview": "Benjamin Franklin explained and tamed electricity, designed institutional struct"
+        },
+        {
+          "period": "1706",
+          "strength": 0.6,
+          "trigger": "crowding, limited attention from parents, constrained autonomy",
+          "protected_from": "feelings of invisibility, powerlessness, and rejection within the family system",
+          "text_preview": "Benjamin Franklin was born on January 17, 1706, in Boston, Massachusetts, the fi"
+        },
+        {
+          "period": "1706-1720",
+          "strength": 0.85,
+          "trigger": "powerlessness and humiliation in apprenticeship",
+          "protected_from": "rage at the injustice of domination and loss of autonomy",
+          "text_preview": "James Franklin's domination during their early relationship left Benjamin with a"
+        },
+        {
+          "period": "1710-1720",
+          "strength": 0.6,
+          "trigger": "early termination of formal education and resulting intellectual hunger",
+          "protected_from": "shame and resentment at being pulled from school; the wound of thwarted educational ambition",
+          "text_preview": "Benjamin Franklin's father Josiah regularly hosted dinner conversations on moral"
+        },
+        {
+          "period": "1716",
+          "strength": 0.85,
+          "trigger": "shame and disappointment at educational deprivation",
+          "protected_from": "rage at parental decision; internalized sense of inadequacy; fear of permanent disadvantage",
+          "text_preview": "At age ten, Benjamin Franklin was pulled from school after only two years of for"
+        },
+        {
+          "period": "1718",
+          "strength": 0.65,
+          "trigger": "frustration with James's arbitrary authority and lack of recognition",
+          "protected_from": "rage and helplessness at subordination; redirects emotional energy toward intellectual mastery and information absorption",
+          "text_preview": "At age twelve, Benjamin was apprenticed to his older brother James Franklin, a p"
+        },
+        {
+          "period": "1718",
+          "strength": 0.7,
+          "trigger": "Denial of sea-based career; paternal constraint on autonomy",
+          "protected_from": "Rage at paternal control; helplessness in face of authority",
+          "text_preview": "At age twelve, Josiah Franklin took Benjamin to visit various tradesmen to find "
+        },
+        {
+          "period": "1718-1723",
+          "strength": 0.7,
+          "trigger": "powerlessness in relation to James; lack of external recognition",
+          "protected_from": "rage at arbitrary authority; shame of subordination; despair about future prospects",
+          "text_preview": "Benjamin encountered an odd volume of The Spectator by Joseph Addison and Richar"
+        },
+        {
+          "period": "1722",
+          "strength": 0.6,
+          "trigger": "emotional pain of rejection and rift",
+          "protected_from": "rage and despair by channeling energy into proving oneself through future achievement",
+          "text_preview": "When James discovered that Benjamin was the author of the celebrated Silence Dog"
+        },
+        {
+          "period": "October 1723",
+          "strength": 0.6,
+          "trigger": "physical discomfort (hunger, dishevelment, social embarrassment upon arrival)",
+          "protected_from": "shame and vulnerability through immediate redirect to action and competence-building",
+          "text_preview": "Benjamin Franklin arrived in Philadelphia in October 1723 disheveled and hungry,"
+        },
+        {
+          "period": "1723",
+          "strength": 0.65,
+          "trigger": "constrained ambition and frustrated growth in Boston's rigid system",
+          "protected_from": "rage at confinement; channels frustration into productive relocation and social integration",
+          "text_preview": "Benjamin Franklin discovered that Philadelphia's Quaker-influenced tolerance and"
+        },
+        {
+          "period": "October 1723",
+          "strength": 0.6,
+          "trigger": "escape from Boston constraints and loss of security",
+          "protected_from": "anxiety about independence, uncertainty about survival; redirected into focused energy for social integration and work",
+          "text_preview": "Within days of arriving in Philadelphia, Benjamin Franklin found work with Samue"
+        },
+        {
+          "period": "1724",
+          "strength": 0.6,
+          "trigger": "Betrayal and abandonment by Keith",
+          "protected_from": "Rage at authority; sense of victimhood",
+          "text_preview": "Sir William Keith, Pennsylvania's governor, promised to set Benjamin Franklin up"
+        },
+        {
+          "period": "1726",
+          "strength": 0.7,
+          "trigger": "Keith's betrayal and sense of powerlessness as a stranded eighteen-year-old",
+          "protected_from": "Helplessness and dependence on others' goodwill; channeled into systematic building of personal competence and mutual networks",
+          "text_preview": "Franklin returned to Philadelphia in 1726 and worked for Samuel Keimer while qui"
+        },
+        {
+          "period": "1727",
+          "strength": 0.8,
+          "trigger": "Experience of condescension from learned men",
+          "protected_from": "Shame or resentment about being self-taught; exclusion from gentry intellectual circles",
+          "text_preview": "At twenty-one, Franklin founded the Junto, a weekly club of twelve tradesmen and"
+        },
+        {
+          "period": "1727",
+          "strength": 0.7,
+          "trigger": "Experience of condescension and exclusion by learned elites",
+          "protected_from": "Resentment and inferiority shame by channeling it into creation of an alternative institution that validates practical knowledge",
+          "text_preview": "Franklin designed the Junto's standing queries as instruments to convert private"
+        },
+        {
+          "period": "1730",
+          "strength": 0.6,
+          "trigger": "shame about illegitimacy; social stigma",
+          "protected_from": "public acknowledgment of sexual transgression; marital infidelity (implicit)",
+          "text_preview": "Benjamin Franklin had an illegitimate son William Franklin born around 1730 to a"
+        },
+        {
+          "period": "1730-1760s",
+          "strength": 0.7,
+          "trigger": "Unresolved emotional injury from James's earlier domination; ongoing relational fracture",
+          "protected_from": "Awareness of residual resentment and inability to achieve genuine reconciliation; vulnerability and forgiveness",
+          "text_preview": "Benjamin sent his own son to work in James's print shop during James's illness, "
+        },
+        {
+          "period": "1731",
+          "strength": 0.75,
+          "trigger": "Earlier experience of condescension from the learned toward the self-taught",
+          "protected_from": "Humiliation and status anxiety; channeled into designing structures where practical intelligence is valued",
+          "text_preview": "Franklin proposed the Library Company of Philadelphia (1731) as America's first "
+        },
+        {
+          "period": "1732-1758",
+          "strength": 0.7,
+          "trigger": "desire for fame, wealth, and influence",
+          "protected_from": "crude or naked pursuit of power; instead channeled into creative, educational, entertaining work that serves both personal ambition and public good",
+          "text_preview": "Benjamin Franklin published Poor Richard's Almanack annually from 1732 to 1758, "
+        },
+        {
+          "period": "1736",
+          "strength": 0.75,
+          "trigger": "Potential frustration with not fighting fires himself; limitation of direct action",
+          "protected_from": "Awareness of physical limitation or reduced direct agency; channeled into architectural and social design",
+          "text_preview": "Franklin organized the Union Fire Company (1736) in Philadelphia after publishin"
+        },
+        {
+          "period": "1740-1760",
+          "strength": 0.4,
+          "trigger": "Illegitimacy of William's birth and potential social stigma",
+          "protected_from": "Shame regarding William's origins; awareness of social judgment",
+          "text_preview": "Benjamin Franklin invested heavily in William Franklin's education and career, h"
+        },
+        {
+          "period": "1740-1760",
+          "strength": 0.4,
+          "trigger": "fear of the mob threat and vulnerability of the household",
+          "protected_from": "deeper anxiety about Franklin's prolonged absences and the household's dependence on Deborah's shoulders",
+          "text_preview": "Deborah Read bravely defended the Franklin household against a mob with a loaded"
+        },
+        {
+          "period": "1743",
+          "strength": 0.75,
+          "trigger": "Franklin's earlier experience of condescension from learned gentlemen toward the self-taught",
+          "protected_from": "resentment at social exclusion; channeled into constructing institutions that validate practical intelligence over credentials",
+          "text_preview": "Franklin founded the American Philosophical Society (1743) as a continental netw"
+        },
+        {
+          "period": "1746\u20131752",
+          "strength": 0.6,
+          "trigger": "Fascination with electrical phenomena and desire to master an unpredictable natural force",
+          "protected_from": "Any underlying anxiety about chaos or loss of control in other life domains",
+          "text_preview": "Franklin organized an elaborate 'party of pleasure' on the Schuylkill River demo"
+        },
+        {
+          "period": "1749",
+          "strength": 0.7,
+          "trigger": "frustration with colonial educational institutions and their limited practical focus",
+          "protected_from": "despair at institutional resistance; redirected into constructive institutional design",
+          "text_preview": "Franklin proposed the Academy of Philadelphia (1749) with a radical curriculum t"
+        },
+        {
+          "period": "1751",
+          "strength": 0.7,
+          "trigger": "potential frustration with Assembly skepticism or funding barriers",
+          "protected_from": "defensive resentment or adversarial conflict; channels problem-solving energy into elegant institutional design instead",
+          "text_preview": "Franklin invented the matching-grant mechanism for the Pennsylvania Hospital (17"
+        },
+        {
+          "period": "1751",
+          "strength": 0.75,
+          "trigger": "self-acknowledged weakness in public speaking",
+          "protected_from": "shame or inadequacy from oratorical limitation; converts liability into motivation for alternative excellence",
+          "text_preview": "Franklin was elected to the Pennsylvania Assembly in 1751 and became highly effe"
+        },
+        {
+          "period": "1752",
+          "strength": 0.7,
+          "trigger": "Personal danger involved in conducting a potentially lethal experiment during a thunderstorm",
+          "protected_from": "Anxiety about physical risk; the danger is channeled into intellectual triumph and the pride of discovery",
+          "text_preview": "Franklin conducted the famous kite experiment in June 1752, demonstrating that l"
+        },
+        {
+          "period": "1752",
+          "strength": 0.7,
+          "trigger": "potentially dangerous kite experiment with real risk of electrocution",
+          "protected_from": "anxiety about personal risk; redirects potential fear into scientific achievement and life-saving invention",
+          "text_preview": "Franklin's kite experiment led to the invention of the lightning rod, a practica"
+        },
+        {
+          "period": "1753\u20131756",
+          "strength": 0.4,
+          "trigger": "social marginalization as provincial autodidact",
+          "protected_from": "shame about lack of formal education",
+          "text_preview": "The Royal Society awarded Franklin the Copley Medal in 1753 and elected him Fell"
+        },
+        {
+          "period": "1770-1790",
+          "strength": 0.7,
+          "trigger": "loss of son Francis Folger Franklin and estrangement from William",
+          "protected_from": "despair, sense of paternal failure, awareness of mortality",
+          "text_preview": "Benjamin Franklin found joy in old age through his grandchildren, whose presence"
+        },
+        {
+          "period": "1770-1774",
+          "strength": 0.6,
+          "trigger": "Thwarted diplomatic ambitions and intellectual pursuits",
+          "protected_from": "Despair about the impossibility of his original mission",
+          "text_preview": "Franklin experienced a deepening crisis of political identity as colonial tensio"
+        },
+        {
+          "period": "1771-1790",
+          "strength": 0.6,
+          "trigger": "Emotional pain and relational failure",
+          "protected_from": "Direct expression of grief and hurt; channeled into literary craft and editorial mastery",
+          "text_preview": "Benjamin Franklin strategically constructed his Autobiography between 1771 and 1"
+        },
+        {
+          "period": "January 1774",
+          "strength": 0.6,
+          "trigger": "Rage at Wedderburn and the Privy Council",
+          "protected_from": "Direct confrontation and loss of control; channels anger into determination to defend reputation and vindicate his actions",
+          "text_preview": "In January 1774, Franklin was summoned before the Privy Council over the Hutchin"
+        },
+        {
+          "period": "1775",
+          "strength": 0.7,
+          "trigger": "Aging and awareness of mortality at sixty-nine (the passage notes 'an age when most men of his era were dead or infirm')",
+          "protected_from": "Existential anxiety about decline; conversion of potential despair into purposeful political engagement",
+          "text_preview": "At sixty-nine, Benjamin Franklin arrived in Philadelphia during wartime and imme"
+        },
+        {
+          "period": "March 1775",
+          "strength": 0.75,
+          "trigger": "Thwarted diplomatic ambitions and severed relationships with British intellectuals",
+          "protected_from": "Grief and loss of identity as London-based reformer",
+          "text_preview": "Franklin returned to America in March 1775, arriving just days before the battle"
+        },
+        {
+          "period": "1776",
+          "strength": 0.7,
+          "trigger": "acute distress at family rupture",
+          "protected_from": "despair and helplessness by channeling energy into Revolutionary work",
+          "text_preview": "Benjamin Franklin chose the revolutionary cause over his son when he did not int"
+        },
+        {
+          "period": "1776-1785",
+          "strength": 0.8,
+          "trigger": "rejection by Madame Helv\u00e9tius",
+          "protected_from": "despair at intimacy being denied; awareness of aging and sexual marginalization",
+          "text_preview": "Benjamin Franklin proposed marriage to Anne-Catherine de Ligniville Helv\u00e9tius, t"
+        },
+        {
+          "period": "1776-1785",
+          "strength": 0.6,
+          "trigger": "emotional distance from Deborah, absence from family, diplomatic strain",
+          "protected_from": "guilt over abandonment of domestic presence, loneliness in foreign service",
+          "text_preview": "Benjamin Franklin's relationships with Madame Brillon and Madame Helv\u00e9tius provi"
+        },
+        {
+          "period": "1776-1785",
+          "strength": 0.8,
+          "trigger": "Adams's accusations of laziness and dissipation",
+          "protected_from": "Rage at being misjudged; shame at the accusation; vulnerability to criticism",
+          "text_preview": "Benjamin encountered John Adams's accusations of laziness and dissipation, while"
+        },
+        {
+          "period": "1776-1785",
+          "strength": 0.8,
+          "trigger": "Adams's public criticism and interpersonal hostility",
+          "protected_from": "Rage at disrespect; temptation to respond in kind",
+          "text_preview": "Benjamin practiced his characteristic method of indirect resistance and influenc"
+        },
+        {
+          "period": "1776",
+          "strength": 0.75,
+          "trigger": "Potential anxiety about diplomatic mission outcome",
+          "protected_from": "Concern about failure to secure alliance through redirection into persona cultivation and strategic image management",
+          "text_preview": "Franklin arrived in France already famous as the man who tamed lightning, and th"
+        },
+        {
+          "period": "1776\u20131785",
+          "strength": 0.7,
+          "trigger": "potentially anxious uncertainty about whether monarchy would align with republicanism",
+          "protected_from": "doubt about feasibility of achieving 'the impossible'",
+          "text_preview": "Franklin conducted a groundbreaking diplomatic mission to France (1776\u20131785), se"
+        },
+        {
+          "period": "1776\u20131785",
+          "strength": 0.6,
+          "trigger": "need to influence powerful foreign government without formal authority",
+          "protected_from": "powerlessness or marginalization as colonial representative",
+          "text_preview": "Franklin deliberately cultivated his public image by wearing a fur cap instead o"
+        },
+        {
+          "period": "1776\u20131785",
+          "strength": 0.6,
+          "trigger": "need to establish authority and control in a foreign power's territory",
+          "protected_from": "vulnerability as a foreign diplomat dependent on others' goodwill",
+          "text_preview": "Franklin established himself at the H\u00f4tel de Valentinois in Passy, provided by h"
+        },
+        {
+          "period": "1776\u20131785",
+          "strength": 0.7,
+          "trigger": "Franklin's awareness that raw persuasion and argument alone would be insufficient for such a monumental diplomatic task",
+          "protected_from": "Sense of limitation or powerlessness in the face of geopolitical realities",
+          "text_preview": "Franklin managed a complex web of diplomatic relationships with French Foreign M"
+        },
+        {
+          "period": "1776\u20131785",
+          "strength": 0.75,
+          "trigger": "Need to influence an absolute monarchy without direct power or conventional authority",
+          "protected_from": "Sense of impotence or exclusion from formal political structures",
+          "text_preview": "Franklin's diplomatic mission to France (1776\u20131785) was the supreme achievement "
+        },
+        {
+          "period": "1787",
+          "strength": 0.85,
+          "trigger": "Physical pain from gout and kidney stones, bodily dependency on sedan chair",
+          "protected_from": "Despair and invalidism; channeled suffering into purposeful political work",
+          "text_preview": "At eighty-one, Benjamin Franklin attended the Constitutional Convention of 1787 "
+        },
+        {
+          "period": "1787-1790",
+          "strength": 0.6,
+          "trigger": "guilt and remorse about past slaveholding",
+          "protected_from": "shame and moral self-condemnation",
+          "text_preview": "Benjamin Franklin became president of the Pennsylvania Abolition Society in 1787"
+        },
+        {
+          "period": "1787",
+          "strength": 0.8,
+          "trigger": "Physical decline (gout, kidney stones, weakened voice) and limited time remaining",
+          "protected_from": "Despair about mortality and physical powerlessness; channels frustration into final moral contribution",
+          "text_preview": "Benjamin Franklin delivered a final speech at the Constitutional Convention on S"
+        },
+        {
+          "period": "1787-1790 (capstone of lifelong pattern)",
+          "strength": 0.6,
+          "trigger": "shame and moral dissonance over past slaveholding",
+          "protected_from": "overwhelming guilt by channeling it into constructive political action and institutional leadership",
+          "text_preview": "Benjamin Franklin's moral transformation from slaveholder to abolitionist repres"
+        },
+        {
+          "period": "1789-1790",
+          "strength": 0.75,
+          "trigger": "physical decline and mortality awareness",
+          "protected_from": "despair about bodily deterioration; redirects pain into legacy work",
+          "text_preview": "Benjamin Franklin spent his final years at his Market Street home in Philadelphi"
+        },
+        {
+          "period": "April 17, 1790",
+          "strength": 0.75,
+          "trigger": "physical decline (pleurisy) and awareness of approaching death",
+          "protected_from": "despair at mortality and bodily deterioration; redirected into autobiography and legacy-shaping",
+          "text_preview": "Benjamin Franklin died on April 17, 1790, at age eighty-four; his funeral proces"
+        },
+        {
+          "period": "1790 (will)",
+          "strength": 0.7,
+          "trigger": "awareness of mortality and the finality of death",
+          "protected_from": "existential anxiety about ceasing to have influence or relevance",
+          "text_preview": "Franklin bequeathed \u00a31,000 each to Boston and Philadelphia in his will with inst"
+        },
+        {
+          "period": "age 20",
+          "strength": 0.7,
+          "trigger": "tension between his natural wit/pride and social feedback that these traits alienate people",
+          "protected_from": "shame about his social impact and loss of affiliation",
+          "text_preview": "At twenty, Franklin undertook an ambitious self-improvement project that became "
+        },
+        {
+          "period": "adulthood (c. 1740s-1750s)",
+          "strength": 0.65,
+          "trigger": "tension between belief in Providence and rational skepticism about metaphysics",
+          "protected_from": "cognitive dissonance between faith and reason; channeled into pragmatic institutional action rather than doctrinal resolution",
+          "text_preview": "Benjamin Franklin established the Philadelphia preaching hall as a structure for"
+        },
+        {
+          "period": "unspecified",
+          "strength": 0.75,
+          "trigger": "acute grief over Franky's death; inability to control or publicly express the pain",
+          "protected_from": "overwhelming sense of parental failure, loss of control, and the collapse of reason's adequacy",
+          "text_preview": "Benjamin Franklin experienced deep grief over the death of Franky, an emotional "
+        },
+        {
+          "period": "later decades",
+          "strength": 0.75,
+          "trigger": "Chronic pain and progressive physical deterioration",
+          "protected_from": "Despair, helplessness, and loss of agency in face of incurable illness",
+          "text_preview": "Benjamin Franklin responded to his chronic illnesses by systematically investiga"
+        },
+        {
+          "period": "later decades",
+          "strength": 0.75,
+          "trigger": "Chronic pain and bodily dysfunction across decades",
+          "protected_from": "Despair about mortality and bodily decline",
+          "text_preview": "Benjamin Franklin suffered from chronic illnesses in his later decades including"
+        },
+        {
+          "period": "early 1740s",
+          "strength": 0.7,
+          "trigger": "drive for wealth and status",
+          "protected_from": "accusations of greed; channeled into public service and intellectual pursuits rather than ostentatious consumption",
+          "text_preview": "Franklin achieved financial independence by his early forties through success in"
+        },
+        {
+          "period": "age 20+",
+          "strength": 0.4,
+          "trigger": "failure at Order reframed as philosophical wisdom",
+          "protected_from": "sense of personal inadequacy",
+          "text_preview": "Franklin found the virtue of Order particularly difficult and eventually abandon"
+        },
+        {
+          "period": "1740s",
+          "strength": 0.7,
+          "trigger": "withdrawal from commercial life and its daily gratifications",
+          "protected_from": "loss of business identity and the social status of being an active merchant",
+          "text_preview": "Franklin retired from active business at forty-two, viewing financial independen"
+        },
+        {
+          "period": "1740s-1790s",
+          "strength": 0.75,
+          "trigger": "exit from commercial accumulation and business expansion",
+          "protected_from": "loss of identity as a successful merchant; redirects competitive drive and need for accomplishment into intellectual and diplomatic pursuits",
+          "text_preview": "Franklin used financial independence to pursue science, politics, and diplomacy "
+        },
+        {
+          "period": "1730s",
+          "strength": 0.7,
+          "trigger": "limitations in public oratory and formal position",
+          "protected_from": "shame about speaking inability; feelings of powerlessness within hierarchical structures",
+          "text_preview": "Franklin used the Pennsylvania Gazette as a platform for civic advocacy starting"
+        }
+      ]
+    },
+    {
+      "defense_type": "identification",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 7,
+      "triggers": [
+        "exposure to father's Socratic method and rhetorical skill",
+        "need to maintain coherent identity across social contexts",
+        "Alignment with French intellectual class and Enlightenment ideals",
+        "Franklin's deliberate embodiment of Enlightenment ideals (fur cap, simple dress, American accent)",
+        "need to bridge cultural and political distance between American and French contexts",
+        "need to be wise and authoritative without appearing to lecture",
+        "grandchildren's presence and growth"
+      ],
+      "strength_trend": "stable",
+      "avg_strength": 0.6,
+      "span": "1706 \u2192 1740s-1790s",
+      "instances": [
+        {
+          "period": "1706",
+          "strength": 0.5,
+          "trigger": "exposure to father's Socratic method and rhetorical skill",
+          "protected_from": "inadequacy about truncated education and low formal credentials",
+          "text_preview": "Benjamin Franklin was born on January 17, 1706, in Boston, Massachusetts, the fi"
+        },
+        {
+          "period": "1732-1758",
+          "strength": 0.6,
+          "trigger": "need to be wise and authoritative without appearing to lecture",
+          "protected_from": "resistance to direct moral authority; by identifying with Richard Saunders (hen-pecked but clever), Franklin becomes relatable and trustworthy rather than domineering",
+          "text_preview": "Benjamin Franklin published Poor Richard's Almanack annually from 1732 to 1758, "
+        },
+        {
+          "period": "1770-1790",
+          "strength": 0.6,
+          "trigger": "grandchildren's presence and growth",
+          "protected_from": "obsolescence and irrelevance in old age",
+          "text_preview": "Benjamin Franklin found joy in old age through his grandchildren, whose presence"
+        },
+        {
+          "period": "1776\u20131785",
+          "strength": 0.65,
+          "trigger": "need to bridge cultural and political distance between American and French contexts",
+          "protected_from": "sense of foreignness or inadequacy in French court",
+          "text_preview": "Franklin conducted a groundbreaking diplomatic mission to France (1776\u20131785), se"
+        },
+        {
+          "period": "1776\u20131785",
+          "strength": 0.65,
+          "trigger": "Franklin's deliberate embodiment of Enlightenment ideals (fur cap, simple dress, American accent)",
+          "protected_from": "Discomfort with performing artifice by identifying deeply with the values he represents",
+          "text_preview": "Franklin managed a complex web of diplomatic relationships with French Foreign M"
+        },
+        {
+          "period": "1776\u20131785",
+          "strength": 0.7,
+          "trigger": "Alignment with French intellectual class and Enlightenment ideals",
+          "protected_from": "Potential alienation as foreigner or outsider to European nobility",
+          "text_preview": "Franklin's diplomatic mission to France (1776\u20131785) was the supreme achievement "
+        },
+        {
+          "period": "1740s-1790s",
+          "strength": 0.5,
+          "trigger": "need to maintain coherent identity across social contexts",
+          "protected_from": "dissonance between his success and his working-class origins",
+          "text_preview": "Franklin maintained modest, tradesman-like habits despite substantial wealth, re"
+        }
+      ]
+    },
+    {
+      "defense_type": "intellectualization",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 29,
+      "triggers": [
+        "emotional pain of fraternal betrayal and power imbalance",
+        "Powerlessness in London; need to understand and control the situation",
+        "the unhealed estrangement at end of life",
+        "sparse documentation of the kite experiment despite its importance",
+        "emotional frustration with James's dominance and lack of praise",
+        "discomfort with past complicity in slavery",
+        "need to reconcile past hypocrisy with current moral stance",
+        "Humiliation at the Privy Council and recognition of impossible political position",
+        "emotional pain from beatings and arbitrary punishment",
+        "Excruciating pain from gout and kidney stones",
+        "discomfort with emotional moral struggle",
+        "legal violation of apprenticeship contract and social judgment",
+        "Wedderburn's public humiliation and emotional pain",
+        "The emotional pain of the break with William.",
+        "Factional conflict and ideological gridlock in the Convention",
+        "Emotional pain of unhealed relationship",
+        "Physical decline and mortality awareness",
+        "emotional sting of exclusion from formal credentials",
+        "confrontation with uncontrollable grief",
+        "emotional frustration at rejection",
+        "need to justify acknowledgment of William in rational society",
+        "emotional weight of irreversible commitment",
+        "Personal frustration at rejection",
+        "Public accusation of theft and duplicity",
+        "Personal conflict with Adams",
+        "emotional pain of estrangement from William",
+        "Deep emotional pain of loss and guilt",
+        "Adams's accusations of indecency and laziness"
+      ],
+      "strength_trend": "stable",
+      "avg_strength": 0.66,
+      "span": "1706-1720 \u2192 later decades",
+      "instances": [
+        {
+          "period": "1706-1720",
+          "strength": 0.7,
+          "trigger": "emotional pain of fraternal betrayal and power imbalance",
+          "protected_from": "direct experience of grief and resentment",
+          "text_preview": "James Franklin's domination during their early relationship left Benjamin with a"
+        },
+        {
+          "period": "1716",
+          "strength": 0.7,
+          "trigger": "emotional sting of exclusion from formal credentials",
+          "protected_from": "vulnerability; recognition of powerlessness in childhood circumstance",
+          "text_preview": "At age ten, Benjamin Franklin was pulled from school after only two years of for"
+        },
+        {
+          "period": "1718",
+          "strength": 0.6,
+          "trigger": "emotional pain from beatings and arbitrary punishment",
+          "protected_from": "affect associated with physical and psychological abuse; converts experience into strategic understanding of power dynamics",
+          "text_preview": "At age twelve, Benjamin was apprenticed to his older brother James Franklin, a p"
+        },
+        {
+          "period": "1718-1723",
+          "strength": 0.65,
+          "trigger": "emotional frustration with James's dominance and lack of praise",
+          "protected_from": "direct emotional response to rejection and control; keeps Franklin focused on method rather than feeling",
+          "text_preview": "Benjamin encountered an odd volume of The Spectator by Joseph Addison and Richar"
+        },
+        {
+          "period": "October 1723",
+          "strength": 0.5,
+          "trigger": "legal violation of apprenticeship contract and social judgment",
+          "protected_from": "guilt and anxiety through reframing the escape as justified by Philadelphia's superior culture and his right to growth",
+          "text_preview": "Benjamin Franklin arrived in Philadelphia in October 1723 disheveled and hungry,"
+        },
+        {
+          "period": "1724",
+          "strength": 0.7,
+          "trigger": "Powerlessness in London; need to understand and control the situation",
+          "protected_from": "Overwhelming fear and shame; the feeling of being helpless",
+          "text_preview": "Sir William Keith, Pennsylvania's governor, promised to set Benjamin Franklin up"
+        },
+        {
+          "period": "1730",
+          "strength": 0.5,
+          "trigger": "need to justify acknowledgment of William in rational society",
+          "protected_from": "emotional guilt; emotional conflict with Deborah over the child",
+          "text_preview": "Benjamin Franklin had an illegitimate son William Franklin born around 1730 to a"
+        },
+        {
+          "period": "1730-1760s",
+          "strength": 0.6,
+          "trigger": "Emotional pain of unhealed relationship",
+          "protected_from": "Direct acknowledgment of grief and loss; confrontation with the limits of Benjamin's otherwise remarkable capacity for compromise",
+          "text_preview": "Benjamin sent his own son to work in James's print shop during James's illness, "
+        },
+        {
+          "period": "1752",
+          "strength": 0.65,
+          "trigger": "sparse documentation of the kite experiment despite its importance",
+          "protected_from": "possible emotional discomfort with self-aggrandizement; distances from personal pride by emphasizing objective scientific method",
+          "text_preview": "Franklin's kite experiment led to the invention of the lightning rod, a practica"
+        },
+        {
+          "period": "1754",
+          "strength": 0.7,
+          "trigger": "emotional frustration at rejection",
+          "protected_from": "anger at both parties for failing to accept rational compromise",
+          "text_preview": "Franklin proposed the Albany Plan of Union at the Albany Congress of 1754, an am"
+        },
+        {
+          "period": "1754",
+          "strength": 0.75,
+          "trigger": "Personal frustration at rejection",
+          "protected_from": "Acute emotional pain of defeat; allows Franklin to analyze the causes (conflicting interests) rather than absorb the rejection as personal inadequacy",
+          "text_preview": "Franklin's Albany Plan of Union was rejected by both colonial assemblies (fearin"
+        },
+        {
+          "period": "1770-1774",
+          "strength": 0.85,
+          "trigger": "Humiliation at the Privy Council and recognition of impossible political position",
+          "protected_from": "Rage, shame, and the emotional experience of betrayal by his British friends and intellectual community",
+          "text_preview": "Franklin experienced a deepening crisis of political identity as colonial tensio"
+        },
+        {
+          "period": "1774",
+          "strength": 0.6,
+          "trigger": "Deep emotional pain of loss and guilt",
+          "protected_from": "Overwhelming affect; the narrative reframes the relationship as a conflict between values rather than as a personal tragedy",
+          "text_preview": "Deborah Read Franklin died in December 1774 from a series of strokes while Benja"
+        },
+        {
+          "period": "January 1774",
+          "strength": 0.7,
+          "trigger": "Public accusation of theft and duplicity",
+          "protected_from": "Full emotional experience of shame and rage; replaces feeling with strategic reasoning about the political motives behind the attack",
+          "text_preview": "In January 1774, Franklin was summoned before the Privy Council over the Hutchin"
+        },
+        {
+          "period": "March 1775",
+          "strength": 0.8,
+          "trigger": "Wedderburn's public humiliation and emotional pain",
+          "protected_from": "Rage, shame, and the emotional trauma of betrayal",
+          "text_preview": "Franklin returned to America in March 1775, arriving just days before the battle"
+        },
+        {
+          "period": "1776-1785",
+          "strength": 0.7,
+          "trigger": "Personal conflict with Adams",
+          "protected_from": "Emotional hurt from colleague's distrust; disappointment in failed collaboration",
+          "text_preview": "Benjamin encountered John Adams's accusations of laziness and dissipation, while"
+        },
+        {
+          "period": "1776-1785",
+          "strength": 0.7,
+          "trigger": "Adams's accusations of indecency and laziness",
+          "protected_from": "Shame or wounded pride",
+          "text_preview": "Benjamin practiced his characteristic method of indirect resistance and influenc"
+        },
+        {
+          "period": "1776",
+          "strength": 0.6,
+          "trigger": "emotional weight of irreversible commitment",
+          "protected_from": "overwhelming fear by framing the act as a rational, logical necessity",
+          "text_preview": "During the signing of the Declaration, Benjamin Franklin defused the gravity of "
+        },
+        {
+          "period": "1785",
+          "strength": 0.7,
+          "trigger": "emotional pain of estrangement from William",
+          "protected_from": "rage and despair at the permanence of the breach",
+          "text_preview": "Benjamin never forgave William for choosing loyalty to the Crown over American i"
+        },
+        {
+          "period": "1787",
+          "strength": 0.7,
+          "trigger": "Physical decline and mortality awareness",
+          "protected_from": "Existential anxiety about aging; reframed as source of wisdom and humility",
+          "text_preview": "At eighty-one, Benjamin Franklin attended the Constitutional Convention of 1787 "
+        },
+        {
+          "period": "1787-1790",
+          "strength": 0.5,
+          "trigger": "discomfort with past complicity in slavery",
+          "protected_from": "emotional weight of having benefited from enslaved labor",
+          "text_preview": "Benjamin Franklin became president of the Pennsylvania Abolition Society in 1787"
+        },
+        {
+          "period": "1787",
+          "strength": 0.75,
+          "trigger": "Factional conflict and ideological gridlock in the Convention",
+          "protected_from": "Despair that union cannot be achieved; reframes compromise as epistemic wisdom rather than political defeat",
+          "text_preview": "Benjamin Franklin delivered a final speech at the Constitutional Convention on S"
+        },
+        {
+          "period": "1787-1790 (capstone of lifelong pattern)",
+          "strength": 0.5,
+          "trigger": "need to reconcile past hypocrisy with current moral stance",
+          "protected_from": "emotional anguish by framing the transformation as evidence-based rather than emotionally reactive",
+          "text_preview": "Benjamin Franklin's moral transformation from slaveholder to abolitionist repres"
+        },
+        {
+          "period": "1790",
+          "strength": 0.4,
+          "trigger": "the unhealed estrangement at end of life",
+          "protected_from": "the full emotional weight of irreversible loss and failure",
+          "text_preview": "Benjamin Franklin died with the wound of his estrangement from William Franklin "
+        },
+        {
+          "period": "1790",
+          "strength": 0.65,
+          "trigger": "The emotional pain of the break with William.",
+          "protected_from": "Full access to the depth of grief; framed as a principled matter of duty rather than a personal tragedy.",
+          "text_preview": "Benjamin Franklin's final will deliberately slighted his son William with only a"
+        },
+        {
+          "period": "age 20",
+          "strength": 0.75,
+          "trigger": "discomfort with emotional moral struggle",
+          "protected_from": "acknowledging the existential difficulty of moral change by converting it into an engineering problem",
+          "text_preview": "At twenty, Franklin undertook an ambitious self-improvement project that became "
+        },
+        {
+          "period": "unspecified",
+          "strength": 0.65,
+          "trigger": "confrontation with uncontrollable grief",
+          "protected_from": "overwhelming affect; allows Franklin to treat his own emotional state as an object of philosophical reflection rather than lived pain",
+          "text_preview": "Benjamin Franklin experienced deep grief over the death of Franky, an emotional "
+        },
+        {
+          "period": "later decades",
+          "strength": 0.7,
+          "trigger": "Excruciating pain from gout and kidney stones",
+          "protected_from": "Full emotional impact of suffering; maintains emotional distance through experimental framing",
+          "text_preview": "Benjamin Franklin responded to his chronic illnesses by systematically investiga"
+        },
+        {
+          "period": "later decades",
+          "strength": 0.8,
+          "trigger": "Excruciating pain from gout and kidney stones",
+          "protected_from": "Overwhelming affective distress; transforms pain into scientific problem",
+          "text_preview": "Benjamin Franklin suffered from chronic illnesses in his later decades including"
+        }
+      ]
+    },
+    {
+      "defense_type": "displacement",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 5,
+      "triggers": [
+        "inability to confront James directly",
+        "powerlessness to change William's choice",
+        "Frustration with Adams's rigidity",
+        "Deborah's death and unresolved grief about absence and abandonment",
+        "Unresolved anger at William's choice to side with the Crown."
+      ],
+      "strength_trend": "stable",
+      "avg_strength": 0.62,
+      "span": "1706-1720 \u2192 1790",
+      "instances": [
+        {
+          "period": "1706-1720",
+          "strength": 0.6,
+          "trigger": "inability to confront James directly",
+          "protected_from": "recognition of ongoing suppressed anger toward family authority",
+          "text_preview": "James Franklin's domination during their early relationship left Benjamin with a"
+        },
+        {
+          "period": "1774",
+          "strength": 0.7,
+          "trigger": "Deborah's death and unresolved grief about absence and abandonment",
+          "protected_from": "Direct confrontation with his relational failure and the impossibility of making amends",
+          "text_preview": "Deborah Read Franklin died in December 1774 from a series of strokes while Benja"
+        },
+        {
+          "period": "1776-1785",
+          "strength": 0.5,
+          "trigger": "Frustration with Adams's rigidity",
+          "protected_from": "Direct confrontation; channels energy into superior diplomatic work",
+          "text_preview": "Benjamin practiced his characteristic method of indirect resistance and influenc"
+        },
+        {
+          "period": "1785",
+          "strength": 0.6,
+          "trigger": "powerlessness to change William's choice",
+          "protected_from": "recognition of his own inability to compromise on principle",
+          "text_preview": "Benjamin never forgave William for choosing loyalty to the Crown over American i"
+        },
+        {
+          "period": "1790",
+          "strength": 0.7,
+          "trigger": "Unresolved anger at William's choice to side with the Crown.",
+          "protected_from": "Direct acknowledgment of grief and irretrievable loss; channeled into punitive control via the will.",
+          "text_preview": "Benjamin Franklin's final will deliberately slighted his son William with only a"
+        }
+      ]
+    },
+    {
+      "defense_type": "compartmentalization",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 7,
+      "triggers": [
+        "Coexistence of deep emotional experience and public virtue",
+        "need to maintain public persona as rational, virtuous man while privately grieving",
+        "Institutional powerlessness in the courtroom",
+        "Conflict between inner desire (sea) and outer compliance (apprenticeship)",
+        "irreconcilable conflict between two core identities (father and patriot)",
+        "Need to maintain relationships with both British friends and colonial allies during escalating crisis",
+        "need to maintain family bonds while harboring deep resentment"
+      ],
+      "strength_trend": "stable",
+      "avg_strength": 0.72,
+      "span": "1706-1720 \u2192 unspecified",
+      "instances": [
+        {
+          "period": "1706-1720",
+          "strength": 0.75,
+          "trigger": "need to maintain family bonds while harboring deep resentment",
+          "protected_from": "irreconcilable conflict between familial loyalty and justified anger",
+          "text_preview": "James Franklin's domination during their early relationship left Benjamin with a"
+        },
+        {
+          "period": "1718",
+          "strength": 0.6,
+          "trigger": "Conflict between inner desire (sea) and outer compliance (apprenticeship)",
+          "protected_from": "Acute awareness of the contradiction between authentic desire and enforced conformity",
+          "text_preview": "At age twelve, Josiah Franklin took Benjamin to visit various tradesmen to find "
+        },
+        {
+          "period": "1770-1774",
+          "strength": 0.7,
+          "trigger": "Need to maintain relationships with both British friends and colonial allies during escalating crisis",
+          "protected_from": "Cognitive dissonance between competing loyalties and incompatible ideological positions",
+          "text_preview": "Franklin experienced a deepening crisis of political identity as colonial tensio"
+        },
+        {
+          "period": "1771-1790",
+          "strength": 0.75,
+          "trigger": "Coexistence of deep emotional experience and public virtue",
+          "protected_from": "Integration of vulnerability into self-concept; maintains separation between private suffering and public exemplary persona",
+          "text_preview": "Benjamin Franklin strategically constructed his Autobiography between 1771 and 1"
+        },
+        {
+          "period": "January 1774",
+          "strength": 0.75,
+          "trigger": "Institutional powerlessness in the courtroom",
+          "protected_from": "Complete loss of agency; separating the public performance of dignified silence from the internal experience of humiliation and anger",
+          "text_preview": "In January 1774, Franklin was summoned before the Privy Council over the Hutchin"
+        },
+        {
+          "period": "1776",
+          "strength": 0.65,
+          "trigger": "irreconcilable conflict between two core identities (father and patriot)",
+          "protected_from": "recognition that his choice reveals internal hierarchy that contradicts his self-image as a man of family values",
+          "text_preview": "Benjamin Franklin chose the revolutionary cause over his son when he did not int"
+        },
+        {
+          "period": "unspecified",
+          "strength": 0.85,
+          "trigger": "need to maintain public persona as rational, virtuous man while privately grieving",
+          "protected_from": "contradiction between inner emotional reality and outer rational presentation; threat to authority",
+          "text_preview": "Benjamin Franklin experienced deep grief over the death of Franky, an emotional "
+        }
+      ]
+    },
+    {
+      "defense_type": "rationalization",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 22,
+      "triggers": [
+        "tension between self-interest and disinterested public service",
+        "Need to omit grief over Franky's death, marriage deterioration, and emotional pain",
+        "Rejection of the Albany Plan despite its strategic merit",
+        "Guilt about not returning for Deborah's death",
+        "need to reconcile hedonistic behavior with practical moralist reputation",
+        "Desire for personal recognition and credit",
+        "repeated failure to master Order",
+        "rejection of the Albany Plan by both Crown and Assemblies",
+        "James's fury and rejection",
+        "Failure of interventions to prevent illness progression",
+        "conflict between paternal duty and patriotic duty",
+        "need to justify religious engagement despite intellectual doubts",
+        "legal violation of apprenticeship contract and social shame of running away",
+        "The painful estrangement from William and the unresolved post-war conversation.",
+        "tension between being wealthy and maintaining authentic tradesman identity",
+        "decision to omit grief from Autobiography",
+        "Societal judgment of air baths and unashamed sensuality",
+        "Difficulty achieving complete moral perfection and later abandonment of Order",
+        "Potential guilt about not marrying William's mother or uncertain paternity",
+        "tension between self-interest (enhanced authority from salary refusal) and stated principle (disinterested service)",
+        "Adams's accusations",
+        "tension between self-interest and disinterested service"
+      ],
+      "strength_trend": "stable",
+      "avg_strength": 0.65,
+      "span": "1722 \u2192 1740s-1790s",
+      "instances": [
+        {
+          "period": "1722",
+          "strength": 0.7,
+          "trigger": "James's fury and rejection",
+          "protected_from": "awareness that James may have legitimate reasons or that the relationship is irreparably damaged",
+          "text_preview": "When James discovered that Benjamin was the author of the celebrated Silence Dog"
+        },
+        {
+          "period": "1723",
+          "strength": 0.7,
+          "trigger": "legal violation of apprenticeship contract and social shame of running away",
+          "protected_from": "guilt and self-condemnation; allows reframing escape as a rational search for the right environment rather than mere rebellion",
+          "text_preview": "Benjamin Franklin discovered that Philadelphia's Quaker-influenced tolerance and"
+        },
+        {
+          "period": "1731",
+          "strength": 0.6,
+          "trigger": "Desire for personal recognition and credit",
+          "protected_from": "Vanity; justified through philosophy that 'sacrifice of vanity' yields 'architect's satisfaction' and long-term repayment",
+          "text_preview": "Franklin proposed the Library Company of Philadelphia (1731) as America's first "
+        },
+        {
+          "period": "1740-1760",
+          "strength": 0.5,
+          "trigger": "Potential guilt about not marrying William's mother or uncertain paternity",
+          "protected_from": "Moral discomfort; reframed as 'doing right by William' through material and social investment",
+          "text_preview": "Benjamin Franklin invested heavily in William Franklin's education and career, h"
+        },
+        {
+          "period": "1754",
+          "strength": 0.65,
+          "trigger": "rejection of the Albany Plan by both Crown and Assemblies",
+          "protected_from": "recognition that his balanced design was politically naive or inadequate",
+          "text_preview": "Franklin proposed the Albany Plan of Union at the Albany Congress of 1754, an am"
+        },
+        {
+          "period": "1754",
+          "strength": 0.7,
+          "trigger": "Rejection of the Albany Plan despite its strategic merit",
+          "protected_from": "Sense of failure or inadequacy in political design; shame at being unable to convince powerful actors",
+          "text_preview": "Franklin's Albany Plan of Union was rejected by both colonial assemblies (fearin"
+        },
+        {
+          "period": "1771-1790",
+          "strength": 0.7,
+          "trigger": "Need to omit grief over Franky's death, marriage deterioration, and emotional pain",
+          "protected_from": "Awareness that selective presentation may be a form of denial or avoidance of emotional vulnerability",
+          "text_preview": "Benjamin Franklin strategically constructed his Autobiography between 1771 and 1"
+        },
+        {
+          "period": "1774",
+          "strength": 0.65,
+          "trigger": "Guilt about not returning for Deborah's death",
+          "protected_from": "Full acceptance of responsibility; the rationalization frames the choice as necessary public service rather than personal failure",
+          "text_preview": "Deborah Read Franklin died in December 1774 from a series of strokes while Benja"
+        },
+        {
+          "period": "1776",
+          "strength": 0.8,
+          "trigger": "conflict between paternal duty and patriotic duty",
+          "protected_from": "guilt over abandoning his son and awareness of his own moral compromise",
+          "text_preview": "Benjamin Franklin chose the revolutionary cause over his son when he did not int"
+        },
+        {
+          "period": "1776-1785",
+          "strength": 0.5,
+          "trigger": "need to reconcile hedonistic behavior with practical moralist reputation",
+          "protected_from": "dissonance between public image and private conduct",
+          "text_preview": "Benjamin Franklin's relationships with Madame Brillon and Madame Helv\u00e9tius provi"
+        },
+        {
+          "period": "1776-1785",
+          "strength": 0.65,
+          "trigger": "Adams's accusations",
+          "protected_from": "Acknowledgment that Adams might have legitimate concerns about diplomatic style differences",
+          "text_preview": "Benjamin encountered John Adams's accusations of laziness and dissipation, while"
+        },
+        {
+          "period": "1790",
+          "strength": 0.85,
+          "trigger": "The painful estrangement from William and the unresolved post-war conversation.",
+          "protected_from": "Awareness of guilt for choosing country over son; recognition of his own failure as a father to prevent the schism.",
+          "text_preview": "Benjamin Franklin's final will deliberately slighted his son William with only a"
+        },
+        {
+          "period": "age 20",
+          "strength": 0.6,
+          "trigger": "Difficulty achieving complete moral perfection and later abandonment of Order",
+          "protected_from": "Shame or self-criticism for incomplete success",
+          "text_preview": "At twenty, Franklin conceived a systematic thirteen-virtue self-improvement proj"
+        },
+        {
+          "period": "adulthood (c. 1740s-1750s)",
+          "strength": 0.5,
+          "trigger": "need to justify religious engagement despite intellectual doubts",
+          "protected_from": "guilt or shame about lacking orthodox faith; reframed as mature wisdom prioritizing virtue over dogma",
+          "text_preview": "Benjamin Franklin established the Philadelphia preaching hall as a structure for"
+        },
+        {
+          "period": "unspecified",
+          "strength": 0.7,
+          "trigger": "decision to omit grief from Autobiography",
+          "protected_from": "guilt about failing to include the full emotional truth; justification that editing is legitimate craft, not dishonesty",
+          "text_preview": "Benjamin Franklin experienced deep grief over the death of Franky, an emotional "
+        },
+        {
+          "period": "later decades",
+          "strength": 0.65,
+          "trigger": "Failure of interventions to prevent illness progression",
+          "protected_from": "Acknowledgment of futility; reframes partial successes and failures as data points in ongoing inquiry",
+          "text_preview": "Benjamin Franklin responded to his chronic illnesses by systematically investiga"
+        },
+        {
+          "period": "later decades",
+          "strength": 0.7,
+          "trigger": "Societal judgment of air baths and unashamed sensuality",
+          "protected_from": "Internalized Puritan shame about physical pleasure",
+          "text_preview": "Benjamin Franklin suffered from chronic illnesses in his later decades including"
+        },
+        {
+          "period": "early 1740s",
+          "strength": 0.65,
+          "trigger": "tension between self-interest and disinterested public service",
+          "protected_from": "guilt or accusation of hypocrisy; vulnerability to charges that refusal of salary is itself a performative strategy",
+          "text_preview": "Franklin achieved financial independence by his early forties through success in"
+        },
+        {
+          "period": "age 20+",
+          "strength": 0.6,
+          "trigger": "repeated failure to master Order",
+          "protected_from": "shame at abandoning one of thirteen core virtues",
+          "text_preview": "Franklin found the virtue of Order particularly difficult and eventually abandon"
+        },
+        {
+          "period": "1740s-1790s",
+          "strength": 0.6,
+          "trigger": "tension between being wealthy and maintaining authentic tradesman identity",
+          "protected_from": "recognition that his refusal of salary also enhances his power and reputation",
+          "text_preview": "Franklin maintained modest, tradesman-like habits despite substantial wealth, re"
+        },
+        {
+          "period": "1740s",
+          "strength": 0.65,
+          "trigger": "tension between self-interest and disinterested service",
+          "protected_from": "recognition that refusal of salary, while genuinely principled, also strategically enhances political authority",
+          "text_preview": "Franklin retired from active business at forty-two, viewing financial independen"
+        },
+        {
+          "period": "1740s-1790s",
+          "strength": 0.7,
+          "trigger": "tension between self-interest (enhanced authority from salary refusal) and stated principle (disinterested service)",
+          "protected_from": "recognition that his public virtue is partly performative and self-advantaging",
+          "text_preview": "Franklin used financial independence to pursue science, politics, and diplomacy "
+        }
+      ]
+    },
+    {
+      "defense_type": "humor",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 5,
+      "triggers": [
+        "disappointment at refusal",
+        "discrepancy between goal (perfect Order) and outcome (persistent disorderedness)",
+        "confrontation with mortal consequences of treason",
+        "tension around his failure at Humility and Order",
+        "Criticism of his pride and his own awareness of difficulty with humility"
+      ],
+      "strength_trend": "decreasing",
+      "avg_strength": 0.68,
+      "span": "1776-1785 \u2192 age 20+",
+      "instances": [
+        {
+          "period": "1776-1785",
+          "strength": 0.75,
+          "trigger": "disappointment at refusal",
+          "protected_from": "wounded pride and genuine grief",
+          "text_preview": "Benjamin Franklin proposed marriage to Anne-Catherine de Ligniville Helv\u00e9tius, t"
+        },
+        {
+          "period": "1776",
+          "strength": 0.85,
+          "trigger": "confrontation with mortal consequences of treason",
+          "protected_from": "panic, despair, paralysis; excessive focus on horror of execution",
+          "text_preview": "During the signing of the Declaration, Benjamin Franklin defused the gravity of "
+        },
+        {
+          "period": "age 20",
+          "strength": 0.7,
+          "trigger": "Criticism of his pride and his own awareness of difficulty with humility",
+          "protected_from": "Defensiveness and loss of self-esteem from critical feedback",
+          "text_preview": "At twenty, Franklin conceived a systematic thirteen-virtue self-improvement proj"
+        },
+        {
+          "period": "age 20",
+          "strength": 0.6,
+          "trigger": "tension around his failure at Humility and Order",
+          "protected_from": "shame and self-criticism by deflecting with self-deprecating wit",
+          "text_preview": "At twenty, Franklin undertook an ambitious self-improvement project that became "
+        },
+        {
+          "period": "age 20+",
+          "strength": 0.5,
+          "trigger": "discrepancy between goal (perfect Order) and outcome (persistent disorderedness)",
+          "protected_from": "despair about the limits of willpower",
+          "text_preview": "Franklin found the virtue of Order particularly difficult and eventually abandon"
+        }
+      ]
+    }
+  ],
+  "belief_evolution": [
+    {
+      "belief": "direct confrontation with entrenched power is futile; indirect methods are more effective",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "1706-1720",
+          "confidence": 0.9,
+          "cognitive_kind": "assumption",
+          "text_preview": "James Franklin's domination during their early relationship left Benjamin with a"
+        },
+        {
+          "event": "reinforced",
+          "period": "1706-1720",
+          "resistance": 0.9,
+          "text_preview": "James Franklin's domination during their early relationship left Benjamin with a"
+        }
+      ],
+      "span": "1706-1720 \u2192 1706-1720"
+    },
+    {
+      "belief": "power should be earned through competence, not claimed through position",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "1718",
+          "confidence": 0.8,
+          "cognitive_kind": "core-belief",
+          "text_preview": "At age twelve, Benjamin was apprenticed to his older brother James Franklin, a p"
+        },
+        {
+          "event": "extraction",
+          "period": "1718-1723",
+          "confidence": 0.95,
+          "cognitive_kind": "core-belief",
+          "text_preview": "James Franklin was domineering and occasionally violent, beating Benjamin when d"
+        },
+        {
+          "event": "reinforced",
+          "period": "1718-1723",
+          "resistance": 0.9,
+          "text_preview": "James Franklin was domineering and occasionally violent, beating Benjamin when d"
+        }
+      ],
+      "span": "1718 \u2192 1718-1723"
+    },
+    {
+      "belief": "my talents will never be recognized within the existing power structure",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "1722",
+          "confidence": 0.9,
+          "cognitive_kind": "core-belief",
+          "text_preview": "When James discovered that Benjamin was the author of the celebrated Silence Dog"
+        },
+        {
+          "event": "reinforced",
+          "period": "1722",
+          "resistance": 0.85,
+          "text_preview": "When James discovered that Benjamin was the author of the celebrated Silence Dog"
+        }
+      ],
+      "span": "1722 \u2192 1722"
+    },
+    {
+      "belief": "rupturing existing structures when they constrain growth is not mere rebellion but rational adaptation",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "1723",
+          "confidence": 0.75,
+          "cognitive_kind": "value",
+          "text_preview": "Benjamin Franklin discovered that Philadelphia's Quaker-influenced tolerance and"
+        },
+        {
+          "event": "reinforced",
+          "period": "1723",
+          "resistance": 0.9,
+          "text_preview": "Benjamin Franklin discovered that Philadelphia's Quaker-influenced tolerance and"
+        }
+      ],
+      "span": "1723 \u2192 1723"
+    },
+    {
+      "belief": "willingness to rupture existing structures when they constrain growth, combined with ability to establish new networks i",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "October 1723",
+          "confidence": 0.85,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Within days of arriving in Philadelphia, Benjamin Franklin found work with Samue"
+        },
+        {
+          "event": "reinforced",
+          "period": "October 1723",
+          "resistance": 0.85,
+          "text_preview": "Within days of arriving in Philadelphia, Benjamin Franklin found work with Samue"
+        }
+      ],
+      "span": "October 1723 \u2192 October 1723"
+    },
+    {
+      "belief": "the only reliable foundation is one you build yourself through personal effort and alliance",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "1726",
+          "confidence": 0.9,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Franklin returned to Philadelphia in 1726 and worked for Samuel Keimer while qui"
+        },
+        {
+          "event": "reinforced",
+          "period": "1726",
+          "resistance": 0.9,
+          "text_preview": "Franklin returned to Philadelphia in 1726 and worked for Samuel Keimer while qui"
+        }
+      ],
+      "span": "1726 \u2192 1726"
+    },
+    {
+      "belief": "intellectual merit and rigorous work can overcome barriers of social status or formal education",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "1746\u20131752",
+          "confidence": 0.85,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Franklin established himself as an authority on electricity through systematic e"
+        },
+        {
+          "event": "reinforced",
+          "period": "1746\u20131752",
+          "resistance": 0.9,
+          "text_preview": "Franklin established himself as an authority on electricity through systematic e"
+        }
+      ],
+      "span": "1746\u20131752 \u2192 1746\u20131752"
+    },
+    {
+      "belief": "systematic observation, hypothesis formation, and controlled experimentation can unlock the secrets of natural phenomena",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "1752",
+          "confidence": 0.95,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Franklin conducted the famous kite experiment in June 1752, demonstrating that l"
+        },
+        {
+          "event": "reinforced",
+          "period": "1752",
+          "resistance": 0.95,
+          "text_preview": "Franklin conducted the famous kite experiment in June 1752, demonstrating that l"
+        }
+      ],
+      "span": "1752 \u2192 1752"
+    },
+    {
+      "belief": "empirical observation, hypothesis formation, and experimental testing are the path to truth",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "1752",
+          "confidence": 0.95,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Franklin's kite experiment led to the invention of the lightning rod, a practica"
+        },
+        {
+          "event": "reinforced",
+          "period": "1752",
+          "resistance": 0.95,
+          "text_preview": "Franklin's kite experiment led to the invention of the lightning rod, a practica"
+        }
+      ],
+      "span": "1752 \u2192 1752"
+    },
+    {
+      "belief": "sophisticated institutional design can overcome political conflicts if the structure is sufficiently balanced",
+      "trajectory_type": "belief_evolution",
+      "evolution": "challenged",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "1754",
+          "confidence": 0.5,
+          "cognitive_kind": "assumption",
+          "text_preview": "Franklin's Albany Plan of Union was rejected by both colonial assemblies (fearin"
+        },
+        {
+          "event": "challenged",
+          "period": "1754",
+          "resistance": 0.7,
+          "text_preview": "Franklin's Albany Plan of Union was rejected by both colonial assemblies (fearin"
+        }
+      ],
+      "span": "1754 \u2192 1754"
+    },
+    {
+      "belief": "rectitude without effectiveness is vanity",
+      "trajectory_type": "belief_evolution",
+      "evolution": "stable",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "1776-1785",
+          "confidence": 0.85,
+          "cognitive_kind": "value",
+          "text_preview": "Benjamin encountered John Adams's accusations of laziness and dissipation, while"
+        },
+        {
+          "event": "extraction",
+          "period": "1776-1785",
+          "confidence": 0.9,
+          "cognitive_kind": "value",
+          "text_preview": "Benjamin practiced his characteristic method of indirect resistance and influenc"
+        }
+      ],
+      "span": "1776-1785 \u2192 1776-1785"
+    },
+    {
+      "belief": "pragmatism and flexibility are superior to rigid moralism in diplomacy",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "1776-1785",
+          "confidence": 0.8,
+          "cognitive_kind": "assumption",
+          "text_preview": "Benjamin encountered John Adams's accusations of laziness and dissipation, while"
+        },
+        {
+          "event": "reinforced",
+          "period": "1776-1785",
+          "resistance": 0.85,
+          "text_preview": "Benjamin encountered John Adams's accusations of laziness and dissipation, while"
+        }
+      ],
+      "span": "1776-1785 \u2192 1776-1785"
+    },
+    {
+      "belief": "on the question of independence, i cannot bend, even for my own son",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "1785",
+          "confidence": 0.95,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Benjamin never forgave William for choosing loyalty to the Crown over American i"
+        },
+        {
+          "event": "reinforced",
+          "period": "1785",
+          "resistance": 0.95,
+          "text_preview": "Benjamin never forgave William for choosing loyalty to the Crown over American i"
+        }
+      ],
+      "span": "1785 \u2192 1785"
+    },
+    {
+      "belief": "the older one grows, the more apt one is to doubt one's own judgment and pay respect to the judgment of others",
+      "trajectory_type": "belief_evolution",
+      "evolution": "stable",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "1787",
+          "confidence": 0.85,
+          "cognitive_kind": "assumption",
+          "text_preview": "At eighty-one, Benjamin Franklin attended the Constitutional Convention of 1787 "
+        },
+        {
+          "event": "extraction",
+          "period": "1787",
+          "confidence": 0.85,
+          "cognitive_kind": "inference",
+          "text_preview": "Benjamin Franklin delivered a final speech at the Constitutional Convention on S"
+        }
+      ],
+      "span": "1787 \u2192 1787"
+    },
+    {
+      "belief": "following evidence and moral argument requires willingness to repudiate one's own past behavior",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "1787-1790",
+          "confidence": 0.9,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Benjamin Franklin became president of the Pennsylvania Abolition Society in 1787"
+        },
+        {
+          "event": "reinforced",
+          "period": "1787-1790",
+          "resistance": 0.7,
+          "text_preview": "Benjamin Franklin became president of the Pennsylvania Abolition Society in 1787"
+        }
+      ],
+      "span": "1787-1790 \u2192 1787-1790"
+    },
+    {
+      "belief": "wealth is valuable as a means to freedom, not as an end in itself",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "1790 (will)",
+          "confidence": 0.95,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Franklin bequeathed \u00a31,000 each to Boston and Philadelphia in his will with inst"
+        },
+        {
+          "event": "extraction",
+          "period": "early 1740s",
+          "confidence": 0.95,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Franklin achieved financial independence by his early forties through success in"
+        },
+        {
+          "event": "extraction",
+          "period": "1740s-1790s",
+          "confidence": 0.95,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Franklin maintained modest, tradesman-like habits despite substantial wealth, re"
+        },
+        {
+          "event": "reinforced",
+          "period": "1740s-1790s",
+          "resistance": 0.8,
+          "text_preview": "Franklin maintained modest, tradesman-like habits despite substantial wealth, re"
+        },
+        {
+          "event": "extraction",
+          "period": "1740s",
+          "confidence": 0.95,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Franklin retired from active business at forty-two, viewing financial independen"
+        },
+        {
+          "event": "extraction",
+          "period": "1740s-1790s",
+          "confidence": 0.95,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Franklin used financial independence to pursue science, politics, and diplomacy "
+        }
+      ],
+      "span": "1790 (will) \u2192 1740s-1790s"
+    },
+    {
+      "belief": "financial independence is a prerequisite for disinterested public service",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "1790 (will)",
+          "confidence": 0.9,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Franklin bequeathed \u00a31,000 each to Boston and Philadelphia in his will with inst"
+        },
+        {
+          "event": "extraction",
+          "period": "early 1740s",
+          "confidence": 0.9,
+          "cognitive_kind": "value",
+          "text_preview": "Franklin achieved financial independence by his early forties through success in"
+        },
+        {
+          "event": "extraction",
+          "period": "1740s-1790s",
+          "confidence": 0.9,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Franklin maintained modest, tradesman-like habits despite substantial wealth, re"
+        },
+        {
+          "event": "extraction",
+          "period": "1740s",
+          "confidence": 0.9,
+          "cognitive_kind": "assumption",
+          "text_preview": "Franklin retired from active business at forty-two, viewing financial independen"
+        },
+        {
+          "event": "extraction",
+          "period": "1740s-1790s",
+          "confidence": 0.9,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Franklin used financial independence to pursue science, politics, and diplomacy "
+        },
+        {
+          "event": "reinforced",
+          "period": "1740s-1790s",
+          "resistance": 0.85,
+          "text_preview": "Franklin used financial independence to pursue science, politics, and diplomacy "
+        }
+      ],
+      "span": "1790 (will) \u2192 1740s-1790s"
+    },
+    {
+      "belief": "perfectionism is impractical; a benevolent person should tolerate their own faults",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "age 20",
+          "confidence": 0.9,
+          "cognitive_kind": "value",
+          "text_preview": "At twenty, Franklin undertook an ambitious self-improvement project that became "
+        },
+        {
+          "event": "reinforced",
+          "period": "age 20",
+          "resistance": 0.85,
+          "text_preview": "At twenty, Franklin undertook an ambitious self-improvement project that became "
+        }
+      ],
+      "span": "age 20 \u2192 age 20"
+    },
+    {
+      "belief": "intellectual integrity requires treating one's own conclusions as hypotheses subject to revision by new evidence",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "1760s-1790s",
+          "confidence": 0.95,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Benjamin Franklin changed his mind on slavery, youthful rationalism, the British"
+        },
+        {
+          "event": "reinforced",
+          "period": "1760s-1790s",
+          "resistance": 0.2,
+          "text_preview": "Benjamin Franklin changed his mind on slavery, youthful rationalism, the British"
+        }
+      ],
+      "span": "1760s-1790s \u2192 1760s-1790s"
+    }
+  ],
+  "relationship_trajectories": [
+    {
+      "other_agent": "Josiah Franklin",
+      "trajectory_type": "relationship",
+      "interactions": 3,
+      "overall_quality": "MIXED",
+      "trust_direction": "stable",
+      "span": "1706 \u2192 1718",
+      "points": [
+        {
+          "period": "1706",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Benjamin Franklin was born on January 17, 1706, in Boston, Massachusetts, the fi"
+        },
+        {
+          "period": "1710-1720",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Benjamin Franklin's father Josiah regularly hosted dinner conversations on moral"
+        },
+        {
+          "period": "1718",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "At age twelve, Josiah Franklin took Benjamin to visit various tradesmen to find "
+        }
+      ]
+    },
+    {
+      "other_agent": "James Franklin",
+      "trajectory_type": "relationship",
+      "interactions": 7,
+      "overall_quality": "NEGATIVE",
+      "trust_direction": "stable",
+      "span": "1706-1720 \u2192 1730-1760s",
+      "points": [
+        {
+          "period": "1706-1720",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "James Franklin's domination during their early relationship left Benjamin with a"
+        },
+        {
+          "period": "1718",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "At age twelve, Benjamin was apprenticed to his older brother James Franklin, a p"
+        },
+        {
+          "period": "1718-1723",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "James Franklin was domineering and occasionally violent, beating Benjamin when d"
+        },
+        {
+          "period": "1718-1723",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "relationship",
+          "text_preview": "Benjamin's relationship with James Franklin was volatile and formative, marked b"
+        },
+        {
+          "period": "1718-1760s",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "relationship",
+          "text_preview": "Benjamin's escape from the apprenticeship created a lasting rift with James; tho"
+        },
+        {
+          "period": "1722",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "reflection",
+          "text_preview": "The rejection of his Silence Dogood letters by James catalyzed Benjamin's convic"
+        },
+        {
+          "period": "1730-1760s",
+          "quality": "NEUTRAL",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Benjamin sent his own son to work in James's print shop during James's illness, "
+        }
+      ]
+    },
+    {
+      "other_agent": "Deborah Read",
+      "trajectory_type": "relationship",
+      "interactions": 6,
+      "overall_quality": "MIXED",
+      "trust_direction": "stable",
+      "span": "October 1723 \u2192 1730-1790",
+      "points": [
+        {
+          "period": "October 1723",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Benjamin Franklin arrived in Philadelphia in October 1723 disheveled and hungry,"
+        },
+        {
+          "period": "1723",
+          "quality": "NEUTRAL",
+          "trust_trajectory": "increasing",
+          "domain": "reflection",
+          "text_preview": "Benjamin Franklin's escape to Philadelphia represented his first expression of a"
+        },
+        {
+          "period": "October 1723",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "increasing",
+          "domain": "relationship",
+          "text_preview": "Deborah Read observed Benjamin Franklin's awkward, ridiculous appearance on Mark"
+        },
+        {
+          "period": "1724-1726",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "relationship",
+          "text_preview": "Benjamin Franklin neglected his commitment to Deborah Read while in London, spen"
+        },
+        {
+          "period": "1730",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Benjamin Franklin entered into a common-law marriage with Deborah Read in 1730 b"
+        },
+        {
+          "period": "1730-1790",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "relationship",
+          "text_preview": "Benjamin Franklin's marriage to Deborah Read was characterized by warm loyalty a"
+        }
+      ]
+    },
+    {
+      "other_agent": "Pennsylvania Assembly",
+      "trajectory_type": "relationship",
+      "interactions": 4,
+      "overall_quality": "POSITIVE",
+      "trust_direction": "growing",
+      "span": "1751 \u2192 1730s-1751",
+      "points": [
+        {
+          "period": "1751",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Franklin invented the matching-grant mechanism for the Pennsylvania Hospital (17"
+        },
+        {
+          "period": "1751",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Franklin reported that the matching-grant success for the Pennsylvania Hospital "
+        },
+        {
+          "period": "1751",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Franklin was elected to the Pennsylvania Assembly in 1751 and became highly effe"
+        },
+        {
+          "period": "1730s-1751",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "formative-experience",
+          "text_preview": "Franklin developed a distinctive political style emphasizing indirect influence "
+        }
+      ]
+    },
+    {
+      "other_agent": "Benjamin Franklin",
+      "trajectory_type": "relationship",
+      "interactions": 6,
+      "overall_quality": "POSITIVE",
+      "trust_direction": "stable",
+      "span": "1706-1790 \u2192 1740-1790",
+      "points": [
+        {
+          "period": "1706-1790",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "reflection",
+          "text_preview": "Benjamin Franklin demonstrated that a single human mind, properly organized and "
+        },
+        {
+          "period": "1706-1790",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "reflection",
+          "text_preview": "Benjamin Franklin's legacy was methodological rather than theoretical\u2014a systemat"
+        },
+        {
+          "period": "1740-1790",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Benjamin Franklin's world expanded through diplomatic career and international t"
+        },
+        {
+          "period": "1740-1790",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "relationship",
+          "text_preview": "Deborah Read refused to cross the Atlantic due to a lifelong fear of sea travel,"
+        },
+        {
+          "period": "1740-1760",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Deborah Read bravely defended the Franklin household against a mob with a loaded"
+        },
+        {
+          "period": "1740-1790",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "relationship",
+          "text_preview": "Deborah Read relied completely on Benjamin Franklin's judgment while managing hi"
+        }
+      ]
+    },
+    {
+      "other_agent": "Deborah Read Franklin",
+      "trajectory_type": "relationship",
+      "interactions": 4,
+      "overall_quality": "NEGATIVE",
+      "trust_direction": "declining",
+      "span": "1736-1790 \u2192 1774-1785",
+      "points": [
+        {
+          "period": "1736-1790",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "reflection",
+          "text_preview": "Benjamin Franklin's grief over his son Francis Folger Franklin's death became th"
+        },
+        {
+          "period": "1764-1774",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "relationship",
+          "text_preview": "Benjamin Franklin's relationship with Deborah Read Franklin diminished to letter"
+        },
+        {
+          "period": "1774",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Deborah Read Franklin died in December 1774 from a series of strokes while Benja"
+        },
+        {
+          "period": "1774-1785",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "reflection",
+          "text_preview": "Benjamin Franklin grieved his wife Deborah's death but his grief was colored by "
+        }
+      ]
+    },
+    {
+      "other_agent": "William Franklin",
+      "trajectory_type": "relationship",
+      "interactions": 11,
+      "overall_quality": "NEGATIVE",
+      "trust_direction": "declining",
+      "span": "1730 \u2192 unspecified",
+      "points": [
+        {
+          "period": "1730",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing_then_severing",
+          "domain": "experience",
+          "text_preview": "Benjamin Franklin had an illegitimate son William Franklin born around 1730 to a"
+        },
+        {
+          "period": "1740-1760",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Benjamin Franklin invested heavily in William Franklin's education and career, h"
+        },
+        {
+          "period": "1775-1790",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "relationship",
+          "text_preview": "Benjamin Franklin and his son William Franklin became estranged during the Ameri"
+        },
+        {
+          "period": "1775-1790",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "relationship",
+          "text_preview": "The estrangement between Benjamin and his son William over the Revolution became"
+        },
+        {
+          "period": "1776",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Benjamin Franklin chose the revolutionary cause over his son when he did not int"
+        },
+        {
+          "period": "1776-1790",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "relationship",
+          "text_preview": "The relationship between Benjamin Franklin and his son William fractured irrepar"
+        },
+        {
+          "period": "1776-1790",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "reflection",
+          "text_preview": "Benjamin Franklin's deliberate choice to allow his son's arrest and subsequent r"
+        },
+        {
+          "period": "1785",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Benjamin never forgave William for choosing loyalty to the Crown over American i"
+        },
+        {
+          "period": "1790",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Benjamin Franklin's final will deliberately slighted his son William with only a"
+        },
+        {
+          "period": "1790",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Benjamin Franklin died with the wound of his estrangement from William Franklin "
+        },
+        {
+          "period": "unspecified",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "relationship",
+          "text_preview": "Benjamin Franklin experienced a significant break with his son William, an emoti"
+        }
+      ]
+    },
+    {
+      "other_agent": "Peter Collinson",
+      "trajectory_type": "relationship",
+      "interactions": 7,
+      "overall_quality": "POSITIVE",
+      "trust_direction": "growing",
+      "span": "1746 \u2192 1740s-1750s",
+      "points": [
+        {
+          "period": "1746",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Franklin witnessed electrical demonstrations by Archibald Spencer and received a"
+        },
+        {
+          "period": "1746\u20131752",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "relationship",
+          "text_preview": "Franklin established a productive scientific correspondence with Peter Collinson"
+        },
+        {
+          "period": "1746\u20131752",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "reflection",
+          "text_preview": "Franklin's scientific method exemplified a systematic cognitive approach: observ"
+        },
+        {
+          "period": "1752",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Franklin's kite experiment led to the invention of the lightning rod, a practica"
+        },
+        {
+          "period": "1740s-1770s",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "reflection",
+          "text_preview": "Benjamin Franklin integrated his social life with intellectual inquiry by using "
+        },
+        {
+          "period": "1740s-1760s",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "relationship",
+          "text_preview": "Peter Collinson served as Franklin's crucial conduit to the European scientific "
+        },
+        {
+          "period": "1740s-1750s",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Franklin conducted electrical experiments initiated by materials and guidance fr"
+        }
+      ]
+    },
+    {
+      "other_agent": "Quaker friend",
+      "trajectory_type": "relationship",
+      "interactions": 5,
+      "overall_quality": "POSITIVE",
+      "trust_direction": "stable",
+      "span": "age 20 \u2192 age 20+",
+      "points": [
+        {
+          "period": "age 20",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "At twenty, Franklin conceived a systematic thirteen-virtue self-improvement proj"
+        },
+        {
+          "period": "age 20",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "reflection",
+          "text_preview": "Franklin recognized his tendency toward clever argument and witty disputation wa"
+        },
+        {
+          "period": "age 20",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "relationship",
+          "text_preview": "A Quaker friend criticized Franklin for being widely regarded as proud; Franklin"
+        },
+        {
+          "period": "age 20",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "reflection",
+          "text_preview": "Franklin's thirteen-virtue project revealed his core cognitive style: systematic"
+        },
+        {
+          "period": "age 20+",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Franklin found the virtue of Order particularly difficult and eventually abandon"
+        }
+      ]
+    },
+    {
+      "other_agent": "Joseph Priestley",
+      "trajectory_type": "relationship",
+      "interactions": 2,
+      "overall_quality": "POSITIVE",
+      "trust_direction": "growing",
+      "span": "1760s \u2192 1760s-1770s",
+      "points": [
+        {
+          "period": "1760s",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "relationship",
+          "text_preview": "Franklin encouraged and supported Joseph Priestley in his scientific work, inclu"
+        },
+        {
+          "period": "1760s-1770s",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Franklin and Joseph Priestley engaged in mutual intellectual stimulation, with P"
+        }
+      ]
+    },
+    {
+      "other_agent": "David Hume",
+      "trajectory_type": "relationship",
+      "interactions": 2,
+      "overall_quality": "POSITIVE",
+      "trust_direction": "growing",
+      "span": "1750s-1770s \u2192 1750s-1770s",
+      "points": [
+        {
+          "period": "1750s-1770s",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "relationship",
+          "text_preview": "Franklin developed a correspondence and friendship with David Hume based on shar"
+        },
+        {
+          "period": "1750s-1770s",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Franklin and David Hume exchanged observations, recommendations, and friendly ar"
+        }
+      ]
+    },
+    {
+      "other_agent": "George Whitefield",
+      "trajectory_type": "relationship",
+      "interactions": 2,
+      "overall_quality": "POSITIVE",
+      "trust_direction": "stable",
+      "span": "1740s-1770s \u2192 1740s-1770s",
+      "points": [
+        {
+          "period": "1740s-1770s",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "relationship",
+          "text_preview": "Franklin formed an unlikely friendship with evangelist George Whitefield despite"
+        },
+        {
+          "period": "1740s-1770s",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Franklin demonstrated capacity for connection across ideological boundaries by m"
+        }
+      ]
+    },
+    {
+      "other_agent": "John Adams",
+      "trajectory_type": "relationship",
+      "interactions": 3,
+      "overall_quality": "NEGATIVE",
+      "trust_direction": "declining",
+      "span": "1776-1785 \u2192 1776-1785",
+      "points": [
+        {
+          "period": "1776-1785",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "relationship",
+          "text_preview": "Benjamin and John Adams served together on the Declaration committee and as co-c"
+        },
+        {
+          "period": "1776-1785",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Benjamin encountered John Adams's accusations of laziness and dissipation, while"
+        },
+        {
+          "period": "1776-1785",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Benjamin practiced his characteristic method of indirect resistance and influenc"
+        }
+      ]
+    }
+  ],
+  "theory_of_mind": [
+    {
+      "target": "Josiah Franklin",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 3,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "1706 \u2192 1718",
+      "points": [
+        {
+          "period": "1706",
+          "attribution": "Father values practical wisdom, fears loss (having lost son to sea), seeks obedience and deference, but respects Benjamin's analytical capacity",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Benjamin Franklin was born on January 17, 1706, in Boston, Massachusetts, the fi"
+        },
+        {
+          "period": "1710-1720",
+          "attribution": "He believes that intellectual habits and rhetorical skill are more valuable than formal credentials; he is intentionally modeling wise discourse for his son's benefit",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Benjamin Franklin's father Josiah regularly hosted dinner conversations on moral"
+        },
+        {
+          "period": "1718",
+          "attribution": "Josiah believes the sea will kill Benjamin just as it killed his other son; he cannot bear the risk and must control Benjamin's fate to protect him.",
+          "accuracy": "accurate",
+          "confidence": 0.95,
+          "text_preview": "At age twelve, Josiah Franklin took Benjamin to visit various tradesmen to find "
+        }
+      ]
+    },
+    {
+      "target": "James Franklin",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 4,
+      "accuracy_trend": "mixed",
+      "confidence_trend": "stable",
+      "span": "1706-1720 \u2192 1730-1760s",
+      "points": [
+        {
+          "period": "1706-1720",
+          "attribution": "James believes he has the right\u2014and perhaps the duty\u2014to dominate me; he may feel threatened by my potential or simply enjoy the exercise of power",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "James Franklin's domination during their early relationship left Benjamin with a"
+        },
+        {
+          "period": "1718",
+          "attribution": "James is motivated by pride in his position and resentment of Benjamin's talents; he beats Benjamin to maintain control and suppress potential rivals",
+          "accuracy": "inaccurate",
+          "confidence": 0.6,
+          "text_preview": "At age twelve, Benjamin was apprenticed to his older brother James Franklin, a p"
+        },
+        {
+          "period": "1718-1723",
+          "attribution": "James values commercial utility and obedience over intellectual development; he would not recognize or praise Benjamin's self-directed learning",
+          "accuracy": "accurate",
+          "confidence": 0.75,
+          "text_preview": "Benjamin encountered an odd volume of The Spectator by Joseph Addison and Richar"
+        },
+        {
+          "period": "1730-1760s",
+          "attribution": "James is in need; James still holds a position within the family structure; James cannot be directly approached without triggering the original conflict",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Benjamin sent his own son to work in James's print shop during James's illness, "
+        }
+      ]
+    },
+    {
+      "target": "Benjamin Franklin (self-reflection)",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "improving",
+      "confidence_trend": "decreasing",
+      "span": "1706-1720 \u2192 1776",
+      "points": [
+        {
+          "period": "1706-1720",
+          "attribution": "I recognize that James has constructed a narrative in which his authority is justified, but I sense it is rationalisation for the pleasure of control",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "James Franklin's domination during their early relationship left Benjamin with a"
+        },
+        {
+          "period": "1776",
+          "attribution": "Franklin believed he was choosing between being a good father and being a good patriot, and that history would judge him harshly either way",
+          "accuracy": "unknown",
+          "confidence": 0.7,
+          "text_preview": "Benjamin Franklin chose the revolutionary cause over his son when he did not int"
+        }
+      ]
+    },
+    {
+      "target": "Benjamin Franklin",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 3,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "1710-1720 \u2192 1740-1760",
+      "points": [
+        {
+          "period": "1710-1720",
+          "attribution": "Benjamin infers that his father trusts his intellect and considers him worthy of intellectual companionship, despite his youth and lack of formal schooling",
+          "accuracy": "likely accurate",
+          "confidence": 0.75,
+          "text_preview": "Benjamin Franklin's father Josiah regularly hosted dinner conversations on moral"
+        },
+        {
+          "period": "1718",
+          "attribution": "Benjamin infers that his father's refusal is driven by trauma and love, not arbitrary control, allowing him to maintain respect for Josiah even while harboring disappointment.",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "At age twelve, Josiah Franklin took Benjamin to visit various tradesmen to find "
+        },
+        {
+          "period": "1740-1760",
+          "attribution": "He would rely on Deborah to protect the household and their interests in his absence; he would trust her judgment and courage",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Deborah Read bravely defended the Franklin household against a mob with a loaded"
+        }
+      ]
+    },
+    {
+      "target": "James",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "unknown",
+      "confidence_trend": "stable",
+      "span": "1722 \u2192 1722",
+      "points": [
+        {
+          "period": "1722",
+          "attribution": "James is threatened by Benjamin's talent and success; he cannot bear that his younger brother has achieved something celebrated",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "When James discovered that Benjamin was the author of the celebrated Silence Dog"
+        },
+        {
+          "period": "1722",
+          "attribution": "James prioritizes his own authority and pride over acknowledging Benjamin's merit",
+          "accuracy": "unknown",
+          "confidence": 0.7,
+          "text_preview": "When James discovered that Benjamin was the author of the celebrated Silence Dog"
+        }
+      ]
+    },
+    {
+      "target": "Deborah Read",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 3,
+      "accuracy_trend": "mixed",
+      "confidence_trend": "decreasing",
+      "span": "October 1723 \u2192 October 1723",
+      "points": [
+        {
+          "period": "October 1723",
+          "attribution": "She judges Franklin's appearance as awkward and ridiculous, implying she initially sees him as foolish or unkempt, unaware that he will become a successful, respected figure.",
+          "accuracy": "inaccurate",
+          "confidence": 0.9,
+          "text_preview": "Benjamin Franklin arrived in Philadelphia in October 1723 disheveled and hungry,"
+        },
+        {
+          "period": "1723",
+          "attribution": "She observes my awkward arrival with amusement or disdain, unaware of my potential or my determination",
+          "accuracy": "partially_accurate",
+          "confidence": 0.7,
+          "text_preview": "Benjamin Franklin discovered that Philadelphia's Quaker-influenced tolerance and"
+        },
+        {
+          "period": "October 1723",
+          "attribution": "initial judgment of awkwardness will soften as she comes to know his competence and character",
+          "accuracy": "accurate",
+          "confidence": 0.7,
+          "text_preview": "Within days of arriving in Philadelphia, Benjamin Franklin found work with Samue"
+        }
+      ]
+    },
+    {
+      "target": "Samuel Keimer",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 3,
+      "accuracy_trend": "improving",
+      "confidence_trend": "decreasing",
+      "span": "October 1723 \u2192 1729",
+      "points": [
+        {
+          "period": "October 1723",
+          "attribution": "willing to hire a young runaway if he proves competent and useful",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Within days of arriving in Philadelphia, Benjamin Franklin found work with Samue"
+        },
+        {
+          "period": "1726",
+          "attribution": "Keimer controls the print shop and can terminate Franklin's employment if the assembly of the Junto is discovered; Keimer likely views competitors as threats",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Franklin returned to Philadelphia in 1726 and worked for Samuel Keimer while qui"
+        },
+        {
+          "period": "1729",
+          "attribution": "Keimer lacked the editorial vision and commercial acumen to make the Gazette successful; Franklin possessed both",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Benjamin Franklin purchased the Pennsylvania Gazette from Samuel Keimer in 1729 "
+        }
+      ]
+    },
+    {
+      "target": "Junto members",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "1726 \u2192 1731",
+      "points": [
+        {
+          "period": "1726",
+          "attribution": "These are like-minded young men who share Franklin's desire for self-improvement and are willing to commit to mutual aid for collective benefit",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Franklin returned to Philadelphia in 1726 and worked for Samuel Keimer while qui"
+        },
+        {
+          "period": "1731",
+          "attribution": "They possess practical intelligence and desire to share knowledge; they will support a pooling mechanism that amplifies collective capability",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Franklin proposed the Library Company of Philadelphia (1731) as America's first "
+        }
+      ]
+    },
+    {
+      "target": "William Franklin",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 7,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "1730 \u2192 1790",
+      "points": [
+        {
+          "period": "1730",
+          "attribution": "William accepts his place in the family and understands his father's commitment to his advancement, despite illegitimacy",
+          "accuracy": "accurate",
+          "confidence": 0.75,
+          "text_preview": "Benjamin Franklin had an illegitimate son William Franklin born around 1730 to a"
+        },
+        {
+          "period": "1740-1760",
+          "attribution": "William values status, education, and paternal approval; he will internalize his father's values and remain loyal to the Franklin family interests",
+          "accuracy": "inaccurate",
+          "confidence": 0.6,
+          "text_preview": "Benjamin Franklin invested heavily in William Franklin's education and career, h"
+        },
+        {
+          "period": "1776",
+          "attribution": "William views his Royalist loyalty as morally justified and believes his father should support him regardless of political differences",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Benjamin Franklin chose the revolutionary cause over his son when he did not int"
+        },
+        {
+          "period": "1785",
+          "attribution": "William chose the Crown out of self-interest or ideological rigidity, and either refused to understand his father's commitment to independence or deliberately betrayed it",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Benjamin never forgave William for choosing loyalty to the Crown over American i"
+        },
+        {
+          "period": "1785",
+          "attribution": "William never forgave his father for failing to intervene in his imprisonment (Franklin's own perspective on William's grievance)",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Benjamin never forgave William for choosing loyalty to the Crown over American i"
+        },
+        {
+          "period": "1790",
+          "attribution": "William harbors enduring resentment or ideological conviction that prevented full reconciliation despite the post-war meeting",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Benjamin Franklin died with the wound of his estrangement from William Franklin "
+        },
+        {
+          "period": "1790",
+          "attribution": "William chose the Crown over his father and country because he valued his royal position more than filial duty or patriotic principle; he remains unrepentant of this choice.",
+          "accuracy": "inaccurate",
+          "confidence": 0.75,
+          "text_preview": "Benjamin Franklin's final will deliberately slighted his son William with only a"
+        }
+      ]
+    },
+    {
+      "target": "Royal Society members",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 3,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "1743 \u2192 1752",
+      "points": [
+        {
+          "period": "1743",
+          "attribution": "They possess valuable models for organizing scientific inquiry that can be adapted to different contexts",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Franklin founded the American Philosophical Society (1743) as a continental netw"
+        },
+        {
+          "period": "1746\u20131752",
+          "attribution": "They initially harbored skepticism about whether a self-taught tradesman could produce rigorous science, but were converted by the quality and originality of Franklin's work",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Franklin established himself as an authority on electricity through systematic e"
+        },
+        {
+          "period": "1752",
+          "attribution": "They will recognize the significance of this discovery and award Franklin appropriate scientific honors",
+          "accuracy": "accurate",
+          "confidence": 0.95,
+          "text_preview": "Franklin's kite experiment led to the invention of the lightning rod, a practica"
+        }
+      ]
+    },
+    {
+      "target": "Peter Collinson",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 5,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "1746\u20131752 \u2192 1740s-1750s",
+      "points": [
+        {
+          "period": "1746\u20131752",
+          "attribution": "Collinson recognized Franklin's potential and sought to mentor him by providing materials and intellectual access to the Royal Society network",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Franklin established himself as an authority on electricity through systematic e"
+        },
+        {
+          "period": "1746",
+          "attribution": "Collinson believed Franklin had the talent and intellectual seriousness to advance electrical science; that sharing materials and correspondence would catalyze important discoveries",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Franklin witnessed electrical demonstrations by Archibald Spencer and received a"
+        },
+        {
+          "period": "1752",
+          "attribution": "Collinson recognizes Franklin's potential and willingly provides resources and scientific correspondence to support his inquiry",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Franklin's kite experiment led to the invention of the lightning rod, a practica"
+        },
+        {
+          "period": "1753\u20131756",
+          "attribution": "Collinson believed in Franklin's potential and provided early mentorship, investing in a provincial talent he correctly identified as extraordinary",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "The Royal Society awarded Franklin the Copley Medal in 1753 and elected him Fell"
+        },
+        {
+          "period": "1740s-1750s",
+          "attribution": "Collinson recognizes Franklin's intellectual potential and is genuinely invested in facilitating his scientific contributions, not merely serving as a postal relay",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Franklin conducted electrical experiments initiated by materials and guidance fr"
+        }
+      ]
+    },
+    {
+      "target": "Pennsylvania Assembly members",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "1751 \u2192 1751",
+      "points": [
+        {
+          "period": "1751",
+          "attribution": "They were skeptical that private citizens would donate sufficient funds to match the public appropriation, doubting the fundraising capacity of the community",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Franklin invented the matching-grant mechanism for the Pennsylvania Hospital (17"
+        },
+        {
+          "period": "1751",
+          "attribution": "They believed the matching-grant requirement was a safeguard that would prevent them from actually disbursing funds (i.e., they expected private donations to fail and thus saw the condition as protective of the public purse)",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Franklin reported that the matching-grant success for the Pennsylvania Hospital "
+        }
+      ]
+    },
+    {
+      "target": "British Crown",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "1754 \u2192 1754",
+      "points": [
+        {
+          "period": "1754",
+          "attribution": "The Crown feared colonial unity and prioritized maintaining prerogative over colonial welfare",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Franklin proposed the Albany Plan of Union at the Albany Congress of 1754, an am"
+        },
+        {
+          "period": "1754",
+          "attribution": "They fear colonial unity as a threat to Crown prerogative and control; they prefer weak, divided colonies to unified ones, even if unity would serve imperial defense",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Franklin's Albany Plan of Union was rejected by both colonial assemblies (fearin"
+        }
+      ]
+    },
+    {
+      "target": "Pennsylvania Assembly",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 3,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "1754 \u2192 1730s",
+      "points": [
+        {
+          "period": "1754",
+          "attribution": "The Assembly feared loss of autonomy and refused any cession of power to a central colonial authority",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Franklin proposed the Albany Plan of Union at the Albany Congress of 1754, an am"
+        },
+        {
+          "period": "1754",
+          "attribution": "They fear loss of autonomy and existing power more than they fear the French threat; they prioritize sovereign control of colonial affairs over practical security",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Franklin's Albany Plan of Union was rejected by both colonial assemblies (fearin"
+        },
+        {
+          "period": "1730s",
+          "attribution": "They value effective committee work and pragmatic negotiation over oratory; they respond to written advocacy and backstage consensus-building",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Franklin used the Pennsylvania Gazette as a platform for civic advocacy starting"
+        }
+      ]
+    },
+    {
+      "target": "Joseph Priestley",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 3,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "1757-1775 \u2192 1760s-1770s",
+      "points": [
+        {
+          "period": "1757-1775",
+          "attribution": "Priestley is capable of profound experimental work and responds well to encouragement and intellectual partnership",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Franklin gained access to Europe's greatest intellectual minds in London, includ"
+        },
+        {
+          "period": "1760s-1770s",
+          "attribution": "Priestley shares Franklin's commitment to empirical investigation and values intellectual freedom as highly as Franklin does",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Franklin and Joseph Priestley engaged in mutual intellectual stimulation, with P"
+        },
+        {
+          "period": "1760s-1770s",
+          "attribution": "Priestley would benefit from systematic documentation of electrical science and would be capable of writing a authoritative history",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Franklin and Joseph Priestley engaged in mutual intellectual stimulation, with P"
+        }
+      ]
+    },
+    {
+      "target": "British Parliament",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "1770-1774 \u2192 March 1775",
+      "points": [
+        {
+          "period": "1770-1774",
+          "attribution": "They view the colonies as subordinate subjects, not as negotiating equals; they will not voluntarily concede sovereign power",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Franklin experienced a deepening crisis of political identity as colonial tensio"
+        },
+        {
+          "period": "March 1775",
+          "attribution": "Parliament sees the colonies as subordinate and views colonial demands for autonomy as rebellion, not as legitimate political claims",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Franklin returned to America in March 1775, arriving just days before the battle"
+        }
+      ]
+    },
+    {
+      "target": "Alexander Wedderburn",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 3,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "1770-1774 \u2192 March 1775",
+      "points": [
+        {
+          "period": "1770-1774",
+          "attribution": "He is acting to humiliate Franklin personally and demonstrate colonial powerlessness within the imperial structure",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Franklin experienced a deepening crisis of political identity as colonial tensio"
+        },
+        {
+          "period": "January 1774",
+          "attribution": "Wedderburn intends to destroy my reputation and political credibility as an orchestrated act of government retaliation for my role in releasing the Hutchinson letters",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "In January 1774, Franklin was summoned before the Privy Council over the Hutchin"
+        },
+        {
+          "period": "March 1775",
+          "attribution": "Wedderburn intended to humiliate Franklin publicly, to assert Parliament's dominance, and to suppress dissent\u2014not to persuade but to intimidate",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Franklin returned to America in March 1775, arriving just days before the battle"
+        }
+      ]
+    },
+    {
+      "target": "John Adams",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 4,
+      "accuracy_trend": "improving",
+      "confidence_trend": "increasing",
+      "span": "1776-1785 \u2192 1776-1785",
+      "points": [
+        {
+          "period": "1776-1785",
+          "attribution": "Adams is rigidly moralistic, suspicious, and convinced of his own rectitude; he equates moral certainty with diplomatic wisdom and misjudges Franklin's pragmatic methods as moral failures",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Benjamin encountered John Adams's accusations of laziness and dissipation, while"
+        },
+        {
+          "period": "1776-1785",
+          "attribution": "Adams's public accusation of Franklin's laziness and indecency stems from jealousy of Franklin's greater reputation and French favor",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Benjamin encountered John Adams's accusations of laziness and dissipation, while"
+        },
+        {
+          "period": "1776-1785",
+          "attribution": "Adams is convinced of his own rectitude and believes Franklin's pragmatism is moral weakness; Adams's criticism stems from rigidity and insecurity about his own reputation",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Benjamin practiced his characteristic method of indirect resistance and influenc"
+        },
+        {
+          "period": "1776-1785",
+          "attribution": "Adams will continue to damage his own standing through intemperance if left to his own devices",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Benjamin practiced his characteristic method of indirect resistance and influenc"
+        }
+      ]
+    },
+    {
+      "target": "French intellectual class",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 4,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "1776 \u2192 1776\u20131785",
+      "points": [
+        {
+          "period": "1776",
+          "attribution": "They are drawn to authentic embodiments of Enlightenment ideals and will respond to natural philosophers who embody republican virtue.",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Franklin arrived in France already famous as the man who tamed lightning, and th"
+        },
+        {
+          "period": "1776\u20131785",
+          "attribution": "Fascinated by Enlightenment principles embodied in living form; hungry for symbol of natural philosophy and republican virtue",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Franklin conducted a groundbreaking diplomatic mission to France (1776\u20131785), se"
+        },
+        {
+          "period": "1776\u20131785",
+          "attribution": "They are captivated by Enlightenment ideals and yearn to see them embodied in a living person; they will respond more to symbolic representation than to formal argument",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Franklin deliberately cultivated his public image by wearing a fur cap instead o"
+        },
+        {
+          "period": "1776\u20131785",
+          "attribution": "They are captivated by the idea of natural philosophy embodied in a citizen-republican; they will embrace a living symbol of Enlightenment ideals",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Franklin's diplomatic mission to France (1776\u20131785) was the supreme achievement "
+        }
+      ]
+    },
+    {
+      "target": "Vergennes",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 4,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "1776\u20131785 \u2192 1776\u20131785",
+      "points": [
+        {
+          "period": "1776\u20131785",
+          "attribution": "Sympathetic to Enlightenment ideals but cautious about financial and military risk; needs to see alignment of ideological and strategic interests",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Franklin conducted a groundbreaking diplomatic mission to France (1776\u20131785), se"
+        },
+        {
+          "period": "1776\u20131785",
+          "attribution": "He is sympathetic to the American cause but cautious about risk; he needs reassurance that supporting the Revolution serves French national interests",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Franklin deliberately cultivated his public image by wearing a fur cap instead o"
+        },
+        {
+          "period": "1776\u20131785",
+          "attribution": "Sympathetic to American cause but requires reassurance that it serves French strategic interests (weakening Britain) alongside ideological alignment",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Franklin managed a complex web of diplomatic relationships with French Foreign M"
+        },
+        {
+          "period": "1776\u20131785",
+          "attribution": "He is sympathetic to the American cause but cautious about committing France to war; he requires both ideological alignment and strategic advantage to justify risk",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Franklin's diplomatic mission to France (1776\u20131785) was the supreme achievement "
+        }
+      ]
+    },
+    {
+      "target": "French public",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 3,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "1776\u20131785 \u2192 1776\u20131785",
+      "points": [
+        {
+          "period": "1776\u20131785",
+          "attribution": "Enthusiastic about American cause as expression of ideals they value; capable of pressuring government toward action",
+          "accuracy": "accurate",
+          "confidence": 0.75,
+          "text_preview": "Franklin conducted a groundbreaking diplomatic mission to France (1776\u20131785), se"
+        },
+        {
+          "period": "1776\u20131785",
+          "attribution": "Genuinely attracted to Enlightenment ideals embodied in the American cause; enthusiasm creates political pressure on government",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Franklin managed a complex web of diplomatic relationships with French Foreign M"
+        },
+        {
+          "period": "1776\u20131785",
+          "attribution": "They are enthusiastic about the American cause and their enthusiasm can be leveraged to pressure the government toward action",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Franklin's diplomatic mission to France (1776\u20131785) was the supreme achievement "
+        }
+      ]
+    },
+    {
+      "target": "George Washington",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "unknown",
+      "confidence_trend": "stable",
+      "span": "1787 \u2192 1787",
+      "points": [
+        {
+          "period": "1787",
+          "attribution": "Silent but present moral authority; a figure Franklin respects and coordinates with for maximum persuasive effect",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "At eighty-one, Benjamin Franklin attended the Constitutional Convention of 1787 "
+        },
+        {
+          "period": "1787",
+          "attribution": "Washington represents the unifying principle that transcends faction; his presence alone legitimizes the Convention's work",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Benjamin Franklin delivered a final speech at the Constitutional Convention on S"
+        }
+      ]
+    },
+    {
+      "target": "Congress",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "mixed",
+      "confidence_trend": "stable",
+      "span": "1787-1790 \u2192 1787-1790 (capstone of lifelong pattern)",
+      "points": [
+        {
+          "period": "1787-1790",
+          "attribution": "that Congress can be persuaded by petition and moral argument to end the slave trade",
+          "accuracy": "partially accurate",
+          "confidence": 0.6,
+          "text_preview": "Benjamin Franklin became president of the Pennsylvania Abolition Society in 1787"
+        },
+        {
+          "period": "1787-1790 (capstone of lifelong pattern)",
+          "attribution": "They can be persuaded by reasoned moral argument and petitions from figures of authority",
+          "accuracy": "unknown",
+          "confidence": 0.5,
+          "text_preview": "Benjamin Franklin's moral transformation from slaveholder to abolitionist repres"
+        }
+      ]
+    },
+    {
+      "target": "Quaker friend",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 3,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "age 20 \u2192 age 20+",
+      "points": [
+        {
+          "period": "age 20",
+          "attribution": "The friend recognized Franklin's prideful reputation and believed that Franklin would benefit from and accept honest criticism about this blind spot",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "At twenty, Franklin conceived a systematic thirteen-virtue self-improvement proj"
+        },
+        {
+          "period": "age 20",
+          "attribution": "The friend believes Franklin is proud and that this undermines his social effectiveness and character",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "At twenty, Franklin undertook an ambitious self-improvement project that became "
+        },
+        {
+          "period": "age 20+",
+          "attribution": "He sees that my pursuit of perfection is making me proud and self-righteous; he wants me to see my own faults as human and endearing to others",
+          "accuracy": "accurate",
+          "confidence": 0.75,
+          "text_preview": "Franklin found the virtue of Order particularly difficult and eventually abandon"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "habituation_trajectories": 24,
+    "defense_patterns": 7,
+    "belief_evolutions": 19,
+    "relationship_trajectories": 13,
+    "tom_developments": 24,
+    "total": 87
+  }
+}

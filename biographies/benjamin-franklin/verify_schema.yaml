@@ -170,25 +170,49 @@ edges:
     - associated-with
     - at
     - contributes-to
+    - contributed-to
     - created-by
     - located-in
     - enables
+    - enabled
     - blocks
     - requires
     - decomposes-into
     - collaborated-with
     - participated
+    - participates
     - lives-at
     - evidence-for
     - inspires
+    - inspired-by
     - opposes
+    - opposed
     - influences
+    - influenced-by
     - teaches
     - mentors
     - founded
     - invented
     - negotiated
     - published
+    - parent-of
+    - child-of
+    - sibling-of
+    - married-to
+    - preceded-by
+    - embodies
+    - embodied-by
+    - depicted-in
+    - depicts-in
+    - affected-relationship-with
+    - affected-relationship
+    - resulted-in
+    - caused-by
+    - causes
+    - championed
+    - concurrent-with
+    - aligned-with
+    - contrasts
   dangling:
     critical_pct: 10
     warn_pct: 2

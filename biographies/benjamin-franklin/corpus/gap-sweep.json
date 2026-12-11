@@ -1,0 +1,1367 @@
+{
+  "stats": {
+    "passages_scanned": 24,
+    "new_entities_found": 194,
+    "failed_passages": 0
+  },
+  "new_entities": [
+    {
+      "name": "Milk Street",
+      "type": "place",
+      "confidence": 0.95,
+      "passage_text": "a small house on Milk Street in Boston, Massachusetts",
+      "source_passage": "p-001"
+    },
+    {
+      "name": "tallow chandlery",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "a tallow chandler and soap maker",
+      "source_passage": "p-001"
+    },
+    {
+      "name": "soap making",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "a tallow chandler and soap maker",
+      "source_passage": "p-001"
+    },
+    {
+      "name": "the ministry",
+      "type": "goal",
+      "confidence": 0.9,
+      "passage_text": "He had intended Benjamin for the ministry",
+      "source_passage": "p-001"
+    },
+    {
+      "name": "autodidactic mastery",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "a lifelong pattern of autodidactic mastery",
+      "source_passage": "p-001"
+    },
+    {
+      "name": "duty and autonomy",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "the tension between duty and autonomy",
+      "source_passage": "p-001"
+    },
+    {
+      "name": "apprenticeship",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "to find him a suitable apprenticeship",
+      "source_passage": "p-001"
+    },
+    {
+      "name": "the sea",
+      "type": "place",
+      "confidence": 0.85,
+      "passage_text": "what he really wanted was to go to sea",
+      "source_passage": "p-001"
+    },
+    {
+      "name": "rhetorical style",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "the foundation of Franklin's rhetorical style",
+      "source_passage": "p-001"
+    },
+    {
+      "name": "printing trade",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "The printing trade would prove to be the perfect crucible for Franklin's emerging mind.",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "print shop",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "The print shop was a node in Boston's information network",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "arbitrary authority",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "This experience of arbitrary authority strengthened Franklin's emerging conviction that power should be earned through competence",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "earned competence through merit",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "power should be earned through competence, not claimed through position",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "strategic misdirection",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "The capacity for strategic misdirection that would later make him one of history's great diplomats was forged in the daily negotiations of a hostile apprenticeship.",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "self-training regimen",
+      "type": "project",
+      "confidence": 0.8,
+      "passage_text": "He devised an extraordinary self-training regimen: he would read a Spectator essay, make brief notes on the content, set the notes aside for several days, then attempt to reconstruct the essay",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "deliberate practice methodology",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "identify a master, analyze the method, practice deliberately, compare and correct \u2014 became Franklin's template for every subsequent learning challenge",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "Massachusetts clergy",
+      "type": "organisation",
+      "confidence": 0.75,
+      "passage_text": "hypocrisy of the Massachusetts clergy",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "apprenticeship",
+      "type": "activity",
+      "confidence": 0.95,
+      "passage_text": "ran away from his apprenticeship",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "Market Street",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "walking up Market Street with a loaf of bread",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "American autobiography",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "one of the most famous scenes in American autobiography",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "Puritan establishment",
+      "type": "organisation",
+      "confidence": 0.9,
+      "passage_text": "Boston's Puritan establishment had felt suffocating",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "rupture of existing structures",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "the willingness to rupture existing structures when they constrained his growth",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "rapid social integration",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "His gift for rapid social integration \u2014 the ability to make himself valuable in any context",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "Palmer's",
+      "type": "organisation",
+      "confidence": 0.85,
+      "passage_text": "Franklin worked as a printer at Palmer's and then Watts's, both respected houses.",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "betrayal by authority",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "This experience of betrayal by a person of authority was deeply formative.",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "practical virtue over metaphysical consistency",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "he pivoted permanently toward a philosophy of practical virtue over metaphysical consistency.",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "self-reliance",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "the only reliable foundation is one you build yourself",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "mutual-improvement society",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "used this mutual-improvement society as the foundation for everything that followed",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "Friday evening meetings",
+      "type": "activity",
+      "confidence": 0.7,
+      "passage_text": "a club of twelve men who met every Friday evening to discuss questions of morals, politics, and natural philosophy",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "standing queries",
+      "type": "project",
+      "confidence": 0.8,
+      "passage_text": "following a set of standing queries that Franklin had composed",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "leather-apron men",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "The Junto's members were leather-apron men \u2014 tradesmen, shopkeepers, clerks",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "subscription library model",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "the first subscription library in America",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "Pennsylvania Gazette",
+      "type": "organisation",
+      "confidence": 0.85,
+      "passage_text": "he published a series of articles on fire prevention in the Pennsylvania Gazette",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "Proposals Relating to the Education of Youth in Pennsilvania",
+      "type": "project",
+      "confidence": 0.9,
+      "passage_text": "His pamphlet \"Proposals Relating to the Education of Youth in Pennsilvania\"",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "matching grant mechanism",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "the matching grant. Franklin persuaded the Pennsylvania Assembly to appropriate \u00a32,000 for the hospital, conditional on private donors matching the amount",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "fire prevention",
+      "type": "goal",
+      "confidence": 0.7,
+      "passage_text": "he published a series of articles on fire prevention in the Pennsylvania Gazette",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "colonial America",
+      "type": "place",
+      "confidence": 0.8,
+      "passage_text": "transform Philadelphia into the most important city in colonial America",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "Poor Richard's Almanack",
+      "type": "project",
+      "confidence": 0.95,
+      "passage_text": "Poor Richard's Almanack, which Franklin published annually from 1732 to 1758",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "Pennsylvania",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "the Pennsylvania Gazette",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "the colonies",
+      "type": "place",
+      "confidence": 0.85,
+      "passage_text": "the most widely read journal in the colonies",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "Europe",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "excerpted material from European publications",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "moral philosophy",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "distilled complex moral and practical philosophy into memorable aphorisms",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "human psychology",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "Franklin's understanding of a truth about human psychology",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "common-law marriage",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "Franklin's marriage to Deborah Read in 1730 was a common-law arrangement",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "bigamy",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "making a legal marriage potentially bigamous",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "Franklin household",
+      "type": "place",
+      "confidence": 0.75,
+      "passage_text": "she once defended the Franklin home against a mob with a loaded musket",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "Franklin's shop",
+      "type": "place",
+      "confidence": 0.8,
+      "passage_text": "Deborah managed the household, the shop, and their business interests in Philadelphia",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "smallpox inoculation",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "Franklin would spend the rest of his life advocating for smallpox inoculation",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "epistolary marriage",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "the marriage became epistolary",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "diplomatic career",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "as Franklin's diplomatic career took him away for years at a stretch",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "fear of sea travel",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "a fear of sea travel she never overcame",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "mob attack",
+      "type": "activity",
+      "confidence": 0.75,
+      "passage_text": "she once defended the Franklin home against a mob with a loaded musket",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "single-fluid theory of electricity",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "He proposed the single-fluid theory of electricity (positive and negative as surplus and deficit of a single electrical \"fire\")",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "lightning rod",
+      "type": "project",
+      "confidence": 0.95,
+      "passage_text": "The practical result was the lightning rod \u2014 a device that protected buildings from lightning strikes by providing a preferred path for the charge.",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "kite experiment",
+      "type": "activity",
+      "confidence": 0.95,
+      "passage_text": "The famous kite experiment of June 1752 (which Franklin described with notably sparse detail, leading some historians to question whether it occurred as described)",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "bifocal glasses",
+      "type": "project",
+      "confidence": 0.9,
+      "passage_text": "invented bifocal glasses",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "Franklin stove",
+      "type": "project",
+      "confidence": 0.95,
+      "passage_text": "designed an improved fireplace (the Franklin stove, which heated rooms more efficiently by radiating warmth from an iron box)",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "glass armonica",
+      "type": "project",
+      "confidence": 0.95,
+      "passage_text": "invented a musical instrument (the glass armonica, for which Mozart and Beethoven would later compose)",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "conservation of charge",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "demonstrated the conservation of charge",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "electrical demonstrations",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "His interest in electricity was sparked (he would have appreciated the pun) by witnessing demonstrations of electrical phenomena by Archibald Spencer",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "Pennsylvania",
+      "type": "place",
+      "confidence": 0.95,
+      "passage_text": "Pennsylvania Gazette",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "defense",
+      "type": "goal",
+      "confidence": 0.85,
+      "passage_text": "authority over defense, westward expansion, and Indian affairs",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "westward expansion",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "authority over defense, westward expansion, and Indian affairs",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "colonial autonomy",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "who feared loss of autonomy",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "colonial unity",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "which feared colonial unity",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "federal structure",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "it anticipated the federal structure of the Constitution",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "committee work",
+      "type": "activity",
+      "confidence": 0.75,
+      "passage_text": "through committee work, pamphlet writing, and backstage negotiation",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "pamphlet writing",
+      "type": "activity",
+      "confidence": 0.75,
+      "passage_text": "through committee work, pamphlet writing, and backstage negotiation",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "civic advocacy",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "as a platform for civic advocacy since the 1730s",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "Pennsylvania Assembly",
+      "type": "organisation",
+      "confidence": 0.95,
+      "passage_text": "serving as agent for the Pennsylvania Assembly",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "Hutchinson letters affair",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "The crisis came to a head in January 1774, when Franklin was summoned before the Privy Council over the Hutchinson letters affair",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "Privy Council hearing",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "The Privy Council hearing was a turning point",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "36 Craven Street",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "He lived at 36 Craven Street",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "colonial autonomy",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "the structural conflict between colonial autonomy and Parliamentary sovereignty",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "Parliamentary sovereignty",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "the structural conflict between colonial autonomy and Parliamentary sovereignty",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "battles of Lexington and Concord",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "arriving just days before the battles of Lexington and Concord",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "Revolutionary Politics",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "he threw himself into revolutionary politics with the energy of a man half his age",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "Committee on Defense",
+      "type": "organisation",
+      "confidence": 0.75,
+      "passage_text": "serving on committees for defense, finance, postal service, and foreign affairs",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "Committee on Finance",
+      "type": "organisation",
+      "confidence": 0.75,
+      "passage_text": "serving on committees for defense, finance, postal service, and foreign affairs",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "Committee on Postal Service",
+      "type": "organisation",
+      "confidence": 0.75,
+      "passage_text": "serving on committees for defense, finance, postal service, and foreign affairs",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "Committee on Foreign Affairs",
+      "type": "organisation",
+      "confidence": 0.75,
+      "passage_text": "serving on committees for defense, finance, postal service, and foreign affairs",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "Enlightenment",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "a shift from religious authority to rational demonstration that captured the Enlightenment sensibility both men shared",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "Royal Governor",
+      "type": "goal",
+      "confidence": 0.7,
+      "passage_text": "secured his governorship",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "The Revolution",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "The Revolution also destroyed Franklin's relationship with his son William",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "French Foreign Minister",
+      "type": "person",
+      "confidence": 0.6,
+      "passage_text": "with Vergennes, the French Foreign Minister who was sympathetic but cautious",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "French intellectual class",
+      "type": "organisation",
+      "confidence": 0.7,
+      "passage_text": "The French intellectual class, in love with the Enlightenment ideals that Franklin embodied, embraced him",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "French public",
+      "type": "organisation",
+      "confidence": 0.7,
+      "passage_text": "and with the French public, whose enthusiasm for the American cause put pressure on the government to act",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "Enlightenment",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "The French intellectual class, in love with the Enlightenment ideals that Franklin embodied",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "natural philosopher-citizen",
+      "type": "concept",
+      "confidence": 0.6,
+      "passage_text": "embraced him as a living symbol of the natural philosopher-citizen",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "republican virtue",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "the embodiment of republican virtue in a society fascinated by the idea",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "diplomatic mission to France",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "Franklin's diplomatic mission to France (1776\u20131785) was the supreme achievement of his career",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "arms trade",
+      "type": "activity",
+      "confidence": 0.7,
+      "passage_text": "with Beaumarchais, who was running arms to the Americans through a fictitious company",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "fictitious company",
+      "type": "organisation",
+      "confidence": 0.6,
+      "passage_text": "who was running arms to the Americans through a fictitious company",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "February 6, 1778",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "The Treaty of Alliance, signed on February 6, 1778",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "Madame Brillon",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "With Madame Brillon, Franklin conducted an elaborate epistolary flirtation",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "Parisian salons",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "he was a flirt, a charmer, and a connoisseur of female company who enjoyed himself thoroughly in the salons of Parisian society",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "epistolary flirtation",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "Franklin conducted an elaborate epistolary flirtation, exchanging hundreds of letters",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "afterlife",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "composing in response a witty bagatelle imagining his reception in the afterlife",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "public service",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "he had chosen public service over domestic presence",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "strokes",
+      "type": "activity",
+      "confidence": 0.75,
+      "passage_text": "having suffered a series of strokes",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "Constitutional Convention",
+      "type": "activity",
+      "confidence": 0.95,
+      "passage_text": "his final great contribution to American political architecture came at the Constitutional Convention of 1787",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "President of Pennsylvania",
+      "type": "goal",
+      "confidence": 0.9,
+      "passage_text": "He was immediately elected President of Pennsylvania (essentially governor)",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "large states and small states conflict",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "conflicts \u2014 between large states and small",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "slaveholding states and free states conflict",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "between slaveholding states and free",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "federal power versus state sovereignty",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "between advocates of strong federal power and defenders of state sovereignty",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "sedan chair",
+      "type": "place",
+      "confidence": 0.8,
+      "passage_text": "he was carried to the Convention in a sedan chair borne by prisoners from the Walnut Street jail",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "compromise",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "Franklin intervened at key moments, always on the side of compromise",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "moral authority",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "he was the moral authority who could call the room to compromise",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "Pennsylvania Gazette",
+      "type": "project",
+      "confidence": 0.95,
+      "passage_text": "had published advertisements for slave sales in the Pennsylvania Gazette",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "slave trade",
+      "type": "activity",
+      "confidence": 0.95,
+      "passage_text": "petitioned Congress to end the slave trade in 1790",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "abolition",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "Franklin turned his public voice toward the cause of abolition",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "autobiography",
+      "type": "project",
+      "confidence": 0.95,
+      "passage_text": "working on his autobiography \u2014 a text that would become one of the foundational documents of American self-understanding",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "pleurisy",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "managing the pain of a pleurisy that steadily worsened through the winter of 1789\u20131790",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "rationalist pamphlet",
+      "type": "project",
+      "confidence": 0.85,
+      "passage_text": "repudiate his youthful rationalist pamphlet",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "Market Street home",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "Franklin spent his last years at his Market Street home in Philadelphia",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "moral evolution",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "This was a significant moral evolution: Franklin had owned slaves",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "Thirteen Virtues project",
+      "type": "project",
+      "confidence": 0.95,
+      "passage_text": "a systematic program for moral perfection",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "Temperance",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "Temperance, Silence, Order, Resolution, Frugality, Industry, Sincerity, Justice, Moderation, Cleanliness, Tranquility, Chastity, Humility",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "Silence",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "Silence was second because Franklin recognized that his tendency toward clever argument and witty disputation",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "Order",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "Order, Resolution",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "Resolution",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "Order, Resolution, Frugality",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "Moderation",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "Moderation, Cleanliness, Tranquility, Chastity, Humility",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "Cleanliness",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "Cleanliness, Tranquility, Chastity, Humility",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "Tranquility",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "Tranquility, Chastity, Humility",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "Chastity",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "Chastity, Humility",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "Humility",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "The final virtue, Humility, was added on the advice of a Quaker friend",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "Quaker friend",
+      "type": "person",
+      "confidence": 0.85,
+      "passage_text": "on the advice of a Quaker friend who pointed out that Franklin was widely regarded as proud",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "moral perfection",
+      "type": "goal",
+      "confidence": 0.9,
+      "passage_text": "a systematic program for moral perfection",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "systematic engineering",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "his instinctive approach to any challenge was systematic engineering",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "Deism",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "abandoned it as a teenager in favor of Deism (the belief in God as creator who does not intervene in the world)",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "atheistic rationalism",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "briefly explored atheistic rationalism in his London pamphlet",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "London pamphlet",
+      "type": "project",
+      "confidence": 0.85,
+      "passage_text": "briefly explored atheistic rationalism in his London pamphlet",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "preaching hall in Philadelphia",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "He supported the construction of a preaching hall in Philadelphia that was open to speakers of any denomination",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "moral action",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "the details of theology are unknowable and unimportant compared to the demands of moral action",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "divine reward and punishment",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "if belief in divine reward and punishment makes people behave virtuously",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "sectarian rivalries",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "He had no patience for doctrinal disputes, sectarian rivalries, or the persecution of people for their beliefs",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "Franky's death",
+      "type": "event",
+      "confidence": 0.85,
+      "passage_text": "the depth of his grief over Franky's death",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "Franklin's marriage",
+      "type": "relationship",
+      "confidence": 0.8,
+      "passage_text": "the deterioration of his marriage",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "break with William",
+      "type": "event",
+      "confidence": 0.85,
+      "passage_text": "the break with William",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "Franklin's French relationships",
+      "type": "relationship",
+      "confidence": 0.75,
+      "passage_text": "the emotional complexity of his French relationships",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "practical virtue",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "a model of practical virtue",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "self-made man",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "a self-made man who improved himself and his world",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "diplomatic persona in France",
+      "type": "project",
+      "confidence": 0.75,
+      "passage_text": "his diplomatic persona in France",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "Silence Dogood",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "adopting personas (Poor Richard, Silence Dogood, the fur-capped philosopher)",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "Poor Richard",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "adopting personas (Poor Richard, Silence Dogood, the fur-capped philosopher)",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "Information-gap-driven exploration",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "Information-gap-driven exploration. Franklin did not pursue knowledge for its own sake in the abstract; he pursued it because he perceived a gap between what was known and what could be known",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "Institution-building reflex",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "The institution-building reflex. When Franklin identified a problem, his instinct was not to solve it personally but to create a structure that would solve it collectively and permanently.",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "Practical-first epistemology",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "Practical-first epistemology. Franklin consistently valued practical results over theoretical elegance.",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "Strategic modesty",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "Strategic modesty. Franklin systematically downplayed his own role in his achievements",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "The social laboratory",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "The social laboratory. Franklin used conversation, correspondence, and social gatherings as instruments of investigation.",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "Productive distraction",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "Productive distraction. Franklin's pattern of moving between domains \u2014 science one month, politics the next, satire the next",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "The capacity for radical self-revision",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "The capacity for radical self-revision. Franklin changed his mind \u2014 about slavery, about his youthful rationalism, about the British Empire",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "slavery",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "These changes were not weakness or inconsistency; they were the result of a mind that treated its own previous conclusions as hypotheses subject to revision by new evidence. Franklin changed his mind \u2014 about slavery",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "glass tube",
+      "type": "project",
+      "confidence": 0.85,
+      "passage_text": "Collinson sent Franklin the glass tube and pamphlets that initiated his electrical experiments",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "electrical experiments",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "glass tube and pamphlets that initiated his electrical experiments",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "cognitive network",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "Franklin's relationships were not merely personal; they formed a cognitive network through which ideas flowed, were refined, and were amplified",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "intellectual ecosystem",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "Each major relationship served a different function in his intellectual ecosystem",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "experiments with gases",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "Priestley's experiments with gases paralleled and extended Franklin's electrical work",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "free inquiry",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "both men shared a commitment to free inquiry and political reform",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "political reform",
+      "type": "goal",
+      "confidence": 0.75,
+      "passage_text": "both men shared a commitment to free inquiry and political reform",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "empiricism",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "Their intellectual affinity was based on shared empiricism and shared skepticism about received authority",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "received authority",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "shared skepticism about received authority",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "London years",
+      "type": "activity",
+      "confidence": 0.65,
+      "passage_text": "became a correspondent and friend during Franklin's London years",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "print shop",
+      "type": "organisation",
+      "confidence": 0.85,
+      "passage_text": "published Whitefield's sermons through his print shop",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "The Revolution",
+      "type": "event",
+      "confidence": 0.95,
+      "passage_text": "the estrangement between father and son over the Revolution",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "Declaration committee",
+      "type": "organisation",
+      "confidence": 0.9,
+      "passage_text": "They served together on the Declaration committee",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "abuse of authority",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "left Franklin with a permanent alertness to the abuse of authority",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "indirect methods of resistance",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "a permanent preference for indirect methods of resistance",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "apprenticeship",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "after Benjamin's escape from the apprenticeship",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "print shop",
+      "type": "place",
+      "confidence": 0.85,
+      "passage_text": "to work in James's print shop",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "co-commissioners in France",
+      "type": "organisation",
+      "confidence": 0.8,
+      "passage_text": "later as co-commissioners in France",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "Franklin's will",
+      "type": "project",
+      "confidence": 0.75,
+      "passage_text": "Franklin's will made the wound permanent",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "printing trade",
+      "type": "activity",
+      "confidence": 0.95,
+      "passage_text": "His wealth came from the printing trade",
+      "source_passage": "p-022"
+    },
+    {
+      "name": "Almanack",
+      "type": "project",
+      "confidence": 0.9,
+      "passage_text": "His wealth came from the printing trade, the Almanack, partnerships with printers",
+      "source_passage": "p-022"
+    },
+    {
+      "name": "Philadelphia home",
+      "type": "place",
+      "confidence": 0.85,
+      "passage_text": "his Philadelphia home was substantial but not grand",
+      "source_passage": "p-022"
+    },
+    {
+      "name": "science",
+      "type": "goal",
+      "confidence": 0.9,
+      "passage_text": "Financial independence freed Franklin to pursue science, politics, and diplomacy",
+      "source_passage": "p-022"
+    },
+    {
+      "name": "politics",
+      "type": "goal",
+      "confidence": 0.9,
+      "passage_text": "Financial independence freed Franklin to pursue science, politics, and diplomacy",
+      "source_passage": "p-022"
+    },
+    {
+      "name": "diplomacy",
+      "type": "goal",
+      "confidence": 0.9,
+      "passage_text": "Financial independence freed Franklin to pursue science, politics, and diplomacy",
+      "source_passage": "p-022"
+    },
+    {
+      "name": "compound social investment",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "Franklin's most original contribution to the idea of wealth was the concept of compound social investment",
+      "source_passage": "p-022"
+    },
+    {
+      "name": "republican virtue",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "a demonstration of republican virtue that enhanced his authority",
+      "source_passage": "p-022"
+    },
+    {
+      "name": "Franklin's will",
+      "type": "project",
+      "confidence": 0.85,
+      "passage_text": "In his will, he left \u00a31,000 each to the cities of Boston and Philadelphia",
+      "source_passage": "p-022"
+    },
+    {
+      "name": "gout",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "He suffered from gout and kidney stones",
+      "source_passage": "p-023"
+    },
+    {
+      "name": "kidney stones",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "He suffered from gout and kidney stones",
+      "source_passage": "p-023"
+    },
+    {
+      "name": "psoriasis-like skin condition",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "a psoriasis-like skin condition",
+      "source_passage": "p-023"
+    },
+    {
+      "name": "empyema",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "an empyema (a collection of pus in the pleural space)",
+      "source_passage": "p-023"
+    },
+    {
+      "name": "air baths",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "air baths (sitting naked in a room with open windows, a practice that scandalized his contemporaries)",
+      "source_passage": "p-023"
+    },
+    {
+      "name": "cold-water swimming",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "cold-water swimming",
+      "source_passage": "p-023"
+    },
+    {
+      "name": "Chastity",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "the thirteen virtues included Chastity",
+      "source_passage": "p-023"
+    },
+    {
+      "name": "venery",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "Rarely use venery but for health or offspring",
+      "source_passage": "p-023"
+    },
+    {
+      "name": "Enlightenment",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "He did not create the Enlightenment; he lived it, translating its abstract ideals into functioning institutions.",
+      "source_passage": "p-024"
+    },
+    {
+      "name": "electricity",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "He did not discover electricity; he explained it and tamed it.",
+      "source_passage": "p-024"
+    },
+    {
+      "name": "democracy",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "He did not invent democracy; he designed the institutional structures that made it workable.",
+      "source_passage": "p-024"
+    },
+    {
+      "name": "method of systematic curiosity and practical engineering",
+      "type": "project",
+      "confidence": 0.8,
+      "passage_text": "Benjamin Franklin's legacy is not a theory, a movement, or a body of work, but a method: the systematic application of curiosity, sociability, and practical engineering to every domain of human experience.",
+      "source_passage": "p-024"
+    },
+    {
+      "name": "cognitive tools (observation, hypothesis, experiment, communication, institutional design)",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "by applying a consistent set of cognitive tools: observation, hypothesis, experiment, communication, and institutional design.",
+      "source_passage": "p-024"
+    }
+  ]
+}

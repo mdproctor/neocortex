@@ -1,0 +1,603 @@
+{
+  "total_dangling": 68,
+  "passages_checked": 15,
+  "matched": 34,
+  "created": 36,
+  "dropped": 3,
+  "dropped_edges": 2,
+  "match_failed": 1,
+  "details": [
+    {
+      "passage_id": "p-001",
+      "dangling_names": [
+        "Josiah Franklin",
+        "Massachusetts",
+        "England",
+        "Abiah Folger Franklin"
+      ],
+      "resolutions": [
+        {
+          "name": "Josiah Franklin",
+          "action": "created",
+          "created_as": "Josiah Franklin",
+          "type": "person"
+        },
+        {
+          "name": "Massachusetts",
+          "action": "matched",
+          "match_to": "Boston"
+        },
+        {
+          "name": "England",
+          "action": "matched",
+          "match_to": "Europe"
+        },
+        {
+          "name": "Abiah Folger Franklin",
+          "action": "created",
+          "created_as": "Abiah Folger Franklin",
+          "type": "person"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-002",
+      "dangling_names": [
+        "James Franklin",
+        "print shop",
+        "The Spectator",
+        "England",
+        "Joseph Addison",
+        "Richard Steele",
+        "self-training regimen",
+        "arbitrary authority",
+        "Massachusetts clergy"
+      ],
+      "resolutions": [
+        {
+          "name": "James Franklin",
+          "action": "created",
+          "created_as": "James Franklin",
+          "type": "person"
+        },
+        {
+          "name": "print shop",
+          "action": "matched",
+          "match_to": "Palmer's"
+        },
+        {
+          "name": "The Spectator",
+          "action": "created",
+          "created_as": "The Spectator",
+          "type": "project"
+        },
+        {
+          "name": "England",
+          "action": "created",
+          "created_as": "England",
+          "type": "place"
+        },
+        {
+          "name": "Joseph Addison",
+          "action": "created",
+          "created_as": "Joseph Addison",
+          "type": "person"
+        },
+        {
+          "name": "Richard Steele",
+          "action": "created",
+          "created_as": "Richard Steele",
+          "type": "person"
+        },
+        {
+          "name": "self-training regimen",
+          "action": "matched",
+          "match_to": "Develop systematic methods for skill acquisition and intellectual mastery"
+        },
+        {
+          "name": "arbitrary authority",
+          "action": "matched",
+          "match_to": "Escape arbitrary authority and establish independence"
+        },
+        {
+          "name": "Massachusetts clergy",
+          "action": "created",
+          "created_as": "Massachusetts clergy",
+          "type": "organisation"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-003",
+      "dangling_names": [
+        "Escape constraining apprenticeship structure"
+      ],
+      "resolutions": [
+        {
+          "name": "Escape constraining apprenticeship structure",
+          "action": "matched",
+          "match_to": "Escape arbitrary authority and establish independence"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-005",
+      "dangling_names": [
+        "Franklin",
+        "The Academy of Philadelphia",
+        "The Pennsylvania Hospital",
+        "The American Philosophical Society",
+        "Gazette"
+      ],
+      "resolutions": [
+        {
+          "name": "Franklin",
+          "action": "matched",
+          "match_to": "Benjamin Franklin"
+        },
+        {
+          "name": "The Academy of Philadelphia",
+          "action": "created",
+          "created_as": "The Academy of Philadelphia",
+          "type": "organisation"
+        },
+        {
+          "name": "The Pennsylvania Hospital",
+          "action": "created",
+          "created_as": "The Pennsylvania Hospital",
+          "type": "organisation"
+        },
+        {
+          "name": "The American Philosophical Society",
+          "action": "created",
+          "created_as": "The American Philosophical Society",
+          "type": "organisation"
+        },
+        {
+          "name": "Gazette",
+          "action": "matched",
+          "match_to": "Pennsylvania Gazette"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-007",
+      "dangling_names": [
+        "Sally",
+        "Crown",
+        "the American Revolution:",
+        "Atlantic",
+        "John Rogers",
+        "smallpox inoculation",
+        "New Jersey"
+      ],
+      "resolutions": [
+        {
+          "name": "Sally",
+          "action": "matched",
+          "match_to": "Maintain close relationship with Sally in old age"
+        },
+        {
+          "name": "Crown",
+          "action": "matched",
+          "match_to": "Prioritize revolutionary cause over family loyalty"
+        },
+        {
+          "name": "the American Revolution:",
+          "action": "matched",
+          "match_to": "Secure American independence through revolutionary governance"
+        },
+        {
+          "name": "Atlantic",
+          "action": "created",
+          "created_as": "Atlantic Ocean",
+          "type": "place"
+        },
+        {
+          "name": "John Rogers",
+          "action": "created",
+          "created_as": "John Rogers",
+          "type": "person"
+        },
+        {
+          "name": "smallpox inoculation",
+          "action": "matched",
+          "match_to": "Advance smallpox inoculation as public health measure"
+        },
+        {
+          "name": "New Jersey",
+          "action": "created",
+          "created_as": "New Jersey",
+          "type": "place"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-008",
+      "dangling_names": [
+        "Franklin",
+        "Atlantic",
+        "the Royal Society",
+        "glass armonica",
+        "Archibald Spencer",
+        "Mozart",
+        "Beethoven",
+        "Malthus",
+        "Observations Concerning the Increase of Mankind"
+      ],
+      "resolutions": [
+        {
+          "name": "Franklin",
+          "action": "matched",
+          "match_to": "Benjamin Franklin"
+        },
+        {
+          "name": "Atlantic",
+          "action": "matched",
+          "match_to": "Atlantic Ocean"
+        },
+        {
+          "name": "the Royal Society",
+          "action": "matched",
+          "match_to": "Royal Society"
+        },
+        {
+          "name": "glass armonica",
+          "action": "match_failed",
+          "reason": "target \"invented a musical instrument (the glass armonica, for which Mozart and Beethoven would later compose)\" not in node set"
+        },
+        {
+          "name": "Archibald Spencer",
+          "action": "created",
+          "created_as": "Archibald Spencer",
+          "type": "person"
+        },
+        {
+          "name": "Mozart",
+          "action": "created",
+          "created_as": "Wolfgang Amadeus Mozart",
+          "type": "person"
+        },
+        {
+          "name": "Beethoven",
+          "action": "created",
+          "created_as": "Ludwig van Beethoven",
+          "type": "person"
+        },
+        {
+          "name": "Malthus",
+          "action": "created",
+          "created_as": "Thomas Robert Malthus",
+          "type": "person"
+        },
+        {
+          "name": "Observations Concerning the Increase of Mankind",
+          "action": "created",
+          "created_as": "Observations Concerning the Increase of Mankind",
+          "type": "project"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-010",
+      "dangling_names": [
+        "Franklin",
+        "Massachusetts",
+        "the Royal Society",
+        "Polly Stevenson",
+        "Craven Street",
+        "Margaret Stevenson",
+        "Erasmus Darwin",
+        "the Club of Honest Whigs",
+        "the Pennsylvania Assembly",
+        "Penn",
+        "the Privy Council",
+        "British",
+        "Parliament"
+      ],
+      "resolutions": [
+        {
+          "name": "Franklin",
+          "action": "matched",
+          "match_to": "Benjamin Franklin"
+        },
+        {
+          "name": "Massachusetts",
+          "action": "created",
+          "created_as": "Massachusetts",
+          "type": "place"
+        },
+        {
+          "name": "the Royal Society",
+          "action": "matched",
+          "match_to": "Royal Society"
+        },
+        {
+          "name": "Polly Stevenson",
+          "action": "created",
+          "created_as": "Polly Stevenson",
+          "type": "person"
+        },
+        {
+          "name": "Craven Street",
+          "action": "created",
+          "created_as": "Franklin's London residence at Craven Street",
+          "type": "place"
+        },
+        {
+          "name": "Margaret Stevenson",
+          "action": "created",
+          "created_as": "Margaret Stevenson",
+          "type": "person"
+        },
+        {
+          "name": "Erasmus Darwin",
+          "action": "created",
+          "created_as": "Erasmus Darwin",
+          "type": "person"
+        },
+        {
+          "name": "the Club of Honest Whigs",
+          "action": "created",
+          "created_as": "Club of Honest Whigs",
+          "type": "organisation"
+        },
+        {
+          "name": "the Pennsylvania Assembly",
+          "action": "created",
+          "created_as": "Pennsylvania Assembly",
+          "type": "organisation"
+        },
+        {
+          "name": "Penn",
+          "action": "created",
+          "created_as": "Penn family",
+          "type": "person"
+        },
+        {
+          "name": "the Privy Council",
+          "action": "created",
+          "created_as": "Privy Council",
+          "type": "organisation"
+        },
+        {
+          "name": "British",
+          "action": "created",
+          "created_as": "The British Empire",
+          "type": "concept"
+        },
+        {
+          "name": "Parliament",
+          "action": "created",
+          "created_as": "Parliament",
+          "type": "organisation"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-011",
+      "dangling_names": [
+        "Sally",
+        "Thomas Jefferson",
+        "the Declaration of Independence",
+        "Connecticut"
+      ],
+      "resolutions": []
+    },
+    {
+      "passage_id": "p-014",
+      "dangling_names": [
+        "United States"
+      ],
+      "resolutions": [
+        {
+          "name": "United States",
+          "action": "matched",
+          "match_to": "America"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-015",
+      "dangling_names": [
+        "Sally",
+        "Market Street home",
+        "the Pennsylvania Abolition Society"
+      ],
+      "resolutions": [
+        {
+          "name": "Sally",
+          "action": "matched",
+          "match_to": "Maintain close relationship with Sally in old age"
+        },
+        {
+          "name": "Market Street home",
+          "action": "matched",
+          "match_to": "Market Street"
+        },
+        {
+          "name": "the Pennsylvania Abolition Society",
+          "action": "created",
+          "created_as": "Pennsylvania Abolition Society",
+          "type": "organisation"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-016",
+      "dangling_names": [
+        "Franklin",
+        "Quaker friend"
+      ],
+      "resolutions": [
+        {
+          "name": "Franklin",
+          "action": "matched",
+          "match_to": "Benjamin Franklin"
+        },
+        {
+          "name": "Quaker friend",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "This is an unidentified historical figure mentioned only in passing as a source of advice. The passage does not provide sufficient information to identify a specific person, and no Quaker confidant is established in the node list as a distinct entity. The advice itself is captured in the goal nodes related to humility cultivation."
+        }
+      ]
+    },
+    {
+      "passage_id": "p-018",
+      "dangling_names": [
+        "Make scientific discoveries"
+      ],
+      "resolutions": [
+        {
+          "name": "Make scientific discoveries",
+          "action": "matched",
+          "match_to": "Franklin's scientific discoveries"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-020",
+      "dangling_names": [
+        "experiments with gases"
+      ],
+      "resolutions": [
+        {
+          "name": "experiments with gases",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "This is a descriptive phrase referring to Priestley's scientific activity, not a distinct entity. The specific work is already captured in the graph through Priestley's scientific contributions and his intellectual relationship with Franklin. The 'experiments with gases' are part of Priestley's broader scientific practice, which is implicitly represented through nodes like 'Conduct observational research and empirical investigation' and his association with the broader scientific endeavor."
+        }
+      ]
+    },
+    {
+      "passage_id": "p-021",
+      "dangling_names": [
+        "John Adams",
+        "French",
+        "Crown",
+        "Declaration committee",
+        "The Revolution",
+        "Southampton"
+      ],
+      "resolutions": [
+        {
+          "name": "John Adams",
+          "action": "created",
+          "created_as": "John Adams",
+          "type": "person"
+        },
+        {
+          "name": "French",
+          "action": "matched",
+          "match_to": "France"
+        },
+        {
+          "name": "Crown",
+          "action": "dropped",
+          "edges_removed": 0,
+          "reason": "The Crown is a metonymic reference to British royal authority and allegiance to the British monarchy, not a distinct entity that merits a graph node. It represents a transient political allegiance/choice (William's decision) rather than a persistent entity. The relevant nodes already capture the ideological positions (e.g., 'Secure American independence through revolutionary governance' vs. loyalty to the British Empire)."
+        },
+        {
+          "name": "Declaration committee",
+          "action": "matched",
+          "match_to": "Constitutional Convention of 1787"
+        },
+        {
+          "name": "The Revolution",
+          "action": "matched",
+          "match_to": "Secure American independence through revolutionary governance"
+        },
+        {
+          "name": "Southampton",
+          "action": "created",
+          "created_as": "Southampton",
+          "type": "place"
+        }
+      ]
+    },
+    {
+      "passage_id": "unknown",
+      "dangling_names": [
+        "franklin",
+        "britain",
+        "American Revolution",
+        "Pennsylvania Assembly",
+        "Francis Folger Franklin",
+        "Library Company of Philadelphia",
+        "Pennsylvania Hospital",
+        "Sarah Franklin Bache",
+        "Albany Congress of 1754",
+        "declaration of independence",
+        "american revolution",
+        "pennsylvania abolition society"
+      ],
+      "resolutions": [
+        {
+          "name": "franklin",
+          "action": "matched",
+          "match_to": "Benjamin Franklin"
+        },
+        {
+          "name": "britain",
+          "action": "matched",
+          "match_to": "The British Empire"
+        },
+        {
+          "name": "American Revolution",
+          "action": "matched",
+          "match_to": "Secure American independence through revolutionary governance"
+        },
+        {
+          "name": "Pennsylvania Assembly",
+          "action": "matched",
+          "match_to": "Pennsylvania Assembly"
+        },
+        {
+          "name": "Francis Folger Franklin",
+          "action": "created",
+          "created_as": "Francis Folger Franklin",
+          "type": "person"
+        },
+        {
+          "name": "Library Company of Philadelphia",
+          "action": "matched",
+          "match_to": "Establish the Library Company of Philadelphia as America's first subscription library"
+        },
+        {
+          "name": "Pennsylvania Hospital",
+          "action": "matched",
+          "match_to": "The Pennsylvania Hospital"
+        },
+        {
+          "name": "Sarah Franklin Bache",
+          "action": "created",
+          "created_as": "Sarah Franklin Bache",
+          "type": "person"
+        },
+        {
+          "name": "Albany Congress of 1754",
+          "action": "created",
+          "created_as": "Albany Congress of 1754",
+          "type": "project"
+        },
+        {
+          "name": "declaration of independence",
+          "action": "matched",
+          "match_to": "Advance Enlightenment rationalism over religious authority in founding documents"
+        },
+        {
+          "name": "american revolution",
+          "action": "matched",
+          "match_to": "Secure American independence through revolutionary governance"
+        },
+        {
+          "name": "pennsylvania abolition society",
+          "action": "matched",
+          "match_to": "Pennsylvania Abolition Society"
+        }
+      ]
+    }
+  ],
+  "orphan_backfills_removed": 2
+}

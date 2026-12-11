@@ -1,0 +1,418 @@
+{"ts": "2026-12-11T04:33:15.339721+00:00", "event": "pipeline_start", "source": "/Users/mdproctor/claude/casehub/slots/230/neocortex/.claude/worktrees/agent-a42308191806da63b/biographies/benjamin-franklin/biography.md", "output_dir": "/Users/mdproctor/claude/casehub/slots/230/neocortex/.claude/worktrees/agent-a42308191806da63b/biographies/benjamin-franklin", "mode": "fixed-point", "max_passes": 3}
+{"ts": "2026-12-11T04:36:03.361374+00:00", "event": "pipeline_start", "source": "/Users/mdproctor/claude/casehub/slots/230/neocortex/.claude/worktrees/agent-a42308191806da63b/biographies/benjamin-franklin/biography.md", "output_dir": "/Users/mdproctor/claude/casehub/slots/230/neocortex/.claude/worktrees/agent-a42308191806da63b/biographies/benjamin-franklin", "mode": "fixed-point", "max_passes": 3}
+{"ts": "2026-12-11T04:36:26.342294+00:00", "event": "step_start", "step": "extract_structure", "items_total": 24}
+{"ts": "2026-12-11T04:36:26.351989+00:00", "event": "item_start", "item": {"index": 1, "total": 24, "id": "p-001", "label": "1. Origins and Early Formation"}}
+{"ts": "2026-12-11T04:37:44.112902+00:00", "event": "item_complete", "item": {"index": 1, "total": 24, "id": "p-001"}, "duration_ms": 77761, "metrics": {"entities": 7, "edges": 18, "memories": 5}}
+{"ts": "2026-12-11T04:37:44.331825+00:00", "event": "item_start", "item": {"index": 2, "total": 24, "id": "p-002", "label": "2. The Apprenticeship: James Franklin and the New-England Courant"}}
+{"ts": "2026-12-11T04:38:53.073248+00:00", "event": "item_complete", "item": {"index": 2, "total": 24, "id": "p-002"}, "duration_ms": 68741, "metrics": {"entities": 7, "edges": 25, "memories": 8}}
+{"ts": "2026-12-11T04:38:53.304215+00:00", "event": "item_start", "item": {"index": 3, "total": 24, "id": "p-003", "label": "3. The Escape to Philadelphia"}}
+{"ts": "2026-12-11T04:39:47.171525+00:00", "event": "item_complete", "item": {"index": 3, "total": 24, "id": "p-003"}, "duration_ms": 53867, "metrics": {"entities": 20, "edges": 23, "memories": 8}}
+{"ts": "2026-12-11T04:39:47.385791+00:00", "event": "item_start", "item": {"index": 4, "total": 24, "id": "p-004", "label": "4. Early Philadelphia: Ambition and Error"}}
+{"ts": "2026-12-11T04:40:45.875921+00:00", "event": "item_complete", "item": {"index": 4, "total": 24, "id": "p-004"}, "duration_ms": 58490, "metrics": {"entities": 22, "edges": 26, "memories": 9}}
+{"ts": "2026-12-11T04:40:46.130542+00:00", "event": "item_start", "item": {"index": 5, "total": 24, "id": "p-005", "label": "5. The Junto and the Pattern of Institution Building"}}
+{"ts": "2026-12-11T04:42:02.042323+00:00", "event": "item_complete", "item": {"index": 5, "total": 24, "id": "p-005"}, "duration_ms": 75911, "metrics": {"entities": 11, "edges": 24, "memories": 12}}
+{"ts": "2026-12-11T04:42:02.263786+00:00", "event": "item_start", "item": {"index": 6, "total": 24, "id": "p-006", "label": "6. The Pennsylvania Gazette and Poor Richard's Almanack"}}
+{"ts": "2026-12-11T04:42:43.327566+00:00", "event": "item_complete", "item": {"index": 6, "total": 24, "id": "p-006"}, "duration_ms": 41003, "metrics": {"entities": 17, "edges": 20, "memories": 4}}
+{"ts": "2026-12-11T04:42:43.550597+00:00", "event": "item_start", "item": {"index": 7, "total": 24, "id": "p-007", "label": "7. Deborah Read Franklin and the Domestic Sphere"}}
+{"ts": "2026-12-11T04:44:03.997511+00:00", "event": "item_complete", "item": {"index": 7, "total": 24, "id": "p-007"}, "duration_ms": 80445, "metrics": {"entities": 10, "edges": 27, "memories": 14}}
+{"ts": "2026-12-11T04:44:04.385237+00:00", "event": "item_start", "item": {"index": 8, "total": 24, "id": "p-008", "label": "8. The Scientist: Electricity and Natural Philosophy"}}
+{"ts": "2026-12-11T04:45:10.692428+00:00", "event": "item_complete", "item": {"index": 8, "total": 24, "id": "p-008"}, "duration_ms": 66277, "metrics": {"entities": 8, "edges": 19, "memories": 10}}
+{"ts": "2026-12-11T04:45:10.930967+00:00", "event": "item_start", "item": {"index": 9, "total": 24, "id": "p-009", "label": "9. Colonial Politics and the Albany Plan"}}
+{"ts": "2026-12-11T04:46:01.124541+00:00", "event": "item_complete", "item": {"index": 9, "total": 24, "id": "p-009"}, "duration_ms": 50189, "metrics": {"entities": 6, "edges": 7, "memories": 6}}
+{"ts": "2026-12-11T04:46:01.401695+00:00", "event": "item_start", "item": {"index": 10, "total": 24, "id": "p-010", "label": "10. London: Agent and Advocate (1757\u20131762, 1764\u20131775)"}}
+{"ts": "2026-12-11T04:47:14.034728+00:00", "event": "item_complete", "item": {"index": 10, "total": 24, "id": "p-010"}, "duration_ms": 72629, "metrics": {"entities": 10, "edges": 33, "memories": 7}}
+{"ts": "2026-12-11T04:47:14.891611+00:00", "event": "item_start", "item": {"index": 11, "total": 24, "id": "p-011", "label": "11. The Continental Congress and the Declaration"}}
+{"ts": "2026-12-11T04:48:15.888844+00:00", "event": "item_complete", "item": {"index": 11, "total": 24, "id": "p-011"}, "duration_ms": 60996, "metrics": {"entities": 5, "edges": 19, "memories": 8}}
+{"ts": "2026-12-11T04:48:16.115802+00:00", "event": "item_start", "item": {"index": 12, "total": 24, "id": "p-012", "label": "12. The French Mission: Diplomacy as Art"}}
+{"ts": "2026-12-11T04:49:13.166314+00:00", "event": "item_complete", "item": {"index": 12, "total": 24, "id": "p-012"}, "duration_ms": 57049, "metrics": {"entities": 6, "edges": 8, "memories": 8}}
+{"ts": "2026-12-11T04:49:13.452858+00:00", "event": "item_start", "item": {"index": 13, "total": 24, "id": "p-013", "label": "13. The Personal Life in France"}}
+{"ts": "2026-12-11T04:50:15.611159+00:00", "event": "item_complete", "item": {"index": 13, "total": 24, "id": "p-013"}, "duration_ms": 62157, "metrics": {"entities": 24, "edges": 27, "memories": 9}}
+{"ts": "2026-12-11T04:50:15.888281+00:00", "event": "item_start", "item": {"index": 14, "total": 24, "id": "p-014", "label": "14. The Constitutional Convention"}}
+{"ts": "2026-12-11T04:51:07.611884+00:00", "event": "item_complete", "item": {"index": 14, "total": 24, "id": "p-014"}, "duration_ms": 51703, "metrics": {"entities": 19, "edges": 23, "memories": 6}}
+{"ts": "2026-12-11T04:51:07.854706+00:00", "event": "item_start", "item": {"index": 15, "total": 24, "id": "p-015", "label": "15. The Last Causes: Abolition and Legacy"}}
+{"ts": "2026-12-11T04:52:00.201940+00:00", "event": "item_complete", "item": {"index": 15, "total": 24, "id": "p-015"}, "duration_ms": 52317, "metrics": {"entities": 4, "edges": 13, "memories": 6}}
+{"ts": "2026-12-11T04:52:00.664987+00:00", "event": "item_start", "item": {"index": 16, "total": 24, "id": "p-016", "label": "16. The Thirteen Virtues and the Moral Project"}}
+{"ts": "2026-12-11T04:52:56.253043+00:00", "event": "item_complete", "item": {"index": 16, "total": 24, "id": "p-016"}, "duration_ms": 55586, "metrics": {"entities": 8, "edges": 11, "memories": 6}}
+{"ts": "2026-12-11T04:52:56.777876+00:00", "event": "item_start", "item": {"index": 17, "total": 24, "id": "p-017", "label": "17. Deism and the Religious Sensibility"}}
+{"ts": "2026-12-11T04:53:39.450788+00:00", "event": "item_complete", "item": {"index": 17, "total": 24, "id": "p-017"}, "duration_ms": 42671, "metrics": {"entities": 18, "edges": 17, "memories": 5}}
+{"ts": "2026-12-11T04:53:39.953837+00:00", "event": "item_start", "item": {"index": 18, "total": 24, "id": "p-018", "label": "18. The Autobiographical Mind"}}
+{"ts": "2026-12-11T04:54:38.999059+00:00", "event": "item_complete", "item": {"index": 18, "total": 24, "id": "p-018"}, "duration_ms": 59044, "metrics": {"entities": 23, "edges": 27, "memories": 7}}
+{"ts": "2026-12-11T04:54:39.499017+00:00", "event": "item_start", "item": {"index": 19, "total": 24, "id": "p-019", "label": "19. Cognitive Patterns: The Polymathic Mind"}}
+{"ts": "2026-12-11T04:55:44.467111+00:00", "event": "item_complete", "item": {"index": 19, "total": 24, "id": "p-019"}, "duration_ms": 64965, "metrics": {"entities": 26, "edges": 33, "memories": 8}}
+{"ts": "2026-12-11T04:55:44.770353+00:00", "event": "item_start", "item": {"index": 20, "total": 24, "id": "p-020", "label": "20. The Intellectual Network"}}
+{"ts": "2026-12-11T04:56:52.393190+00:00", "event": "item_complete", "item": {"index": 20, "total": 24, "id": "p-020"}, "duration_ms": 67621, "metrics": {"entities": 25, "edges": 32, "memories": 9}}
+{"ts": "2026-12-11T04:56:52.650808+00:00", "event": "item_start", "item": {"index": 21, "total": 24, "id": "p-021", "label": "21. The Fraught Relationships"}}
+{"ts": "2026-12-11T04:57:54.830408+00:00", "event": "item_complete", "item": {"index": 21, "total": 24, "id": "p-021"}, "duration_ms": 62178, "metrics": {"entities": 7, "edges": 27, "memories": 9}}
+{"ts": "2026-12-11T04:57:55.135729+00:00", "event": "item_start", "item": {"index": 22, "total": 24, "id": "p-022", "label": "22. Wealth and Its Uses"}}
+{"ts": "2026-12-11T04:58:53.151542+00:00", "event": "item_complete", "item": {"index": 22, "total": 24, "id": "p-022"}, "duration_ms": 58014, "metrics": {"entities": 24, "edges": 27, "memories": 8}}
+{"ts": "2026-12-11T04:58:53.732708+00:00", "event": "item_start", "item": {"index": 23, "total": 24, "id": "p-023", "label": "23. Health, Body, and the Physical Self"}}
+{"ts": "2026-12-11T04:59:36.058528+00:00", "event": "item_complete", "item": {"index": 23, "total": 24, "id": "p-023"}, "duration_ms": 42325, "metrics": {"entities": 18, "edges": 19, "memories": 6}}
+{"ts": "2026-12-11T04:59:36.335867+00:00", "event": "item_start", "item": {"index": 24, "total": 24, "id": "p-024", "label": "24. What Franklin Built"}}
+{"ts": "2026-12-11T05:00:13.903100+00:00", "event": "item_complete", "item": {"index": 24, "total": 24, "id": "p-024"}, "duration_ms": 37556, "metrics": {"entities": 18, "edges": 21, "memories": 4}}
+{"ts": "2026-12-11T05:00:14.801595+00:00", "event": "step_complete", "step": "extract_structure", "stats": {"total": 24, "successes": 24, "skips": 0, "errors": 0}, "duration_ms": 1428378}
+{"ts": "2026-12-11T05:02:22.819726+00:00", "event": "step_start", "step": "enrich_cognitive", "items_total": 182}
+{"ts": "2026-12-11T05:02:22.883430+00:00", "event": "item_start", "item": {"index": 1, "total": 182, "id": "p-001:0", "label": "Benjamin Franklin was born on January 17, 1706, in Boston, Massachusetts, the fi"}}
+{"ts": "2026-12-11T05:04:00.540506+00:00", "event": "item_complete", "item": {"index": 1, "total": 182, "id": "p-001:0"}, "duration_ms": 97652, "metrics": {}}
+{"ts": "2026-12-11T05:04:01.033400+00:00", "event": "item_start", "item": {"index": 2, "total": 182, "id": "p-001:1", "label": "At age ten, Benjamin Franklin was pulled from school after only two years of for"}}
+{"ts": "2026-12-11T05:04:39.144824+00:00", "event": "item_skip", "item": {"index": 2, "total": 182, "id": "p-001:1"}, "reason": "enrichment returned None"}
+{"ts": "2026-12-11T05:04:40.174737+00:00", "event": "item_start", "item": {"index": 3, "total": 182, "id": "p-001:2", "label": "Benjamin Franklin's father Josiah regularly hosted dinner conversations on moral"}}
+{"ts": "2026-12-11T05:05:06.700666+00:00", "event": "item_complete", "item": {"index": 3, "total": 182, "id": "p-001:2"}, "duration_ms": 26525, "metrics": {}}
+{"ts": "2026-12-11T05:05:07.189982+00:00", "event": "item_start", "item": {"index": 4, "total": 182, "id": "p-001:3", "label": "Benjamin Franklin's relationship with his father was characterised by respect an"}}
+{"ts": "2026-12-11T05:05:43.663299+00:00", "event": "item_skip", "item": {"index": 4, "total": 182, "id": "p-001:3"}, "reason": "enrichment returned None"}
+{"ts": "2026-12-11T05:05:44.245972+00:00", "event": "item_start", "item": {"index": 5, "total": 182, "id": "p-001:4", "label": "At age twelve, Josiah Franklin took Benjamin to visit various tradesmen to find "}}
+{"ts": "2026-12-11T05:06:22.183384+00:00", "event": "item_skip", "item": {"index": 5, "total": 182, "id": "p-001:4"}, "reason": "enrichment returned None"}
+{"ts": "2026-12-11T05:06:22.700123+00:00", "event": "item_start", "item": {"index": 6, "total": 182, "id": "p-002:5", "label": "At age twelve, Benjamin was apprenticed to his older brother James Franklin, a p"}}
+{"ts": "2026-12-11T05:06:49.676211+00:00", "event": "item_complete", "item": {"index": 6, "total": 182, "id": "p-002:5"}, "duration_ms": 26975, "metrics": {}}
+{"ts": "2026-12-11T05:06:50.584810+00:00", "event": "item_start", "item": {"index": 7, "total": 182, "id": "p-002:6", "label": "James Franklin was domineering and occasionally violent, beating Benjamin when d"}}
+{"ts": "2026-12-11T05:07:23.157869+00:00", "event": "item_complete", "item": {"index": 7, "total": 182, "id": "p-002:6"}, "duration_ms": 32571, "metrics": {}}
+{"ts": "2026-12-11T05:07:23.465612+00:00", "event": "item_start", "item": {"index": 8, "total": 182, "id": "p-002:7", "label": "Benjamin's relationship with James Franklin was volatile and formative, marked b"}}
+{"ts": "2026-12-11T05:08:00.348870+00:00", "event": "item_skip", "item": {"index": 8, "total": 182, "id": "p-002:7"}, "reason": "enrichment returned None"}
+{"ts": "2026-12-11T05:08:00.803285+00:00", "event": "item_start", "item": {"index": 9, "total": 182, "id": "p-002:8", "label": "Benjamin encountered an odd volume of The Spectator by Joseph Addison and Richar"}}
+{"ts": "2026-12-11T05:08:30.969096+00:00", "event": "item_complete", "item": {"index": 9, "total": 182, "id": "p-002:8"}, "duration_ms": 30165, "metrics": {}}
+{"ts": "2026-12-11T05:08:31.254390+00:00", "event": "item_start", "item": {"index": 10, "total": 182, "id": "p-002:9", "label": "Benjamin's systematic, iterative approach to skill acquisition\u2014identifying a mas"}}
+{"ts": "2026-12-11T05:09:03.549568+00:00", "event": "item_complete", "item": {"index": 10, "total": 182, "id": "p-002:9"}, "duration_ms": 32294, "metrics": {}}
+{"ts": "2026-12-11T05:09:04.047865+00:00", "event": "item_start", "item": {"index": 11, "total": 182, "id": "p-002:10", "label": "At sixteen in 1722, Benjamin wrote letters signed 'Silence Dogood' (a disguised "}}
+{"ts": "2026-12-11T05:09:40.831686+00:00", "event": "item_complete", "item": {"index": 11, "total": 182, "id": "p-002:10"}, "duration_ms": 36783, "metrics": {}}
+{"ts": "2026-12-11T05:09:41.146917+00:00", "event": "item_start", "item": {"index": 12, "total": 182, "id": "p-002:11", "label": "When James discovered that Benjamin was the author of the celebrated Silence Dog"}}
+{"ts": "2026-12-11T05:10:19.256860+00:00", "event": "item_skip", "item": {"index": 12, "total": 182, "id": "p-002:11"}, "reason": "enrichment returned None"}
+{"ts": "2026-12-11T05:10:19.686323+00:00", "event": "item_start", "item": {"index": 13, "total": 182, "id": "p-002:12", "label": "The rejection of his Silence Dogood letters by James catalyzed Benjamin's convic"}}
+{"ts": "2026-12-11T05:10:48.347201+00:00", "event": "item_complete", "item": {"index": 13, "total": 182, "id": "p-002:12"}, "duration_ms": 28660, "metrics": {}}
+{"ts": "2026-12-11T05:10:49.090430+00:00", "event": "item_start", "item": {"index": 14, "total": 182, "id": "p-003:13", "label": "At seventeen, Benjamin Franklin ran away from his apprenticeship in Boston in Se"}}
+{"ts": "2026-12-11T05:11:25.055913+00:00", "event": "item_error", "item": {"index": 14, "total": 182, "id": "p-003:13"}, "error": {"error_class": "ValidationError", "message": "SEC external_standards out of range: -0.9", "retryable": false}}
+{"ts": "2026-12-11T05:11:25.402568+00:00", "event": "item_start", "item": {"index": 15, "total": 182, "id": "p-003:14", "label": "Benjamin Franklin arrived in Philadelphia in October 1723 disheveled and hungry,"}}
+{"ts": "2026-12-11T05:11:59.701591+00:00", "event": "item_complete", "item": {"index": 15, "total": 182, "id": "p-003:14"}, "duration_ms": 34296, "metrics": {}}
+{"ts": "2026-12-11T05:12:00.635550+00:00", "event": "item_start", "item": {"index": 16, "total": 182, "id": "p-003:15", "label": "Benjamin Franklin's escape to Philadelphia represented his first expression of a"}}
+{"ts": "2026-12-11T05:12:35.031142+00:00", "event": "item_complete", "item": {"index": 16, "total": 182, "id": "p-003:15"}, "duration_ms": 34377, "metrics": {}}
+{"ts": "2026-12-11T05:12:35.643935+00:00", "event": "item_start", "item": {"index": 17, "total": 182, "id": "p-003:16", "label": "Within days of arriving in Philadelphia, Benjamin Franklin found work with Samue"}}
+{"ts": "2026-12-11T05:13:08.386947+00:00", "event": "item_complete", "item": {"index": 17, "total": 182, "id": "p-003:16"}, "duration_ms": 32742, "metrics": {}}
+{"ts": "2026-12-11T05:13:08.772512+00:00", "event": "item_start", "item": {"index": 18, "total": 182, "id": "p-003:17", "label": "Benjamin Franklin discovered that Philadelphia's Quaker-influenced tolerance and"}}
+{"ts": "2026-12-11T05:13:38.980237+00:00", "event": "item_complete", "item": {"index": 18, "total": 182, "id": "p-003:17"}, "duration_ms": 30196, "metrics": {}}
+{"ts": "2026-12-11T05:13:39.608924+00:00", "event": "item_start", "item": {"index": 19, "total": 182, "id": "p-003:18", "label": "Benjamin Franklin's decision to run away from his apprenticeship at seventeen wa"}}
+{"ts": "2026-12-11T05:14:15.396948+00:00", "event": "item_skip", "item": {"index": 19, "total": 182, "id": "p-003:18"}, "reason": "enrichment returned None"}
+{"ts": "2026-12-11T05:14:15.767920+00:00", "event": "item_start", "item": {"index": 20, "total": 182, "id": "p-003:19", "label": "Benjamin Franklin's rapid integration into Philadelphia's social and economic ne"}}
+{"ts": "2026-12-11T05:14:51.129582+00:00", "event": "item_skip", "item": {"index": 20, "total": 182, "id": "p-003:19"}, "reason": "enrichment returned None"}
+{"ts": "2026-12-11T05:14:51.443175+00:00", "event": "item_start", "item": {"index": 21, "total": 182, "id": "p-003:20", "label": "Deborah Read observed Benjamin Franklin's awkward, ridiculous appearance on Mark"}}
+{"ts": "2026-12-11T05:15:18.816180+00:00", "event": "item_complete", "item": {"index": 21, "total": 182, "id": "p-003:20"}, "duration_ms": 27372, "metrics": {}}
+{"ts": "2026-12-11T05:15:19.157210+00:00", "event": "item_start", "item": {"index": 22, "total": 182, "id": "p-004:21", "label": "Sir William Keith, Pennsylvania's governor, promised to set Benjamin Franklin up"}}
+{"ts": "2026-12-11T05:15:50.940658+00:00", "event": "item_complete", "item": {"index": 22, "total": 182, "id": "p-004:21"}, "duration_ms": 31782, "metrics": {}}
+{"ts": "2026-12-11T05:15:52.759490+00:00", "event": "item_start", "item": {"index": 23, "total": 182, "id": "p-004:22", "label": "Franklin learned from Keith's betrayal that official promises are worthless with"}}
+{"ts": "2026-12-11T05:16:25.661363+00:00", "event": "item_complete", "item": {"index": 23, "total": 182, "id": "p-004:22"}, "duration_ms": 32857, "metrics": {}}
+{"ts": "2026-12-11T05:16:26.169076+00:00", "event": "item_start", "item": {"index": 24, "total": 182, "id": "p-004:23", "label": "Franklin worked as a printer at Palmer's and then Watts's in London, earning rec"}}
+{"ts": "2026-12-11T05:16:48.166382+00:00", "event": "item_complete", "item": {"index": 24, "total": 182, "id": "p-004:23"}, "duration_ms": 21996, "metrics": {}}
+{"ts": "2026-12-11T05:16:48.943049+00:00", "event": "item_start", "item": {"index": 25, "total": 182, "id": "p-004:24", "label": "Franklin neglected his promises to Deborah Read and wrote a rationalist pamphlet"}}
+{"ts": "2026-12-11T05:17:24.639419+00:00", "event": "item_complete", "item": {"index": 25, "total": 182, "id": "p-004:24"}, "duration_ms": 35695, "metrics": {}}
+{"ts": "2026-12-11T05:17:25.071922+00:00", "event": "item_start", "item": {"index": 26, "total": 182, "id": "p-004:25", "label": "Franklin recognized that his rationalist pamphlet's conclusion \u2014 that there is n"}}
+{"ts": "2026-12-11T05:17:54.478219+00:00", "event": "item_complete", "item": {"index": 26, "total": 182, "id": "p-004:25"}, "duration_ms": 29405, "metrics": {}}
+{"ts": "2026-12-11T05:17:55.580122+00:00", "event": "item_start", "item": {"index": 27, "total": 182, "id": "p-004:26", "label": "Franklin's willingness to abandon an intellectually satisfying position when exp"}}
+{"ts": "2026-12-11T05:18:30.201003+00:00", "event": "item_complete", "item": {"index": 27, "total": 182, "id": "p-004:26"}, "duration_ms": 34620, "metrics": {}}
+{"ts": "2026-12-11T05:18:31.496591+00:00", "event": "item_start", "item": {"index": 28, "total": 182, "id": "p-004:27", "label": "Franklin returned to Philadelphia in 1726 and worked for Samuel Keimer while qui"}}
+{"ts": "2026-12-11T05:18:59.761168+00:00", "event": "item_complete", "item": {"index": 28, "total": 182, "id": "p-004:27"}, "duration_ms": 28263, "metrics": {}}
+{"ts": "2026-12-11T05:19:00.796466+00:00", "event": "item_start", "item": {"index": 29, "total": 182, "id": "p-004:28", "label": "Franklin's strategy of building the Junto as a collaborative network of tradesme"}}
+{"ts": "2026-12-11T05:19:33.532366+00:00", "event": "item_complete", "item": {"index": 29, "total": 182, "id": "p-004:28"}, "duration_ms": 32728, "metrics": {}}
+{"ts": "2026-12-11T05:19:35.353029+00:00", "event": "item_start", "item": {"index": 30, "total": 182, "id": "p-004:29", "label": "Benjamin Franklin neglected his commitment to Deborah Read while in London, spen"}}
+{"ts": "2026-12-11T05:20:03.894180+00:00", "event": "item_complete", "item": {"index": 30, "total": 182, "id": "p-004:29"}, "duration_ms": 28525, "metrics": {}}
+{"ts": "2026-12-11T05:20:05.472139+00:00", "event": "item_start", "item": {"index": 31, "total": 182, "id": "p-005:30", "label": "At twenty-one, Franklin founded the Junto, a weekly club of twelve tradesmen and"}}
+{"ts": "2026-12-11T05:20:30.437190+00:00", "event": "item_complete", "item": {"index": 31, "total": 182, "id": "p-005:30"}, "duration_ms": 24962, "metrics": {}}
+{"ts": "2026-12-11T05:20:31.646944+00:00", "event": "item_start", "item": {"index": 32, "total": 182, "id": "p-005:31", "label": "Franklin deliberately excluded credentialed scholars from the Junto after experi"}}
+{"ts": "2026-12-11T05:20:58.785787+00:00", "event": "item_complete", "item": {"index": 32, "total": 182, "id": "p-005:31"}, "duration_ms": 27138, "metrics": {}}
+{"ts": "2026-12-11T05:20:59.819707+00:00", "event": "item_start", "item": {"index": 33, "total": 182, "id": "p-005:32", "label": "Franklin designed the Junto's standing queries as instruments to convert private"}}
+{"ts": "2026-12-11T05:21:26.865597+00:00", "event": "item_complete", "item": {"index": 33, "total": 182, "id": "p-005:32"}, "duration_ms": 27045, "metrics": {}}
+{"ts": "2026-12-11T05:21:28.144007+00:00", "event": "item_start", "item": {"index": 34, "total": 182, "id": "p-005:33", "label": "Franklin proposed the Library Company of Philadelphia (1731) as America's first "}}
+{"ts": "2026-12-11T05:21:58.183770+00:00", "event": "item_complete", "item": {"index": 34, "total": 182, "id": "p-005:33"}, "duration_ms": 30038, "metrics": {}}
+{"ts": "2026-12-11T05:22:00.423334+00:00", "event": "item_start", "item": {"index": 35, "total": 182, "id": "p-005:34", "label": "Franklin presented the Library Company proposal as coming from 'a number of my f"}}
+{"ts": "2026-12-11T05:22:36.644555+00:00", "event": "item_complete", "item": {"index": 35, "total": 182, "id": "p-005:34"}, "duration_ms": 36201, "metrics": {}}
+{"ts": "2026-12-11T05:22:37.272448+00:00", "event": "item_start", "item": {"index": 36, "total": 182, "id": "p-005:35", "label": "Franklin organized the Union Fire Company (1736) in Philadelphia after publishin"}}
+{"ts": "2026-12-11T05:23:08.396217+00:00", "event": "item_complete", "item": {"index": 36, "total": 182, "id": "p-005:35"}, "duration_ms": 31123, "metrics": {}}
+{"ts": "2026-12-11T05:23:09.731751+00:00", "event": "item_start", "item": {"index": 37, "total": 182, "id": "p-005:36", "label": "Franklin proposed the Academy of Philadelphia (1749) with a radical curriculum t"}}
+{"ts": "2026-12-11T05:23:39.308104+00:00", "event": "item_skip", "item": {"index": 37, "total": 182, "id": "p-005:36"}, "reason": "enrichment returned None"}
+{"ts": "2026-12-11T05:23:40.541170+00:00", "event": "item_start", "item": {"index": 38, "total": 182, "id": "p-005:37", "label": "Franklin invented the matching-grant mechanism for the Pennsylvania Hospital (17"}}
+{"ts": "2026-12-11T05:24:09.962364+00:00", "event": "item_complete", "item": {"index": 38, "total": 182, "id": "p-005:37"}, "duration_ms": 29420, "metrics": {}}
+{"ts": "2026-12-11T05:24:11.670140+00:00", "event": "item_start", "item": {"index": 39, "total": 182, "id": "p-005:38", "label": "Franklin reported that the matching-grant success for the Pennsylvania Hospital "}}
+{"ts": "2026-12-11T05:24:45.468090+00:00", "event": "item_complete", "item": {"index": 39, "total": 182, "id": "p-005:38"}, "duration_ms": 33796, "metrics": {}}
+{"ts": "2026-12-11T05:24:46.490037+00:00", "event": "item_start", "item": {"index": 40, "total": 182, "id": "p-005:39", "label": "Franklin founded the American Philosophical Society (1743) as a continental netw"}}
+{"ts": "2026-12-11T05:25:16.244720+00:00", "event": "item_complete", "item": {"index": 40, "total": 182, "id": "p-005:39"}, "duration_ms": 29754, "metrics": {}}
+{"ts": "2026-12-11T05:25:17.422705+00:00", "event": "item_start", "item": {"index": 41, "total": 182, "id": "p-005:40", "label": "Franklin's consistent institutional pattern involved identifying gaps between ex"}}
+{"ts": "2026-12-11T05:25:45.088038+00:00", "event": "item_complete", "item": {"index": 41, "total": 182, "id": "p-005:40"}, "duration_ms": 27664, "metrics": {}}
+{"ts": "2026-12-11T05:25:46.820485+00:00", "event": "item_start", "item": {"index": 42, "total": 182, "id": "p-005:41", "label": "Franklin functioned primarily as an inventor of social structures and technologi"}}
+{"ts": "2026-12-11T05:26:23.650638+00:00", "event": "item_complete", "item": {"index": 42, "total": 182, "id": "p-005:41"}, "duration_ms": 36829, "metrics": {}}
+{"ts": "2026-12-11T05:26:25.963125+00:00", "event": "item_start", "item": {"index": 43, "total": 182, "id": "p-006:42", "label": "Benjamin Franklin purchased the Pennsylvania Gazette from Samuel Keimer in 1729 "}}
+{"ts": "2026-12-11T05:26:47.919339+00:00", "event": "item_complete", "item": {"index": 43, "total": 182, "id": "p-006:42"}, "duration_ms": 21955, "metrics": {}}
+{"ts": "2026-12-11T05:26:51.174190+00:00", "event": "item_start", "item": {"index": 44, "total": 182, "id": "p-006:43", "label": "Benjamin Franklin developed a sophisticated understanding of newspapers as bidir"}}
+{"ts": "2026-12-11T05:27:15.322247+00:00", "event": "item_complete", "item": {"index": 44, "total": 182, "id": "p-006:43"}, "duration_ms": 24147, "metrics": {}}
+{"ts": "2026-12-11T05:27:16.709383+00:00", "event": "item_start", "item": {"index": 45, "total": 182, "id": "p-006:44", "label": "Benjamin Franklin published Poor Richard's Almanack annually from 1732 to 1758, "}}
+{"ts": "2026-12-11T05:27:46.745084+00:00", "event": "item_complete", "item": {"index": 45, "total": 182, "id": "p-006:44"}, "duration_ms": 30030, "metrics": {}}
+{"ts": "2026-12-11T05:27:48.170295+00:00", "event": "item_start", "item": {"index": 46, "total": 182, "id": "p-006:45", "label": "Benjamin Franklin demonstrated mastery of compression and memorability by adapti"}}
+{"ts": "2026-12-11T05:28:15.617319+00:00", "event": "item_complete", "item": {"index": 46, "total": 182, "id": "p-006:45"}, "duration_ms": 27446, "metrics": {}}
+{"ts": "2026-12-11T05:28:17.001805+00:00", "event": "item_start", "item": {"index": 47, "total": 182, "id": "p-007:46", "label": "Benjamin Franklin entered into a common-law marriage with Deborah Read in 1730 b"}}
+{"ts": "2026-12-11T05:28:36.319026+00:00", "event": "item_complete", "item": {"index": 47, "total": 182, "id": "p-007:46"}, "duration_ms": 19316, "metrics": {}}
+{"ts": "2026-12-11T05:28:38.068241+00:00", "event": "item_start", "item": {"index": 48, "total": 182, "id": "p-007:47", "label": "Benjamin Franklin's marriage to Deborah Read was characterized by warm loyalty a"}}
+{"ts": "2026-12-11T05:29:01.131922+00:00", "event": "item_complete", "item": {"index": 48, "total": 182, "id": "p-007:47"}, "duration_ms": 23056, "metrics": {}}
+{"ts": "2026-12-11T05:29:02.840784+00:00", "event": "item_start", "item": {"index": 49, "total": 182, "id": "p-007:48", "label": "Benjamin Franklin's world expanded through diplomatic career and international t"}}
+{"ts": "2026-12-11T05:29:41.051726+00:00", "event": "item_complete", "item": {"index": 49, "total": 182, "id": "p-007:48"}, "duration_ms": 38210, "metrics": {}}
+{"ts": "2026-12-11T05:29:42.429906+00:00", "event": "item_start", "item": {"index": 50, "total": 182, "id": "p-007:49", "label": "Deborah Read refused to cross the Atlantic due to a lifelong fear of sea travel,"}}
+{"ts": "2026-12-11T05:30:12.951663+00:00", "event": "item_complete", "item": {"index": 50, "total": 182, "id": "p-007:49"}, "duration_ms": 30515, "metrics": {}}
+{"ts": "2026-12-11T05:30:14.348250+00:00", "event": "item_start", "item": {"index": 51, "total": 182, "id": "p-007:50", "label": "Benjamin Franklin's son Francis Folger Franklin died of smallpox at age four in "}}
+{"ts": "2026-12-11T05:30:46.841457+00:00", "event": "item_complete", "item": {"index": 51, "total": 182, "id": "p-007:50"}, "duration_ms": 32491, "metrics": {}}
+{"ts": "2026-12-11T05:30:48.985055+00:00", "event": "item_start", "item": {"index": 52, "total": 182, "id": "p-007:51", "label": "Benjamin Franklin blamed himself for his son Francis Folger Franklin's death fro"}}
+{"ts": "2026-12-11T05:31:27.303339+00:00", "event": "item_skip", "item": {"index": 52, "total": 182, "id": "p-007:51"}, "reason": "enrichment returned None"}
+{"ts": "2026-12-11T05:31:29.153591+00:00", "event": "item_start", "item": {"index": 53, "total": 182, "id": "p-007:52", "label": "Benjamin Franklin's grief over his son Francis Folger Franklin's death became th"}}
+{"ts": "2026-12-11T05:32:03.578299+00:00", "event": "item_complete", "item": {"index": 53, "total": 182, "id": "p-007:52"}, "duration_ms": 34423, "metrics": {}}
+{"ts": "2026-12-11T05:32:05.460221+00:00", "event": "item_start", "item": {"index": 54, "total": 182, "id": "p-007:53", "label": "Benjamin Franklin had an illegitimate son William Franklin born around 1730 to a"}}
+{"ts": "2026-12-11T05:32:37.990205+00:00", "event": "item_complete", "item": {"index": 54, "total": 182, "id": "p-007:53"}, "duration_ms": 32529, "metrics": {}}
+{"ts": "2026-12-11T05:32:39.353508+00:00", "event": "item_start", "item": {"index": 55, "total": 182, "id": "p-007:54", "label": "Benjamin Franklin invested heavily in William Franklin's education and career, h"}}
+{"ts": "2026-12-11T05:33:06.577804+00:00", "event": "item_complete", "item": {"index": 55, "total": 182, "id": "p-007:54"}, "duration_ms": 27211, "metrics": {}}
+{"ts": "2026-12-11T05:33:08.136784+00:00", "event": "item_start", "item": {"index": 56, "total": 182, "id": "p-007:55", "label": "Benjamin Franklin and his son William Franklin became estranged during the Ameri"}}
+{"ts": "2026-12-11T05:33:36.159254+00:00", "event": "item_complete", "item": {"index": 56, "total": 182, "id": "p-007:55"}, "duration_ms": 28021, "metrics": {}}
+{"ts": "2026-12-11T05:33:37.243654+00:00", "event": "item_start", "item": {"index": 57, "total": 182, "id": "p-007:56", "label": "Benjamin Franklin's daughter Sarah Franklin Bache was born in 1743 and remained "}}
+{"ts": "2026-12-11T05:33:56.978551+00:00", "event": "item_complete", "item": {"index": 57, "total": 182, "id": "p-007:56"}, "duration_ms": 19734, "metrics": {}}
+{"ts": "2026-12-11T05:33:58.330518+00:00", "event": "item_start", "item": {"index": 58, "total": 182, "id": "p-007:57", "label": "Benjamin Franklin found joy in old age through his grandchildren, whose presence"}}
+{"ts": "2026-12-11T05:34:28.496386+00:00", "event": "item_complete", "item": {"index": 58, "total": 182, "id": "p-007:57"}, "duration_ms": 30165, "metrics": {}}
+{"ts": "2026-12-11T05:34:30.338251+00:00", "event": "item_start", "item": {"index": 59, "total": 182, "id": "p-007:58", "label": "Deborah Read bravely defended the Franklin household against a mob with a loaded"}}
+{"ts": "2026-12-11T05:35:03.019857+00:00", "event": "item_complete", "item": {"index": 59, "total": 182, "id": "p-007:58"}, "duration_ms": 32680, "metrics": {}}
+{"ts": "2026-12-11T05:35:04.476719+00:00", "event": "item_start", "item": {"index": 60, "total": 182, "id": "p-007:59", "label": "Deborah Read relied completely on Benjamin Franklin's judgment while managing hi"}}
+{"ts": "2026-12-11T05:35:27.931057+00:00", "event": "item_complete", "item": {"index": 60, "total": 182, "id": "p-007:59"}, "duration_ms": 23446, "metrics": {}}
+{"ts": "2026-12-11T05:35:28.582951+00:00", "event": "item_start", "item": {"index": 61, "total": 182, "id": "p-008:60", "label": "Franklin witnessed electrical demonstrations by Archibald Spencer and received a"}}
+{"ts": "2026-12-11T05:35:54.840668+00:00", "event": "item_complete", "item": {"index": 61, "total": 182, "id": "p-008:60"}, "duration_ms": 26256, "metrics": {}}
+{"ts": "2026-12-11T05:35:55.889732+00:00", "event": "item_start", "item": {"index": 62, "total": 182, "id": "p-008:61", "label": "Franklin organized an elaborate 'party of pleasure' on the Schuylkill River demo"}}
+{"ts": "2026-12-11T05:36:26.895212+00:00", "event": "item_complete", "item": {"index": 62, "total": 182, "id": "p-008:61"}, "duration_ms": 31004, "metrics": {}}
+{"ts": "2026-12-11T05:36:27.566674+00:00", "event": "item_start", "item": {"index": 63, "total": 182, "id": "p-008:62", "label": "Franklin conducted the famous kite experiment in June 1752, demonstrating that l"}}
+{"ts": "2026-12-11T05:36:52.931118+00:00", "event": "item_complete", "item": {"index": 63, "total": 182, "id": "p-008:62"}, "duration_ms": 25363, "metrics": {}}
+{"ts": "2026-12-11T05:36:55.643995+00:00", "event": "item_start", "item": {"index": 64, "total": 182, "id": "p-008:63", "label": "Franklin's kite experiment led to the invention of the lightning rod, a practica"}}
+{"ts": "2026-12-11T05:37:25.090188+00:00", "event": "item_complete", "item": {"index": 64, "total": 182, "id": "p-008:63"}, "duration_ms": 29439, "metrics": {}}
+{"ts": "2026-12-11T05:37:26.240623+00:00", "event": "item_start", "item": {"index": 65, "total": 182, "id": "p-008:64", "label": "Franklin established himself as an authority on electricity through systematic e"}}
+{"ts": "2026-12-11T05:37:56.742779+00:00", "event": "item_complete", "item": {"index": 65, "total": 182, "id": "p-008:64"}, "duration_ms": 30503, "metrics": {}}
+{"ts": "2026-12-11T05:37:57.807759+00:00", "event": "item_start", "item": {"index": 66, "total": 182, "id": "p-008:65", "label": "The Royal Society awarded Franklin the Copley Medal in 1753 and elected him Fell"}}
+{"ts": "2026-12-11T05:38:22.780765+00:00", "event": "item_complete", "item": {"index": 66, "total": 182, "id": "p-008:65"}, "duration_ms": 25003, "metrics": {}}
+{"ts": "2026-12-11T05:38:23.276234+00:00", "event": "item_start", "item": {"index": 67, "total": 182, "id": "p-008:66", "label": "Franklin established a productive scientific correspondence with Peter Collinson"}}
+{"ts": "2026-12-11T05:38:48.040881+00:00", "event": "item_complete", "item": {"index": 67, "total": 182, "id": "p-008:66"}, "duration_ms": 24769, "metrics": {}}
+{"ts": "2026-12-11T05:38:49.457371+00:00", "event": "item_start", "item": {"index": 68, "total": 182, "id": "p-008:67", "label": "Franklin pursued wide-ranging scientific investigations across electricity, the "}}
+{"ts": "2026-12-11T05:39:17.683544+00:00", "event": "item_complete", "item": {"index": 68, "total": 182, "id": "p-008:67"}, "duration_ms": 28227, "metrics": {}}
+{"ts": "2026-12-11T05:39:19.137488+00:00", "event": "item_start", "item": {"index": 69, "total": 182, "id": "p-008:68", "label": "Franklin's scientific method exemplified a systematic cognitive approach: observ"}}
+{"ts": "2026-12-11T05:39:49.597107+00:00", "event": "item_complete", "item": {"index": 69, "total": 182, "id": "p-008:68"}, "duration_ms": 30459, "metrics": {}}
+{"ts": "2026-12-11T05:39:50.947672+00:00", "event": "item_start", "item": {"index": 70, "total": 182, "id": "p-008:69", "label": "Franklin charted the Gulf Stream for the first time using temperature measuremen"}}
+{"ts": "2026-12-11T05:40:15.447760+00:00", "event": "item_complete", "item": {"index": 70, "total": 182, "id": "p-008:69"}, "duration_ms": 24499, "metrics": {}}
+{"ts": "2026-12-11T05:40:15.965811+00:00", "event": "item_start", "item": {"index": 71, "total": 182, "id": "p-009:70", "label": "Franklin used the Pennsylvania Gazette as a platform for civic advocacy starting"}}
+{"ts": "2026-12-11T05:40:40.389757+00:00", "event": "item_complete", "item": {"index": 71, "total": 182, "id": "p-009:70"}, "duration_ms": 24423, "metrics": {}}
+{"ts": "2026-12-11T05:40:41.667910+00:00", "event": "item_start", "item": {"index": 72, "total": 182, "id": "p-009:71", "label": "Franklin was elected to the Pennsylvania Assembly in 1751 and became highly effe"}}
+{"ts": "2026-12-11T05:41:04.973371+00:00", "event": "item_complete", "item": {"index": 72, "total": 182, "id": "p-009:71"}, "duration_ms": 23301, "metrics": {}}
+{"ts": "2026-12-11T05:41:06.164518+00:00", "event": "item_start", "item": {"index": 73, "total": 182, "id": "p-009:72", "label": "Franklin proposed the Albany Plan of Union at the Albany Congress of 1754, an am"}}
+{"ts": "2026-12-11T05:41:33.761495+00:00", "event": "item_complete", "item": {"index": 73, "total": 182, "id": "p-009:72"}, "duration_ms": 27596, "metrics": {}}
+{"ts": "2026-12-11T05:41:35.630550+00:00", "event": "item_start", "item": {"index": 74, "total": 182, "id": "p-009:73", "label": "Franklin's Albany Plan of Union was rejected by both colonial assemblies (fearin"}}
+{"ts": "2026-12-11T05:42:09.642383+00:00", "event": "item_complete", "item": {"index": 74, "total": 182, "id": "p-009:73"}, "duration_ms": 34011, "metrics": {}}
+{"ts": "2026-12-11T05:42:10.665511+00:00", "event": "item_start", "item": {"index": 75, "total": 182, "id": "p-009:74", "label": "Franklin encountered a recurring pattern of designing balanced constitutional st"}}
+{"ts": "2026-12-11T05:42:37.720047+00:00", "event": "item_complete", "item": {"index": 75, "total": 182, "id": "p-009:74"}, "duration_ms": 27016, "metrics": {}}
+{"ts": "2026-12-11T05:42:40.454755+00:00", "event": "item_start", "item": {"index": 76, "total": 182, "id": "p-009:75", "label": "Franklin developed a distinctive political style emphasizing indirect influence "}}
+{"ts": "2026-12-11T05:43:08.241642+00:00", "event": "item_complete", "item": {"index": 76, "total": 182, "id": "p-009:75"}, "duration_ms": 27785, "metrics": {}}
+{"ts": "2026-12-11T05:43:09.785181+00:00", "event": "item_start", "item": {"index": 77, "total": 182, "id": "p-010:76", "label": "Franklin served as agent for the Pennsylvania Assembly and other colonies from 1"}}
+{"ts": "2026-12-11T05:43:35.201500+00:00", "event": "item_complete", "item": {"index": 77, "total": 182, "id": "p-010:76"}, "duration_ms": 25415, "metrics": {}}
+{"ts": "2026-12-11T05:43:37.119780+00:00", "event": "item_start", "item": {"index": 78, "total": 182, "id": "p-010:77", "label": "Franklin lived in Margaret Stevenson's household at 36 Craven Street in London, "}}
+{"ts": "2026-12-11T05:44:05.692729+00:00", "event": "item_complete", "item": {"index": 78, "total": 182, "id": "p-010:77"}, "duration_ms": 28572, "metrics": {}}
+{"ts": "2026-12-11T05:44:06.572096+00:00", "event": "item_start", "item": {"index": 79, "total": 182, "id": "p-010:78", "label": "Franklin gained access to Europe's greatest intellectual minds in London, includ"}}
+{"ts": "2026-12-11T05:44:38.136195+00:00", "event": "item_complete", "item": {"index": 79, "total": 182, "id": "p-010:78"}, "duration_ms": 31562, "metrics": {}}
+{"ts": "2026-12-11T05:44:39.146854+00:00", "event": "item_start", "item": {"index": 80, "total": 182, "id": "p-010:79", "label": "Franklin experienced a deepening crisis of political identity as colonial tensio"}}
+{"ts": "2026-12-11T05:45:13.244654+00:00", "event": "item_complete", "item": {"index": 80, "total": 182, "id": "p-010:79"}, "duration_ms": 34096, "metrics": {}}
+{"ts": "2026-12-11T05:45:14.318335+00:00", "event": "item_start", "item": {"index": 81, "total": 182, "id": "p-010:80", "label": "In January 1774, Franklin was summoned before the Privy Council over the Hutchin"}}
+{"ts": "2026-12-11T05:45:51.214327+00:00", "event": "item_skip", "item": {"index": 81, "total": 182, "id": "p-010:80"}, "reason": "enrichment returned None"}
+{"ts": "2026-12-11T05:45:52.158850+00:00", "event": "item_start", "item": {"index": 82, "total": 182, "id": "p-010:81", "label": "The Privy Council humiliation transformed Franklin's political understanding: he"}}
+{"ts": "2026-12-11T05:46:28.049558+00:00", "event": "item_skip", "item": {"index": 82, "total": 182, "id": "p-010:81"}, "reason": "enrichment returned None"}
+{"ts": "2026-12-11T05:46:29.829789+00:00", "event": "item_start", "item": {"index": 83, "total": 182, "id": "p-010:82", "label": "Franklin returned to America in March 1775, arriving just days before the battle"}}
+{"ts": "2026-12-11T05:47:05.664828+00:00", "event": "item_complete", "item": {"index": 83, "total": 182, "id": "p-010:82"}, "duration_ms": 35831, "metrics": {}}
+{"ts": "2026-12-11T05:47:07.241329+00:00", "event": "item_start", "item": {"index": 84, "total": 182, "id": "p-011:83", "label": "At sixty-nine, Benjamin Franklin arrived in Philadelphia during wartime and imme"}}
+{"ts": "2026-12-11T05:47:29.948034+00:00", "event": "item_complete", "item": {"index": 84, "total": 182, "id": "p-011:83"}, "duration_ms": 22654, "metrics": {}}
+{"ts": "2026-12-11T05:47:31.421332+00:00", "event": "item_start", "item": {"index": 85, "total": 182, "id": "p-011:84", "label": "Benjamin Franklin served on the Committee of Five drafting the Declaration of In"}}
+{"ts": "2026-12-11T05:47:50.219919+00:00", "event": "item_complete", "item": {"index": 85, "total": 182, "id": "p-011:84"}, "duration_ms": 18794, "metrics": {}}
+{"ts": "2026-12-11T05:47:51.138032+00:00", "event": "item_start", "item": {"index": 86, "total": 182, "id": "p-011:85", "label": "During the signing of the Declaration, Benjamin Franklin defused the gravity of "}}
+{"ts": "2026-12-11T05:48:18.336912+00:00", "event": "item_complete", "item": {"index": 86, "total": 182, "id": "p-011:85"}, "duration_ms": 27169, "metrics": {}}
+{"ts": "2026-12-11T05:48:20.213459+00:00", "event": "item_start", "item": {"index": 87, "total": 182, "id": "p-011:86", "label": "Benjamin Franklin chose the revolutionary cause over his son when he did not int"}}
+{"ts": "2026-12-11T05:48:57.105741+00:00", "event": "item_skip", "item": {"index": 87, "total": 182, "id": "p-011:86"}, "reason": "enrichment returned None"}
+{"ts": "2026-12-11T05:48:58.311957+00:00", "event": "item_start", "item": {"index": 88, "total": 182, "id": "p-011:87", "label": "The relationship between Benjamin Franklin and his son William fractured irrepar"}}
+{"ts": "2026-12-11T05:49:28.967972+00:00", "event": "item_error", "item": {"index": 88, "total": 182, "id": "p-011:87"}, "error": {"error_class": "ValidationError", "message": "SEC internal_standards out of range: -0.9; SEC external_standards out of range: -0.8", "retryable": false}}
+{"ts": "2026-12-11T05:49:31.519978+00:00", "event": "item_start", "item": {"index": 89, "total": 182, "id": "p-011:88", "label": "Benjamin Franklin's final will deliberately slighted his son William with only a"}}
+{"ts": "2026-12-11T05:50:04.223633+00:00", "event": "item_complete", "item": {"index": 89, "total": 182, "id": "p-011:88"}, "duration_ms": 32703, "metrics": {}}
+{"ts": "2026-12-11T05:50:06.139079+00:00", "event": "item_start", "item": {"index": 90, "total": 182, "id": "p-011:89", "label": "Benjamin Franklin died with the wound of his estrangement from William Franklin "}}
+{"ts": "2026-12-11T05:50:43.099547+00:00", "event": "item_skip", "item": {"index": 90, "total": 182, "id": "p-011:89"}, "reason": "enrichment returned None"}
+{"ts": "2026-12-11T05:50:44.408936+00:00", "event": "item_start", "item": {"index": 91, "total": 182, "id": "p-011:90", "label": "Benjamin Franklin's deliberate choice to allow his son's arrest and subsequent r"}}
+{"ts": "2026-12-11T05:51:23.733866+00:00", "event": "item_skip", "item": {"index": 91, "total": 182, "id": "p-011:90"}, "reason": "enrichment returned None"}
+{"ts": "2026-12-11T05:51:24.329436+00:00", "event": "item_start", "item": {"index": 92, "total": 182, "id": "p-012:91", "label": "Franklin conducted a groundbreaking diplomatic mission to France (1776\u20131785), se"}}
+{"ts": "2026-12-11T05:51:55.412983+00:00", "event": "item_complete", "item": {"index": 92, "total": 182, "id": "p-012:91"}, "duration_ms": 31083, "metrics": {}}
+{"ts": "2026-12-11T05:51:56.556936+00:00", "event": "item_start", "item": {"index": 93, "total": 182, "id": "p-012:92", "label": "Franklin arrived in France already famous as the man who tamed lightning, and th"}}
+{"ts": "2026-12-11T05:52:22.908914+00:00", "event": "item_complete", "item": {"index": 93, "total": 182, "id": "p-012:92"}, "duration_ms": 26351, "metrics": {}}
+{"ts": "2026-12-11T05:52:23.333362+00:00", "event": "item_start", "item": {"index": 94, "total": 182, "id": "p-012:93", "label": "Franklin deliberately cultivated his public image by wearing a fur cap instead o"}}
+{"ts": "2026-12-11T05:52:46.503455+00:00", "event": "item_complete", "item": {"index": 94, "total": 182, "id": "p-012:93"}, "duration_ms": 23169, "metrics": {}}
+{"ts": "2026-12-11T05:52:46.915551+00:00", "event": "item_start", "item": {"index": 95, "total": 182, "id": "p-012:94", "label": "Franklin established himself at the H\u00f4tel de Valentinois in Passy, provided by h"}}
+{"ts": "2026-12-11T05:53:06.095721+00:00", "event": "item_complete", "item": {"index": 95, "total": 182, "id": "p-012:94"}, "duration_ms": 19170, "metrics": {}}
+{"ts": "2026-12-11T05:53:06.909625+00:00", "event": "item_start", "item": {"index": 96, "total": 182, "id": "p-012:95", "label": "Franklin managed a complex web of diplomatic relationships with French Foreign M"}}
+{"ts": "2026-12-11T05:53:34.668452+00:00", "event": "item_complete", "item": {"index": 96, "total": 182, "id": "p-012:95"}, "duration_ms": 27758, "metrics": {}}
+{"ts": "2026-12-11T05:53:35.344218+00:00", "event": "item_start", "item": {"index": 97, "total": 182, "id": "p-012:96", "label": "Franklin convinced the French government that the American Revolution was not a "}}
+{"ts": "2026-12-11T05:54:04.687982+00:00", "event": "item_complete", "item": {"index": 97, "total": 182, "id": "p-012:96"}, "duration_ms": 29343, "metrics": {}}
+{"ts": "2026-12-11T05:54:05.601183+00:00", "event": "item_start", "item": {"index": 98, "total": 182, "id": "p-012:97", "label": "Franklin pioneered a new form of diplomacy based on authentic personal warmth an"}}
+{"ts": "2026-12-11T05:54:35.257590+00:00", "event": "item_complete", "item": {"index": 98, "total": 182, "id": "p-012:97"}, "duration_ms": 29656, "metrics": {}}
+{"ts": "2026-12-11T05:54:35.622173+00:00", "event": "item_start", "item": {"index": 99, "total": 182, "id": "p-012:98", "label": "Franklin's diplomatic mission to France (1776\u20131785) was the supreme achievement "}}
+{"ts": "2026-12-11T05:55:06.217233+00:00", "event": "item_complete", "item": {"index": 99, "total": 182, "id": "p-012:98"}, "duration_ms": 30594, "metrics": {}}
+{"ts": "2026-12-11T05:55:06.687344+00:00", "event": "item_start", "item": {"index": 100, "total": 182, "id": "p-013:99", "label": "Benjamin Franklin spent his seventies in France as a charmer and flirt in Parisi"}}
+{"ts": "2026-12-11T05:55:32.652698+00:00", "event": "item_complete", "item": {"index": 100, "total": 182, "id": "p-013:99"}, "duration_ms": 25964, "metrics": {}}
+{"ts": "2026-12-11T05:55:33.119500+00:00", "event": "item_start", "item": {"index": 101, "total": 182, "id": "p-013:100", "label": "Benjamin Franklin conducted an elaborate epistolary flirtation with Anne-Louise "}}
+{"ts": "2026-12-11T05:56:03.041612+00:00", "event": "item_complete", "item": {"index": 101, "total": 182, "id": "p-013:100"}, "duration_ms": 29921, "metrics": {}}
+{"ts": "2026-12-11T05:56:03.567849+00:00", "event": "item_start", "item": {"index": 102, "total": 182, "id": "p-013:101", "label": "Benjamin Franklin proposed marriage to Anne-Catherine de Ligniville Helv\u00e9tius, t"}}
+{"ts": "2026-12-11T05:56:27.494370+00:00", "event": "item_complete", "item": {"index": 102, "total": 182, "id": "p-013:101"}, "duration_ms": 23926, "metrics": {}}
+{"ts": "2026-12-11T05:56:28.050494+00:00", "event": "item_start", "item": {"index": 103, "total": 182, "id": "p-013:102", "label": "Benjamin Franklin's relationships with Madame Brillon and Madame Helv\u00e9tius provi"}}
+{"ts": "2026-12-11T05:56:58.250412+00:00", "event": "item_complete", "item": {"index": 103, "total": 182, "id": "p-013:102"}, "duration_ms": 30196, "metrics": {}}
+{"ts": "2026-12-11T05:56:58.816920+00:00", "event": "item_start", "item": {"index": 104, "total": 182, "id": "p-013:103", "label": "Benjamin Franklin demonstrated a worldview in which he found genuine delight in "}}
+{"ts": "2026-12-11T05:57:31.990031+00:00", "event": "item_complete", "item": {"index": 104, "total": 182, "id": "p-013:103"}, "duration_ms": 33172, "metrics": {}}
+{"ts": "2026-12-11T05:57:33.059757+00:00", "event": "item_start", "item": {"index": 105, "total": 182, "id": "p-013:104", "label": "Deborah Read Franklin died in December 1774 from a series of strokes while Benja"}}
+{"ts": "2026-12-11T05:58:07.654247+00:00", "event": "item_complete", "item": {"index": 105, "total": 182, "id": "p-013:104"}, "duration_ms": 34593, "metrics": {}}
+{"ts": "2026-12-11T05:58:08.092958+00:00", "event": "item_start", "item": {"index": 106, "total": 182, "id": "p-013:105", "label": "Benjamin Franklin grieved his wife Deborah's death but his grief was colored by "}}
+{"ts": "2026-12-11T05:58:38.485026+00:00", "event": "item_complete", "item": {"index": 106, "total": 182, "id": "p-013:105"}, "duration_ms": 30391, "metrics": {}}
+{"ts": "2026-12-11T05:58:39.143106+00:00", "event": "item_start", "item": {"index": 107, "total": 182, "id": "p-013:106", "label": "Benjamin Franklin's pattern of prioritizing public service over domestic presenc"}}
+{"ts": "2026-12-11T05:59:17.456673+00:00", "event": "item_skip", "item": {"index": 107, "total": 182, "id": "p-013:106"}, "reason": "enrichment returned None"}
+{"ts": "2026-12-11T05:59:18.023121+00:00", "event": "item_start", "item": {"index": 108, "total": 182, "id": "p-013:107", "label": "Benjamin Franklin's relationship with Deborah Read Franklin diminished to letter"}}
+{"ts": "2026-12-11T05:59:55.411955+00:00", "event": "item_skip", "item": {"index": 108, "total": 182, "id": "p-013:107"}, "reason": "enrichment returned None"}
+{"ts": "2026-12-11T05:59:55.807028+00:00", "event": "item_start", "item": {"index": 109, "total": 182, "id": "p-014:108", "label": "Benjamin Franklin returned to Philadelphia in September 1785 at age seventy-nine"}}
+{"ts": "2026-12-11T06:00:14.459354+00:00", "event": "item_complete", "item": {"index": 109, "total": 182, "id": "p-014:108"}, "duration_ms": 18651, "metrics": {}}
+{"ts": "2026-12-11T06:00:15.254610+00:00", "event": "item_start", "item": {"index": 110, "total": 182, "id": "p-014:109", "label": "At eighty-one, Benjamin Franklin attended the Constitutional Convention of 1787 "}}
+{"ts": "2026-12-11T06:00:41.701915+00:00", "event": "item_complete", "item": {"index": 110, "total": 182, "id": "p-014:109"}, "duration_ms": 26439, "metrics": {}}
+{"ts": "2026-12-11T06:00:42.057770+00:00", "event": "item_start", "item": {"index": 111, "total": 182, "id": "p-014:110", "label": "Benjamin Franklin delivered a final speech at the Constitutional Convention on S"}}
+{"ts": "2026-12-11T06:01:07.669001+00:00", "event": "item_complete", "item": {"index": 111, "total": 182, "id": "p-014:110"}, "duration_ms": 25609, "metrics": {}}
+{"ts": "2026-12-11T06:01:08.023065+00:00", "event": "item_start", "item": {"index": 112, "total": 182, "id": "p-014:111", "label": "Benjamin Franklin served as moral authority at the Constitutional Convention, in"}}
+{"ts": "2026-12-11T06:01:46.899944+00:00", "event": "item_skip", "item": {"index": 112, "total": 182, "id": "p-014:111"}, "reason": "enrichment returned None"}
+{"ts": "2026-12-11T06:01:47.256417+00:00", "event": "item_start", "item": {"index": 113, "total": 182, "id": "p-014:112", "label": "Benjamin Franklin demonstrated intellectual humility and openness to revising ju"}}
+{"ts": "2026-12-11T06:02:14.212500+00:00", "event": "item_complete", "item": {"index": 113, "total": 182, "id": "p-014:112"}, "duration_ms": 26955, "metrics": {}}
+{"ts": "2026-12-11T06:02:14.542651+00:00", "event": "item_start", "item": {"index": 114, "total": 182, "id": "p-014:113", "label": "Benjamin Franklin's advocacy for pragmatic compromise over perfectionism shaped "}}
+{"ts": "2026-12-11T06:02:46.499149+00:00", "event": "item_complete", "item": {"index": 114, "total": 182, "id": "p-014:113"}, "duration_ms": 31956, "metrics": {}}
+{"ts": "2026-12-11T06:02:46.872096+00:00", "event": "item_start", "item": {"index": 115, "total": 182, "id": "p-015:114", "label": "Benjamin Franklin became president of the Pennsylvania Abolition Society in 1787"}}
+{"ts": "2026-12-11T06:03:13.619695+00:00", "event": "item_complete", "item": {"index": 115, "total": 182, "id": "p-015:114"}, "duration_ms": 26747, "metrics": {}}
+{"ts": "2026-12-11T06:03:14.070711+00:00", "event": "item_start", "item": {"index": 116, "total": 182, "id": "p-015:115", "label": "Franklin demonstrated a capacity for self-revision by repudiating his past as a "}}
+{"ts": "2026-12-11T06:03:38.341435+00:00", "event": "item_complete", "item": {"index": 116, "total": 182, "id": "p-015:115"}, "duration_ms": 24270, "metrics": {}}
+{"ts": "2026-12-11T06:03:38.666633+00:00", "event": "item_start", "item": {"index": 117, "total": 182, "id": "p-015:116", "label": "Benjamin Franklin spent his final years at his Market Street home in Philadelphi"}}
+{"ts": "2026-12-11T06:03:58.700995+00:00", "event": "item_complete", "item": {"index": 117, "total": 182, "id": "p-015:116"}, "duration_ms": 20034, "metrics": {}}
+{"ts": "2026-12-11T06:03:59.197591+00:00", "event": "item_start", "item": {"index": 118, "total": 182, "id": "p-015:117", "label": "Benjamin Franklin died on April 17, 1790, at age eighty-four; his funeral proces"}}
+{"ts": "2026-12-11T06:04:25.125267+00:00", "event": "item_complete", "item": {"index": 118, "total": 182, "id": "p-015:117"}, "duration_ms": 25926, "metrics": {}}
+{"ts": "2026-12-11T06:04:25.526604+00:00", "event": "item_start", "item": {"index": 119, "total": 182, "id": "p-015:118", "label": "Franklin's self-composed epitaph, written in his youth and used at his death, em"}}
+{"ts": "2026-12-11T06:04:55.268930+00:00", "event": "item_complete", "item": {"index": 119, "total": 182, "id": "p-015:118"}, "duration_ms": 29741, "metrics": {}}
+{"ts": "2026-12-11T06:04:55.883286+00:00", "event": "item_start", "item": {"index": 120, "total": 182, "id": "p-015:119", "label": "Benjamin Franklin's moral transformation from slaveholder to abolitionist repres"}}
+{"ts": "2026-12-11T06:05:24.051359+00:00", "event": "item_complete", "item": {"index": 120, "total": 182, "id": "p-015:119"}, "duration_ms": 28167, "metrics": {}}
+{"ts": "2026-12-11T06:05:24.487003+00:00", "event": "item_start", "item": {"index": 121, "total": 182, "id": "p-016:120", "label": "At twenty, Franklin conceived a systematic thirteen-virtue self-improvement proj"}}
+{"ts": "2026-12-11T06:05:54.048773+00:00", "event": "item_complete", "item": {"index": 121, "total": 182, "id": "p-016:120"}, "duration_ms": 29561, "metrics": {}}
+{"ts": "2026-12-11T06:05:54.416461+00:00", "event": "item_start", "item": {"index": 122, "total": 182, "id": "p-016:121", "label": "Franklin recognized his tendency toward clever argument and witty disputation wa"}}
+{"ts": "2026-12-11T06:06:22.599101+00:00", "event": "item_complete", "item": {"index": 122, "total": 182, "id": "p-016:121"}, "duration_ms": 28181, "metrics": {}}
+{"ts": "2026-12-11T06:06:22.942700+00:00", "event": "item_start", "item": {"index": 123, "total": 182, "id": "p-016:122", "label": "A Quaker friend criticized Franklin for being widely regarded as proud; Franklin"}}
+{"ts": "2026-12-11T06:06:48.346116+00:00", "event": "item_complete", "item": {"index": 123, "total": 182, "id": "p-016:122"}, "duration_ms": 25401, "metrics": {}}
+{"ts": "2026-12-11T06:06:48.769386+00:00", "event": "item_start", "item": {"index": 124, "total": 182, "id": "p-016:123", "label": "Franklin's thirteen-virtue project revealed his core cognitive style: systematic"}}
+{"ts": "2026-12-11T06:07:17.132565+00:00", "event": "item_complete", "item": {"index": 124, "total": 182, "id": "p-016:123"}, "duration_ms": 28361, "metrics": {}}
+{"ts": "2026-12-11T06:07:17.619712+00:00", "event": "item_start", "item": {"index": 125, "total": 182, "id": "p-016:124", "label": "Franklin found the virtue of Order particularly difficult and eventually abandon"}}
+{"ts": "2026-12-11T06:07:43.543581+00:00", "event": "item_complete", "item": {"index": 125, "total": 182, "id": "p-016:124"}, "duration_ms": 25923, "metrics": {}}
+{"ts": "2026-12-11T06:07:43.877468+00:00", "event": "item_start", "item": {"index": 126, "total": 182, "id": "p-016:125", "label": "At twenty, Franklin undertook an ambitious self-improvement project that became "}}
+{"ts": "2026-12-11T06:08:10.858240+00:00", "event": "item_complete", "item": {"index": 126, "total": 182, "id": "p-016:125"}, "duration_ms": 26980, "metrics": {}}
+{"ts": "2026-12-11T06:08:11.190983+00:00", "event": "item_start", "item": {"index": 127, "total": 182, "id": "p-017:126", "label": "Benjamin Franklin abandoned Calvinist Protestantism in his teenage years in favo"}}
+{"ts": "2026-12-11T06:08:38.509531+00:00", "event": "item_error", "item": {"index": 127, "total": 182, "id": "p-017:126"}, "error": {"error_class": "ValidationError", "message": "SEC external_standards out of range: -0.6", "retryable": false}}
+{"ts": "2026-12-11T06:08:38.824260+00:00", "event": "item_start", "item": {"index": 128, "total": 182, "id": "p-017:127", "label": "Benjamin Franklin briefly explored atheistic rationalism during his time in Lond"}}
+{"ts": "2026-12-11T06:09:05.108367+00:00", "event": "item_error", "item": {"index": 128, "total": 182, "id": "p-017:127"}, "error": {"error_class": "ValidationError", "message": "SEC external_standards out of range: -0.5", "retryable": false}}
+{"ts": "2026-12-11T06:09:05.428654+00:00", "event": "item_start", "item": {"index": 129, "total": 182, "id": "p-017:128", "label": "Benjamin Franklin developed a mature religious philosophy combining Deistic theo"}}
+{"ts": "2026-12-11T06:09:34.101425+00:00", "event": "item_complete", "item": {"index": 129, "total": 182, "id": "p-017:128"}, "duration_ms": 28672, "metrics": {}}
+{"ts": "2026-12-11T06:09:34.419457+00:00", "event": "item_start", "item": {"index": 130, "total": 182, "id": "p-017:129", "label": "Benjamin Franklin established the Philadelphia preaching hall as a structure for"}}
+{"ts": "2026-12-11T06:10:02.474025+00:00", "event": "item_complete", "item": {"index": 130, "total": 182, "id": "p-017:129"}, "duration_ms": 28054, "metrics": {}}
+{"ts": "2026-12-11T06:10:02.781235+00:00", "event": "item_start", "item": {"index": 131, "total": 182, "id": "p-017:130", "label": "Benjamin Franklin demonstrated active opposition to sectarian rivalries and pers"}}
+{"ts": "2026-12-11T06:10:37.209580+00:00", "event": "item_complete", "item": {"index": 131, "total": 182, "id": "p-017:130"}, "duration_ms": 34428, "metrics": {}}
+{"ts": "2026-12-11T06:10:37.547063+00:00", "event": "item_start", "item": {"index": 132, "total": 182, "id": "p-018:131", "label": "Benjamin Franklin strategically constructed his Autobiography between 1771 and 1"}}
+{"ts": "2026-12-11T06:11:05.980682+00:00", "event": "item_complete", "item": {"index": 132, "total": 182, "id": "p-018:131"}, "duration_ms": 28433, "metrics": {}}
+{"ts": "2026-12-11T06:11:06.286115+00:00", "event": "item_start", "item": {"index": 133, "total": 182, "id": "p-018:132", "label": "Benjamin Franklin's marriage deteriorated over time, an emotional reality he cho"}}
+{"ts": "2026-12-11T06:11:41.920457+00:00", "event": "item_complete", "item": {"index": 133, "total": 182, "id": "p-018:132"}, "duration_ms": 35633, "metrics": {}}
+{"ts": "2026-12-11T06:11:42.246480+00:00", "event": "item_start", "item": {"index": 134, "total": 182, "id": "p-018:133", "label": "Benjamin Franklin experienced a significant break with his son William, an emoti"}}
+{"ts": "2026-12-11T06:12:15.292449+00:00", "event": "item_complete", "item": {"index": 134, "total": 182, "id": "p-018:133"}, "duration_ms": 33045, "metrics": {}}
+{"ts": "2026-12-11T06:12:15.600318+00:00", "event": "item_start", "item": {"index": 135, "total": 182, "id": "p-018:134", "label": "Benjamin Franklin experienced deep grief over the death of Franky, an emotional "}}
+{"ts": "2026-12-11T06:12:50.266093+00:00", "event": "item_complete", "item": {"index": 135, "total": 182, "id": "p-018:134"}, "duration_ms": 34665, "metrics": {}}
+{"ts": "2026-12-11T06:12:50.579212+00:00", "event": "item_start", "item": {"index": 136, "total": 182, "id": "p-018:135", "label": "Benjamin Franklin developed emotionally complex French relationships during his "}}
+{"ts": "2026-12-11T06:13:27.869356+00:00", "event": "item_complete", "item": {"index": 136, "total": 182, "id": "p-018:135"}, "duration_ms": 37289, "metrics": {}}
+{"ts": "2026-12-11T06:13:28.157298+00:00", "event": "item_start", "item": {"index": 137, "total": 182, "id": "p-018:136", "label": "Benjamin Franklin mastered the craft of selective self-presentation through writ"}}
+{"ts": "2026-12-11T06:14:04.414010+00:00", "event": "item_complete", "item": {"index": 137, "total": 182, "id": "p-018:136"}, "duration_ms": 36256, "metrics": {}}
+{"ts": "2026-12-11T06:14:04.687592+00:00", "event": "item_start", "item": {"index": 138, "total": 182, "id": "p-018:137", "label": "Benjamin Franklin's Autobiography embodies his philosophy of engaging with the w"}}
+{"ts": "2026-12-11T06:14:32.184971+00:00", "event": "item_complete", "item": {"index": 138, "total": 182, "id": "p-018:137"}, "duration_ms": 27497, "metrics": {}}
+{"ts": "2026-12-11T06:14:32.477731+00:00", "event": "item_start", "item": {"index": 139, "total": 182, "id": "p-019:138", "label": "Benjamin Franklin developed a distinctive cognitive pattern of identifying infor"}}
+{"ts": "2026-12-11T06:14:51.299447+00:00", "event": "item_complete", "item": {"index": 139, "total": 182, "id": "p-019:138"}, "duration_ms": 18821, "metrics": {}}
+{"ts": "2026-12-11T06:14:51.565252+00:00", "event": "item_start", "item": {"index": 140, "total": 182, "id": "p-019:139", "label": "Benjamin Franklin established a defining cognitive reflex: when encountering pro"}}
+{"ts": "2026-12-11T06:15:21.328511+00:00", "event": "item_complete", "item": {"index": 140, "total": 182, "id": "p-019:139"}, "duration_ms": 29762, "metrics": {}}
+{"ts": "2026-12-11T06:15:21.602820+00:00", "event": "item_start", "item": {"index": 141, "total": 182, "id": "p-019:140", "label": "Benjamin Franklin consistently prioritized practical utility and measurable resu"}}
+{"ts": "2026-12-11T06:15:44.421986+00:00", "event": "item_complete", "item": {"index": 141, "total": 182, "id": "p-019:140"}, "duration_ms": 22818, "metrics": {}}
+{"ts": "2026-12-11T06:15:45.196919+00:00", "event": "item_start", "item": {"index": 142, "total": 182, "id": "p-019:141", "label": "Benjamin Franklin strategically downplayed his personal role in achievements thr"}}
+{"ts": "2026-12-11T06:16:14.779166+00:00", "event": "item_skip", "item": {"index": 142, "total": 182, "id": "p-019:141"}, "reason": "enrichment returned None"}
+{"ts": "2026-12-11T06:16:15.090885+00:00", "event": "item_start", "item": {"index": 143, "total": 182, "id": "p-019:142", "label": "Benjamin Franklin integrated his social life with intellectual inquiry by using "}}
+{"ts": "2026-12-11T06:16:41.540721+00:00", "event": "item_complete", "item": {"index": 143, "total": 182, "id": "p-019:142"}, "duration_ms": 26449, "metrics": {}}
+{"ts": "2026-12-11T06:16:41.853410+00:00", "event": "item_start", "item": {"index": 144, "total": 182, "id": "p-019:143", "label": "Benjamin Franklin's pattern of moving between diverse domains\u2014science, politics,"}}
+{"ts": "2026-12-11T06:17:05.174081+00:00", "event": "item_complete", "item": {"index": 144, "total": 182, "id": "p-019:143"}, "duration_ms": 23320, "metrics": {}}
+{"ts": "2026-12-11T06:17:05.446903+00:00", "event": "item_start", "item": {"index": 145, "total": 182, "id": "p-019:144", "label": "Benjamin Franklin changed his mind on slavery, youthful rationalism, the British"}}
+{"ts": "2026-12-11T06:17:32.119838+00:00", "event": "item_complete", "item": {"index": 145, "total": 182, "id": "p-019:144"}, "duration_ms": 26672, "metrics": {}}
+{"ts": "2026-12-11T06:17:32.414066+00:00", "event": "item_start", "item": {"index": 146, "total": 182, "id": "p-019:145", "label": "Benjamin Franklin experienced conflict with William that required him to reconsi"}}
+{"ts": "2026-12-11T06:18:05.272417+00:00", "event": "item_skip", "item": {"index": 146, "total": 182, "id": "p-019:145"}, "reason": "enrichment returned None"}
+{"ts": "2026-12-11T06:18:05.743967+00:00", "event": "item_start", "item": {"index": 147, "total": 182, "id": "p-020:146", "label": "Peter Collinson served as Franklin's crucial conduit to the European scientific "}}
+{"ts": "2026-12-11T06:18:31.815050+00:00", "event": "item_complete", "item": {"index": 147, "total": 182, "id": "p-020:146"}, "duration_ms": 26070, "metrics": {}}
+{"ts": "2026-12-11T06:18:32.127771+00:00", "event": "item_start", "item": {"index": 148, "total": 182, "id": "p-020:147", "label": "Franklin conducted electrical experiments initiated by materials and guidance fr"}}
+{"ts": "2026-12-11T06:18:55.777870+00:00", "event": "item_complete", "item": {"index": 148, "total": 182, "id": "p-020:147"}, "duration_ms": 23649, "metrics": {}}
+{"ts": "2026-12-11T06:18:56.177098+00:00", "event": "item_start", "item": {"index": 149, "total": 182, "id": "p-020:148", "label": "Franklin encouraged and supported Joseph Priestley in his scientific work, inclu"}}
+{"ts": "2026-12-11T06:19:24.809387+00:00", "event": "item_complete", "item": {"index": 149, "total": 182, "id": "p-020:148"}, "duration_ms": 28632, "metrics": {}}
+{"ts": "2026-12-11T06:19:25.142487+00:00", "event": "item_start", "item": {"index": 150, "total": 182, "id": "p-020:149", "label": "Franklin and Joseph Priestley engaged in mutual intellectual stimulation, with P"}}
+{"ts": "2026-12-11T06:19:48.452170+00:00", "event": "item_complete", "item": {"index": 150, "total": 182, "id": "p-020:149"}, "duration_ms": 23309, "metrics": {}}
+{"ts": "2026-12-11T06:19:48.748479+00:00", "event": "item_start", "item": {"index": 151, "total": 182, "id": "p-020:150", "label": "Franklin developed a correspondence and friendship with David Hume based on shar"}}
+{"ts": "2026-12-11T06:20:17.655443+00:00", "event": "item_complete", "item": {"index": 151, "total": 182, "id": "p-020:150"}, "duration_ms": 28906, "metrics": {}}
+{"ts": "2026-12-11T06:20:17.920646+00:00", "event": "item_start", "item": {"index": 152, "total": 182, "id": "p-020:151", "label": "Franklin and David Hume exchanged observations, recommendations, and friendly ar"}}
+{"ts": "2026-12-11T06:20:42.934739+00:00", "event": "item_complete", "item": {"index": 152, "total": 182, "id": "p-020:151"}, "duration_ms": 25013, "metrics": {}}
+{"ts": "2026-12-11T06:20:43.219125+00:00", "event": "item_start", "item": {"index": 153, "total": 182, "id": "p-020:152", "label": "Franklin formed an unlikely friendship with evangelist George Whitefield despite"}}
+{"ts": "2026-12-11T06:21:11.102225+00:00", "event": "item_complete", "item": {"index": 153, "total": 182, "id": "p-020:152"}, "duration_ms": 27882, "metrics": {}}
+{"ts": "2026-12-11T06:21:11.410703+00:00", "event": "item_start", "item": {"index": 154, "total": 182, "id": "p-020:153", "label": "Franklin demonstrated capacity for connection across ideological boundaries by m"}}
+{"ts": "2026-12-11T06:21:36.498755+00:00", "event": "item_complete", "item": {"index": 154, "total": 182, "id": "p-020:153"}, "duration_ms": 25087, "metrics": {}}
+{"ts": "2026-12-11T06:21:36.868110+00:00", "event": "item_start", "item": {"index": 155, "total": 182, "id": "p-020:154", "label": "Franklin's relationships with Peter Collinson, Joseph Priestley, David Hume, and"}}
+{"ts": "2026-12-11T06:22:06.815384+00:00", "event": "item_complete", "item": {"index": 155, "total": 182, "id": "p-020:154"}, "duration_ms": 29945, "metrics": {}}
+{"ts": "2026-12-11T06:22:07.328301+00:00", "event": "item_start", "item": {"index": 156, "total": 182, "id": "p-021:155", "label": "Benjamin's escape from the apprenticeship created a lasting rift with James; tho"}}
+{"ts": "2026-12-11T06:22:36.784172+00:00", "event": "item_complete", "item": {"index": 156, "total": 182, "id": "p-021:155"}, "duration_ms": 29455, "metrics": {}}
+{"ts": "2026-12-11T06:22:37.198604+00:00", "event": "item_start", "item": {"index": 157, "total": 182, "id": "p-021:156", "label": "James Franklin's domination during their early relationship left Benjamin with a"}}
+{"ts": "2026-12-11T06:23:10.980946+00:00", "event": "item_complete", "item": {"index": 157, "total": 182, "id": "p-021:156"}, "duration_ms": 33782, "metrics": {}}
+{"ts": "2026-12-11T06:23:11.351056+00:00", "event": "item_start", "item": {"index": 158, "total": 182, "id": "p-021:157", "label": "Benjamin sent his own son to work in James's print shop during James's illness, "}}
+{"ts": "2026-12-11T06:23:39.317574+00:00", "event": "item_complete", "item": {"index": 158, "total": 182, "id": "p-021:157"}, "duration_ms": 27966, "metrics": {}}
+{"ts": "2026-12-11T06:23:39.900552+00:00", "event": "item_start", "item": {"index": 159, "total": 182, "id": "p-021:158", "label": "The estrangement between Benjamin and his son William over the Revolution became"}}
+{"ts": "2026-12-11T06:24:13.680340+00:00", "event": "item_complete", "item": {"index": 159, "total": 182, "id": "p-021:158"}, "duration_ms": 33779, "metrics": {}}
+{"ts": "2026-12-11T06:24:14.158749+00:00", "event": "item_start", "item": {"index": 160, "total": 182, "id": "p-021:159", "label": "Benjamin never forgave William for choosing loyalty to the Crown over American i"}}
+{"ts": "2026-12-11T06:24:43.257241+00:00", "event": "item_complete", "item": {"index": 160, "total": 182, "id": "p-021:159"}, "duration_ms": 29097, "metrics": {}}
+{"ts": "2026-12-11T06:24:43.762698+00:00", "event": "item_start", "item": {"index": 161, "total": 182, "id": "p-021:160", "label": "Benjamin's will made permanent the emotional wound with William, demonstrating t"}}
+{"ts": "2026-12-11T06:25:12.869775+00:00", "event": "item_complete", "item": {"index": 161, "total": 182, "id": "p-021:160"}, "duration_ms": 29106, "metrics": {}}
+{"ts": "2026-12-11T06:25:13.543313+00:00", "event": "item_start", "item": {"index": 162, "total": 182, "id": "p-021:161", "label": "Benjamin and John Adams served together on the Declaration committee and as co-c"}}
+{"ts": "2026-12-11T06:25:46.190174+00:00", "event": "item_complete", "item": {"index": 162, "total": 182, "id": "p-021:161"}, "duration_ms": 32641, "metrics": {}}
+{"ts": "2026-12-11T06:25:46.978521+00:00", "event": "item_start", "item": {"index": 163, "total": 182, "id": "p-021:162", "label": "Benjamin encountered John Adams's accusations of laziness and dissipation, while"}}
+{"ts": "2026-12-11T06:26:14.788492+00:00", "event": "item_complete", "item": {"index": 163, "total": 182, "id": "p-021:162"}, "duration_ms": 27805, "metrics": {}}
+{"ts": "2026-12-11T06:26:15.731791+00:00", "event": "item_start", "item": {"index": 164, "total": 182, "id": "p-021:163", "label": "Benjamin practiced his characteristic method of indirect resistance and influenc"}}
+{"ts": "2026-12-11T06:26:43.590045+00:00", "event": "item_complete", "item": {"index": 164, "total": 182, "id": "p-021:163"}, "duration_ms": 27857, "metrics": {}}
+{"ts": "2026-12-11T06:26:44.064581+00:00", "event": "item_start", "item": {"index": 165, "total": 182, "id": "p-022:164", "label": "Franklin achieved financial independence by his early forties through success in"}}
+{"ts": "2026-12-11T06:27:08.842975+00:00", "event": "item_complete", "item": {"index": 165, "total": 182, "id": "p-022:164"}, "duration_ms": 24778, "metrics": {}}
+{"ts": "2026-12-11T06:27:09.437330+00:00", "event": "item_start", "item": {"index": 166, "total": 182, "id": "p-022:165", "label": "Franklin retired from active business at forty-two, viewing financial independen"}}
+{"ts": "2026-12-11T06:27:36.087644+00:00", "event": "item_complete", "item": {"index": 166, "total": 182, "id": "p-022:165"}, "duration_ms": 26650, "metrics": {}}
+{"ts": "2026-12-11T06:27:36.490865+00:00", "event": "item_start", "item": {"index": 167, "total": 182, "id": "p-022:166", "label": "Franklin maintained modest, tradesman-like habits despite substantial wealth, re"}}
+{"ts": "2026-12-11T06:28:05.978646+00:00", "event": "item_complete", "item": {"index": 167, "total": 182, "id": "p-022:166"}, "duration_ms": 29487, "metrics": {}}
+{"ts": "2026-12-11T06:28:06.400912+00:00", "event": "item_start", "item": {"index": 168, "total": 182, "id": "p-022:167", "label": "Franklin's refusal of salary for public offices was both a genuine belief in fin"}}
+{"ts": "2026-12-11T06:28:37.288583+00:00", "event": "item_complete", "item": {"index": 168, "total": 182, "id": "p-022:167"}, "duration_ms": 30887, "metrics": {}}
+{"ts": "2026-12-11T06:28:39.029427+00:00", "event": "item_start", "item": {"index": 169, "total": 182, "id": "p-022:168", "label": "Franklin used financial independence to pursue science, politics, and diplomacy "}}
+{"ts": "2026-12-11T06:29:07.834850+00:00", "event": "item_complete", "item": {"index": 169, "total": 182, "id": "p-022:168"}, "duration_ms": 28805, "metrics": {}}
+{"ts": "2026-12-11T06:29:08.616984+00:00", "event": "item_start", "item": {"index": 170, "total": 182, "id": "p-022:169", "label": "Franklin bequeathed \u00a31,000 each to Boston and Philadelphia in his will with inst"}}
+{"ts": "2026-12-11T06:29:37.489852+00:00", "event": "item_complete", "item": {"index": 170, "total": 182, "id": "p-022:169"}, "duration_ms": 28872, "metrics": {}}
+{"ts": "2026-12-11T06:29:38.128637+00:00", "event": "item_start", "item": {"index": 171, "total": 182, "id": "p-022:170", "label": "Franklin conceptualized compound social investment as an application of his own "}}
+{"ts": "2026-12-11T06:30:01.552292+00:00", "event": "item_complete", "item": {"index": 171, "total": 182, "id": "p-022:170"}, "duration_ms": 23423, "metrics": {}}
+{"ts": "2026-12-11T06:30:02.120004+00:00", "event": "item_start", "item": {"index": 172, "total": 182, "id": "p-022:171", "label": "Franklin's rise from tradesman's son without inheritance to financial independen"}}
+{"ts": "2026-12-11T06:30:29.118384+00:00", "event": "item_complete", "item": {"index": 172, "total": 182, "id": "p-022:171"}, "duration_ms": 26998, "metrics": {}}
+{"ts": "2026-12-11T06:30:29.818155+00:00", "event": "item_start", "item": {"index": 173, "total": 182, "id": "p-023:172", "label": "Benjamin Franklin suffered from chronic illnesses in his later decades including"}}
+{"ts": "2026-12-11T06:30:57.220390+00:00", "event": "item_complete", "item": {"index": 173, "total": 182, "id": "p-023:172"}, "duration_ms": 27401, "metrics": {}}
+{"ts": "2026-12-11T06:30:57.756416+00:00", "event": "item_start", "item": {"index": 174, "total": 182, "id": "p-023:173", "label": "Benjamin Franklin responded to his chronic illnesses by systematically investiga"}}
+{"ts": "2026-12-11T06:31:27.902329+00:00", "event": "item_complete", "item": {"index": 174, "total": 182, "id": "p-023:173"}, "duration_ms": 30145, "metrics": {}}
+{"ts": "2026-12-11T06:31:28.359345+00:00", "event": "item_start", "item": {"index": 175, "total": 182, "id": "p-023:174", "label": "Benjamin Franklin demonstrated novel swimming techniques that attracted attentio"}}
+{"ts": "2026-12-11T06:31:49.362850+00:00", "event": "item_complete", "item": {"index": 175, "total": 182, "id": "p-023:174"}, "duration_ms": 21002, "metrics": {}}
+{"ts": "2026-12-11T06:31:49.864940+00:00", "event": "item_start", "item": {"index": 176, "total": 182, "id": "p-023:175", "label": "Benjamin Franklin embraced physical appetite and sensuality\u2014food, drink, company"}}
+{"ts": "2026-12-11T06:32:28.324147+00:00", "event": "item_skip", "item": {"index": 176, "total": 182, "id": "p-023:175"}, "reason": "enrichment returned None"}
+{"ts": "2026-12-11T06:32:28.780017+00:00", "event": "item_start", "item": {"index": 177, "total": 182, "id": "p-023:176", "label": "Benjamin Franklin formulated his approach to Chastity within the Thirteen Virtue"}}
+{"ts": "2026-12-11T06:32:56.109577+00:00", "event": "item_error", "item": {"index": 177, "total": 182, "id": "p-023:176"}, "error": {"error_class": "ValidationError", "message": "SEC external_standards out of range: -0.6", "retryable": false}}
+{"ts": "2026-12-11T06:32:56.480835+00:00", "event": "item_start", "item": {"index": 178, "total": 182, "id": "p-023:177", "label": "Benjamin Franklin's systematic, experimental, and pragmatic approach to physical"}}
+{"ts": "2026-12-11T06:33:20.387127+00:00", "event": "item_complete", "item": {"index": 178, "total": 182, "id": "p-023:177"}, "duration_ms": 23905, "metrics": {}}
+{"ts": "2026-12-11T06:33:20.912056+00:00", "event": "item_start", "item": {"index": 179, "total": 182, "id": "p-024:178", "label": "Benjamin Franklin demonstrated that a single human mind, properly organized and "}}
+{"ts": "2026-12-11T06:33:50.628502+00:00", "event": "item_complete", "item": {"index": 179, "total": 182, "id": "p-024:178"}, "duration_ms": 29716, "metrics": {}}
+{"ts": "2026-12-11T06:33:51.259713+00:00", "event": "item_start", "item": {"index": 180, "total": 182, "id": "p-024:179", "label": "Benjamin Franklin's approach was characterized by systematic curiosity and pract"}}
+{"ts": "2026-12-11T06:34:14.905053+00:00", "event": "item_complete", "item": {"index": 180, "total": 182, "id": "p-024:179"}, "duration_ms": 23634, "metrics": {}}
+{"ts": "2026-12-11T06:34:16.545110+00:00", "event": "item_start", "item": {"index": 181, "total": 182, "id": "p-024:180", "label": "Benjamin Franklin explained and tamed electricity, designed institutional struct"}}
+{"ts": "2026-12-11T06:34:41.691777+00:00", "event": "item_complete", "item": {"index": 181, "total": 182, "id": "p-024:180"}, "duration_ms": 25130, "metrics": {}}
+{"ts": "2026-12-11T06:34:42.089736+00:00", "event": "item_start", "item": {"index": 182, "total": 182, "id": "p-024:181", "label": "Benjamin Franklin's legacy was methodological rather than theoretical\u2014a systemat"}}
+{"ts": "2026-12-11T06:35:03.684836+00:00", "event": "item_complete", "item": {"index": 182, "total": 182, "id": "p-024:181"}, "duration_ms": 21593, "metrics": {}}
+{"ts": "2026-12-11T06:35:04.333924+00:00", "event": "step_complete", "step": "enrich_cognitive", "stats": {"total": 182, "successes": 157, "skips": 20, "errors": 5}, "duration_ms": 5561424}

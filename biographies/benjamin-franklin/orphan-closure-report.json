@@ -1,0 +1,130 @@
+{
+  "total_orphans": 6,
+  "passages_checked": 12,
+  "gap_entities_found": 36,
+  "edges_added": 51,
+  "standalone": 0,
+  "failed_passages": 0,
+  "details": [
+    {
+      "passage_id": "p-002",
+      "total_entities": 6,
+      "gap_entities": [
+        "Absorb and synthesize information from multiple knowledge domains"
+      ],
+      "edges_added": 2
+    },
+    {
+      "passage_id": "p-004",
+      "total_entities": 22,
+      "gap_entities": [
+        "Demonstrate physical vigor and sobriety"
+      ],
+      "edges_added": 3
+    },
+    {
+      "passage_id": "p-005",
+      "total_entities": 9,
+      "gap_entities": [
+        "Democratize knowledge and intellectual access beyond credentialed scholars",
+        "Create a volunteer fire company to address fire prevention in Philadelphia",
+        "Reform educational institutions to teach practical and useful knowledge",
+        "Establish a hospital through innovative public-private funding",
+        "Develop standing queries as collaborative investigation tools",
+        "Attribute institutional credit to group rather than self"
+      ],
+      "edges_added": 9
+    },
+    {
+      "passage_id": "p-007",
+      "total_entities": 9,
+      "gap_entities": [
+        "Secure stable partnership and domestic life",
+        "Expand intellectual and diplomatic influence beyond Philadelphia",
+        "Secure successful education and advancement for William",
+        "Manage household and business affairs during Franklin's absences",
+        "Overcome fear of sea travel to reunite with Franklin",
+        "Achieve reconciliation with William over political differences",
+        "Maintain close relationship with Sally in old age",
+        "Maintain connection with family despite geographical separation"
+      ],
+      "edges_added": 7
+    },
+    {
+      "passage_id": "p-008",
+      "total_entities": 6,
+      "gap_entities": [
+        "Satisfy intellectual curiosity across diverse scientific domains",
+        "Conduct thorough, documented scientific investigations and communicate findings"
+      ],
+      "edges_added": 4
+    },
+    {
+      "passage_id": "p-010",
+      "total_entities": 9,
+      "gap_entities": [
+        "Expand intellectual and diplomatic influence beyond Philadelphia",
+        "Secure proprietary reform in Pennsylvania",
+        "Represent colonial interests to British political and intellectual establishment",
+        "Foster intellectual development in others through mentorship",
+        "Maintain warm domestic household relationships",
+        "Redirect colonial grievances toward specific governors rather than Parliament",
+        "Exercise diplomatic compromise in managing structural political conflict",
+        "Build meaningful relationships across ideological boundaries"
+      ],
+      "edges_added": 8
+    },
+    {
+      "passage_id": "p-011",
+      "total_entities": 5,
+      "gap_entities": [
+        "Advance Enlightenment rationalism over religious authority in founding documents",
+        "Vindicate patriotic sacrifice through final disposition of estate"
+      ],
+      "edges_added": 2
+    },
+    {
+      "passage_id": "p-013",
+      "total_entities": 23,
+      "gap_entities": [
+        "curiosity about electricity",
+        "Conduct romantic/intellectual correspondence with Madame Brillon",
+        "Secure marriage with Madame Helv\u00e9tius"
+      ],
+      "edges_added": 6
+    },
+    {
+      "passage_id": "p-015",
+      "total_entities": 4,
+      "gap_entities": [
+        "Complete and publish autobiography as foundational American document"
+      ],
+      "edges_added": 1
+    },
+    {
+      "passage_id": "p-017",
+      "total_entities": 17,
+      "gap_entities": [
+        "Understand divine truth through reason"
+      ],
+      "edges_added": 4
+    },
+    {
+      "passage_id": "p-020",
+      "total_entities": 23,
+      "gap_entities": [
+        "Conduct electrical experiments and discover principles of electricity"
+      ],
+      "edges_added": 3
+    },
+    {
+      "passage_id": "p-021",
+      "total_entities": 7,
+      "gap_entities": [
+        "Maintain vigilance against authoritarian abuse",
+        "Support James's family after his death"
+      ],
+      "edges_added": 2
+    }
+  ]
+}
