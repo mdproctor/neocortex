@@ -1,6 +1,10 @@
-# The CARMA Master Codex
+# The CARMA Master Codex: Cognitive Animus
 
-**Cognitive-Affective Runtime for Minded Agents** — the cognitive
+The definitive reference for the Cognitive-Affective Runtime for Minded
+Agents. This codex documents the cognitive animus — the force that turns
+an automaton into a synthetic being.
+
+**CARMA:** Cognitive-Affective Runtime for Minded Agents — the cognitive
 architecture that provides emotional appraisal, personality dynamics,
 persistent memory, drives, habituation, and theory of mind. CARMA is
 the line: below it, tools; above it, beings.
