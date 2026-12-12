@@ -2,7 +2,7 @@
 
 ## Last Session
 
-Implemented #1363 (Java generation pipeline) and #1361 (KnowledgeEnrichmentPhase). Both reviewed and all findings fixed.
+Implemented #1363 (Java generation pipeline) and #1361 (KnowledgeEnrichmentPhase). Both reviewed and all findings fixed. Filed #1376 (PipelineProgress) and pivoted to it as next priority.
 
 ### #1363 — Java generation pipeline (done, on main in slot)
 
@@ -22,20 +22,37 @@ Review findings fixed: dead ENRICHMENT_SYSTEM_PROMPT removed (instructions moved
 
 Branch: `issue-1361-knowledge-enrichment-phase` — 7 commits on branch.
 
+### #1376 — PipelineProgress (branch created, brainstorm pending)
+
+Structured progress reporting for generation and gestation pipeline. User-facing — designed for UI consumption, not just logging.
+
+**Key discovery:** The platform already has `casehub-work-progress` — a full tree-structured, event-sourced progress system with `ProgressInstance` (tree nodes), `ProgressDefinition`, `StepDefinition`, `RollupStrategy` (AveragePercentage, CountCompleted, WeightedPercentage), `ProgressUpdatedEvent` (CDI broadcast), REST endpoints, and JPA persistence. The generation pipeline should wire into this, not build its own.
+
+**Design model (from issue discussion):**
+- Stages contain tasks, tasks can be composite (sub-tasks)
+- Discovery → resolution pattern: phases find things, then act on them
+- `ProgressScope` with `AutoCloseable` for try-with-resources stage management
+- State field is `JsonNode` — `{current: 3, total: 100, succeeded: 2, failed: 1, detail: "Charles Darwin (person)"}`
+
+**Investigation needed in brainstorm:**
+1. Does `StepDefinition` handle discovery→resolution (findings as subtree)?
+2. Can `ProgressDefinition` be loaded dynamically (phase list not fixed at definition time)?
+3. Where does the integration go — neocortex depends on work-progress directly, or through cognition layer?
+
+Branch: `issue-1376-pipeline-progress` — created, no commits yet.
+
 ## Immediate Next Step
 
-#1362 — ConfidenceCalibrationPhase (M/Med). Needs brainstorm + design. Same consolidation phase pattern — the session built deep context on this architecture.
+Brainstorm #1376. Read `casehub-work-progress` API (platform JARs), map to generation pipeline's needs, design integration. See issue #1376 and its three comments for full context.
 
 ## Queue State
 
-Active: #1362 (ConfidenceCalibrationPhase). Done: #1363, #1361.
+Active: #1376 (PipelineProgress). Done: #1363, #1361. Waiting: #1362 (ConfidenceCalibrationPhase — moved after #1376).
 
 ## References
 
 - `generation-pipeline/` — new module (all files)
-- `mindmap-api/.../AnnotatedPassage.java`, `ResolvedEntity.java`, `CandidateEntity.java` — moved value types
-- `MindMapExtractor.java:202-207` — parse(AnnotatedPassage) overload
 - `KnowledgeEnrichmentPhase.java` — new consolidation phase
 - `InceptionConsolidationFactory.java:70-76` — knowledgeEnrichment factory method
-- `docs/specs/issue-1361-knowledge-enrichment-phase/` — enrichment spec
-- `wsp-casehub-neocortex/plans/2026-12-12-knowledge-enrichment-phase.md` — enrichment plan
+- GitHub #1376 + 3 comments — full progress design context
+- `casehub-work-progress` — platform progress API (in Maven repo, not in neocortex)
