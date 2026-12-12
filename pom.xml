@@ -110,6 +110,7 @@
     <module>corpus-management</module>
     <module>corpus-management-spring</module>
     <module>corpus-git</module>
+    <module>generation-pipeline</module>
 
     <module>examples/example-text-analysis</module>
     <module>examples/example-rag-pipeline</module>
