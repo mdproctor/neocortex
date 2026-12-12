@@ -614,4 +614,47 @@ class ConsolidationSchedulerTest {
     }
 
 
+    @Test
+    void runPhasesInjectsProgressScopeIntoPhases() {
+        var receivedScopes = new ArrayList<io.casehub.neocortex.cognition.progress.ProgressScope>();
+        ConsolidationPhase trackingPhase = new ConsolidationPhase() {
+            @Override
+            public String name()                               {return "tracking";}
+
+            @Override
+            public void run(String tenantId, List<String> sub) {}
+
+            @Override
+            public void setProgressScope(io.casehub.neocortex.cognition.progress.ProgressScope scope) {
+                receivedScopes.add(scope);
+            }
+        };
+
+        var testScheduler = new ConsolidationScheduler(
+                List.of(trackingPhase), idleTracker, memoryStore, null);
+        var events = new ArrayList<String>();
+        testScheduler.setPipelineProgress((name, desc, total) -> {
+            events.add("stage:" + name);
+            return new io.casehub.neocortex.cognition.progress.ProgressScope() {
+                @Override
+                public void item(int c, int s, int f, String d) {
+                    events.add("item:" + d);
+                }
+
+                @Override
+                public io.casehub.neocortex.cognition.progress.ProgressScope beginSubStage(String n, String d2, int t) {
+                    events.add("sub:" + n);
+                    return io.casehub.neocortex.cognition.progress.ProgressScope.NOOP;
+                }
+
+                @Override
+                public void close() {}
+            };
+        });
+        testScheduler.consolidateNow("tenant-1");
+
+        assertThat(receivedScopes).hasSize(1);
+        assertThat(events).contains("sub:tracking");
+        assertThat(events).contains("item:tracking");
+    }
 }

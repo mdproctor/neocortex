@@ -81,6 +81,8 @@ public class ConsolidationScheduler
     private volatile java.time.Clock clock = java.time.Clock.systemUTC();
     private volatile io.casehub.platform.agent.session.SessionPipeline sessionPipeline;
     private volatile io.casehub.neocortex.cognition.journal.CognitiveJournal cognitiveJournal = io.casehub.neocortex.cognition.journal.CognitiveJournal.NOOP;
+    private volatile io.casehub.neocortex.cognition.progress.PipelineProgress pipelineProgress = io.casehub.neocortex.cognition.progress.PipelineProgress.NOOP;
+
 
     @Inject
     ConsolidationScheduler(Instance<ConsolidationPhase> phases,
@@ -92,6 +94,7 @@ public class ConsolidationScheduler
                            Event<ConsolidationCompleted> completionEvent,
                            Instance<io.casehub.neocortex.cognition.journal.CognitiveJournal> cognitiveJournal,
                            Instance<io.casehub.platform.agent.session.SessionPipeline> sessionPipelineInstance,
+                           Instance<io.casehub.neocortex.cognition.progress.PipelineProgress> pipelineProgressInstance,
                            @ConfigProperty(name = "casehub.mindmap.consolidation.interval-minutes",
                                            defaultValue = "5") long intervalMinutes,
                            @ConfigProperty(name = "casehub.mindmap.consolidation.max-starvation-intervals",
@@ -117,6 +120,9 @@ public class ConsolidationScheduler
         }
         if (sessionPipelineInstance.isResolvable()) {
             this.sessionPipeline = sessionPipelineInstance.get();
+        }
+        if (pipelineProgressInstance.isResolvable()) {
+            this.pipelineProgress = pipelineProgressInstance.get();
         }
     }
 
@@ -292,6 +298,11 @@ public class ConsolidationScheduler
         this.cognitiveJournal = journal;
     }
 
+    public void setPipelineProgress(io.casehub.neocortex.cognition.progress.PipelineProgress progress) {
+        this.pipelineProgress = progress != null ? progress : io.casehub.neocortex.cognition.progress.PipelineProgress.NOOP;
+    }
+
+
     public boolean hasSessionPipeline() {
         return this.sessionPipeline != null;
     }
@@ -334,43 +345,53 @@ public List<MissingCapability> validateCapabilities(String tenantId,
         List<AttentionSignal>       allSignals   = new ArrayList<>();
         List<ConsolidationArtifact> allArtifacts = new ArrayList<>();
         LOG.info("Consolidation tick: " + phases.size() + " phases for tenant " + tenantId);
-        long    tickStartNanos = System.nanoTime();
-        var     clock     = this.clock;
-        var     pipeline  = this.sessionPipeline;
-        var     journal   = this.cognitiveJournal;
-        for (ConsolidationPhase phase : phases) {
-            phase.setSessionPipeline(pipeline);
-            phase.setCognitiveJournal(journal);
-            Instant phaseStart = clock.instant();
-            long    phaseStartNanos = System.nanoTime();
-            MutationContext.set("consolidation:" + phase.name());
-            MutationContext.setAgent("_system");
-            try {
-                LOG.info("Phase START: " + phase.name() + " [tenant=" + tenantId + "]");
-                phase.run(tenantId, priority);
-                var phaseSignals = phase.signals();
-                var phaseArtifacts = phase.artifacts();
-                allSignals.addAll(phaseSignals);
-                allArtifacts.addAll(phaseArtifacts);
-                long elapsed = (System.nanoTime() - phaseStartNanos) / 1_000_000L;
-                phaseResults.add(new PhaseResult(phase.name(), phaseStart, clock.instant(), true, null));
-                try {
-                    journal.record(new io.casehub.neocortex.cognition.journal.CognitiveEntry.Consolidated(
-                            tenantId, "_system",
-                            io.casehub.neocortex.cognition.journal.EventRef.consolidation(
-                                    io.casehub.neocortex.cognition.journal.EventRef.tick(tickCount)),
-                            clock.instant(), phase.inputNodeCount(), phase.outputNodeCount(),
-                            elapsed, phase.name()));
-                } catch (Exception je) {
-                    LOG.log(Level.WARNING, "Journal record failed for phase " + phase.name(), je);
+        long tickStartNanos = System.nanoTime();
+        var  clock          = this.clock;
+        var  pipeline       = this.sessionPipeline;
+        var  journal        = this.cognitiveJournal;
+        var  progressRoot   = this.pipelineProgress;
+        try (var consolidationScope = progressRoot.beginStage("consolidation",
+                                                              "Consolidation tick " + tickCount, phases.size())) {
+            int phaseIndex = 0;
+            for (ConsolidationPhase phase : phases) {
+                try (var phaseScope = consolidationScope.beginSubStage(phase.name(), phase.name(), 0)) {
+                    phase.setProgressScope(phaseScope);
+                    phase.setSessionPipeline(pipeline);
+                    phase.setCognitiveJournal(journal);
+                    Instant phaseStart      = clock.instant();
+                    long    phaseStartNanos = System.nanoTime();
+                    MutationContext.set("consolidation:" + phase.name());
+                    MutationContext.setAgent("_system");
+                    try {
+                        LOG.info("Phase START: " + phase.name() + " [tenant=" + tenantId + "]");
+                        phase.run(tenantId, priority);
+                        var phaseSignals   = phase.signals();
+                        var phaseArtifacts = phase.artifacts();
+                        allSignals.addAll(phaseSignals);
+                        allArtifacts.addAll(phaseArtifacts);
+                        long elapsed = (System.nanoTime() - phaseStartNanos) / 1_000_000L;
+                        phaseResults.add(new PhaseResult(phase.name(), phaseStart, clock.instant(), true, null));
+                        try {
+                            journal.record(new io.casehub.neocortex.cognition.journal.CognitiveEntry.Consolidated(
+                                    tenantId, "_system",
+                                    io.casehub.neocortex.cognition.journal.EventRef.consolidation(
+                                            io.casehub.neocortex.cognition.journal.EventRef.tick(tickCount)),
+                                    clock.instant(), phase.inputNodeCount(), phase.outputNodeCount(),
+                                    elapsed, phase.name()));
+                        } catch (Exception je) {
+                            LOG.log(Level.WARNING, "Journal record failed for phase " + phase.name(), je);
+                        }
+                        LOG.info("Phase END: " + phase.name() + " [" + elapsed + "ms, tenant=" + tenantId + "]");
+                    } catch (Exception e) {
+                        phaseResults.add(new PhaseResult(phase.name(), phaseStart, clock.instant(), false, e.getMessage()));
+                        LOG.log(Level.WARNING, "Phase " + phase.name()
+                                               + " failed for tenant " + tenantId, e);
+                    } finally {
+                        MutationContext.clear();
+                    }
                 }
-                LOG.info("Phase END: " + phase.name() + " [" + elapsed + "ms, tenant=" + tenantId + "]");
-            } catch (Exception e) {
-                phaseResults.add(new PhaseResult(phase.name(), phaseStart, clock.instant(), false, e.getMessage()));
-                LOG.log(Level.WARNING, "Phase " + phase.name()
-                                       + " failed for tenant " + tenantId, e);
-            } finally {
-                MutationContext.clear();
+                phaseIndex++;
+                consolidationScope.item(phaseIndex, phaseIndex, 0, phase.name());
             }
         }
         long tickElapsed = (System.nanoTime() - tickStartNanos) / 1_000_000L;
