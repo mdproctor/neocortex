@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480">
+  <style>
+    text { font-family: -apple-system, 'Segoe UI', sans-serif; }
+    .title { font-size: 14px; font-weight: 600; fill: #1a1a2e; }
+    .label { font-size: 11px; fill: #333; }
+    .small { font-size: 10px; fill: #666; }
+    .score { font-size: 10px; fill: #888; font-style: italic; }
+    .node { rx: 6; ry: 6; }
+    .bucket { rx: 8; ry: 8; stroke-dasharray: 6,3; }
+    .arrow { stroke-width: 1.5; fill: none; marker-end: url(#arrowhead); }
+    .cross { stroke: #c0392b; stroke-width: 2.5; }
+    .check { stroke: #27ae60; stroke-width: 2.5; }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#555"/>
+    </marker>
+  </defs>
+
+  <!-- BEFORE -->
+  <text x="200" y="28" text-anchor="middle" class="title">Before: Prefix Bucketing</text>
+
+  <!-- cha bucket -->
+  <rect x="30" y="50" width="170" height="90" fill="#fff3e0" stroke="#e65100" class="bucket" stroke-width="1"/>
+  <text x="115" y="68" text-anchor="middle" class="label" fill="#e65100">bucket "cha"</text>
+  <rect x="45" y="78" width="140" height="22" fill="#ffe0b2" stroke="#e65100" class="node" stroke-width="1"/>
+  <text x="115" y="93" text-anchor="middle" class="small">Charles Robert Darwin</text>
+  <rect x="45" y="106" width="140" height="22" fill="#ffe0b2" stroke="#e65100" class="node" stroke-width="1"/>
+  <text x="115" y="121" text-anchor="middle" class="small">Charles Darwin</text>
+
+  <!-- dar bucket -->
+  <rect x="230" y="50" width="150" height="70" fill="#e3f2fd" stroke="#1565c0" class="bucket" stroke-width="1"/>
+  <text x="305" y="68" text-anchor="middle" class="label" fill="#1565c0">bucket "dar"</text>
+  <rect x="245" y="78" width="120" height="22" fill="#bbdefb" stroke="#1565c0" class="node" stroke-width="1"/>
+  <text x="305" y="93" text-anchor="middle" class="small">Darwin</text>
+
+  <!-- cross between buckets -->
+  <line x1="200" y1="100" x2="230" y2="90" class="cross"/>
+  <line x1="200" y1="90" x2="230" y2="100" class="cross"/>
+  <text x="215" y="120" text-anchor="middle" class="score">never compared</text>
+
+  <!-- JW scores -->
+  <text x="200" y="170" text-anchor="middle" class="title">JW Scores (case-sensitive)</text>
+  <text x="200" y="190" text-anchor="middle" class="score">"Darwin" ↔ "Charles Robert Darwin" → well below 0.85</text>
+  <text x="200" y="205" text-anchor="middle" class="score">"Charles Darwin" ↔ "Charles Robert Darwin" → ~0.91 ✓</text>
+  <text x="200" y="220" text-anchor="middle" class="score">Same bucket, but "Darwin" alone is stranded</text>
+
+  <!-- AFTER -->
+  <text x="600" y="28" text-anchor="middle" class="title">After: Alias-Expanded Bucketing</text>
+
+  <!-- cha bucket expanded -->
+  <rect x="440" y="50" width="170" height="110" fill="#fff3e0" stroke="#e65100" class="bucket" stroke-width="1"/>
+  <text x="525" y="68" text-anchor="middle" class="label" fill="#e65100">bucket "cha"</text>
+  <rect x="455" y="78" width="140" height="22" fill="#ffe0b2" stroke="#e65100" class="node" stroke-width="1"/>
+  <text x="525" y="93" text-anchor="middle" class="small">Charles Robert Darwin</text>
+  <rect x="455" y="106" width="140" height="22" fill="#ffe0b2" stroke="#e65100" class="node" stroke-width="1"/>
+  <text x="525" y="121" text-anchor="middle" class="small">Charles Darwin</text>
+
+  <!-- dar bucket expanded -->
+  <rect x="640" y="50" width="150" height="110" fill="#e3f2fd" stroke="#1565c0" class="bucket" stroke-width="1"/>
+  <text x="715" y="68" text-anchor="middle" class="label" fill="#1565c0">bucket "dar"</text>
+  <rect x="655" y="78" width="120" height="22" fill="#bbdefb" stroke="#1565c0" class="node" stroke-width="1"/>
+  <text x="715" y="93" text-anchor="middle" class="small">Darwin</text>
+  <rect x="655" y="106" width="120" height="22" fill="#c8e6c9" stroke="#2e7d32" class="node" stroke-width="1"/>
+  <text x="715" y="121" text-anchor="middle" class="small">C.R. Darwin ★</text>
+  <rect x="655" y="134" width="120" height="22" fill="#c8e6c9" stroke="#2e7d32" class="node" stroke-width="1"/>
+  <text x="715" y="149" text-anchor="middle" class="small">C. Darwin ★</text>
+  <text x="715" y="175" text-anchor="middle" class="score">★ = via alias "Darwin"</text>
+
+  <!-- check between dar bucket nodes -->
+  <line x1="710" y1="100" x2="720" y2="110" class="check"/>
+  <line x1="720" y1="100" x2="710" y2="110" class="check"/>
+
+  <!-- Scoring section -->
+  <rect x="30" y="250" width="370" height="90" fill="#fce4ec" stroke="#c62828" rx="8" ry="8" stroke-width="1"/>
+  <text x="215" y="272" text-anchor="middle" class="title" fill="#c62828">Without Aliases</text>
+  <text x="215" y="292" text-anchor="middle" class="label">"Darwin" and "Charles Robert Darwin"</text>
+  <text x="215" y="310" text-anchor="middle" class="small">Different buckets → never compared → no candidate</text>
+  <text x="215" y="328" text-anchor="middle" class="score">Result: 3 separate Darwin nodes persist</text>
+
+  <rect x="430" y="250" width="360" height="90" fill="#e8f5e9" stroke="#2e7d32" rx="8" ry="8" stroke-width="1"/>
+  <text x="610" y="272" text-anchor="middle" class="title" fill="#2e7d32">With Aliases</text>
+  <text x="610" y="292" text-anchor="middle" class="label">alias "darwin" → same bucket → compared</text>
+  <text x="610" y="310" text-anchor="middle" class="small">Exact alias match → score floor 0.9 → auto-merge</text>
+  <text x="610" y="328" text-anchor="middle" class="score">Result: merged into one canonical Darwin node</text>
+
+  <!-- Alias registration flow -->
+  <text x="400" y="380" text-anchor="middle" class="title">Alias Registration at Import</text>
+  <rect x="120" y="395" width="200" height="30" fill="#f3e5f5" stroke="#6a1b9a" class="node" stroke-width="1"/>
+  <text x="220" y="415" text-anchor="middle" class="label">"Charles Robert Darwin"</text>
+  <path d="M320 410 L380 410" class="arrow" stroke="#555"/>
+  <rect x="380" y="395" width="120" height="30" fill="#e1bee7" stroke="#6a1b9a" class="node" stroke-width="1"/>
+  <text x="440" y="415" text-anchor="middle" class="small">alias: "Darwin"</text>
+  <path d="M500 410 L540 410" class="arrow" stroke="#555"/>
+  <rect x="540" y="395" width="160" height="30" fill="#e1bee7" stroke="#6a1b9a" class="node" stroke-width="1"/>
+  <text x="620" y="415" text-anchor="middle" class="small">alias: "Charles Darwin"</text>
+
+  <text x="400" y="460" text-anchor="middle" class="score">Person nodes with 3+ name parts → last name + first+last as aliases</text>
+</svg>

@@ -45,3 +45,4 @@
 | [2026-12-11-mdp03-the-first-whole-graph-view.md](2026-12-11-mdp03-the-first-whole-graph-view.md) | 2026-12-11 | Import is the first whole-graph view of the engram — three-layer quality gate, Darwin calibration, Franklin commissioned |
 | [2026-12-11-mdp04-the-volume-trap.md](2026-12-11-mdp04-the-volume-trap.md) | 2026-12-11 | Gestation adds volume but not quality — 70% orphan ratio, zero contradictions fixed, gaps increased. Quality must be gated at creation time. |
 | [2026-12-11-mdp05-gestation-needs-gravity.md](2026-12-11-mdp05-gestation-needs-gravity.md) | 2026-12-11 | Fixed the orphan node problem: ExperienceConsolidationPhase and BehavioralSynthesisPhase now create edges at node birth. Wired 12 consolidation phases into gestation, up from 3. |
+| [2026-12-12-mdp01-the-alias-bridge.md](2026-12-12-mdp01-the-alias-bridge.md) | 2026-12-12 | Alias-expanded prefix bucketing and exact-match score floors solve entity fragmentation in merge detection |
