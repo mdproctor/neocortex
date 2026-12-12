@@ -2,10 +2,13 @@ package io.casehub.neocortex.generation;
 
 import io.casehub.neocortex.entity.token.SurfaceFormTrie;
 import io.casehub.neocortex.entity.token.TrieMatch;
+import io.casehub.neocortex.mindmap.AnnotatedPassage;
+import io.casehub.neocortex.mindmap.CandidateEntity;
 import io.casehub.neocortex.mindmap.JaroWinkler;
 import io.casehub.neocortex.mindmap.MindMapNode;
 import io.casehub.neocortex.mindmap.MindMapQuery;
 import io.casehub.neocortex.mindmap.MindMapStore;
+import io.casehub.neocortex.mindmap.ResolvedEntity;
 
 import java.util.ArrayList;
 import java.util.Deque;
@@ -35,20 +38,20 @@ public final class PassageEntityAnnotator {
         List<TrieMatch> matches = trie.scan(text);
 
         List<ResolvedEntity> resolved = matches.stream()
-                .map(m -> new ResolvedEntity(
+                                               .map(m -> new ResolvedEntity(
                         m.form().entityId(),
                         m.form().text(),
                         text.substring(m.startOffset(), m.endOffset()),
                         m.startOffset(),
                         m.endOffset()))
-                .toList();
+                                               .toList();
 
         List<int[]> coveredSpans = matches.stream()
                 .map(m -> new int[]{m.startOffset(), m.endOffset()})
                 .toList();
 
         List<CandidateEntity> candidates = new ArrayList<>();
-        Matcher matcher = PROPER_NOUN.matcher(text);
+        Matcher               matcher    = PROPER_NOUN.matcher(text);
         while (matcher.find()) {
             if (spanCovered(matcher.start(), matcher.end(), coveredSpans)) {
                 continue;

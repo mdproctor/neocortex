@@ -1,4 +1,4 @@
-package io.casehub.neocortex.generation;
+package io.casehub.neocortex.mindmap;
 
 public record ResolvedEntity(
     String entityId,

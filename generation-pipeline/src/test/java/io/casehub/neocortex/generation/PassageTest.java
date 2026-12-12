@@ -1,5 +1,6 @@
 package io.casehub.neocortex.generation;
 
+import io.casehub.neocortex.mindmap.AnnotatedPassage;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -27,10 +28,10 @@ class PassageTest {
     @Test
     void annotatedPassageDefensiveCopy() {
         var ap = new AnnotatedPassage("text",
-                new java.util.ArrayList<>(),
-                new java.util.ArrayList<>(),
-                new java.util.ArrayList<>(),
-                null, null, null);
+                                      new java.util.ArrayList<>(),
+                                      new java.util.ArrayList<>(),
+                                      new java.util.ArrayList<>(),
+                                      null, null, null);
         assertThatThrownBy(() -> ap.trieMatches().add(null))
                 .isInstanceOf(UnsupportedOperationException.class);
     }

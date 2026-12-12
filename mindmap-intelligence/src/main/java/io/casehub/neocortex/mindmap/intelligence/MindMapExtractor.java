@@ -5,7 +5,8 @@ import io.casehub.neocortex.cognitive.ConfidenceOrigin;
 import io.casehub.neocortex.cognitive.index.CognitiveDefaults;
 import io.casehub.neocortex.cognitive.index.EffectiveCognitiveDefaults;
 import io.casehub.neocortex.cognitive.index.ExtractionBiasDefaults;
-
+import io.casehub.neocortex.mindmap.AnnotatedPassage;
+import io.casehub.neocortex.mindmap.CandidateEntity;
 import io.casehub.neocortex.mindmap.EdgeInput;
 import io.casehub.neocortex.mindmap.EdgeTypeDefinition;
 import io.casehub.neocortex.mindmap.MindMapConfidenceDefaults;
@@ -14,8 +15,9 @@ import io.casehub.neocortex.mindmap.MindMapNode;
 import io.casehub.neocortex.mindmap.MindMapQuery;
 import io.casehub.neocortex.mindmap.MindMapStore;
 import io.casehub.neocortex.mindmap.MindMapSubgraph;
-import io.casehub.neocortex.mindmap.NodeInput;
 import io.casehub.neocortex.mindmap.NodeActivity;
+import io.casehub.neocortex.mindmap.NodeInput;
+import io.casehub.neocortex.mindmap.ResolvedEntity;
 import io.casehub.neocortex.mindmap.NodeUpdate;
 import io.casehub.neocortex.mindmap.SchemaField;
 import io.casehub.neocortex.mindmap.SubgraphInput;
@@ -201,6 +203,15 @@ public class MindMapExtractor {
         return ExtractionJsonParser.parse(llmResponse);
     }
 
+    public ParsedExtraction parse(AnnotatedPassage annotated, String tenantId) {
+        String enrichedText = buildAnnotatedPrompt(annotated);
+        List<String> recentEntityNames = annotated.trieMatches().stream()
+                                                  .map(ResolvedEntity::entityName)
+                                                  .toList();
+        return parse(enrichedText, tenantId, recentEntityNames);
+    }
+
+
     public ExtractionResult apply(ParsedExtraction parsed, String tenantId) {
         return apply(parsed, tenantId, null);
     }
@@ -342,6 +353,42 @@ public class MindMapExtractor {
 
         return sb.toString();
     }
+
+    private static String buildAnnotatedPrompt(AnnotatedPassage annotated) {
+        var sb = new StringBuilder();
+        sb.append(annotated.originalText()).append("\n\n");
+
+        if (!annotated.trieMatches().isEmpty()) {
+            sb.append("KNOWN ENTITIES IN THIS PASSAGE:\n");
+            for (var entity : annotated.trieMatches()) {
+                sb.append("- \"").append(entity.surfaceForm())
+                  .append("\" → ").append(entity.entityName())
+                  .append(" [id: ").append(entity.entityId()).append("]\n");
+            }
+            sb.append("\n");
+        }
+
+        if (!annotated.jwCandidates().isEmpty()) {
+            sb.append("POSSIBLE ENTITY MATCHES (disambiguate):\n");
+            for (var candidate : annotated.jwCandidates()) {
+                sb.append("- \"").append(candidate.unmatchedText())
+                  .append("\" might be ").append(candidate.entityName())
+                  .append(" (similarity: ")
+                  .append(String.format("%.2f", candidate.jwSimilarity()))
+                  .append(")\n");
+            }
+            sb.append("\n");
+        }
+
+        if (!annotated.coOccurrenceEntityIds().isEmpty()) {
+            sb.append("RECENTLY MENTIONED ENTITIES: ");
+            sb.append(String.join(", ", annotated.coOccurrenceEntityIds()));
+            sb.append("\n\n");
+        }
+
+        return sb.toString();
+    }
+
 
     static String buildSchemaHint(Map<String, Map<String, SchemaField>> schemas) {
         if (schemas.isEmpty()) return "";

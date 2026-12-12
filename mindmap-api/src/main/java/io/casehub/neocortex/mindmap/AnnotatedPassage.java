@@ -1,4 +1,4 @@
-package io.casehub.neocortex.generation;
+package io.casehub.neocortex.mindmap;
 
 import java.time.Instant;
 import java.util.List;
