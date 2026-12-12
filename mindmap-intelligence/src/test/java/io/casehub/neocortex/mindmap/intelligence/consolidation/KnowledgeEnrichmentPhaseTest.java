@@ -85,4 +85,90 @@ class KnowledgeEnrichmentPhaseTest {
         assertThat(phase).isNotNull();
         assertThat(phase.name()).isEqualTo("knowledge-enrichment");
     }
+
+    @Test
+    void noOpWithoutExtractor() {
+        var phaseNoExtractor = new KnowledgeEnrichmentPhase(store, null,
+                                                            new InformationGapDetector(store), new TypeRegistry(store),
+                                                            0.3, 20, 3);
+        String sgId = store.createSubgraph(new SubgraphInput("persons", "person", null), TENANT);
+        store.addNode(NodeInput.of("Charles Darwin", sgId), TENANT);
+        phaseNoExtractor.run(TENANT, List.of());
+    }
+
+    @Test
+    void forceInferredOverridesStatedConfidence() {
+        var entity = new io.casehub.neocortex.mindmap.intelligence.ParsedEntity(
+                "Darwin", "PERSON", java.util.Map.of(), io.casehub.neocortex.cognitive.ConfidenceOrigin.STATED,
+                null, null, null);
+        var relationship = new io.casehub.neocortex.mindmap.intelligence.ParsedRelationship(
+                "Darwin", "Beagle", "sailed-on", io.casehub.neocortex.cognitive.ConfidenceOrigin.STATED);
+        var parsed = new io.casehub.neocortex.mindmap.intelligence.ParsedExtraction(
+                List.of(entity), List.of(relationship), List.of());
+
+        var forced = KnowledgeEnrichmentPhase.forceInferred(parsed);
+
+        assertThat(forced.entities().getFirst().origin())
+                .isEqualTo(io.casehub.neocortex.cognitive.ConfidenceOrigin.INFERRED);
+        assertThat(forced.relationships().getFirst().origin())
+                .isEqualTo(io.casehub.neocortex.cognitive.ConfidenceOrigin.INFERRED);
+    }
+
+    @Test
+    void forceInferredPreservesEntityData() {
+        var entity = new io.casehub.neocortex.mindmap.intelligence.ParsedEntity(
+                "Darwin", "PERSON", java.util.Map.of("birth", "1809"),
+                io.casehub.neocortex.cognitive.ConfidenceOrigin.STATED, 0.5, 0.3, 0.7);
+        var parsed = new io.casehub.neocortex.mindmap.intelligence.ParsedExtraction(
+                List.of(entity), List.of(), List.of());
+
+        var forced = KnowledgeEnrichmentPhase.forceInferred(parsed);
+        var e      = forced.entities().getFirst();
+
+        assertThat(e.name()).isEqualTo("Darwin");
+        assertThat(e.type()).isEqualTo("PERSON");
+        assertThat(e.properties()).containsEntry("birth", "1809");
+        assertThat(e.pleasure()).isEqualTo(0.5);
+        assertThat(e.arousal()).isEqualTo(0.3);
+        assertThat(e.dominance()).isEqualTo(0.7);
+    }
+
+    @Test
+    void promptListsMissingFieldNames() {
+        String sgId = store.createSubgraph(new SubgraphInput("persons", "person", null), TENANT);
+        String nodeId = store.addNode(NodeInput.of("Charles Darwin", sgId)
+                                               .withProperties(java.util.Map.of("birth_year", "1809")), TENANT);
+
+        var gap = new InformationGapScore(
+                nodeId, "Charles Darwin", "person",
+                0.5, 0.8, 3, 0.4,
+                InformationGapScore.GapType.PARTIAL_KNOWLEDGE, 0.0, 0.6, 2);
+
+        String prompt = phase.buildEnrichmentPrompt("person", List.of(gap), TENANT);
+
+        assertThat(prompt).contains("birth_year=1809");
+    }
+
+    @Test
+    void promptGroupsMultipleGapNodes() {
+        String sgId = store.createSubgraph(new SubgraphInput("persons", "person", null), TENANT);
+        store.addNode(NodeInput.of("Charles Darwin", sgId), TENANT);
+        store.addNode(NodeInput.of("Emma Wedgwood", sgId), TENANT);
+
+        var gap1 = new InformationGapScore(
+                "id-1", "Charles Darwin", "person",
+                0.5, 0.8, 3, 0.4,
+                InformationGapScore.GapType.PARTIAL_KNOWLEDGE, 0.0, 0.6, 2);
+        var gap2 = new InformationGapScore(
+                "id-2", "Emma Wedgwood", "person",
+                0.4, 0.7, 2, 0.5,
+                InformationGapScore.GapType.CONNECTED_UNKNOWN, 0.0, 0.5, 1);
+
+        String prompt = phase.buildEnrichmentPrompt("person", List.of(gap1, gap2), TENANT);
+
+        assertThat(prompt).contains("Charles Darwin");
+        assertThat(prompt).contains("Emma Wedgwood");
+        assertThat(prompt).contains("PARTIAL_KNOWLEDGE");
+        assertThat(prompt).contains("CONNECTED_UNKNOWN");
+    }
 }
