@@ -76,4 +76,11 @@ class KnowledgeEnrichmentPhaseTest {
         assertThat(prompt).contains("HMS Beagle");
         assertThat(prompt).contains("sailed-on");
     }
+
+    @Test
+    void factoryCreatesPhase() {
+        var phase = InceptionConsolidationFactory.knowledgeEnrichment(store, null);
+        assertThat(phase).isNotNull();
+        assertThat(phase.name()).isEqualTo("knowledge-enrichment");
+    }
 }

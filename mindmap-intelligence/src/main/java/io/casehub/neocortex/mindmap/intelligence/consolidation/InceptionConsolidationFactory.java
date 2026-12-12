@@ -67,4 +67,13 @@ public static SurfacingAggregationPhase surfacingAggregation(
                 (io.casehub.platform.agent.session.SessionPipeline) null);
     }
 
+    public static KnowledgeEnrichmentPhase knowledgeEnrichment(
+            MindMapStore store, io.casehub.neocortex.mindmap.intelligence.MindMapExtractor extractor) {
+        var gapDetector  = new io.casehub.neocortex.mindmap.intelligence.InformationGapDetector(store);
+        var typeRegistry = new io.casehub.neocortex.mindmap.intelligence.TypeRegistry(store);
+        return new KnowledgeEnrichmentPhase(store, extractor, gapDetector,
+                                            typeRegistry, 0.3, 20, 3);
+    }
+
+
 }

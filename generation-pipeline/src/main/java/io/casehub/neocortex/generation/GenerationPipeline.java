@@ -129,24 +129,25 @@ public class GenerationPipeline {
     }
 
     private int runGestation(String tenantId) {
-        var retokenise = InceptionConsolidationFactory.retokenisation(memory, mindMap);
+        var retokenise      = InceptionConsolidationFactory.retokenisation(memory, mindMap);
         var accessFrequency = InceptionConsolidationFactory.accessFrequency(mindMap);
-        var surfacing = InceptionConsolidationFactory.surfacingAggregation(mindMap, memory);
-        var experience = InceptionConsolidationFactory.experienceConsolidation(memory, mindMap);
-        var subThought = InceptionConsolidationFactory.subThoughtConsolidation(memory, mindMap);
-        var behavioural = new BehavioralSynthesisPhase(mindMap, caps, classifier, 50);
-        var merge = InceptionConsolidationFactory.mergeDetection(mindMap);
-        var recurring = InceptionConsolidationFactory.recurringThought(memory, mindMap);
-        var schema = InceptionConsolidationFactory.schemaDiscovery(mindMap);
-        var contradiction = InceptionConsolidationFactory.contradictionResolution(mindMap);
-        var goalResolution = InceptionConsolidationFactory.goalResolution(mindMap);
-        var goalAffect = InceptionConsolidationFactory.goalAffect(mindMap);
-        var goalPriority = InceptionConsolidationFactory.goalPrioritization(mindMap);
+        var surfacing       = InceptionConsolidationFactory.surfacingAggregation(mindMap, memory);
+        var experience      = InceptionConsolidationFactory.experienceConsolidation(memory, mindMap);
+        var subThought      = InceptionConsolidationFactory.subThoughtConsolidation(memory, mindMap);
+        var behavioural     = new BehavioralSynthesisPhase(mindMap, caps, classifier, 50);
+        var merge           = InceptionConsolidationFactory.mergeDetection(mindMap);
+        var recurring       = InceptionConsolidationFactory.recurringThought(memory, mindMap);
+        var schema          = InceptionConsolidationFactory.schemaDiscovery(mindMap);
+        var contradiction   = InceptionConsolidationFactory.contradictionResolution(mindMap);
+        var enrichment      = InceptionConsolidationFactory.knowledgeEnrichment(mindMap, extractor);
+        var goalResolution  = InceptionConsolidationFactory.goalResolution(mindMap);
+        var goalAffect      = InceptionConsolidationFactory.goalAffect(mindMap);
+        var goalPriority    = InceptionConsolidationFactory.goalPrioritization(mindMap);
 
         List<ConsolidationPhase> phases = List.of(
                 accessFrequency, surfacing, retokenise,
                 experience, subThought, behavioural,
-                merge, recurring, schema, contradiction,
+                merge, recurring, schema, contradiction, enrichment,
                 goalResolution, goalAffect, goalPriority);
 
         for (int pass = 0; pass < config.consolidationPasses(); pass++) {
