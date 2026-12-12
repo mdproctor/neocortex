@@ -26,7 +26,7 @@ class KnowledgeEnrichmentPhaseTest {
         var gapDetector = new InformationGapDetector(store);
         var typeRegistry = new TypeRegistry(store);
         phase = new KnowledgeEnrichmentPhase(store, null, gapDetector,
-                typeRegistry, 0.3, 20, 3);
+                typeRegistry, 0.3, 20);
     }
 
     @Test
@@ -90,7 +90,7 @@ class KnowledgeEnrichmentPhaseTest {
     void noOpWithoutExtractor() {
         var phaseNoExtractor = new KnowledgeEnrichmentPhase(store, null,
                                                             new InformationGapDetector(store), new TypeRegistry(store),
-                                                            0.3, 20, 3);
+                                                            0.3, 20);
         String sgId = store.createSubgraph(new SubgraphInput("persons", "person", null), TENANT);
         store.addNode(NodeInput.of("Charles Darwin", sgId), TENANT);
         phaseNoExtractor.run(TENANT, List.of());

@@ -27,38 +27,12 @@ public class KnowledgeEnrichmentPhase implements ConsolidationPhase {
     private static final Logger LOG = Logger.getLogger(
             KnowledgeEnrichmentPhase.class.getName());
 
-    static final String ENRICHMENT_SYSTEM_PROMPT = """
-            You are a knowledge enrichment agent. Given a list of entities with \
-            incomplete knowledge, fill in missing information from your training data.
-
-            Respond with a JSON object:
-            {
-              "entities": [
-                {"name": "...", "type": "PERSON|PROJECT|RESEARCH_AREA|ORGANISATION|CONCEPT|GENERAL", \
-            "properties": {"key": "value"}, "confidence": "INFERRED"}
-              ],
-              "relationships": [
-                {"source": "entity name", "target": "entity name", "type": "relationship-type", \
-            "confidence": "INFERRED"}
-              ],
-              "contradictions": []
-            }
-
-            Rules:
-            - ALL confidence values MUST be "INFERRED" — never "STATED"
-            - Only add information you are confident about from well-known facts
-            - Create relationships between entities where appropriate
-            - Use the schema fields listed for each type to guide which properties to fill
-            - Include existing entities by name when creating relationships to them
-            """;
-
     private final MindMapStore store;
     private final MindMapExtractor extractor;
     private final InformationGapDetector gapDetector;
     private final TypeRegistry typeRegistry;
     private final double gapIntensityThreshold;
     private final int maxPerPass;
-    private final int concurrency;
     private SessionPipeline sessionPipeline;
 
     public KnowledgeEnrichmentPhase(
@@ -67,15 +41,13 @@ public class KnowledgeEnrichmentPhase implements ConsolidationPhase {
             InformationGapDetector gapDetector,
             TypeRegistry typeRegistry,
             double gapIntensityThreshold,
-            int maxPerPass,
-            int concurrency) {
+            int maxPerPass) {
         this.store = store;
         this.extractor = extractor;
         this.gapDetector = gapDetector;
         this.typeRegistry = typeRegistry;
         this.gapIntensityThreshold = gapIntensityThreshold;
         this.maxPerPass = maxPerPass;
-        this.concurrency = concurrency;
     }
 
     @Override
