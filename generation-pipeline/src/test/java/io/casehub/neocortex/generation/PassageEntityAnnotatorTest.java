@@ -87,4 +87,87 @@ class PassageEntityAnnotatorTest {
         assertThat(result.jwCandidates()).isEmpty();
         assertThat(result.originalText()).isEqualTo("some plain text without proper nouns.");
     }
+
+    @Test
+    void multipleTrieMatchesInSamePassage() {
+        String darwin = store.addNode(NodeInput.of("Charles Darwin", sgId), TENANT);
+        String beagle = store.addNode(NodeInput.of("HMS Beagle", sgId), TENANT);
+        var trie = SurfaceFormTrie.build(List.of(
+                new SurfaceForm("Charles Darwin", "canonical", darwin),
+                new SurfaceForm("HMS Beagle", "canonical", beagle)));
+
+        var passage = new Passage("Charles Darwin sailed on HMS Beagle in 1831.");
+        var result = PassageEntityAnnotator.annotate(
+                passage, trie, store, TENANT, new ArrayDeque<>());
+
+        assertThat(result.trieMatches()).hasSize(2);
+        assertThat(result.trieMatches()).extracting("entityName")
+                                        .containsExactlyInAnyOrder("Charles Darwin", "HMS Beagle");
+    }
+
+    @Test
+    void trieMatchedSpanExcludedFromJwCandidates() {
+        String darwin = store.addNode(NodeInput.of("Charles Darwin", sgId), TENANT);
+        var trie = SurfaceFormTrie.build(List.of(
+                new SurfaceForm("Charles Darwin", "canonical", darwin)));
+
+        var passage = new Passage("Charles Darwin was a naturalist.");
+        var result = PassageEntityAnnotator.annotate(
+                passage, trie, store, TENANT, new ArrayDeque<>());
+
+        assertThat(result.trieMatches()).hasSize(1);
+        assertThat(result.jwCandidates()).noneMatch(
+                c -> c.unmatchedText().equals("Charles Darwin")
+                     || c.unmatchedText().equals("Charles")
+                     || c.unmatchedText().equals("Darwin"));
+    }
+
+    @Test
+    void coOccurrenceWindowEvictsOldEntries() {
+        String darwin = store.addNode(NodeInput.of("Charles Darwin", sgId), TENANT);
+        String beagle = store.addNode(NodeInput.of("HMS Beagle", sgId), TENANT);
+        var trie = SurfaceFormTrie.build(List.of(
+                new SurfaceForm("Charles Darwin", "canonical", darwin),
+                new SurfaceForm("HMS Beagle", "canonical", beagle)));
+
+        var window = new ArrayDeque<Set<String>>();
+        PassageEntityAnnotator.annotate(new Passage("Charles Darwin lived."), trie, store, TENANT, window);
+        for (int i = 0; i < 5; i++) {
+            PassageEntityAnnotator.annotate(new Passage("HMS Beagle sailed."), trie, store, TENANT, window);
+        }
+
+        var result = PassageEntityAnnotator.annotate(
+                new Passage("He wrote about geology."), trie, store, TENANT, window);
+
+        assertThat(result.coOccurrenceEntityIds())
+                .contains("HMS Beagle")
+                .doesNotContain("Charles Darwin");
+    }
+
+    @Test
+    void jwCandidateBelowThresholdExcluded() {
+        store.addNode(NodeInput.of("Zoonomia", sgId), TENANT);
+        var trie = SurfaceFormTrie.build(List.of());
+
+        var passage = new Passage("The Professor lectured today.");
+        var result = PassageEntityAnnotator.annotate(
+                passage, trie, store, TENANT, new ArrayDeque<>());
+
+        assertThat(result.jwCandidates()).noneMatch(
+                c -> c.entityName().equals("Zoonomia"));
+    }
+
+    @Test
+    void passageMetadataPreservedInAnnotation() {
+        var trie = SurfaceFormTrie.build(List.of());
+        var passage = new Passage("Some text.", "chapter-1", "biography",
+                                  java.time.Instant.parse("1809-02-12T00:00:00Z"));
+
+        var result = PassageEntityAnnotator.annotate(
+                passage, trie, store, TENANT, new ArrayDeque<>());
+
+        assertThat(result.source()).isEqualTo("chapter-1");
+        assertThat(result.category()).isEqualTo("biography");
+        assertThat(result.dateHint()).isEqualTo(java.time.Instant.parse("1809-02-12T00:00:00Z"));
+    }
 }
