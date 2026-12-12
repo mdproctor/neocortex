@@ -23,6 +23,8 @@ public interface ConsolidationPhase {
      */
     default void setClock(java.time.Clock clock) {}
 
+    default void setProgressScope(io.casehub.neocortex.cognition.progress.ProgressScope scope) {}
+
 
     default List<AttentionSignal> signals() {return List.of();}
 
