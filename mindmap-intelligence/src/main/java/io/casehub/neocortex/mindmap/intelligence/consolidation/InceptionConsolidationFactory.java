@@ -62,5 +62,9 @@ public static SurfacingAggregationPhase surfacingAggregation(
         return new RecurringThoughtPhase(memory, mindMap, null);
     }
 
+    public static ContradictionResolutionPhase contradictionResolution(MindMapStore store) {
+        return new ContradictionResolutionPhase(store,
+                (io.casehub.platform.agent.session.SessionPipeline) null);
+    }
 
 }

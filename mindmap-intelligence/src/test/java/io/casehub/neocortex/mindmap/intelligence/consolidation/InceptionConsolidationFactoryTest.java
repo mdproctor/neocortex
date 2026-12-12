@@ -27,4 +27,14 @@ class InceptionConsolidationFactoryTest {
 
         assertNotNull(phase);
     }
+
+    @Test
+    void contradictionResolutionCreatesPhase() {
+        var mindMap = new InMemoryMindMapStore();
+
+        var phase = InceptionConsolidationFactory.contradictionResolution(mindMap);
+
+        assertNotNull(phase);
+        assertEquals("contradiction-resolution", phase.name());
+    }
 }

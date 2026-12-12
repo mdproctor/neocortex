@@ -133,6 +133,7 @@ class DarwinGestationTest {
         var merge = InceptionConsolidationFactory.mergeDetection(mindMap);
         var recurring = InceptionConsolidationFactory.recurringThought(memory, mindMap);
         var schema = InceptionConsolidationFactory.schemaDiscovery(mindMap);
+        var contradictionResolution = InceptionConsolidationFactory.contradictionResolution(mindMap);
         var goalResolution = InceptionConsolidationFactory.goalResolution(mindMap);
         var goalAffect = InceptionConsolidationFactory.goalAffect(mindMap);
         var goalPriority = InceptionConsolidationFactory.goalPrioritization(mindMap);
@@ -147,6 +148,7 @@ class DarwinGestationTest {
                 merge,            // @Priority(24)
                 recurring,        // @Priority(25)
                 schema,           // @Priority(26)
+                contradictionResolution, // @Priority(28)
                 goalResolution,   // @Priority(35)
                 goalAffect,       // @Priority(37)
                 goalPriority      // @Priority(38)
