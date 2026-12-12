@@ -4,19 +4,21 @@ import io.casehub.neocortex.caps.engine.RuleBasedSituationClassifier;
 import io.casehub.neocortex.caps.testing.InMemoryCapsEngine;
 import io.casehub.neocortex.cognitive.index.CognitiveDefaultsRegistry;
 import io.casehub.neocortex.memory.inmem.InMemoryMemoryStore;
-import io.casehub.platform.api.identity.CurrentPrincipal;
 import io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore;
 import io.casehub.neocortex.mindmap.intelligence.MindMapExtractor;
+import io.casehub.platform.api.identity.CurrentPrincipal;
+import jakarta.enterprise.inject.Instance;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
 import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 class GenerationPipelineTest {
 
+    private static final String           TENANT    = "tenant-1";
     private static final CurrentPrincipal PRINCIPAL = new CurrentPrincipal() {
         @Override
         public String actorId()             {return "test-actor";}
@@ -25,28 +27,72 @@ class GenerationPipelineTest {
         public Set<String> groups()         {return Set.of();}
 
         @Override
-        public String tenancyId()           {return "tenant-1";}
+        public String tenancyId()           {return TENANT;}
 
         @Override
         public boolean isCrossTenantAdmin() {return true;}
     };
 
-    @Test
-    void generateProcessesAllPassages() {
-        var mindMap    = new InMemoryMindMapStore();
-        var memory     = new InMemoryMemoryStore(PRINCIPAL);
+    private InMemoryMindMapStore mindMap;
+    private InMemoryMemoryStore  memory;
+    private GenerationPipeline   pipeline;
+
+    @SuppressWarnings("unchecked")
+    private static <T> Instance<T> unsatisfied() {
+        return new Instance<>() {
+            @Override
+            public T get()                                                                                                          {return null;}
+
+            @Override
+            public boolean isUnsatisfied()                                                                                          {return true;}
+
+            @Override
+            public boolean isResolvable()                                                                                           {return false;}
+
+            @Override
+            public boolean isAmbiguous()                                                                                            {return false;}
+
+            @Override
+            public void destroy(T i)                                                                                                {}
+
+            @Override
+            public Handle<T> getHandle()                                                                                            {return null;}
+
+            @Override
+            public Iterable<Handle<T>> handles()                                                                                    {return null;}
+
+            @Override
+            public Instance<T> select(java.lang.annotation.Annotation... q)                                                         {return this;}
+
+            @Override
+            public <U extends T> Instance<U> select(Class<U> s, java.lang.annotation.Annotation... q)                               {return null;}
+
+            @Override
+            public <U extends T> Instance<U> select(jakarta.enterprise.util.TypeLiteral<U> s, java.lang.annotation.Annotation... q) {return null;}
+
+            @Override
+            public java.util.Iterator<T> iterator()                                                                                 {return List.<T>of().iterator();}
+        };
+    }
+
+    @BeforeEach
+    void setUp() {
+        mindMap = new InMemoryMindMapStore();
+        memory  = new InMemoryMemoryStore(PRINCIPAL);
         var caps       = new InMemoryCapsEngine();
         var classifier = new RuleBasedSituationClassifier(caps.topology());
         var registry   = new CognitiveDefaultsRegistry();
+        var extractor = new MindMapExtractor(mindMap,
+                                             unsatisfied(), unsatisfied(), unsatisfied(), unsatisfied());
 
-        MindMapExtractor extractor = createExtractorOrSkip(mindMap);
-        assumeTrue(extractor != null, "AgentProvider not available");
-
-        var config = new GenerationConfig("tenant-1", "darwin",
+        var config = new GenerationConfig(TENANT, "darwin",
                                           "Charles Darwin", "darwin");
-        var pipeline = new GenerationPipeline(
+        pipeline = new GenerationPipeline(
                 mindMap, memory, caps, classifier, extractor, registry, config);
+    }
 
+    @Test
+    void generateProcessesAllPassages() {
         var passages = List.of(
                 new Passage("Charles Darwin was born in Shrewsbury in 1809."),
                 new Passage("Darwin studied at Cambridge University."),
@@ -56,11 +102,44 @@ class GenerationPipelineTest {
         var result = pipeline.generate(passages);
 
         assertThat(result.passagesProcessed()).isEqualTo(3);
-        assertThat(result.entitiesCreated()).isGreaterThan(0);
     }
 
-    private MindMapExtractor createExtractorOrSkip(
-            InMemoryMindMapStore store) {
-        return null;
+    @Test
+    void memoriesCreatedPerPassage() {
+        var passages = List.of(
+                new Passage("Charles Darwin was born in 1809."),
+                new Passage("He sailed on HMS Beagle.")
+                              );
+
+        var result = pipeline.generate(passages);
+
+        assertThat(result.memoriesCreated()).isEqualTo(2);
+    }
+
+    @Test
+    void subgraphsCreatedForKnownTypes() {
+        pipeline.generate(List.of(new Passage("Charles Darwin lived.")));
+
+        var subgraphs = mindMap.listSubgraphs(TENANT);
+        assertThat(subgraphs).extracting("type")
+                             .contains("person", "goal", "concept", "project",
+                                       "organisation", "place", "activity");
+    }
+
+    @Test
+    void zeroEntitiesWithoutLlm() {
+        var result = pipeline.generate(List.of(
+                new Passage("Charles Darwin was a naturalist.")));
+
+        assertThat(result.entitiesCreated()).isEqualTo(0);
+        assertThat(result.edgesCreated()).isEqualTo(0);
+    }
+
+    @Test
+    void emptyPassageListProducesEmptyResult() {
+        var result = pipeline.generate(List.of());
+
+        assertThat(result.passagesProcessed()).isEqualTo(0);
+        assertThat(result.memoriesCreated()).isEqualTo(0);
     }
 }
