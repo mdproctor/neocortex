@@ -46,7 +46,7 @@ class DarwinGenerationTest {
         var config = new GenerationConfig(TENANT, "darwin",
                 "Charles Darwin", "darwin");
         var pipeline = new GenerationPipeline(
-                mindMap, memory, caps, classifier, extractor, registry, config);
+                mindMap, memory, caps, classifier, extractor, registry, config, null);
 
         var passages = PassageLoader.load(
                 getClass().getResourceAsStream("/darwin-passages.json"));

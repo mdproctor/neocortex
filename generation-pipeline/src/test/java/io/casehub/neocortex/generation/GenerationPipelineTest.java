@@ -1,6 +1,8 @@
 package io.casehub.neocortex.generation;
 
 import io.casehub.neocortex.caps.engine.RuleBasedSituationClassifier;
+import io.casehub.neocortex.cognition.progress.PipelineProgress;
+import io.casehub.neocortex.cognition.progress.ProgressScope;
 import io.casehub.neocortex.caps.testing.InMemoryCapsEngine;
 import io.casehub.neocortex.cognitive.index.CognitiveDefaultsRegistry;
 import io.casehub.neocortex.memory.inmem.InMemoryMemoryStore;
@@ -88,7 +90,7 @@ class GenerationPipelineTest {
         var config = new GenerationConfig(TENANT, "darwin",
                                           "Charles Darwin", "darwin");
         pipeline = new GenerationPipeline(
-                mindMap, memory, caps, classifier, extractor, registry, config);
+                mindMap, memory, caps, classifier, extractor, registry, config, null);
     }
 
     @Test
@@ -141,5 +143,47 @@ class GenerationPipelineTest {
 
         assertThat(result.passagesProcessed()).isEqualTo(0);
         assertThat(result.memoriesCreated()).isEqualTo(0);
+    }
+
+    @Test
+    void progressEventsFireDuringGeneration() {
+        var events = new java.util.ArrayList<String>();
+        PipelineProgress progress = (name, description, totalItems) -> {
+            events.add("stage:" + name + ":" + totalItems);
+            return new ProgressScope() {
+                @Override
+                public void item(int current, int succeeded, int failed, String detail) {
+                    events.add("item:" + name + ":" + current);
+                }
+
+                @Override
+                public ProgressScope beginSubStage(String n, String d, int t) {
+                    events.add("sub:" + n);
+                    return ProgressScope.NOOP;
+                }
+
+                @Override
+                public void close() {
+                    events.add("close:" + name);
+                }
+            };
+        };
+        var testConfig = new GenerationConfig(TENANT, "darwin", "Charles Darwin", "darwin");
+        var testPipeline = new GenerationPipeline(
+                mindMap, memory,
+                new io.casehub.neocortex.caps.testing.InMemoryCapsEngine(),
+                new io.casehub.neocortex.caps.engine.RuleBasedSituationClassifier(
+                        new io.casehub.neocortex.caps.testing.InMemoryCapsEngine().topology()),
+                new MindMapExtractor(mindMap, unsatisfied(), unsatisfied(), unsatisfied(), unsatisfied()),
+                new io.casehub.neocortex.cognitive.index.CognitiveDefaultsRegistry(),
+                testConfig, progress);
+
+        testPipeline.generate(List.of(
+                new Passage("Charles Darwin was born in 1809."),
+                new Passage("He sailed on HMS Beagle.")));
+
+        assertThat(events).contains("stage:generation:2");
+        assertThat(events).contains("item:generation:1", "item:generation:2");
+        assertThat(events).contains("close:generation");
     }
 }

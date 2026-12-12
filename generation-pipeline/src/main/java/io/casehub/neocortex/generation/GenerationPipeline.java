@@ -1,6 +1,7 @@
 package io.casehub.neocortex.generation;
 
 import io.casehub.neocortex.caps.CapsEngine;
+import io.casehub.neocortex.cognition.progress.PipelineProgress;
 import io.casehub.neocortex.caps.SituationClassifier;
 import io.casehub.neocortex.cognitive.index.CognitiveDefaultsRegistry;
 import io.casehub.neocortex.memory.CaseMemoryStore;
@@ -35,6 +36,8 @@ public class GenerationPipeline {
     private final MindMapExtractor extractor;
     private final CognitiveDefaultsRegistry registry;
     private final GenerationConfig config;
+    private final io.casehub.neocortex.cognition.progress.PipelineProgress progress;
+
 
     public GenerationPipeline(
             MindMapStore mindMap,
@@ -43,14 +46,16 @@ public class GenerationPipeline {
             SituationClassifier classifier,
             MindMapExtractor extractor,
             CognitiveDefaultsRegistry registry,
-            GenerationConfig config) {
-        this.mindMap = mindMap;
-        this.memory = memory;
-        this.caps = caps;
+            GenerationConfig config,
+            PipelineProgress progress) {
+        this.mindMap    = mindMap;
+        this.memory     = memory;
+        this.caps       = caps;
         this.classifier = classifier;
-        this.extractor = extractor;
-        this.registry = registry;
-        this.config = config;
+        this.extractor  = extractor;
+        this.registry   = registry;
+        this.config     = config;
+        this.progress   = progress != null ? progress : PipelineProgress.NOOP;
     }
 
     public GenerationResult generate(List<Passage> passages) {
@@ -60,34 +65,40 @@ public class GenerationPipeline {
 
         var trieProvider = new MindMapNameTrieProvider(
                 mindMap, Duration.ZERO, Clock.systemUTC());
-        var window = new ArrayDeque<Set<String>>();
-        int entities = 0;
-        int edges = 0;
-        int memories = 0;
+        var window    = new ArrayDeque<Set<String>>();
+        int entities  = 0;
+        int edges     = 0;
+        int memories  = 0;
+        int succeeded = 0;
+        int failed    = 0;
 
-        for (int i = 0; i < passages.size(); i++) {
-            Passage passage = passages.get(i);
-            LOG.info("Processing passage " + (i + 1) + "/" + passages.size());
+        try (var gen = progress.beginStage("generation", "Processing passages", passages.size())) {
+            for (int i = 0; i < passages.size(); i++) {
+                Passage passage = passages.get(i);
 
-            trieProvider.invalidate(tenantId);
-            var trie = trieProvider.trieForTenant(tenantId);
-            var annotated = PassageEntityAnnotator.annotate(
-                    passage, trie, mindMap, tenantId, window);
+                trieProvider.invalidate(tenantId);
+                var trie = trieProvider.trieForTenant(tenantId);
+                var annotated = PassageEntityAnnotator.annotate(
+                        passage, trie, mindMap, tenantId, window);
 
-            var parsed = extractor.parse(annotated, tenantId);
-            if (parsed != null) {
-                var result = extractor.apply(parsed, tenantId);
-                entities += result.entities().size();
-                edges += result.relationships().size();
+                var parsed = extractor.parse(annotated, tenantId);
+                if (parsed != null) {
+                    var result = extractor.apply(parsed, tenantId);
+                    entities += result.entities().size();
+                    edges += result.relationships().size();
+                }
+
+                var memoryInput = MemoryInput.of(
+                        new Subject("person", config.subjectSlug()),
+                        new MemoryDomain("experience"),
+                        tenantId,
+                        passage.text());
+                memory.store(memoryInput);
+                memories++;
+                succeeded++;
+                gen.item(i + 1, succeeded, failed,
+                         passage.text().substring(0, Math.min(60, passage.text().length())));
             }
-
-            var memoryInput = MemoryInput.of(
-                    new Subject("person", config.subjectSlug()),
-                    new MemoryDomain("experience"),
-                    tenantId,
-                    passage.text());
-            memory.store(memoryInput);
-            memories++;
         }
 
         boolean personalityDerived = derivePersonality(tenantId);
@@ -151,9 +162,18 @@ public class GenerationPipeline {
                 goalResolution, goalAffect, goalPriority);
 
         for (int pass = 0; pass < config.consolidationPasses(); pass++) {
-            for (var phase : phases) {
-                phase.beginTick();
-                phase.run(tenantId, List.of());
+            try (var gestation = progress.beginStage("gestation",
+                                                     "Consolidation pass " + (pass + 1) + "/" + config.consolidationPasses(),
+                                                     phases.size())) {
+                for (int pi = 0; pi < phases.size(); pi++) {
+                    var phase = phases.get(pi);
+                    try (var phaseScope = gestation.beginSubStage(phase.name(), phase.name(), 0)) {
+                        phase.setProgressScope(phaseScope);
+                        phase.beginTick();
+                        phase.run(tenantId, List.of());
+                    }
+                    gestation.item(pi + 1, pi + 1, 0, phase.name());
+                }
             }
         }
 
