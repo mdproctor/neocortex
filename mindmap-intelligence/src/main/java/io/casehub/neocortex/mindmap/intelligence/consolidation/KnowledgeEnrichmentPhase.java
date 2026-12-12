@@ -1,5 +1,6 @@
 package io.casehub.neocortex.mindmap.intelligence.consolidation;
 
+import io.casehub.neocortex.cognitive.ConfidenceOrigin;
 import io.casehub.neocortex.mindmap.MindMapEdge;
 import io.casehub.neocortex.mindmap.MindMapNode;
 import io.casehub.neocortex.mindmap.MindMapStore;
@@ -8,6 +9,9 @@ import io.casehub.neocortex.mindmap.SchemaField;
 import io.casehub.neocortex.mindmap.intelligence.InformationGapDetector;
 import io.casehub.neocortex.mindmap.intelligence.InformationGapScore;
 import io.casehub.neocortex.mindmap.intelligence.MindMapExtractor;
+import io.casehub.neocortex.mindmap.intelligence.ParsedEntity;
+import io.casehub.neocortex.mindmap.intelligence.ParsedExtraction;
+import io.casehub.neocortex.mindmap.intelligence.ParsedRelationship;
 import io.casehub.neocortex.mindmap.intelligence.TypeRegistry;
 import io.casehub.platform.agent.session.SessionPipeline;
 
@@ -130,39 +134,55 @@ public class KnowledgeEnrichmentPhase implements ConsolidationPhase {
                                  String tenantId) {
         String prompt = buildEnrichmentPrompt(type, gaps, tenantId);
         List<String> existingNames = gaps.stream()
-                .map(InformationGapScore::nodeName)
-                .toList();
+                                         .map(InformationGapScore::nodeName)
+                                         .toList();
 
         var parsed = extractor.parse(prompt, tenantId, existingNames);
-        if (parsed == null) return;
+        if (parsed == null) {return;}
 
-        var result = extractor.apply(parsed, tenantId);
+        var forced = forceInferred(parsed);
+        var result = extractor.apply(forced, tenantId);
         LOG.info("  " + type + ": " + result.entities().size() + " entities, "
-                + result.relationships().size() + " relationships");
+                 + result.relationships().size() + " relationships");
 
         for (var entity : result.entities()) {
-            if (entity.created()) {
-                store.updateNode(entity.nodeId(),
-                        NodeUpdate.empty().withPropertiesToSet(
-                                Map.of("source", "llm-enrichment")),
-                        tenantId);
-            }
+            store.updateNode(entity.nodeId(),
+                             NodeUpdate.empty().withPropertiesToSet(
+                                     Map.of("source", "llm-enrichment")),
+                             tenantId);
         }
     }
+
+    static ParsedExtraction forceInferred(ParsedExtraction parsed) {
+        var entities = parsed.entities().stream()
+                             .map(e -> new ParsedEntity(e.name(), e.type(), e.properties(),
+                                                        ConfidenceOrigin.INFERRED, e.pleasure(), e.arousal(), e.dominance()))
+                             .toList();
+        var relationships = parsed.relationships().stream()
+                                  .map(r -> new ParsedRelationship(r.source(), r.target(), r.type(),
+                                                                   ConfidenceOrigin.INFERRED))
+                                  .toList();
+        return new ParsedExtraction(entities, relationships, parsed.contradictions(),
+                                    parsed.mentions());
+    }
+
 
     String buildEnrichmentPrompt(String subgraphType,
                                  List<InformationGapScore> gaps,
                                  String tenantId) {
         var sb = new StringBuilder();
+        sb.append("TASK: Fill in missing knowledge for the entities below. ");
+        sb.append("Use only well-established facts. ALL confidence values MUST be \"INFERRED\" — never \"STATED\".\n\n");
         sb.append("Entity type: ").append(subgraphType).append("\n\n");
 
-        Map<String, SchemaField> schema = typeRegistry.schemaFor(subgraphType, tenantId);
+        Map<String, SchemaField> schema           = typeRegistry.schemaFor(subgraphType, tenantId);
+        Set<String>              schemaFieldNames = schema.keySet();
         if (!schema.isEmpty()) {
             sb.append("Expected properties for this type:\n");
             for (var field : schema.values()) {
                 sb.append("  - ").append(field.name()).append(": ").append(field.type());
-                if (field.required()) sb.append(" (required)");
-                if (field.description() != null) sb.append(" — ").append(field.description());
+                if (field.required()) {sb.append(" (required)");}
+                if (field.description() != null) {sb.append(" — ").append(field.description());}
                 sb.append("\n");
             }
             sb.append("\n");
@@ -174,9 +194,19 @@ public class KnowledgeEnrichmentPhase implements ConsolidationPhase {
             sb.append("  Gap type: ").append(gap.gapType()).append("\n");
             sb.append("  Completeness: ").append(Math.round(gap.completeness() * 100))
               .append("%\n");
-            sb.append("  Unanswered fields: ").append(gap.unanswered()).append("\n");
 
-            MindMapNode node = store.getNode(gap.nodeId(), tenantId);
+            MindMapNode node           = store.getNode(gap.nodeId(), tenantId);
+            Set<String> existingFields = node != null ? node.properties().keySet() : Set.of();
+
+            if (!schemaFieldNames.isEmpty()) {
+                List<String> missing = schemaFieldNames.stream()
+                                                       .filter(f -> !existingFields.contains(f))
+                                                       .toList();
+                if (!missing.isEmpty()) {
+                    sb.append("  Missing fields: ").append(String.join(", ", missing)).append("\n");
+                }
+            }
+
             if (node != null && !node.properties().isEmpty()) {
                 sb.append("  Existing properties:\n");
                 for (var prop : node.properties().entrySet()) {
@@ -190,9 +220,9 @@ public class KnowledgeEnrichmentPhase implements ConsolidationPhase {
                 sb.append("  Known connections:\n");
                 for (MindMapEdge edge : neighbors) {
                     String otherId = edge.sourceNodeId().equals(gap.nodeId())
-                            ? edge.targetNodeId() : edge.sourceNodeId();
-                    MindMapNode other = store.getNode(otherId, tenantId);
-                    String otherName = other != null ? other.name() : otherId;
+                                     ? edge.targetNodeId() : edge.sourceNodeId();
+                    MindMapNode other     = store.getNode(otherId, tenantId);
+                    String      otherName = other != null ? other.name() : otherId;
                     sb.append("    —[").append(edge.edgeType()).append("]→ ")
                       .append(otherName).append("\n");
                 }

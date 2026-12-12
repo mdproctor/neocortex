@@ -57,6 +57,8 @@ class KnowledgeEnrichmentPhaseTest {
         assertThat(prompt).contains("person");
         assertThat(prompt).contains("PARTIAL_KNOWLEDGE");
         assertThat(prompt).contains("60%");
+        assertThat(prompt).contains("INFERRED");
+        assertThat(prompt).contains("Fill in missing knowledge");
     }
 
     @Test
