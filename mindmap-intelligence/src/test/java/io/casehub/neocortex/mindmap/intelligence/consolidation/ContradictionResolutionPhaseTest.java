@@ -142,7 +142,7 @@ class ContradictionResolutionPhaseTest {
                 for (String sid : subgraphIds) {
                     var clusters = MindMapAnalyzer.contradictions(store, sid, tenantId);
                     for (var cluster : clusters) {
-                        if (MULTI_CARDINALITY_TYPES.contains(cluster.edgeType())) continue;
+                        if (!SINGLETON_CARDINALITY_TYPES.contains(cluster.edgeType())) continue;
                         var edges = edgesForCluster(cluster, tenantId);
                         if (edges.size() < 2) continue;
                         if (tryTemporalResolution(edges)) continue;

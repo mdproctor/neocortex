@@ -39,11 +39,9 @@ public class ContradictionResolutionPhase implements ConsolidationPhase {
     private static final Logger LOG = Logger.getLogger(
             ContradictionResolutionPhase.class.getName());
 
-    static final Set<String> MULTI_CARDINALITY_TYPES = Set.of(
-            "influenced-by", "participated", "studied", "contributed-to",
-            "attended", "visited", "collaborated-with", "inspired-by",
-            "depicted-in", "championed", "taught-by", "treated-by",
-            "embodies", "exemplifies", "created-by", "motivated-by"
+    static final Set<String> SINGLETON_CARDINALITY_TYPES = Set.of(
+            "born-in", "born-at", "died-in", "died-at",
+            "married-to", "buried-at", "nationality"
     );
 
     static final Set<String> SUBSUMPTION_EDGE_TYPES = Set.of(
@@ -114,7 +112,7 @@ public class ContradictionResolutionPhase implements ConsolidationPhase {
             var clusters = MindMapAnalyzer.contradictions(store, sgId, tenantId);
             for (var cluster : clusters) {
                 if (resolved >= maxPerPass) break;
-                if (MULTI_CARDINALITY_TYPES.contains(cluster.edgeType())) continue;
+                if (!SINGLETON_CARDINALITY_TYPES.contains(cluster.edgeType())) continue;
 
                 var edges = edgesForCluster(cluster, tenantId);
                 if (edges.size() < 2) continue;
