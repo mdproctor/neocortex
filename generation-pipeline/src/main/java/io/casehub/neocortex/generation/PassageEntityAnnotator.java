@@ -11,6 +11,7 @@ import io.casehub.neocortex.mindmap.MindMapStore;
 import io.casehub.neocortex.mindmap.ResolvedEntity;
 
 import java.util.ArrayList;
+import java.util.Map;
 import java.util.Deque;
 import java.util.List;
 import java.util.Set;
@@ -33,22 +34,23 @@ public final class PassageEntityAnnotator {
             MindMapStore store,
             String tenantId,
             Deque<Set<String>> recentEntityIds) {
-
-        String text = passage.text();
+        String          text    = passage.text();
         List<TrieMatch> matches = trie.scan(text);
 
         List<ResolvedEntity> resolved = matches.stream()
                                                .map(m -> new ResolvedEntity(
-                        m.form().entityId(),
-                        m.form().text(),
-                        text.substring(m.startOffset(), m.endOffset()),
-                        m.startOffset(),
-                        m.endOffset()))
+                                                       m.form().entityId(),
+                                                       m.form().text(),
+                                                       text.substring(m.startOffset(), m.endOffset()),
+                                                       m.startOffset(),
+                                                       m.endOffset()))
                                                .toList();
 
         List<int[]> coveredSpans = matches.stream()
-                .map(m -> new int[]{m.startOffset(), m.endOffset()})
-                .toList();
+                                          .map(m -> new int[]{m.startOffset(), m.endOffset()})
+                                          .toList();
+
+        List<MindMapNode> allNodes = store.search(MindMapQuery.of(tenantId, 500));
 
         List<CandidateEntity> candidates = new ArrayList<>();
         Matcher               matcher    = PROPER_NOUN.matcher(text);
@@ -57,9 +59,7 @@ public final class PassageEntityAnnotator {
                 continue;
             }
             String noun = matcher.group();
-            List<MindMapNode> nodes = store.search(
-                    MindMapQuery.of(tenantId, 500));
-            for (MindMapNode node : nodes) {
+            for (MindMapNode node : allNodes) {
                 double sim = JaroWinkler.similarity(noun, node.name());
                 if (sim >= JW_THRESHOLD) {
                     candidates.add(new CandidateEntity(
@@ -69,13 +69,16 @@ public final class PassageEntityAnnotator {
         }
 
         Set<String> thisPassageEntities = resolved.stream()
-                .map(ResolvedEntity::entityId)
-                .collect(Collectors.toSet());
+                                                  .map(ResolvedEntity::entityId)
+                                                  .collect(Collectors.toSet());
 
+        Map<String, String> idToName = allNodes.stream()
+                                               .collect(Collectors.toMap(MindMapNode::id, MindMapNode::name, (a, b) -> a));
         List<String> coOccurrence = recentEntityIds.stream()
-                .flatMap(Set::stream)
-                .distinct()
-                .toList();
+                                                   .flatMap(Set::stream)
+                                                   .distinct()
+                                                   .map(id -> idToName.getOrDefault(id, id))
+                                                   .toList();
 
         recentEntityIds.addLast(thisPassageEntities);
         if (recentEntityIds.size() > CO_OCCURRENCE_WINDOW) {

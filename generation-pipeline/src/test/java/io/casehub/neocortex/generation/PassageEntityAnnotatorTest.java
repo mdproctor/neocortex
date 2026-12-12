@@ -73,7 +73,7 @@ class PassageEntityAnnotatorTest {
         var result2 = PassageEntityAnnotator.annotate(
                 passage2, trie, store, TENANT, window);
 
-        assertThat(result2.coOccurrenceEntityIds()).contains(darwin);
+        assertThat(result2.coOccurrenceEntityIds()).contains("Charles Darwin");
     }
 
     @Test
