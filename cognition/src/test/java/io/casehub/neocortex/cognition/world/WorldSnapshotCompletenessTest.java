@@ -81,7 +81,8 @@ class WorldSnapshotCompletenessTest {
             Map.entry("SignificanceAccumulator.suspended", "operational switch the host sets, not world state"),
             Map.entry("ConsolidationScheduler.executor", "the background thread; a simulated world drives the phases itself"),
             Map.entry("ConsolidationScheduler.sessionPipeline", "wiring set after construction"),
-            Map.entry("ConsolidationScheduler.cognitiveJournal", "wiring set after construction"));
+            Map.entry("ConsolidationScheduler.cognitiveJournal", "wiring set after construction"),
+            Map.entry("ConsolidationScheduler.pipelineProgress", "wiring set after construction"));
 
     /** Collections and settable fields that are configuration or collaborators, set when the world is built. */
     static final Map<String, String> CONFIGURATION = Map.ofEntries(

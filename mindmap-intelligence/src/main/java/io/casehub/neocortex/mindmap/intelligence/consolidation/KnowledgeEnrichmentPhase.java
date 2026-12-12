@@ -34,6 +34,8 @@ public class KnowledgeEnrichmentPhase implements ConsolidationPhase {
     private final double gapIntensityThreshold;
     private final int maxPerPass;
     private SessionPipeline sessionPipeline;
+    private volatile io.casehub.neocortex.cognition.progress.ProgressScope progressScope;
+
 
     public KnowledgeEnrichmentPhase(
             MindMapStore store,
@@ -61,6 +63,12 @@ public class KnowledgeEnrichmentPhase implements ConsolidationPhase {
     }
 
     @Override
+    public void setProgressScope(io.casehub.neocortex.cognition.progress.ProgressScope scope) {
+        this.progressScope = scope;
+    }
+
+
+    @Override
     public void run(String tenantId, List<String> subgraphPriority) {
         if (sessionPipeline == null) {
             LOG.info("Knowledge enrichment skipped — no SessionPipeline");
@@ -71,33 +79,49 @@ public class KnowledgeEnrichmentPhase implements ConsolidationPhase {
             return;
         }
 
-        List<InformationGapScore> allGaps = gapDetector.detectGaps(tenantId, Set.of());
-        List<InformationGapScore> gaps = allGaps.stream()
-                .filter(g -> g.gapIntensity() >= gapIntensityThreshold)
-                .limit(maxPerPass)
-                .toList();
+        var scope = progressScope != null ? progressScope : io.casehub.neocortex.cognition.progress.ProgressScope.NOOP;
+
+        List<InformationGapScore> gaps;
+        try (var discover = scope.beginSubStage("discover", "Scanning for knowledge gaps", 0)) {
+            List<InformationGapScore> allGaps = gapDetector.detectGaps(tenantId, Set.of());
+            gaps = allGaps.stream()
+                          .filter(g -> g.gapIntensity() >= gapIntensityThreshold)
+                          .limit(maxPerPass)
+                          .toList();
+            discover.item(1, gaps.size(), 0, "found " + gaps.size() + " gaps above threshold " + gapIntensityThreshold);
+        }
 
         if (gaps.isEmpty()) {
             LOG.info("Knowledge enrichment skipped — no gaps above threshold "
-                    + gapIntensityThreshold);
+                     + gapIntensityThreshold);
             return;
         }
 
         LOG.info("Knowledge enrichment: " + gaps.size() + " gaps to fill "
-                + "(threshold=" + gapIntensityThreshold + ", max=" + maxPerPass + ")");
+                 + "(threshold=" + gapIntensityThreshold + ", max=" + maxPerPass + ")");
 
         Map<String, List<InformationGapScore>> byType = gaps.stream()
-                .collect(Collectors.groupingBy(InformationGapScore::subgraphType));
+                                                            .collect(Collectors.groupingBy(InformationGapScore::subgraphType));
 
-        for (var entry : byType.entrySet()) {
-            String type = entry.getKey();
-            List<InformationGapScore> typeGaps = entry.getValue();
+        int processed = 0;
+        int succeeded = 0;
+        int failed    = 0;
+        try (var resolve = scope.beginSubStage("resolve", "Filling gaps", gaps.size())) {
+            for (var entry : byType.entrySet()) {
+                String                    type     = entry.getKey();
+                List<InformationGapScore> typeGaps = entry.getValue();
 
-            try {
-                enrichTypeGroup(type, typeGaps, tenantId);
-            } catch (Exception e) {
-                LOG.log(Level.WARNING,
-                        "Knowledge enrichment failed for type " + type + " (non-fatal)", e);
+                try {
+                    enrichTypeGroup(type, typeGaps, tenantId);
+                    succeeded += typeGaps.size();
+                } catch (Exception e) {
+                    failed += typeGaps.size();
+                    LOG.log(Level.WARNING,
+                            "Knowledge enrichment failed for type " + type + " (non-fatal)", e);
+                }
+                processed += typeGaps.size();
+                resolve.item(processed, succeeded, failed,
+                             type + " (" + typeGaps.size() + " gaps)");
             }
         }
     }

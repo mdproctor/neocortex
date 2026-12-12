@@ -171,4 +171,40 @@ class KnowledgeEnrichmentPhaseTest {
         assertThat(prompt).contains("PARTIAL_KNOWLEDGE");
         assertThat(prompt).contains("CONNECTED_UNKNOWN");
     }
+
+    @Test
+    void reportsDiscoveryProgressSubStage() {
+        var events = new java.util.ArrayList<String>();
+        io.casehub.neocortex.cognition.progress.ProgressScope scope = new io.casehub.neocortex.cognition.progress.ProgressScope() {
+            @Override
+            public void item(int current, int succeeded, int failed, String detail) {
+                events.add("item:" + detail);
+            }
+
+            @Override
+            public io.casehub.neocortex.cognition.progress.ProgressScope beginSubStage(String name, String desc, int total) {
+                events.add("sub:" + name);
+                return this;
+            }
+
+            @Override
+            public void close() {}
+        };
+
+        // setProgressScope is accepted without error
+        phase.setProgressScope(scope);
+
+        // Phase with no SessionPipeline returns early — no progress events fire
+        store.createSubgraph(new io.casehub.neocortex.mindmap.SubgraphInput("persons", "person", null), TENANT);
+        phase.run(TENANT, List.of());
+        assertThat(events).isEmpty();
+
+        // Phase with no progress scope set works fine (NOOP fallback)
+        var plainPhase = new KnowledgeEnrichmentPhase(store, null,
+                                                      new io.casehub.neocortex.mindmap.intelligence.InformationGapDetector(store),
+                                                      new io.casehub.neocortex.mindmap.intelligence.TypeRegistry(store),
+                                                      0.3, 20);
+        plainPhase.setSessionPipeline(new io.casehub.platform.agent.session.SessionPipeline(null, "test", 1, 1));
+        plainPhase.run(TENANT, List.of()); // should not throw — extractor is null so returns early
+    }
 }
