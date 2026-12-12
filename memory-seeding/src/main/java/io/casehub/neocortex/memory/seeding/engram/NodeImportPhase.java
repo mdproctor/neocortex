@@ -5,6 +5,7 @@ import io.casehub.neocortex.cognitive.Confidence;
 import io.casehub.neocortex.cognitive.ConfidenceOrigin;
 import io.casehub.neocortex.mindmap.JaroWinkler;
 import io.casehub.neocortex.mindmap.LifecycleResolver;
+import io.casehub.neocortex.mindmap.MindMapNode;
 import io.casehub.neocortex.mindmap.MindMapStore;
 import io.casehub.neocortex.mindmap.NodeInput;
 import io.casehub.neocortex.mindmap.NodeRef;
@@ -86,12 +87,19 @@ final class NodeImportPhase {
         if (parts.length < 2) {return;}
 
         String lastName = parts[parts.length - 1];
-        store.addAlias(nodeId, lastName, tenantId);
+        registerIfUnambiguous(nodeId, lastName, store, tenantId);
 
         if (parts.length > 2) {
             String firstLast = parts[0] + " " + lastName;
-            store.addAlias(nodeId, firstLast, tenantId);
+            registerIfUnambiguous(nodeId, firstLast, store, tenantId);
         }
+    }
+
+    private static void registerIfUnambiguous(String nodeId, String alias,
+                                              MindMapStore store, String tenantId) {
+        MindMapNode existing = store.resolveNode(alias, null, tenantId);
+        if (existing != null && !existing.id().equals(nodeId)) {return;}
+        store.addAlias(nodeId, alias, tenantId);
     }
 
 

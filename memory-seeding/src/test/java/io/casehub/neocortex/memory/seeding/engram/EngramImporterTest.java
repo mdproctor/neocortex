@@ -85,4 +85,27 @@ class EngramImporterTest {
                 .isEmpty();
     }
 
+    @Test
+    void personNode_sharedSurnameDoesNotOverwriteAlias() {
+        var store = new InMemoryMindMapStore();
+        var importer = new EngramImporter(
+                store, new InMemoryMemoryStore(PRINCIPAL),
+                new InMemoryCapsEngine(), new CognitiveDefaultsRegistry());
+        importJson(importer, """
+                             {"format":"v2","subject":"test","nodes":[
+                               {"name":"Charles Darwin","subgraph_type":"person","confidence":{"origin":"STATED","value":0.9}},
+                               {"name":"Emma Darwin","subgraph_type":"person","confidence":{"origin":"STATED","value":0.9}}
+                             ],"edges":[],"memories":[],"entity_enrichments":{},
+                              "personality_profile":{},"trajectories":{},"stats":{}}
+                             """);
+
+        var charles = store.resolveNode("Charles Darwin", null, "tenant-1");
+        assertThat(charles).isNotNull();
+        var charlesAliases = store.getAliases(charles.id(), "tenant-1");
+        assertThat(charlesAliases)
+                .as("Charles should keep his Darwin alias since he was imported first")
+                .contains("darwin");
+    }
+
+
 }

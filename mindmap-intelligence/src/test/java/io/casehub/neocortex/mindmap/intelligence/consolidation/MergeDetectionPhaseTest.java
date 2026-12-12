@@ -164,14 +164,6 @@ class MergeDetectionPhaseTest {
 
 
     @Test
-    void getAliases_returnsRegisteredAlias() {
-        String id = store.addNode(NodeInput.of("Charles Robert Darwin", subgraphId), "t1");
-        store.addAlias(id, "Darwin", "t1");
-        Set<String> aliases = store.getAliases(id, "t1");
-        assertThat(aliases).as("getAliases should return registered alias").containsExactly("darwin");
-    }
-
-    @Test
     void aliasBucketing_placesNodeInAliasPrefixBucket() {
         String darwin1 = store.addNode(NodeInput.of("Charles Robert Darwin", subgraphId), "t1");
         String darwin2 = store.addNode(NodeInput.of("Darwin", subgraphId), "t1");

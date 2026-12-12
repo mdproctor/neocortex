@@ -264,7 +264,7 @@ public class MergeDetectionPhase implements ConsolidationPhase {
                 if (a.equalsIgnoreCase(b)) {
                     exactMatch = true;
                 }
-                double sim = JaroWinkler.similarity(a, b);
+                double sim = JaroWinkler.similarity(a.toLowerCase(), b.toLowerCase());
                 if (sim > bestSim) {bestSim = sim;}
             }
         }
