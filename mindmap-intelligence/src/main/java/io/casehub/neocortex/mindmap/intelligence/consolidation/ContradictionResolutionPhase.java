@@ -1,15 +1,24 @@
 package io.casehub.neocortex.mindmap.intelligence.consolidation;
 
+import io.casehub.neocortex.cognitive.Confidence;
+import io.casehub.neocortex.mindmap.EdgeInput;
+import io.casehub.neocortex.mindmap.MindMapConfidenceDefaults;
 import io.casehub.neocortex.mindmap.MindMapEdge;
+import io.casehub.neocortex.mindmap.MindMapNode;
 import io.casehub.neocortex.mindmap.MindMapStore;
 import io.casehub.neocortex.mindmap.MindMapSubgraph;
 import io.casehub.neocortex.mindmap.NodeUpdate;
 import io.casehub.neocortex.mindmap.runtime.MindMapAnalyzer;
+import io.casehub.platform.agent.AgentEvent;
+import io.casehub.platform.agent.session.ParallelLlmExecutor;
 import io.casehub.platform.agent.session.SessionPipeline;
 import jakarta.annotation.Priority;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.inject.Instance;
 import jakarta.inject.Inject;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -19,6 +28,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Queue;
 import java.util.Set;
+import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
 
@@ -39,6 +49,25 @@ public class ContradictionResolutionPhase implements ConsolidationPhase {
     static final Set<String> SUBSUMPTION_EDGE_TYPES = Set.of(
             "located-in", "part-of", "child-of", "subtype-of", "member-of"
     );
+
+    private static final ObjectMapper JSON = new ObjectMapper();
+
+    static final String SYSTEM_PROMPT = """
+            You are a knowledge graph contradiction resolver. You are given an entity \
+            that has multiple edges of the same type pointing to different targets. \
+            This is ambiguous — determine the correct relationship structure.
+
+            For each target, decide one action:
+            - KEEP: the edge is correct as-is
+            - REFINE: the edge type should be changed (provide newEdgeType)
+            - REMOVE: the edge is incorrect
+
+            Respond with JSON only:
+            {"resolutions": [{"action": "KEEP|REFINE|REMOVE", "targetNode": "...", \
+            "newEdgeType": "...", "reason": "..."}]}""";
+
+    record ResolutionAction(String action, String targetNode,
+                            String newEdgeType, String reason) {}
 
     final MindMapStore store;
     private volatile SessionPipeline sessionPipeline;
@@ -188,8 +217,182 @@ public class ContradictionResolutionPhase implements ConsolidationPhase {
 
     boolean tryLlmResolution(MindMapAnalyzer.ContradictionCluster cluster,
                              List<MindMapEdge> edges, String tenantId) {
-        // Layer 2 — implemented in Batch 2
-        return false;
+        String llmResponse = invokeLlmResolution(cluster, edges, tenantId);
+        List<ResolutionAction> actions = parseResolutions(llmResponse);
+
+        if (actions.isEmpty()) {
+            return fallbackConfidenceResolution(cluster, edges, tenantId);
+        }
+
+        return applyResolutions(cluster, edges, actions, tenantId);
+    }
+
+    String invokeLlmResolution(MindMapAnalyzer.ContradictionCluster cluster,
+                               List<MindMapEdge> edges, String tenantId) {
+        String userPrompt = buildContradictionPrompt(cluster, edges, tenantId);
+        var buf = new StringBuilder();
+
+        var tasks = new ArrayList<java.util.function.Consumer<io.casehub.platform.agent.AgentSession>>();
+        tasks.add(session -> {
+            try {
+                session.query(userPrompt).subscribe().asStream()
+                        .filter(e -> e instanceof AgentEvent.TextDelta)
+                        .map(e -> ((AgentEvent.TextDelta) e).text())
+                        .forEach(buf::append);
+            } catch (Exception e) {
+                LOG.log(Level.WARNING, "Contradiction resolution LLM call failed", e);
+            }
+        });
+
+        try {
+            ParallelLlmExecutor.execute(sessionPipeline, "consolidation", 1,
+                    SYSTEM_PROMPT, "contradiction-resolution", tasks);
+        } catch (Exception e) {
+            LOG.log(Level.WARNING, "Contradiction resolution execution failed", e);
+        }
+
+        return buf.toString();
+    }
+
+    String buildContradictionPrompt(MindMapAnalyzer.ContradictionCluster cluster,
+                                    List<MindMapEdge> edges, String tenantId) {
+        MindMapNode sourceNode = store.getNode(cluster.nodeId(), tenantId);
+        String sourceName = sourceNode != null ? sourceNode.name() : cluster.name();
+        String sourceType = sourceNode != null ? sourceNode.subgraphType() : "unknown";
+
+        var sb = new StringBuilder();
+        sb.append("Entity: ").append(sourceName).append(" (type: ").append(sourceType).append(")\n");
+        sb.append("Conflicting edge type: ").append(cluster.edgeType()).append("\n\n");
+        sb.append("This entity has multiple '").append(cluster.edgeType())
+                .append("' edges pointing to different targets:\n\n");
+
+        for (MindMapEdge edge : edges) {
+            MindMapNode target = store.getNode(edge.targetNodeId(), tenantId);
+            String targetName = target != null ? target.name() : edge.targetNodeId();
+            String targetType = target != null ? target.subgraphType() : "unknown";
+            sb.append("- ").append(targetName).append(" (type: ").append(targetType);
+            if (edge.confidence() != null) {
+                sb.append(", confidence: ").append(String.format("%.2f", edge.confidence().value()));
+            }
+            sb.append(")\n");
+        }
+
+        sb.append("\nWhat is the correct relationship? For each target, choose ");
+        sb.append("KEEP (correct), REFINE (change edge type), or REMOVE (incorrect).\n");
+        return sb.toString();
+    }
+
+    static List<ResolutionAction> parseResolutions(String json) {
+        if (json == null || json.isBlank()) return List.of();
+        try {
+            JsonNode tree = JSON.readTree(json);
+            JsonNode resolutions = tree.get("resolutions");
+            if (resolutions == null || !resolutions.isArray()) return List.of();
+
+            List<ResolutionAction> result = new ArrayList<>();
+            for (JsonNode node : resolutions) {
+                JsonNode actionNode = node.get("action");
+                JsonNode targetNode = node.get("targetNode");
+                if (actionNode == null || targetNode == null) continue;
+                String newEdgeType = node.has("newEdgeType") ? node.get("newEdgeType").asText() : null;
+                String reason = node.has("reason") ? node.get("reason").asText() : null;
+                result.add(new ResolutionAction(
+                        actionNode.asText(), targetNode.asText(), newEdgeType, reason));
+            }
+            return result;
+        } catch (Exception e) {
+            LOG.log(Level.FINE, "Failed to parse contradiction resolution response", e);
+            return List.of();
+        }
+    }
+
+    boolean applyResolutions(MindMapAnalyzer.ContradictionCluster cluster,
+                             List<MindMapEdge> edges,
+                             List<ResolutionAction> actions, String tenantId) {
+        boolean changed = false;
+        for (ResolutionAction action : actions) {
+            MindMapEdge matchingEdge = findEdgeByTargetName(edges, action.targetNode(), tenantId);
+            if (matchingEdge == null) continue;
+
+            switch (action.action().toUpperCase()) {
+                case "KEEP" -> {}
+                case "REFINE" -> {
+                    if (action.newEdgeType() != null && !action.newEdgeType().isBlank()) {
+                        store.removeEdge(matchingEdge.id(), tenantId);
+                        Confidence conf = matchingEdge.confidence() != null
+                                ? matchingEdge.confidence()
+                                : MindMapConfidenceDefaults.forOrigin(
+                                        io.casehub.neocortex.cognitive.ConfidenceOrigin.INFERRED,
+                                        clock.instant());
+                        store.addEdge(new EdgeInput(
+                                matchingEdge.sourceNodeId(), matchingEdge.targetNodeId(),
+                                action.newEdgeType(), conf,
+                                "contradiction-resolution",
+                                matchingEdge.validFrom(), matchingEdge.validUntil(),
+                                matchingEdge.pleasure(), matchingEdge.arousal(),
+                                matchingEdge.dominance(), Map.of()), tenantId);
+                        store.updateNode(cluster.nodeId(),
+                                NodeUpdate.empty().withPropertiesToSet(Map.of(
+                                        "contradiction-resolved-" + cluster.edgeType(),
+                                        "refined: " + action.targetNode()
+                                                + " → " + action.newEdgeType())),
+                                tenantId);
+                        changed = true;
+                    }
+                }
+                case "REMOVE" -> {
+                    store.removeEdge(matchingEdge.id(), tenantId);
+                    String reason = action.reason() != null ? action.reason() : "LLM resolution";
+                    store.updateNode(cluster.nodeId(),
+                            NodeUpdate.empty().withPropertiesToSet(Map.of(
+                                    "contradiction-resolved-" + cluster.edgeType(),
+                                    "removed: " + action.targetNode() + " (" + reason + ")")),
+                            tenantId);
+                    changed = true;
+                }
+                default -> LOG.fine("Unknown resolution action: " + action.action());
+            }
+        }
+        return changed;
+    }
+
+    boolean fallbackConfidenceResolution(MindMapAnalyzer.ContradictionCluster cluster,
+                                         List<MindMapEdge> edges, String tenantId) {
+        var sorted = new ArrayList<>(edges);
+        sorted.sort(Comparator.comparingDouble(
+                (MindMapEdge e) -> e.confidence() != null ? e.confidence().value() : 0.0).reversed());
+
+        MindMapEdge keeper = sorted.getFirst();
+        boolean removed = false;
+        var removedNames = new ArrayList<String>();
+        for (int i = 1; i < sorted.size(); i++) {
+            MindMapEdge loser = sorted.get(i);
+            MindMapNode targetNode = store.getNode(loser.targetNodeId(), tenantId);
+            String targetName = targetNode != null ? targetNode.name() : loser.targetNodeId();
+            store.removeEdge(loser.id(), tenantId);
+            removedNames.add(targetName);
+            removed = true;
+        }
+
+        if (removed) {
+            store.updateNode(cluster.nodeId(),
+                    NodeUpdate.empty().withPropertiesToSet(Map.of(
+                            "contradiction-removed-" + cluster.edgeType(),
+                            "llm-unresolvable: removed " + String.join(", ", removedNames))),
+                    tenantId);
+        }
+        return removed;
+    }
+
+    private MindMapEdge findEdgeByTargetName(List<MindMapEdge> edges,
+                                              String targetName, String tenantId) {
+        for (MindMapEdge edge : edges) {
+            MindMapNode target = store.getNode(edge.targetNodeId(), tenantId);
+            if (target != null && target.name().equalsIgnoreCase(targetName)) {
+                return edge;
+            }
+        }
+        return null;
     }
 
     private List<String> orderedSubgraphs(String tenantId, List<String> priority) {
