@@ -1,0 +1,79 @@
+package io.casehub.neocortex.mindmap.intelligence.consolidation;
+
+import io.casehub.neocortex.mindmap.EdgeInput;
+import io.casehub.neocortex.mindmap.NodeInput;
+import io.casehub.neocortex.mindmap.SubgraphInput;
+import io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore;
+import io.casehub.neocortex.mindmap.intelligence.InformationGapDetector;
+import io.casehub.neocortex.mindmap.intelligence.InformationGapScore;
+import io.casehub.neocortex.mindmap.intelligence.TypeRegistry;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.util.List;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+class KnowledgeEnrichmentPhaseTest {
+
+    private static final String TENANT = "test-tenant";
+    private InMemoryMindMapStore store;
+    private KnowledgeEnrichmentPhase phase;
+
+    @BeforeEach
+    void setUp() {
+        store = new InMemoryMindMapStore();
+        var gapDetector = new InformationGapDetector(store);
+        var typeRegistry = new TypeRegistry(store);
+        phase = new KnowledgeEnrichmentPhase(store, null, gapDetector,
+                typeRegistry, 0.3, 20, 3);
+    }
+
+    @Test
+    void noOpWithoutSessionPipeline() {
+        String sgId = store.createSubgraph(new SubgraphInput("persons", "person", null), TENANT);
+        store.addNode(NodeInput.of("Charles Darwin", sgId), TENANT);
+        phase.run(TENANT, List.of());
+    }
+
+    @Test
+    void nameIsKnowledgeEnrichment() {
+        assertThat(phase.name()).isEqualTo("knowledge-enrichment");
+    }
+
+    @Test
+    void promptIncludesNodeNameAndSchema() {
+        String sgId = store.createSubgraph(new SubgraphInput("persons", "person", null), TENANT);
+        store.addNode(NodeInput.of("Charles Darwin", sgId), TENANT);
+
+        var gap = new InformationGapScore(
+                "node-1", "Charles Darwin", "person",
+                0.5, 0.8, 3, 0.4,
+                InformationGapScore.GapType.PARTIAL_KNOWLEDGE, 0.0, 0.6, 2);
+
+        String prompt = phase.buildEnrichmentPrompt("person", List.of(gap), TENANT);
+
+        assertThat(prompt).contains("Charles Darwin");
+        assertThat(prompt).contains("person");
+        assertThat(prompt).contains("PARTIAL_KNOWLEDGE");
+        assertThat(prompt).contains("60%");
+    }
+
+    @Test
+    void promptIncludesNeighborContext() {
+        String sgId = store.createSubgraph(new SubgraphInput("persons", "person", null), TENANT);
+        String darwinId = store.addNode(NodeInput.of("Charles Darwin", sgId), TENANT);
+        String beagleId = store.addNode(NodeInput.of("HMS Beagle", sgId), TENANT);
+        store.addEdge(EdgeInput.of(darwinId, beagleId, "sailed-on"), TENANT);
+
+        var gap = new InformationGapScore(
+                darwinId, "Charles Darwin", "person",
+                0.5, 0.8, 1, 0.4,
+                InformationGapScore.GapType.PARTIAL_KNOWLEDGE, 0.0, 0.6, 2);
+
+        String prompt = phase.buildEnrichmentPrompt("person", List.of(gap), TENANT);
+
+        assertThat(prompt).contains("HMS Beagle");
+        assertThat(prompt).contains("sailed-on");
+    }
+}
