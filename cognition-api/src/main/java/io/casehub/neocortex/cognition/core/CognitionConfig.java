@@ -174,6 +174,30 @@ public final class CognitionConfig {
         return config;
     }
 
+    /** Kebab-case name of a subsystem, as the capability manifest and property overrides use it. */
+    public static String propertyName(Subsystem subsystem) {
+        return subsystem.name().toLowerCase(java.util.Locale.ROOT).replace('_', '-');
+    }
+
+    /**
+     * Applies per-subsystem switches from outside the code, both ways: each subsystem whose
+     * kebab-case name ({@link #propertyName}) the lookup answers is switched on or off to match,
+     * and every other subsystem keeps its value here. A host reads them from its configuration,
+     * e.g. {@code CognitionCoreFactory.withConfiguredOverrides(config)} uses
+     * {@code casehub.cognition.subsystem.<name>.enabled}, so {@code all()} can still be switched off
+     * piece by piece without code.
+     */
+    public CognitionConfig withOverrides(java.util.function.Function<String, java.util.Optional<Boolean>> lookup) {
+        var copy = java.util.EnumSet.copyOf(enabled);
+        for (var s : Subsystem.values()) {
+            var v = lookup.apply(propertyName(s));
+            if (v != null && v.isPresent()) {
+                if (v.get()) {copy.add(s);} else {copy.remove(s);}
+            }
+        }
+        return new CognitionConfig(copy);
+    }
+
     @Override
     public boolean equals(Object o) {
         return this == o || (o instanceof CognitionConfig c && enabled.equals(c.enabled));

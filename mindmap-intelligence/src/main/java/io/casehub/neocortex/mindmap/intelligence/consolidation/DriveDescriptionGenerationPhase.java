@@ -101,12 +101,12 @@ public class DriveDescriptionGenerationPhase implements ConsolidationPhase {
                                             Instance<DomainActivation> domainActivationInstance,
                                             Instance<MentalModelLookup> mentalModelLookupInstance) {
         this.store = store;
-        this.cognitiveProfile = cognitiveProfileInstance.isUnsatisfied()
-            ? null : cognitiveProfileInstance.get();
-        this.domainActivation = domainActivationInstance.isUnsatisfied()
-            ? null : domainActivationInstance.get();
-        this.mentalModelLookup = mentalModelLookupInstance.isUnsatisfied()
-            ? null : mentalModelLookupInstance.get();
+        this.cognitiveProfile = cognitiveProfileInstance.isResolvable()
+            ? cognitiveProfileInstance.get() : null;
+        this.domainActivation = domainActivationInstance.isResolvable()
+            ? domainActivationInstance.get() : null;
+        this.mentalModelLookup = mentalModelLookupInstance.isResolvable()
+            ? mentalModelLookupInstance.get() : null;
     }
 
     DriveDescriptionGenerationPhase(MindMapStore store) {

@@ -115,12 +115,37 @@ public class CognitionCoreFactory {
     @Inject
     Instance<io.casehub.neocortex.cognition.habit.HabitConfig>                                    habitConfig;
     @Inject
+    Instance<io.casehub.neocortex.social.inference.SocialInference>                               socialInference;
+    @Inject
+    Instance<io.casehub.neocortex.cognitive.world.IdSource>                                       idSource;
+    @Inject
+    Instance<io.casehub.neocortex.cognition.memory.RetentionConfigSupplier>                       retentionConfigSupplier;
+    @Inject
+    Instance<io.casehub.neocortex.cognition.memory.RetentionConfig>                               retentionConfig;
+    @Inject
+    Instance<io.casehub.neocortex.cognition.mood.MoodCongruenceConfig>                            moodCongruenceConfig;
+    @Inject
     Instance<ColdStartSeeder>                                                                     coldStartSeeder;
     @Inject
     @org.eclipse.microprofile.config.inject.ConfigProperty(
             name = "casehub.cognition.cold-start.enabled",
             defaultValue = "true")
     boolean coldStartEnabledConfig;
+
+    /** Proactive regulation is opt-in: its mode and time constant are design choices with no evidence-based default. */
+    @Inject
+    @org.eclipse.microprofile.config.inject.ConfigProperty(
+            name = "casehub.cognition.proactive-regulation.enabled", defaultValue = "false")
+    boolean proactiveRegulationEnabled;
+    @Inject
+    @org.eclipse.microprofile.config.inject.ConfigProperty(
+            name = "casehub.cognition.proactive-regulation.mode", defaultValue = "LOCATION_AND_AGENTS")
+    String proactiveRegulationMode;
+    /** Design choice: how long a bad episode at a place keeps proposing avoidance (weight exp(-elapsed / constant)). */
+    @Inject
+    @org.eclipse.microprofile.config.inject.ConfigProperty(
+            name = "casehub.cognition.proactive-regulation.decay-time-constant", defaultValue = "PT24H")
+    String proactiveRegulationDecay;
 
 
     /**
@@ -156,6 +181,19 @@ public class CognitionCoreFactory {
     }
 
 
+    /** Prefix of the per-subsystem switches {@link #withConfiguredOverrides} reads. */
+    public static final String SUBSYSTEM_PROPERTY_PREFIX = "casehub.cognition.subsystem.";
+
+    /**
+     * {@code base} with each subsystem switched as {@code casehub.cognition.subsystem.<name>.enabled}
+     * says, where set (e.g. {@code casehub.cognition.subsystem.appraisal.enabled=false}). Lets a
+     * host that starts from {@link CognitionConfig#all()} switch subsystems off in configuration.
+     */
+    public static CognitionConfig withConfiguredOverrides(CognitionConfig base) {
+        var cfg = org.eclipse.microprofile.config.ConfigProvider.getConfig();
+        return base.withOverrides(name -> cfg.getOptionalValue(SUBSYSTEM_PROPERTY_PREFIX + name + ".enabled", Boolean.class));
+    }
+
     public CognitionCore create(CognitionConfig config) {
         // One clock for everything the factory and the core construct: the host's Clock bean
         // when it produces one, otherwise the system clock (CognitionDefaultBeans' default).
@@ -166,6 +204,7 @@ public class CognitionCoreFactory {
                                               .characterSource(io.casehub.neocortex.cognition.character.CharacterConfig.source())
                                               .emergentLint(io.casehub.neocortex.cognition.character.CharacterConfig.lintPolicy())
                                               .clock(pipelineClock)
+                                              .retentionConfig(retentionSupplier())
                                               .userModel(resolve(userModel))
                                               .mentalModel(resolve(mentalModel))
                                               .strategy(resolve(strategy))
@@ -184,6 +223,10 @@ public class CognitionCoreFactory {
                                               .consolidationMediator(resolve(consolidationMediator))
                                               .sessionPipeline(resolve(sessionPipeline));
 
+        if (idSource != null && idSource.isResolvable()) {
+            // Without one the core mints random UUIDs; with a counted source a run replays exactly.
+            builder.idSource(idSource.get());
+        }
         if (effectiveDefaults.isResolvable()) {
             var defaults = effectiveDefaults.get();
             if (cognitiveJournal.isResolvable()) {
@@ -257,7 +300,9 @@ public class CognitionCoreFactory {
         }
         builder.searchBudget(resolve(curiosityDrive), resolve(cognitiveResourcePool));
         if (curiosityDrive.isResolvable() && curiosityChannelComputer.isResolvable()) {
-            builder.curiosity(curiosityDrive.get(), curiosityChannelComputer.get(), 0.0, 0.4);
+            // The curiosity section reads the drive's own deprivation bias (one source of truth);
+            // baseline intensity 0.4 as before (design choice).
+            builder.curiosity(curiosityDrive.get(), curiosityChannelComputer.get(), 0.4);
         }
 
         // Per-agent caches are evicted when idle; without a scheduler they grow for the life of
@@ -269,18 +314,33 @@ public class CognitionCoreFactory {
                     mindMapStore.get(), resolve(memoryStore), anticipationClock,
                     io.casehub.neocortex.cognitive.index.prospect.AnticipationConfig.defaults()), anticipationClock);
         }
+        if (config.socialInferenceEnabled()) {
+            // The host's SocialInference bean when it produces one, otherwise exact in-memory inference.
+            builder.socialInference(socialInference != null && socialInference.isResolvable()
+                                    ? socialInference.get()
+                                    : new io.casehub.neocortex.social.inference.InMemorySocialInference());
+        }
         if (config.interactionDynamicsEnabled()) {
             builder.interactionDynamics(new io.casehub.neocortex.cognition.interaction.InteractionDynamics(
                     io.casehub.neocortex.cognition.interaction.InteractionDynamicsConfig.defaults(),
                     pipelineClock));
         }
 
+        if (proactiveRegulationEnabled) {
+            builder.proactiveRegulation(
+                    io.casehub.neocortex.cognition.regulation.ProactiveAvoidanceMode.valueOf(
+                            proactiveRegulationMode != null ? proactiveRegulationMode.strip() : "LOCATION_AND_AGENTS"),
+                    java.time.Duration.parse(proactiveRegulationDecay != null ? proactiveRegulationDecay.strip() : "PT24H"));
+        }
         if (coldStartSeeder != null && coldStartSeeder.isResolvable()) {
             builder.coldStartSeeder(coldStartSeeder.get());
         }
         builder.coldStartEnabled(coldStartEnabledConfig);
 
         var core = builder.build();
+        if (core.memoryHygiene() != null) {
+            builtHygiene.add(core.memoryHygiene());
+        }
 
         // Mood history is what cross-domain affect correlation and the gut-feeling fallback
         // read; nothing recorded it unless a host installed a persister.
@@ -304,6 +364,41 @@ public class CognitionCoreFactory {
             core.setHabitConfig(habitConfig.get());
         }
         return core;
+    }
+
+    /**
+     * The retention threshold hygiene reads: the host's (or {@code AdaptiveRetentionConfig}'s)
+     * {@code RetentionConfigSupplier} bean, else the {@code RetentionConfig} bean, else the default.
+     */
+    /** Hygiene orchestrators of the pipelines this factory built, by identity (a host bean is shared). */
+    private final java.util.Set<io.casehub.neocortex.cognition.memory.MemoryHygieneOrchestrator> builtHygiene =
+            java.util.Collections.synchronizedSet(java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>()));
+
+    /**
+     * The knowledge-gap summary for a tenant across every pipeline this factory built: what
+     * {@code HygieneAdaptationPhase} reads to tune the shared retention threshold.
+     */
+    public io.casehub.neocortex.memory.KnowledgeGapSummary tenantGapSummary(String tenantId) {
+        int low = 0, groups = 0, scored = 0;
+        synchronized (builtHygiene) {
+            for (var h : builtHygiene) {
+                var s = h.tenantGapSummary(tenantId);
+                low += s.lowRetentionCount();
+                groups += s.consolidationGroups();
+                scored += s.totalScored();
+            }
+        }
+        return scored == 0 ? io.casehub.neocortex.memory.KnowledgeGapSummary.empty()
+                           : new io.casehub.neocortex.memory.KnowledgeGapSummary(low, groups, scored);
+    }
+
+    private io.casehub.neocortex.cognition.memory.RetentionConfigSupplier retentionSupplier() {
+        if (retentionConfigSupplier != null && retentionConfigSupplier.isResolvable()) {
+            return retentionConfigSupplier.get();
+        }
+        var fixed = retentionConfig != null && retentionConfig.isResolvable()
+                    ? retentionConfig.get() : io.casehub.neocortex.cognition.memory.RetentionConfig.DEFAULT;
+        return () -> fixed;
     }
 
     private static <T> T resolve(Instance<T> instance) {

@@ -40,8 +40,28 @@ class SocialRegulationToggleTest {
         assertThat(generate(EmotionRegulationStrategy.SOCIAL_SUPPORT_SEEKING, null).isSocialStrategy()).isTrue();
     }
 
+    @Test
+    void neutralPropertyNameSwitchesSocialRegulationOffAndWinsOverTheLegacyName() {
+        String neutral = EmotionRegulationGenerationPhase.SOCIAL_REGULATION_PROPERTY;
+        String previous = System.getProperty(neutral);
+        try {
+            System.setProperty(neutral, "false");
+            assertThat(EmotionRegulationGenerationPhase.socialRegulationEnabled()).isFalse();
+            // legacy "true" must not override the neutral "false"
+            assertThat(generate(EmotionRegulationStrategy.SOCIAL_SUPPORT_SEEKING, "true", "manor.regulation.social.enabled", false))
+                    .isNull();
+        } finally {
+            if (previous == null) System.clearProperty(neutral);
+            else System.setProperty(neutral, previous);
+        }
+    }
+
     private EmotionRegulationResult generate(EmotionRegulationStrategy strategy, String setting) {
-        String property = "manor.regulation.social.enabled";
+        return generate(strategy, setting, "manor.regulation.social.enabled", !"false".equals(setting));
+    }
+
+    private EmotionRegulationResult generate(EmotionRegulationStrategy strategy, String setting, String property,
+                                             boolean expectSocialInPrompt) {
         String previous = System.getProperty(property);
         try {
             if (setting == null) System.clearProperty(property);
@@ -50,7 +70,7 @@ class SocialRegulationToggleTest {
             var session = mock(ManagedSession.class);
             when(pipeline.openSession(eq("emotion-regulation-agent"), any(AgentSessionInit.class))).thenReturn(session);
             when(session.query(any())).thenReturn(Multi.createFrom().item(new AgentEvent.TextDelta(
-                    "{\"strategy\":\"" + strategy + "\",\"targetAgentId\":\"friend\"}")));
+                    "{\"strategy\":\"" + strategy + "\",\"targetAgentId\":\"friend\",\"effectiveness\":0.5}")));
             var phase = new EmotionRegulationGenerationPhase(pipeline);
             var context = new CognitionTickContext("agent", "tenant", null, (a, t) -> Set.of(),
                     "A distressing conversation", null, null, new RegulationContext("room", List.of("friend"), "conversation"));
@@ -60,7 +80,7 @@ class SocialRegulationToggleTest {
             var init = ArgumentCaptor.forClass(AgentSessionInit.class);
             verify(pipeline).openSession(eq("emotion-regulation-agent"), init.capture());
             String prompt = init.getValue().systemPrompt();
-            if ("false".equals(setting)) {
+            if (!expectSocialInPrompt) {
                 assertThat(prompt).contains("Social regulation is disabled", "COGNITIVE_CHANGE")
                         .doesNotContain("SOCIAL_SUPPORT_SEEKING", "SOCIAL_SHARING", "SOCIAL_WITHDRAWAL",
                                 "CO_REGULATION", "DELIBERATE_PROVOCATION");

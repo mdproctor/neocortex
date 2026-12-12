@@ -53,7 +53,7 @@ public class HygieneAdaptationPhase implements ConsolidationPhase {
     static final String CASE_TYPE = "retention-config";
     static final MemoryDomain DOMAIN = new MemoryDomain("hygiene");
 
-    private final MemoryHygieneOrchestrator hygieneOrchestrator;
+    private final java.util.function.Function<String, KnowledgeGapSummary> gapSummaries;
     private final AdaptiveRetentionConfig adaptiveConfig;
     private final HygieneAdaptationConfig config;
     private final Consumer<HygieneAdaptationEvent> eventSink;
@@ -69,6 +69,40 @@ public class HygieneAdaptationPhase implements ConsolidationPhase {
             new ConcurrentHashMap<>();
     private final ConcurrentHashMap<String, String> activeCaseIds =
             new ConcurrentHashMap<>();
+
+    /**
+     * CDI constructor. The gap summary comes from the host's {@link MemoryHygieneOrchestrator} bean
+     * when there is one; otherwise from the hygiene orchestrators of the pipelines
+     * {@link io.casehub.neocortex.cognition.core.CognitionCoreFactory} has built, which read the
+     * same {@link AdaptiveRetentionConfig} this phase adjusts. (Before this constructor existed the
+     * phase could not be constructed at all: there was no {@code MemoryHygieneOrchestrator} bean.)
+     */
+    @jakarta.inject.Inject
+    public HygieneAdaptationPhase(
+            Instance<MemoryHygieneOrchestrator> hygieneOrchestrator,
+            Instance<io.casehub.neocortex.cognition.core.CognitionCoreFactory> factory,
+            AdaptiveRetentionConfig adaptiveConfig,
+            HygieneAdaptationConfig config,
+            Event<HygieneAdaptationEvent> adaptationEvent,
+            Instance<CbrRecordStore> cbrRecordStoreInstance) {
+        this(gapSource(hygieneOrchestrator, factory), adaptiveConfig, config,
+             (Consumer<HygieneAdaptationEvent>) adaptationEvent::fire,
+             cbrRecordStoreInstance.isResolvable() ? cbrRecordStoreInstance.get() : null);
+    }
+
+    private static java.util.function.Function<String, KnowledgeGapSummary> gapSource(
+            Instance<MemoryHygieneOrchestrator> hygiene,
+            Instance<io.casehub.neocortex.cognition.core.CognitionCoreFactory> factory) {
+        if (hygiene.isResolvable()) {
+            var h = hygiene.get();
+            return h::tenantGapSummary;
+        }
+        if (factory.isResolvable()) {
+            var f = factory.get();
+            return f::tenantGapSummary;
+        }
+        return tenantId -> KnowledgeGapSummary.empty();
+    }
 
     public HygieneAdaptationPhase(
             MemoryHygieneOrchestrator hygieneOrchestrator,
@@ -95,7 +129,16 @@ public class HygieneAdaptationPhase implements ConsolidationPhase {
             HygieneAdaptationConfig config,
             Consumer<HygieneAdaptationEvent> eventSink,
             CbrRecordStore cbrRecordStore) {
-        this.hygieneOrchestrator = hygieneOrchestrator;
+        this(hygieneOrchestrator::tenantGapSummary, adaptiveConfig, config, eventSink, cbrRecordStore);
+    }
+
+    HygieneAdaptationPhase(
+            java.util.function.Function<String, KnowledgeGapSummary> gapSummaries,
+            AdaptiveRetentionConfig adaptiveConfig,
+            HygieneAdaptationConfig config,
+            Consumer<HygieneAdaptationEvent> eventSink,
+            CbrRecordStore cbrRecordStore) {
+        this.gapSummaries = gapSummaries;
         this.adaptiveConfig = adaptiveConfig;
         this.config = config;
         this.eventSink = eventSink;
@@ -124,7 +167,7 @@ public class HygieneAdaptationPhase implements ConsolidationPhase {
     @Override
     public void run(String tenantId, List<String> subgraphPriority) {
         activeTenants.add(tenantId);
-        var currentSummary = hygieneOrchestrator.tenantGapSummary(tenantId);
+        var currentSummary = gapSummaries.apply(tenantId);
         if (currentSummary.totalScored() == 0) {return;}
 
         var previous = previousSummaries.get(tenantId);

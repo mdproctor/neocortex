@@ -48,6 +48,20 @@ public class CuriosityPromptSection implements CognitionPromptRenderer {
              deprivationBias, baselineIntensity, null);
     }
 
+    /**
+     * The section over the drive's own channel: the deprivation bias is the one the curiosity drive
+     * computed its channel with ({@code deprivationBias} NaN).
+     */
+    public static CuriosityPromptSection overDriveChannel(CuriosityDrive curiosityDrive,
+                                                          CuriosityChannelComputer channelComputer,
+                                                          @Nullable DriveOrchestrator driveOrchestrator,
+                                                          @Nullable MindMapStore mindMapStore,
+                                                          double baselineIntensity,
+                                                          @Nullable Map<String, ContinuumPosition> continuum) {
+        return new CuriosityPromptSection(curiosityDrive, channelComputer, driveOrchestrator, mindMapStore,
+                                          Double.NaN, baselineIntensity, continuum);
+    }
+
     public CuriosityPromptSection(CuriosityDrive curiosityDrive,
                                   CuriosityChannelComputer channelComputer,
                                   @Nullable DriveOrchestrator driveOrchestrator,
@@ -80,7 +94,11 @@ public class CuriosityPromptSection implements CognitionPromptRenderer {
             return modulateByContinuum(crystallised);
         }
 
-        var channel = channelComputer.compute(gaps, deprivationBias);
+        // NaN bias: the channel the drive computed with its own (per-agent) deprivation bias, so the
+        // section and the drive read one value.
+        var channel = Double.isNaN(deprivationBias)
+                      ? curiosityDrive.lastChannel(context.agentId())
+                      : channelComputer.compute(gaps, deprivationBias);
         if (channel == null) {return null;}
 
         String base = renderFromChannels(channel, gaps, context);

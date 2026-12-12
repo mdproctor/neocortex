@@ -37,6 +37,12 @@ documentation_index:
 - topic: Cognitive pipeline hosting
   document: docs/guides/consumer-guide.md
   section: §Hosting the Cognitive Pipeline
+- topic: What a host must call (per tick, exchanges, experiences, consolidation, social, inner life) and switches
+  document: docs/guides/consumer-guide.md
+  section: §What a host must call
+- topic: Pipeline flow harness (scripted, both factory and builder paths, ~2 s)
+  document: cognition/src/test/java/io/casehub/neocortex/cognition/flow/PipelineFlowTest.java
+  section: —
 - topic: Agent save/restore/fork
   document: docs/guides/consumer-guide.md
   section: §Saving and restoring an agent
@@ -103,6 +109,10 @@ critical_gotchas:
 - '**`@ObservesAsync` delivery is unreliable in `@QuarkusTest`.** Use direct method calls for cognitive pipeline testing.'
 - '**CBR store isolation in tests.** `InMemoryCbrCaseMemoryStore` is `@ApplicationScoped` — cases persist across test classes.
   Call `eraseByScope()` at test start.'
+- '**The core never records experiences.** The host stores them (and fires `ExperienceRecorded` in CDI); without that,
+  consolidation and memory hygiene have nothing to work on. See consumer-guide §What a host must call.'
+- '**Run `PipelineFlowTest` after wiring changes.** It fails when a manifest capability is enabled but unwired, when a
+  value stops flowing between subsystems, or when a type has two default producers.'
 - '**Cognition config records require non-empty defaults.** SmallRye Config rejects `@WithDefault("")` on non-Optional fields.'
 repo_key: neocortex
 project_type: java

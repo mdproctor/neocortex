@@ -218,6 +218,42 @@ public class CognitionOrchestratorDefaults {
                                          clock);
     }
 
+    /**
+     * Goal-progress appraisal over the agent's goal subgraph. The appraisal context carries the
+     * agent's resting mood baseline (personality-derived, not the current mood), so no mood value
+     * feeds back into the goal emotions it later pushes into mood through
+     * {@link io.casehub.neocortex.cognition.mood.GoalEmotionMoodBridge}.
+     */
+    @Produces @DefaultBean @Singleton
+    io.casehub.neocortex.cognition.goal.CognitiveGoalOrchestrator cognitiveGoalOrchestrator(
+            MindMapStore mindMapStore, io.casehub.neocortex.mindmap.GoalAppraisal appraisal,
+            CaseMemoryStore memoryStore, io.casehub.neocortex.cognition.goal.CognitiveGoalConfig config,
+            Clock clock) {
+        return new io.casehub.neocortex.cognition.goal.CognitiveGoalOrchestrator(
+                mindMapStore, appraisal, memoryStore, config, this::restingMood, clock);
+    }
+
+    /**
+     * Dependent so it can be absent: a host's goal-orchestrator producer may itself return null
+     * (when its stores are missing), and a bridge over nothing must not be built.
+     */
+    @Produces @DefaultBean
+    io.casehub.neocortex.cognition.mood.GoalEmotionMoodBridge goalEmotionMoodBridge(
+            Instance<io.casehub.neocortex.cognition.goal.CognitiveGoalOrchestrator> goals, MoodOrchestrator mood) {
+        var orchestrator = goals.isResolvable() ? goals.get() : null;
+        return orchestrator == null ? null : new io.casehub.neocortex.cognition.mood.GoalEmotionMoodBridge(orchestrator, mood);
+    }
+
+    private io.casehub.neocortex.cognitive.PadProjection restingMood(String agentId, String tenantId) {
+        if (effectiveDefaults.isResolvable()) {
+            var b = effectiveDefaults.get().forAgentOrDefaults(tenantId, agentId).moodBaseline();
+            if (b != null) {
+                return new io.casehub.neocortex.cognitive.PadProjection(b.pleasure(), b.arousal(), b.dominance());
+            }
+        }
+        return new io.casehub.neocortex.cognitive.PadProjection(0, 0, 0);
+    }
+
     private static <T> T orNull(Instance<T> instance) {
         return instance.isResolvable() ? instance.get() : null;
     }

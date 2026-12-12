@@ -115,4 +115,23 @@ class CognitionConfigTest {
         assertThatThrownBy(() -> set.add(CognitionConfig.Subsystem.MOOD))
                 .isInstanceOf(UnsupportedOperationException.class);
     }
+
+    @Test
+    void overridesSwitchSubsystemsOffAndOnByKebabName() {
+        var asked = new java.util.ArrayList<String>();
+        var config = CognitionConfig.all().without(CognitionConfig.Subsystem.ANTICIPATION).withOverrides(name -> {
+            asked.add(name);
+            return switch (name) {
+                case "appraisal", "regulation" -> java.util.Optional.of(false);
+                case "anticipation" -> java.util.Optional.of(true);
+                default -> java.util.Optional.empty();
+            };
+        });
+
+        assertThat(config.appraisalEnabled()).isFalse();
+        assertThat(config.regulationEnabled()).isFalse();
+        assertThat(config.anticipationEnabled()).isTrue();
+        assertThat(config.moodEnabled()).as("unanswered subsystems keep their value").isTrue();
+        assertThat(asked).contains("social-inference", "memory-hygiene");
+    }
 }

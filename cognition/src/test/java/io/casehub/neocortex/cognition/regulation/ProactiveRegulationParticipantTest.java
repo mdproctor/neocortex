@@ -172,6 +172,23 @@ class ProactiveRegulationParticipantTest {
     }
 
 
+    @Test
+    void episodeWithoutRecordedEffectivenessIsSkippedNotTreatedAsTotalFailure() {
+        var regCtx = new RegulationContext("library", null, null);
+        var ctx = new CognitionTickContext("agent1", "tenant1", null, null,
+                null, null, null, regCtx);
+        var defaults = CognitiveDefaults.empty("agent1")
+                .withRegulationDefaults(new RegulationDefaults(0.5, 0.5, 0.8));
+        when(defaultsRegistry.forAgent("tenant1", "agent1")).thenReturn(defaults);
+
+        var node = mockRegulationNode("library", "ANGER", 0.2, Instant.now().minusSeconds(30));
+        node.properties().remove("effectiveness");
+        when(mindMapStore.search(any())).thenReturn(List.of(node));
+
+        participant.tick(ctx);
+        verify(goalOrchestrator, never()).registerParticipantGoals(any(), any(), any(), any());
+    }
+
     private MindMapNode mockRegulationNode(String location, String emotionType,
                                             double effectiveness, Instant timestamp) {
         var node = mock(MindMapNode.class);

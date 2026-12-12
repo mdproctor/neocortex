@@ -368,12 +368,8 @@ public class CognitionDefaultBeans {
                 memoryStore.get(), staticFactors, contextualFactories, recallObservers);
     }
 
-    @Produces
-    @DefaultBean
-    @Singleton
-    public MentalModelLookup mentalModelLookup() {
-        return (agentId, subjectId, tenantId) -> java.util.Optional.empty();
-    }
+    // No MentalModelLookup producer here: MentalModelMemory (CognitionOrchestratorDefaults) is the
+    // lookup. A second no-op @DefaultBean made every Instance<MentalModelLookup>.get() ambiguous.
 
     @Produces @DefaultBean @Singleton
     SearchBudgetConfig searchBudgetConfig() {
@@ -383,8 +379,27 @@ public class CognitionDefaultBeans {
     @Produces
     @DefaultBean
     @Singleton
-    io.casehub.neocortex.cognition.habit.HabitConfig habitConfig() {
-        return io.casehub.neocortex.cognition.habit.HabitConfig.defaults();
+    io.casehub.neocortex.cognition.habit.HabitConfig habitConfig(
+            @org.eclipse.microprofile.config.inject.ConfigProperty(
+                    name = "casehub.cognition.habit.enabled", defaultValue = "false") boolean enabled) {
+        // Off unless the host opts in: habit automaticity changes the behavioural prompt for every
+        // agent with repeated actions, so it stays a deliberate choice (design choice).
+        var d = io.casehub.neocortex.cognition.habit.HabitConfig.defaults();
+        return enabled ? new io.casehub.neocortex.cognition.habit.HabitConfig(true, d.habitThreshold(),
+                d.arousalOnset(), d.arousalWidth(), d.automaticBand(), d.pullBand(), d.maxOnsetReduction()) : d;
+    }
+
+    /**
+     * Default CAPS engine: volatile, in-process, captured by CognitiveWorld through its snapshot.
+     * Without an engine the CAPS settlement and regulation learning participants are dead. A host
+     * with a persistent engine (caps-sqlite) displaces this. An agent's CAPS state is initialised
+     * lazily from its disposition on first tick (CognitionCore).
+     */
+    @Produces
+    @DefaultBean
+    @Singleton
+    io.casehub.neocortex.caps.CapsEngine capsEngine() {
+        return new io.casehub.neocortex.caps.engine.VolatileCapsEngine();
     }
 
 

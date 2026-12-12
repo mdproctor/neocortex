@@ -463,6 +463,9 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
                 effectiveDefaults.updateBase(tenantId, view, tickEventRef.toString());
             }
         }
+        if (regulationCapsEngine != null && descriptor != null && descriptor.disposition() != null) {
+            safeRun(() -> initialiseCapsIfAbsent(agentId, tenantId, descriptor));
+        }
 
         if (config.moodEnabled()) {
             safeRun(() -> tickMood(agentId, tenantId));
@@ -1033,7 +1036,12 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
         out.add(CapabilityStatus.unflagged("curiosity-section", curiosityConfigured, "curiosity drive + channel computer"));
         out.add(CapabilityStatus.unflagged("theory-of-mind", theoryOfMindBridge != null && mentalModel != null && appraisal, "bridge + mental model + appraisal"));
         out.add(CapabilityStatus.unflagged("gut-feeling", gutFeelingParticipant != null, "gut-feeling participant"));
-        out.add(CapabilityStatus.unflagged("proactive-regulation", proactiveRegulationParticipant != null, "proactive-regulation participant"));
+        out.add(CapabilityStatus.optIn("proactive-regulation", proactiveRegulationParticipant != null,
+                "proactive-regulation participant; opt-in (builder proactiveRegulation(...), factory casehub.cognition.proactive-regulation.enabled); acts on ticks whose regulation context names a location"));
+        out.add(CapabilityStatus.unflagged("cognitive-goals", cognitiveGoalOrchestrator != null && goalEmotionMoodBridge != null,
+                "cognitive goal orchestrator (MindMap GOAL nodes -> goal emotions) + goal-emotion mood bridge"));
+        out.add(CapabilityStatus.unflagged("caps-engine", regulationCapsEngine != null,
+                "CAPS engine: per-tick settlement, regulation cascade, CAPS learning; agents are initialised from their descriptor on first tick"));
         out.add(CapabilityStatus.unflagged("resource-pool", cognitiveResourcePool != null, "shared fatigue pool"));
         out.add(CapabilityStatus.unflagged("journal", cognitiveJournal != io.casehub.neocortex.cognition.journal.CognitiveJournal.NOOP, "per-tick cognitive journal"));
         out.add(CapabilityStatus.unflagged("snapshot-store", pipelineSnapshotStore != null, "per-tick pipeline snapshots"));
@@ -1599,6 +1607,24 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
     }
 
 
+    /**
+     * An agent with no CAPS state gets one from its descriptor's disposition (and its derived
+     * coping defaults), as behavioural synthesis and biography import do when they find none; once
+     * the state exists it is never overwritten here. Without it per-tick settlement and the
+     * regulation cascade skip the agent until a consolidation pass creates the state.
+     */
+    private void initialiseCapsIfAbsent(String agentId, String tenantId, AgentDescriptor descriptor) {
+        var engine = regulationCapsEngine;
+        if (engine == null || engine.loadState(tenantId, agentId) != null) {return;}
+        var axes = io.casehub.neocortex.cognitive.eidos.EidosCognitiveProfileBridge.toDescriptorView(descriptor).disposition();
+        var coping = effectiveDefaults != null ? effectiveDefaults.forAgentOrDefaults(tenantId, agentId).copingDefaults() : null;
+        if (coping != null) {
+            engine.initializeAgent(tenantId, agentId, axes, coping);
+        } else {
+            engine.initializeAgent(tenantId, agentId, axes);
+        }
+    }
+
     public io.casehub.neocortex.cognition.regulation.@Nullable EmotionRegulationTickParticipant regulationParticipant() {
         return regulationParticipant;
     }
@@ -1808,6 +1834,20 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
         });
     }
 
+    /**
+     * As {@link #configureCuriosity(io.casehub.neocortex.cognition.drive.CuriosityDrive,
+     * io.casehub.neocortex.mindmap.intelligence.CuriosityChannelComputer, MindMapStore, double, double)},
+     * with the section reading the channel the drive computed with its own deprivation bias, so the
+     * drive and the section never disagree about it.
+     */
+    public void configureCuriosity(
+            io.casehub.neocortex.cognition.drive.CuriosityDrive curiosityDrive,
+            io.casehub.neocortex.mindmap.intelligence.CuriosityChannelComputer channelComputer,
+            io.casehub.neocortex.mindmap.MindMapStore mindMapStore,
+            double baselineIntensity) {
+        configureCuriosity(curiosityDrive, channelComputer, mindMapStore, Double.NaN, baselineIntensity);
+    }
+
 
     /** Platform must call this during CognitionCore initialization to activate the sub-thought tick pipeline. */
     public void configureSubThoughts(io.casehub.neocortex.cognition.subthought.SubThoughtTickParticipant participant) {
@@ -1862,11 +1902,16 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
         });
     }
 
+    private io.casehub.neocortex.cognition.goal.@Nullable CognitiveGoalOrchestrator cognitiveGoalOrchestrator;
+    private io.casehub.neocortex.cognition.mood.@Nullable GoalEmotionMoodBridge goalEmotionMoodBridge;
+
     public void configureCognitiveGoalOrchestrator(io.casehub.neocortex.cognition.goal.CognitiveGoalOrchestrator orchestrator) {
+        this.cognitiveGoalOrchestrator = orchestrator;
         addParticipant(CognitionPhase.TERMINAL, orchestrator);
     }
 
     public void configureGoalEmotionMoodBridge(io.casehub.neocortex.cognition.mood.GoalEmotionMoodBridge bridge) {
+        this.goalEmotionMoodBridge = bridge;
         addParticipant(CognitionPhase.TERMINAL, bridge);
     }
 

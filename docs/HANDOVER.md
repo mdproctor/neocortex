@@ -233,14 +233,32 @@ Never run here: `memory-jpa` tests (need PostgreSQL), `memory-qdrant` tests (nee
   a rerun makes new calls.**
 
 **Noticed in the final pass and NOT fixed:**
-- The regulation parser reads a missing `regulatedIntensity` as 0.0 (the same absent-as-zero defect just
-  fixed on the coping path).
+- ~~The regulation parser reads a missing `regulatedIntensity` as 0.0~~ **Fixed (pipeline-wiring pass):** a
+  missing peak is the appraisal's strongest emotion, regulated intensity and effectiveness are recovered
+  from each other by the prompt's own definition, and a reply with neither is no regulation
+  (`RegulationResponseParsingTest`). `ProactiveRegulationParticipant` likewise skips an episode with no
+  recorded effectiveness instead of reading it as total failure.
 - The environmental-directive goal text is supplied by the sub-model and may be instruction-shaped.
-- An ambiguous CDI producer between `CognitionDefaultBeans` and `CognitionOrchestratorDefaults` (seen from
-  wacky-manor's `ConsolidationPhaseRegistrationTest`).
+- ~~An ambiguous CDI producer between `CognitionDefaultBeans` and `CognitionOrchestratorDefaults`~~ **Fixed:**
+  the no-op `MentalModelLookup` producer is gone (`MentalModelMemory` is the lookup) and
+  `DriveDescriptionGenerationPhase` resolves its optional beans with `isResolvable()`.
 - `CognitionConfig.all()` enables appraisal and regulation, so a host that only ever switches them on
-  cannot switch them off (wacky-manor's `manor.appraisal.enabled=false` has no effect).
+  cannot switch them off (wacky-manor's `manor.appraisal.enabled=false` has no effect). **Neocortex side
+  fixed:** `CognitionConfig.withOverrides(lookup)` and `CognitionCoreFactory.withConfiguredOverrides(config)`
+  (`casehub.cognition.subsystem.<name>.enabled`). Wacky-manor still has to apply its own flag (host side).
 - Scenario numbers that moved in the long-run module after the finding-24 fix were not diffed.
+
+**Pipeline-wiring pass (after handover).** Scripted flow harness `cognition/.../flow/PipelineFlowTest`
+(both factory and builder paths, ~2 s). Wired or fixed: social inference in the factory; a default
+`VolatileCapsEngine` with lazy per-agent CAPS initialisation (CAPS settlement and regulation learning were
+dead without a host engine); cognitive-goal orchestrator and goal-emotion mood bridge defaults; factory
+`IdSource` and curiosity using the drive's own bias (replay was not byte-identical on the factory path);
+habit and proactive regulation honour their properties (both opt-in); hygiene reads the shared
+`RetentionConfigSupplier` and `HygieneAdaptationPhase` can now be constructed; regulation social switch
+renamed to `casehub.cognition.regulation.social.enabled`. Left for the owner: `DriveAdaptationPhase`
+(needs host reinforcement data and host-seeded drive nodes), `MoodCongruentGoalAppraisal` and
+`HeuristicActionAppraisal` (would make a trait act twice), the CBR record-eviction path and
+`MemoryHygieneScheduler`. Long-run numbers after this pass: see the pass report.
 
 **Examples branch `claude/magical-sagan-5e2uum` (wacky-manor).**
 - The app compiles against current neocortex. Bugs B1–B3 of the plan are fixed, each with a test seen

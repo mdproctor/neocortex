@@ -94,7 +94,10 @@ public final class ProactiveRegulationParticipant implements CognitionTickPartic
             double elapsedTicks = Duration.between(episodeTime, now).toSeconds() / tickIntervalSeconds;
             double decayWeight = Math.exp(-elapsedTicks / decayTimeConstant);
 
+            // An episode that records no effectiveness says nothing about how it went: absent is not
+            // zero (zero would read as "regulation failed completely" and propose the strongest avoidance).
             double effectiveness = parseDouble(props.get("effectiveness"));
+            if (Double.isNaN(effectiveness)) continue;
             double avoidanceScore = (1.0 - effectiveness) * decayWeight;
             if (avoidanceScore <= threshold) continue;
 
@@ -120,8 +123,8 @@ public final class ProactiveRegulationParticipant implements CognitionTickPartic
     }
 
     private static double parseDouble(String value) {
-        if (value == null) return 0.0;
-        try { return Double.parseDouble(value); }
-        catch (NumberFormatException e) { return 0.0; }
+        if (value == null || value.isBlank()) return Double.NaN;
+        try { return Double.parseDouble(value.strip()); }
+        catch (NumberFormatException e) { return Double.NaN; }
     }
 }

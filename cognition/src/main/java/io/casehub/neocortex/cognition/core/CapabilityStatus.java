@@ -48,6 +48,14 @@ public record CapabilityStatus(String name, boolean flagged, boolean enabled, bo
         return new CapabilityStatus(name, false, true, wired, note);
     }
 
+    /**
+     * A capability the host switches on by a call or property rather than by a subsystem flag:
+     * reported as enabled only once opted in, so an un-opted capability reads "off", not unwired.
+     */
+    static CapabilityStatus optIn(String name, boolean optedIn, String note) {
+        return new CapabilityStatus(name, false, optedIn, optedIn, note);
+    }
+
     @Override
     public String toString() {
         String state = !enabled ? "off" : wired ? "live" : "ENABLED BUT NOT WIRED";

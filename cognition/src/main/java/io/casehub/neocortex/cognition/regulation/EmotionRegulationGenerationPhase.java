@@ -138,8 +138,20 @@ public class EmotionRegulationGenerationPhase {
                                              @Nullable CognitiveLoadEstimator loadEstimator) {
         this.sessionPipeline = sessionPipeline;
         this.loadEstimator = loadEstimator;
-        this.socialRegulationEnabled = ConfigProvider.getConfig()
-                .getOptionalValue("manor.regulation.social.enabled", Boolean.class).orElse(true);
+        this.socialRegulationEnabled = socialRegulationEnabled();
+    }
+
+    /** Property that turns social regulation strategies (seeking support, venting) on or off. */
+    public static final String SOCIAL_REGULATION_PROPERTY = "casehub.cognition.regulation.social.enabled";
+    /** Former application-specific name of {@link #SOCIAL_REGULATION_PROPERTY}; still read as a fallback. */
+    @Deprecated
+    static final String LEGACY_SOCIAL_REGULATION_PROPERTY = "manor.regulation.social.enabled";
+
+    static boolean socialRegulationEnabled() {
+        var config = ConfigProvider.getConfig();
+        return config.getOptionalValue(SOCIAL_REGULATION_PROPERTY, Boolean.class)
+                     .or(() -> config.getOptionalValue(LEGACY_SOCIAL_REGULATION_PROPERTY, Boolean.class))
+                     .orElse(true);
     }
 
     public @Nullable EmotionRegulationResult generate(CognitionTickContext context,
@@ -185,7 +197,7 @@ public class EmotionRegulationGenerationPhase {
             String response = invokeLlm(context, appraisal, history, regulationEffort,
                     regulationFatigue, failureSignal, pinnedStrategy);
             if (response == null) return null;
-            return parseResponse(response);
+            return parseResponse(response, appraisal);
         } catch (Exception e) {
             LOG.log(Level.WARNING, "Emotion regulation generation failed", e);
             return null;
@@ -206,7 +218,7 @@ public class EmotionRegulationGenerationPhase {
             String response = invokeLlm(context, appraisal, history, regulationEffort,
                                         regulationFatigue, failureSignal, pinnedStrategy, axes, dominantEmotionType);
             if (response == null) {return null;}
-            return parseResponse(response);
+            return parseResponse(response, appraisal);
         } catch (Exception e) {
             LOG.log(Level.WARNING, "Emotion regulation generation failed", e);
             return null;
@@ -251,7 +263,7 @@ public class EmotionRegulationGenerationPhase {
                     regulationFatigue, failureSignal, effectiveStrategy, axes, dominantEmotionType,
                     regulationDefaults, shameContext, situationContext);
             if (response == null) return null;
-            return parseResponse(response);
+            return parseResponse(response, appraisal);
         } catch (Exception e) {
             LOG.log(Level.WARNING, "Emotion regulation generation failed", e);
             return null;
@@ -281,7 +293,7 @@ public class EmotionRegulationGenerationPhase {
                     regulationFatigue, failureSignal, effectiveStrategy, axes, dominantEmotionType,
                     regulationDefaults, shameContext, situationContext, distressTrajectories);
             if (response == null) return null;
-            return parseResponse(response);
+            return parseResponse(response, appraisal);
         } catch (Exception e) {
             LOG.log(Level.WARNING, "Emotion regulation generation failed", e);
             return null;
@@ -301,7 +313,7 @@ public class EmotionRegulationGenerationPhase {
             String response = invokeLlmForCoping(context, appraisal, history, regulationEffort,
                                                  regulationFatigue, copingStrategy, regulationTarget, reinterpretedNarrative);
             if (response == null) {return null;}
-            return parseResponse(response);
+            return parseResponse(response, appraisal);
         } catch (Exception e) {
             LOG.log(Level.WARNING, "Coping-routed regulation generation failed", e);
             return null;
@@ -821,7 +833,16 @@ public class EmotionRegulationGenerationPhase {
     }
 
 
-    private @Nullable EmotionRegulationResult parseResponse(String response) throws Exception {
+    /**
+     * Parses the model's regulation JSON. Numeric fields the model leaves out are not read as 0.0:
+     * a missing {@code regulatedIntensity} once meant "regulated to nothing" (total suppression)
+     * and a missing {@code effectiveness} meant "failed completely". Instead a missing peak is the
+     * appraisal's strongest emotion; the regulated intensity and effectiveness are recovered from
+     * each other by the definition the prompt states ({@code regulated = peak * (1 - effectiveness)});
+     * when both are missing there is no usable regulation and the result is null.
+     */
+    static @Nullable EmotionRegulationResult parseResponse(String response, @Nullable AppraisalResult appraisal,
+                                                           boolean socialRegulationEnabled) throws Exception {
         var jsonStart = response.indexOf('{');
         var jsonEnd = response.lastIndexOf('}');
         if (jsonStart < 0 || jsonEnd <= jsonStart) return null;
@@ -841,9 +862,24 @@ public class EmotionRegulationGenerationPhase {
 
         var targetEmotions = extractStringList(root, "targetEmotions");
         var targetDrives = extractStringList(root, "targetDrives");
-        double peakOriginalIntensity = root.path("peakOriginalIntensity").asDouble(0.0);
-        double regulatedIntensity = root.path("regulatedIntensity").asDouble(0.0);
-        double effectiveness = root.path("effectiveness").asDouble(0.0);
+        Double peakField = number(root, "peakOriginalIntensity");
+        Double regulatedField = number(root, "regulatedIntensity");
+        Double effectivenessField = number(root, "effectiveness");
+        if (regulatedField == null && effectivenessField == null) return null;
+        double peakOriginalIntensity = peakField != null ? peakField : strongest(appraisal);
+        double effectiveness;
+        double regulatedIntensity;
+        if (regulatedField != null && effectivenessField != null) {
+            regulatedIntensity = regulatedField;
+            effectiveness = effectivenessField;
+        } else if (regulatedField != null) {
+            regulatedIntensity = regulatedField;
+            effectiveness = peakOriginalIntensity > 0
+                    ? Math.max(0.0, Math.min(1.0, 1.0 - regulatedIntensity / peakOriginalIntensity)) : 0.0;
+        } else {
+            effectiveness = effectivenessField;
+            regulatedIntensity = peakOriginalIntensity * (1.0 - Math.max(0.0, Math.min(1.0, effectiveness)));
+        }
         String narrative = root.path("narrative").asText("");
 
         DriveAxis regulationAxis = null;
@@ -865,6 +901,31 @@ public class EmotionRegulationGenerationPhase {
                 peakOriginalIntensity, regulatedIntensity, effectiveness,
                 narrative, regulationAxis, environmentalDirective, targetAgentId);
         return !socialRegulationEnabled && result.isSocialStrategy() ? null : result;
+    }
+
+    private @Nullable EmotionRegulationResult parseResponse(String response, @Nullable AppraisalResult appraisal)
+            throws Exception {
+        return parseResponse(response, appraisal, socialRegulationEnabled);
+    }
+
+    private static @Nullable Double number(JsonNode root, String field) {
+        var node = root.path(field);
+        if (node.isNumber()) return node.asDouble();
+        if (node.isTextual()) {
+            try {
+                return Double.parseDouble(node.asText().trim());
+            } catch (NumberFormatException ignored) {
+                return null;
+            }
+        }
+        return null;
+    }
+
+    private static double strongest(@Nullable AppraisalResult appraisal) {
+        if (appraisal == null) return 0.0;
+        double max = 0.0;
+        for (var e : appraisal.emotions()) max = Math.max(max, e.intensity());
+        return max;
     }
 
     private static List<String> extractStringList(JsonNode root, String field) {

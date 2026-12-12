@@ -417,6 +417,17 @@ public final class CognitivePipelineBuilder {
         return this;
     }
 
+    /**
+     * The curiosity section over the drive's own channel: the deprivation bias is the one the
+     * drive uses (per agent), so the drive, the section and the search budget read one value.
+     */
+    public CognitivePipelineBuilder curiosity(
+            io.casehub.neocortex.cognition.drive.CuriosityDrive curiosityDrive,
+            io.casehub.neocortex.mindmap.intelligence.CuriosityChannelComputer channelComputer,
+            double baselineIntensity) {
+        return curiosity(curiosityDrive, channelComputer, Double.NaN, baselineIntensity);
+    }
+
     public CognitivePipelineBuilder curiosity(
             io.casehub.neocortex.cognition.drive.CuriosityDrive curiosityDrive,
             io.casehub.neocortex.mindmap.intelligence.CuriosityChannelComputer channelComputer,
@@ -441,6 +452,37 @@ public final class CognitivePipelineBuilder {
     }
 
     private io.casehub.neocortex.social.inference.@Nullable SocialInference socialInference;
+
+    private io.casehub.neocortex.cognition.memory.@Nullable RetentionConfigSupplier retentionConfigSupplier;
+
+    /**
+     * The retention threshold the built-in experience hygiene reads on every pass (for instance
+     * {@code AdaptiveRetentionConfig}, which {@code HygieneAdaptationPhase} adjusts). Without it
+     * {@code RetentionConfig.DEFAULT}.
+     */
+    public CognitivePipelineBuilder retentionConfig(
+            io.casehub.neocortex.cognition.memory.@Nullable RetentionConfigSupplier supplier) {
+        this.retentionConfigSupplier = supplier;
+        return this;
+    }
+
+    private io.casehub.neocortex.cognition.regulation.@Nullable ProactiveAvoidanceMode proactiveMode;
+    private java.time.@Nullable Duration proactiveDecay;
+
+    /**
+     * Proactive regulation (situation selection): on a tick whose regulation context names a
+     * location, past regulation episodes there that went badly propose avoidance goals, weighted
+     * by {@code exp(-elapsed / decayTimeConstant)}. Needs goals, effective defaults and a MindMap
+     * store. Opt-in: the mode and the time constant are design choices with no evidence-based
+     * default.
+     */
+    public CognitivePipelineBuilder proactiveRegulation(
+            io.casehub.neocortex.cognition.regulation.ProactiveAvoidanceMode mode,
+            java.time.Duration decayTimeConstant) {
+        this.proactiveMode = mode;
+        this.proactiveDecay = decayTimeConstant;
+        return this;
+    }
 
     /**
      * Evidence-based belief about who the people around the agent are. Acts only while the
@@ -498,7 +540,9 @@ public final class CognitivePipelineBuilder {
         if (hygiene == null && experienceHygieneStore != null && config.memoryHygieneEnabled()) {
             hygiene = new io.casehub.neocortex.cognition.memory.MemoryHygieneOrchestratorImpl(
                     experienceHygieneStore, pipelineRetention(),
-                    () -> io.casehub.neocortex.cognition.memory.RetentionConfig.DEFAULT, e -> {},
+                    retentionConfigSupplier != null ? retentionConfigSupplier
+                                                    : () -> io.casehub.neocortex.cognition.memory.RetentionConfig.DEFAULT,
+                    e -> {},
                     clock != null ? clock : java.time.Clock.systemUTC());
         }
         var core = new CognitionCore(
@@ -598,8 +642,12 @@ public final class CognitivePipelineBuilder {
                     curiosityDrive, cognitiveResourcePool);
         }
         if (curiosityDrive != null && curiosityChannelComputer != null && mindMapStore != null) {
-            core.configureCuriosity(curiosityDrive, curiosityChannelComputer, mindMapStore,
-                    curiosityDeprivationBias, curiosityBaselineIntensity);
+            if (Double.isNaN(curiosityDeprivationBias)) {
+                core.configureCuriosity(curiosityDrive, curiosityChannelComputer, mindMapStore, curiosityBaselineIntensity);
+            } else {
+                core.configureCuriosity(curiosityDrive, curiosityChannelComputer, mindMapStore,
+                        curiosityDeprivationBias, curiosityBaselineIntensity);
+            }
         }
         if (standingProspects != null) {
             core.configureAnticipation(standingProspects,
@@ -607,6 +655,12 @@ public final class CognitivePipelineBuilder {
         }
         if (socialInference != null) {
             core.configureSocialInference(socialInference);
+        }
+        if (proactiveMode != null && proactiveDecay != null && goals != null && effectiveDefaults != null
+            && mindMapStore != null) {
+            // One "tick" of the participant's decay is the whole time constant: weight = exp(-elapsed / constant).
+            core.configureProactiveRegulation(goals, mindMapStore, effectiveDefaults, "cognitive", proactiveMode,
+                                              1, Math.max(1, proactiveDecay.toSeconds()));
         }
         if (interactionDynamics != null) {
             core.configureInteractionDynamics(interactionDynamics);
