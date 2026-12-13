@@ -23,8 +23,12 @@ import io.casehub.neocortex.mindmap.SubgraphTypes;
 import io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore;
 import io.casehub.neocortex.mindmap.intelligence.InformationGapDetector;
 import io.casehub.neocortex.mindmap.intelligence.InformationGapScore;
+import io.casehub.neocortex.mindmap.intelligence.consolidation.ConsolidationPhase;
 import io.casehub.neocortex.mindmap.intelligence.consolidation.ContradictionResolutionPhase;
+import io.casehub.neocortex.mindmap.intelligence.consolidation.ConvergenceResult;
 import io.casehub.neocortex.mindmap.intelligence.consolidation.InceptionConsolidationFactory;
+import io.casehub.neocortex.mindmap.intelligence.consolidation.PassResult;
+import io.casehub.neocortex.mindmap.intelligence.consolidation.PhaseOutcome;
 import io.casehub.neocortex.mindmap.runtime.MindMapAnalyzer;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Nested;
@@ -56,7 +60,8 @@ class DarwinGestationTest {
     private static final String AGENT = "darwin";
     private static final String INSTANCE = "darwin.0";
     private static final ImportConfig CONFIG = new ImportConfig(TENANT, AGENT, "Charles Darwin", "darwin");
-    private static final int CONSOLIDATION_PASSES = 3;
+    private static final int MAX_PASSES = 10;
+    private static final int MUTATION_THRESHOLD = 0;
     private static final Subject SUBJECT = new Subject("person", "unknown");
     private static final Set<String> SINGLETON_CARDINALITY_TYPES =
             ContradictionResolutionPhase.SINGLETON_CARDINALITY_TYPES;
@@ -93,6 +98,11 @@ class DarwinGestationTest {
     private int entityNodeCount, referencedEntityCount, memoriesWithReferences, totalMemoriesScanned;
     private double entityReferenceCoverage;
     private java.util.Map<String, int[]> perTypeCoverage; // type -> [total, referenced]
+
+    // Convergence tracking
+    private ConvergenceResult convergenceResult;
+    private java.util.List<QualitySnapshot> perPassQuality;
+    private List<? extends ConsolidationPhase> gestationPhases;
 
     record QualitySnapshot(
             int orphanCount,
@@ -164,7 +174,7 @@ class DarwinGestationTest {
         qualityInspection.setConcernWriter(concernWriter);
         var qualityRemediation = InceptionConsolidationFactory.qualityRemediation(qualityInspection, mindMap, null, concernWriter);
 
-        var phases = List.of(
+        gestationPhases = List.of(
                 accessFrequency,       // @Priority(10)
                 surfacing,             // @Priority(12)
                 retokenise,            // @Priority(12)
@@ -184,12 +194,7 @@ class DarwinGestationTest {
                 qualityRemediation     // @Priority(51)
         );
 
-        for (int pass = 0; pass < CONSOLIDATION_PASSES; pass++) {
-            for (var phase : phases) {
-                phase.beginTick();
-                phase.run(TENANT, List.of());
-            }
-        }
+        convergenceResult = runPhasesToConvergence();
 
         // Post-gestation metrics
         postNodes = mindMap.search(MindMapQuery.of(TENANT, 100_000)).size();
@@ -201,7 +206,7 @@ class DarwinGestationTest {
         behavioralNodes = mindMap.search(MindMapQuery.of(TENANT, 100_000)
                 .withType(SubgraphTypes.BEHAVIORAL)).size();
 
-        postQuality = captureQuality();
+        postQuality = perPassQuality.getLast();
 
         // Entity reference coverage — build trie from entity nodes, scan memories
         computeEntityReferenceCoverage();
@@ -320,6 +325,40 @@ class DarwinGestationTest {
         }
     }
 
+    private ConvergenceResult runPhasesToConvergence() throws IOException {
+        var passes = new java.util.ArrayList<PassResult>();
+        perPassQuality = new java.util.ArrayList<>();
+
+        for (int pass = 0; pass < MAX_PASSES; pass++) {
+            var passOutcome = PhaseOutcome.ZERO;
+            var perPhase = new java.util.LinkedHashMap<String, PhaseOutcome>();
+
+            for (var phase : gestationPhases) {
+                phase.beginTick();
+                var outcome = phase.runWithOutcome(TENANT, List.of());
+                perPhase.put(phase.name(), outcome);
+                passOutcome = passOutcome.plus(outcome);
+            }
+
+            passes.add(new PassResult(pass, passOutcome, perPhase, java.time.Instant.now()));
+            perPassQuality.add(captureQuality());
+
+            var snapshot = mindMap.snapshot(TENANT);
+            var memSnapshot = memory.snapshot(TENANT);
+            var capsSnap = caps.snapshot(TENANT);
+            var cPath = resolveConnectomePath().getParent()
+                    .resolve("connectome-" + pass + ".json");
+            Files.writeString(cPath,
+                    ConnectomeSerializer.serialize(snapshot, memSnapshot, capsSnap, INSTANCE));
+
+            if (passOutcome.totalMutations() <= MUTATION_THRESHOLD) {
+                return new ConvergenceResult(List.copyOf(passes), true, pass + 1, "threshold_reached");
+            }
+        }
+
+        return new ConvergenceResult(List.copyOf(passes), false, MAX_PASSES, "max_passes");
+    }
+
     private Path resolveConnectomePath() throws IOException {
         var fromRoot = Path.of("biographies/darwin/connectome-0.json");
         var fromModule = Path.of("../biographies/darwin/connectome-0.json");
@@ -369,6 +408,25 @@ class DarwinGestationTest {
                 entityNodeCount, referencedEntityCount, entityReferenceCoverage,
                 totalMemoriesScanned, memoriesWithReferences);
 
+        var mutationsPerPass = convergenceResult.passes().stream()
+                .map(p -> String.valueOf(p.totalMutations()))
+                .collect(java.util.stream.Collectors.joining(", "));
+        var convergenceJson = String.format("""
+                  "convergence": {
+                    "passes": %d,
+                    "converged": %s,
+                    "per_pass_mutations": [%s],
+                    "reason": "%s"
+                  }
+                """, convergenceResult.totalPasses(), convergenceResult.converged(),
+                mutationsPerPass, convergenceResult.reason());
+
+        // Insert convergence before closing brace
+        baseline = baseline.stripTrailing();
+        if (baseline.endsWith("}")) {
+            baseline = baseline.substring(0, baseline.length() - 1) + ",\n" + convergenceJson + "}\n";
+        }
+
         Files.writeString(dir.resolve("quality-baseline.json"), baseline);
     }
 
@@ -400,6 +458,18 @@ class DarwinGestationTest {
         printMetric("Nodes with traits", preQuality.traitedNodeCount, postQuality.traitedNodeCount);
         printMetric("Mean gap intensity %", (int)(preQuality.meanGapIntensity * 100), (int)(postQuality.meanGapIntensity * 100));
         printMetric("High-intensity gaps (>0.5)", preQuality.highIntensityGaps, postQuality.highIntensityGaps);
+        System.out.println();
+        System.out.println("--- Convergence ---");
+        System.out.printf("  Passes: %d, Converged: %s (%s)%n",
+                convergenceResult.totalPasses(), convergenceResult.converged(), convergenceResult.reason());
+        System.out.printf("  %-6s %10s %10s %10s %10s %10s %10s%n",
+                "Pass", "Added", "Updated", "Edges", "Merged", "Removed", "Total");
+        for (var pass : convergenceResult.passes()) {
+            var o = pass.totalOutcome();
+            System.out.printf("  %-6d %10d %10d %10d %10d %10d %10d%n",
+                    pass.passNumber(), o.nodesAdded(), o.nodesUpdated(), o.edgesAdded(),
+                    o.nodesMerged(), o.nodesRemoved(), o.totalMutations());
+        }
         System.out.println();
         System.out.println("--- Entity Reference Coverage ---");
         System.out.printf("  Entity nodes: %d, Referenced: %d (%.1f%%)%n",
@@ -849,6 +919,66 @@ class DarwinGestationTest {
         void synthesisVolume() {
             assertThat(cognitiveNodes).as("COGNITIVE graduated nodes").isGreaterThan(150);
             assertThat(behavioralNodes).as("BEHAVIORAL attractor nodes").isGreaterThan(400);
+        }
+    }
+
+    // ===========================
+    // 9. Convergence verification
+    // ===========================
+
+    @Nested
+    class ConvergenceVerification {
+
+        @Test
+        void mutationsTrendDownward() {
+            var passes = convergenceResult.passes();
+            assertThat(passes).as("at least 2 passes ran").hasSizeGreaterThanOrEqualTo(2);
+            int firstMutations = passes.getFirst().totalMutations();
+            int lastMutations = passes.getLast().totalMutations();
+            assertThat(lastMutations)
+                    .as("last pass has fewer mutations than first")
+                    .isLessThan(firstMutations);
+        }
+
+        @Test
+        void noSustainedDivergence() {
+            var passes = convergenceResult.passes();
+            int consecutive = 0;
+            for (int i = 1; i < passes.size(); i++) {
+                if (passes.get(i).totalMutations() > passes.get(i - 1).totalMutations()) {
+                    consecutive++;
+                } else {
+                    consecutive = 0;
+                }
+                assertThat(consecutive)
+                        .as("no 3 consecutive passes with increasing mutations (pass %d)", i)
+                        .isLessThan(3);
+            }
+        }
+
+        @Test
+        void settledGraphRemainsStable() {
+            if (!convergenceResult.converged()) return;
+            var passOutcome = PhaseOutcome.ZERO;
+            for (var phase : gestationPhases) {
+                phase.beginTick();
+                passOutcome = passOutcome.plus(phase.runWithOutcome(TENANT, List.of()));
+            }
+            assertThat(passOutcome.totalMutations())
+                    .as("idempotency: extra pass after convergence produces zero mutations")
+                    .isZero();
+        }
+
+        @Test
+        void convergenceReportProduced() {
+            System.out.printf("  Convergence: %s after %d passes (%s)%n",
+                    convergenceResult.converged() ? "YES" : "NO",
+                    convergenceResult.totalPasses(),
+                    convergenceResult.reason());
+            for (var pass : convergenceResult.passes()) {
+                System.out.printf("    Pass %d: %d mutations%n",
+                        pass.passNumber(), pass.totalMutations());
+            }
         }
     }
 
