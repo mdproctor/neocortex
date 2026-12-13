@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" font-family="system-ui, -apple-system, sans-serif" font-size="12">
+  <defs>
+    <linearGradient id="convergeBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8f9fa"/>
+      <stop offset="100%" stop-color="#e9ecef"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="640" height="320" fill="url(#convergeBg)" rx="8"/>
+
+  <text x="320" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#212529">Mutation Count per Gestation Pass</text>
+
+  <!-- Axes -->
+  <line x1="70" y1="40" x2="70" y2="270" stroke="#868e96" stroke-width="1"/>
+  <line x1="70" y1="270" x2="610" y2="270" stroke="#868e96" stroke-width="1"/>
+
+  <!-- Y axis labels -->
+  <text x="62" y="55" text-anchor="end" font-size="10" fill="#868e96">8000</text>
+  <text x="62" y="104" text-anchor="end" font-size="10" fill="#868e96">6000</text>
+  <text x="62" y="153" text-anchor="end" font-size="10" fill="#868e96">4000</text>
+  <text x="62" y="202" text-anchor="end" font-size="10" fill="#868e96">2000</text>
+  <text x="62" y="270" text-anchor="end" font-size="10" fill="#868e96">0</text>
+
+  <!-- Y gridlines -->
+  <line x1="70" y1="52" x2="610" y2="52" stroke="#dee2e6" stroke-width="0.5" stroke-dasharray="4,4"/>
+  <line x1="70" y1="101" x2="610" y2="101" stroke="#dee2e6" stroke-width="0.5" stroke-dasharray="4,4"/>
+  <line x1="70" y1="150" x2="610" y2="150" stroke="#dee2e6" stroke-width="0.5" stroke-dasharray="4,4"/>
+  <line x1="70" y1="199" x2="610" y2="199" stroke="#dee2e6" stroke-width="0.5" stroke-dasharray="4,4"/>
+
+  <!-- X axis labels -->
+  <text x="124" y="286" text-anchor="middle" font-size="10" fill="#868e96">0</text>
+  <text x="178" y="286" text-anchor="middle" font-size="10" fill="#868e96">1</text>
+  <text x="232" y="286" text-anchor="middle" font-size="10" fill="#868e96">2</text>
+  <text x="286" y="286" text-anchor="middle" font-size="10" fill="#868e96">3</text>
+  <text x="340" y="286" text-anchor="middle" font-size="10" fill="#868e96">4</text>
+  <text x="394" y="286" text-anchor="middle" font-size="10" fill="#868e96">5</text>
+  <text x="448" y="286" text-anchor="middle" font-size="10" fill="#868e96">6</text>
+  <text x="502" y="286" text-anchor="middle" font-size="10" fill="#868e96">7</text>
+  <text x="556" y="286" text-anchor="middle" font-size="10" fill="#868e96">8</text>
+  <text x="610" y="286" text-anchor="middle" font-size="10" fill="#868e96">9</text>
+  <text x="340" y="306" text-anchor="middle" font-size="11" fill="#495057">Gestation Pass</text>
+
+  <!-- Data: 7463, 7255, 5919, 281, 275, 281, 277, 276, 280, 295 -->
+  <!-- Scale: max=8000, height=230px, so 1 unit = 230/8000 = 0.02875px -->
+  <!-- Y = 270 - (value * 230/8000) -->
+  <!-- Pass 0: 270 - 214.6 = 55.4 -->
+  <!-- Pass 1: 270 - 208.6 = 61.4 -->
+  <!-- Pass 2: 270 - 170.2 = 99.8 -->
+  <!-- Pass 3: 270 - 8.1 = 261.9 -->
+  <!-- Pass 4-9: ~262 -->
+
+  <!-- Convergence zone shading -->
+  <rect x="268" y="40" width="350" height="230" fill="#e8f5e9" opacity="0.4"/>
+  <text x="440" y="66" text-anchor="middle" font-size="10" fill="#2e7d32" font-style="italic">steady state (~280/pass)</text>
+
+  <!-- Rapid convergence zone -->
+  <rect x="70" y="40" width="198" height="230" fill="#fff3e0" opacity="0.3"/>
+  <text x="169" y="66" text-anchor="middle" font-size="10" fill="#e65100" font-style="italic">rapid convergence</text>
+
+  <!-- Line -->
+  <polyline points="124,55 178,61 232,100 286,262 340,262 394,262 448,262 502,262 556,262 610,261"
+            fill="none" stroke="#1565c0" stroke-width="2.5" stroke-linejoin="round"/>
+
+  <!-- Data points -->
+  <circle cx="124" cy="55" r="4" fill="#1565c0"/>
+  <circle cx="178" cy="61" r="4" fill="#1565c0"/>
+  <circle cx="232" cy="100" r="4" fill="#1565c0"/>
+  <circle cx="286" cy="262" r="4" fill="#2e7d32"/>
+  <circle cx="340" cy="262" r="4" fill="#2e7d32"/>
+  <circle cx="394" cy="262" r="4" fill="#2e7d32"/>
+  <circle cx="448" cy="262" r="4" fill="#2e7d32"/>
+  <circle cx="502" cy="262" r="4" fill="#2e7d32"/>
+  <circle cx="556" cy="262" r="4" fill="#2e7d32"/>
+  <circle cx="610" cy="261" r="4" fill="#2e7d32"/>
+
+  <!-- Value labels for key points -->
+  <text x="124" y="48" text-anchor="middle" font-size="10" font-weight="600" fill="#1565c0">7463</text>
+  <text x="232" y="93" text-anchor="middle" font-size="10" font-weight="600" fill="#1565c0">5919</text>
+  <text x="286" y="255" text-anchor="middle" font-size="10" font-weight="600" fill="#2e7d32">281</text>
+</svg>
