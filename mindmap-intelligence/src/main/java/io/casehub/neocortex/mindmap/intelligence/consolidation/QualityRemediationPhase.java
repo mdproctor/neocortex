@@ -65,14 +65,15 @@ public class QualityRemediationPhase implements ConsolidationPhase {
     public QualityRemediationPhase(QualityInspectionPhase inspectionPhase,
                                    MindMapStore store,
                                    jakarta.enterprise.inject.Instance<MindMapExtractor> extractor,
-                                   jakarta.enterprise.inject.Instance<QualityRemediationConfig> config) {
+                                   jakarta.enterprise.inject.Instance<QualityRemediationConfig> config,
+                                   jakarta.enterprise.inject.Instance<ConcernWriter> concernWriter) {
         this.inspectionPhase = inspectionPhase;
         this.store           = store;
         this.extractor       = extractor.isResolvable() ? extractor.get() : null;
         QualityRemediationConfig c = config.isResolvable() ? config.get() : null;
         this.config = c != null ? c : new QualityRemediationConfig(20,
                                                                    io.casehub.neocortex.cognition.inspection.InspectionSeverity.MEDIUM);
-        this.concernWriter = null;
+        this.concernWriter = concernWriter.isResolvable() ? concernWriter.get() : null;
     }
 
 

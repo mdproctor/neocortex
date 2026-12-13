@@ -58,11 +58,13 @@ public class QualityInspectionPhase implements ConsolidationPhase {
 
     @jakarta.inject.Inject
     public QualityInspectionPhase(MindMapStore store, CaseMemoryStore memoryStore,
-                                  jakarta.enterprise.inject.Instance<QualityInspectionConfig> config) {
+                                  jakarta.enterprise.inject.Instance<QualityInspectionConfig> config,
+                                  jakarta.enterprise.inject.Instance<ConcernWriter> concernWriter) {
         this.store       = store;
         this.memoryStore = memoryStore;
         QualityInspectionConfig c = config.isResolvable() ? config.get() : null;
         this.config = c != null ? c : new QualityInspectionConfig(0.2, 0.3, 0.5, 50, 0.5, 2, 100);
+        this.concernWriter = concernWriter.isResolvable() ? concernWriter.get() : null;
     }
 
 

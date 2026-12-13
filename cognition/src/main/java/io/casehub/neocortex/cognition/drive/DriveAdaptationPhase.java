@@ -18,6 +18,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.logging.Logger;
 
+@jakarta.enterprise.context.ApplicationScoped
 @Priority(17)
 public class DriveAdaptationPhase implements ConsolidationPhase {
 

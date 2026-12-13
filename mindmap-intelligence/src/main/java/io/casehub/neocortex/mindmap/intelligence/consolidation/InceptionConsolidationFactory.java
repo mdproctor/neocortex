@@ -110,5 +110,12 @@ public static SurfacingAggregationPhase surfacingAggregation(
         return new ConcernApplicationPhase(store, concernWriter);
     }
 
+    public static BehavioralSynthesisPhase behavioralSynthesis(
+            MindMapStore store,
+            io.casehub.neocortex.caps.CapsEngine capsEngine,
+            io.casehub.neocortex.caps.SituationClassifier classifier,
+            int maxPerPass) {
+        return new BehavioralSynthesisPhase(store, capsEngine, classifier, maxPerPass);
+    }
 
 }

@@ -19,7 +19,6 @@ import io.casehub.neocortex.mindmap.SubgraphTypes;
 import io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore;
 import io.casehub.neocortex.mindmap.intelligence.InformationGapDetector;
 import io.casehub.neocortex.mindmap.intelligence.InformationGapScore;
-import io.casehub.neocortex.mindmap.intelligence.consolidation.BehavioralSynthesisPhase;
 import io.casehub.neocortex.mindmap.intelligence.consolidation.ContradictionResolutionPhase;
 import io.casehub.neocortex.mindmap.intelligence.consolidation.InceptionConsolidationFactory;
 import io.casehub.neocortex.mindmap.runtime.MindMapAnalyzer;
@@ -135,7 +134,7 @@ class DarwinGestationTest {
         var experience = InceptionConsolidationFactory.experienceConsolidation(memory, mindMap);
         var subThought = InceptionConsolidationFactory.subThoughtConsolidation(memory, mindMap);
         var classifier = new RuleBasedSituationClassifier(caps.topology());
-        var behavioural = new BehavioralSynthesisPhase(mindMap, caps, classifier, 50);
+        var behavioural = InceptionConsolidationFactory.behavioralSynthesis(mindMap, caps, classifier, 50);
         var merge = InceptionConsolidationFactory.mergeDetection(mindMap);
         var recurring = InceptionConsolidationFactory.recurringThought(memory, mindMap);
         var schema = InceptionConsolidationFactory.schemaDiscovery(mindMap);
@@ -143,21 +142,33 @@ class DarwinGestationTest {
         var goalResolution = InceptionConsolidationFactory.goalResolution(mindMap);
         var goalAffect = InceptionConsolidationFactory.goalAffect(mindMap);
         var goalPriority = InceptionConsolidationFactory.goalPrioritization(mindMap);
+        var confidenceCalibration = InceptionConsolidationFactory.confidenceCalibration(mindMap, memory);
+        var snapshotConfig = new io.casehub.neocortex.mindmap.intelligence.consolidation.ConcernSnapshotConfig(
+                io.casehub.neocortex.mindmap.intelligence.consolidation.ConcernSnapshotDepth.CURRENT_ONLY, 10);
+        var concernWriter = new io.casehub.neocortex.mindmap.intelligence.consolidation.ConcernWriter(mindMap, snapshotConfig);
+        var concernApplication = InceptionConsolidationFactory.concernApplication(mindMap, concernWriter);
+        var qualityInspection = InceptionConsolidationFactory.qualityInspection(mindMap, memory);
+        qualityInspection.setConcernWriter(concernWriter);
+        var qualityRemediation = InceptionConsolidationFactory.qualityRemediation(qualityInspection, mindMap, null, concernWriter);
 
         var phases = List.of(
-                accessFrequency,  // @Priority(10)
-                surfacing,        // @Priority(12)
-                retokenise,       // @Priority(12)
-                experience,       // @Priority(15)
-                subThought,       // @Priority(16)
-                behavioural,      // @Priority(19)
-                merge,            // @Priority(24)
-                recurring,        // @Priority(25)
-                schema,           // @Priority(26)
+                accessFrequency,       // @Priority(10)
+                surfacing,             // @Priority(12)
+                retokenise,            // @Priority(12)
+                experience,            // @Priority(15)
+                subThought,            // @Priority(16)
+                behavioural,           // @Priority(19)
+                merge,                 // @Priority(24)
+                recurring,             // @Priority(25)
+                schema,                // @Priority(26)
                 contradictionResolution, // @Priority(28)
-                goalResolution,   // @Priority(35)
-                goalAffect,       // @Priority(37)
-                goalPriority      // @Priority(38)
+                goalResolution,        // @Priority(35)
+                goalAffect,            // @Priority(37)
+                goalPriority,          // @Priority(38)
+                confidenceCalibration, // @Priority(44)
+                concernApplication,    // @Priority(49)
+                qualityInspection,     // @Priority(50)
+                qualityRemediation     // @Priority(51)
         );
 
         for (int pass = 0; pass < CONSOLIDATION_PASSES; pass++) {

@@ -40,6 +40,7 @@ public class ConcernWriter {
     public WriteReport writeConcerns(List<RemediationResult> results,
                                       String tenantId, Instant runTimestamp) {
         Map<String, Concern> existing = loadExistingConcerns(tenantId);
+        Map<String, String> nodeIdByConcernId = loadConcernNodeIds(tenantId);
         int created = 0, updated = 0, skipped = 0;
 
         for (var result : results) {
@@ -57,7 +58,13 @@ public class ConcernWriter {
                 if (ex.status().isTerminal()) {
                     skipped++;
                 } else {
-                    updateConcernTimestamp(cid, runTimestamp, tenantId);
+                    String nodeId = nodeIdByConcernId.get(cid);
+                    if (nodeId != null) {
+                        store.updateNode(nodeId,
+                                NodeUpdate.empty().withPropertiesToSet(
+                                        Map.of("last-updated-at-run", runTimestamp.toString())),
+                                tenantId);
+                    }
                     updated++;
                 }
                 continue;
@@ -142,19 +149,16 @@ public class ConcernWriter {
                 .withProvenance("quality-remediation"), tenantId);
     }
 
-    private void updateConcernTimestamp(String concernId, Instant runTimestamp,
-                                         String tenantId) {
+    private Map<String, String> loadConcernNodeIds(String tenantId) {
         var nodes = store.search(MindMapQuery.of(tenantId, 10_000)
                 .withType(SubgraphTypes.CONCERN_REGISTRY));
+        Map<String, String> nodeIdByConcernId = new LinkedHashMap<>();
         for (var node : nodes) {
-            if (node.name().equals("concern:" + concernId)) {
-                store.updateNode(node.id(),
-                        NodeUpdate.empty().withPropertiesToSet(
-                                Map.of("last-updated-at-run", runTimestamp.toString())),
-                        tenantId);
-                return;
+            if (node.name().startsWith("concern:")) {
+                nodeIdByConcernId.put(node.name().substring("concern:".length()), node.id());
             }
         }
+        return nodeIdByConcernId;
     }
 
     private void writeSnapshot(String tenantId, Instant runTimestamp) {
@@ -162,15 +166,21 @@ public class ConcernWriter {
         String sgId = SubgraphUtils.ensureSubgraph(store,
                 SubgraphTypes.CONCERN_REGISTRY, tenantId);
 
+        var entries = concerns.values().stream()
+                .map(c -> new io.casehub.neocortex.cognition.inspection.ConcernEntry(
+                        c.concernId(), c.status(), c.recommendation()))
+                .toList();
+        var snapshot = new io.casehub.neocortex.cognition.inspection.ConcernSnapshot(
+                tenantId, runTimestamp, entries);
+
         Map<String, String> props = new LinkedHashMap<>();
-        props.put("run-timestamp", runTimestamp.toString());
-        props.put("concern-count", String.valueOf(concerns.size()));
-        int i = 0;
-        for (var concern : concerns.values()) {
-            props.put("entry-" + i + "-id", concern.concernId());
-            props.put("entry-" + i + "-status", concern.status().name());
-            props.put("entry-" + i + "-recommendation", concern.recommendation().name());
-            i++;
+        props.put("run-timestamp", snapshot.runTimestamp().toString());
+        props.put("concern-count", String.valueOf(snapshot.entries().size()));
+        for (int i = 0; i < snapshot.entries().size(); i++) {
+            var entry = snapshot.entries().get(i);
+            props.put("entry-" + i + "-id", entry.concernId());
+            props.put("entry-" + i + "-status", entry.status().name());
+            props.put("entry-" + i + "-recommendation", entry.recommendation().name());
         }
 
         store.addNode(NodeInput.of("_concern-snapshot-" + runTimestamp, sgId)

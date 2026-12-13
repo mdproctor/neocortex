@@ -69,6 +69,15 @@ public class ConcernApplicationPhase implements ConsolidationPhase {
             return;
         }
 
+        var registryNodes = store.search(MindMapQuery.of(tenantId, 10_000)
+                .withType(SubgraphTypes.CONCERN_REGISTRY));
+        Map<String, io.casehub.neocortex.mindmap.MindMapNode> nodesByConcernId = new java.util.HashMap<>();
+        for (var node : registryNodes) {
+            if (node.name().startsWith("concern:")) {
+                nodesByConcernId.put(node.name().substring("concern:".length()), node);
+            }
+        }
+
         int applied = 0, skipped = 0;
 
         for (var concern : accepted) {
@@ -76,14 +85,14 @@ public class ConcernApplicationPhase implements ConsolidationPhase {
                     .allMatch(id -> store.getNode(id, tenantId) == null);
 
             if (isStale) {
-                markStale(concern, tenantId);
+                markStale(concern, nodesByConcernId, tenantId);
                 skipped++;
                 continue;
             }
 
             try {
                 applyRecommendation(concern, tenantId);
-                transitionToApplied(concern, tenantId);
+                transitionToApplied(concern, nodesByConcernId, tenantId);
                 applied++;
             } catch (Exception e) {
                 LOG.log(Level.WARNING,
@@ -125,32 +134,28 @@ public class ConcernApplicationPhase implements ConsolidationPhase {
         }
     }
 
-    private void transitionToApplied(Concern concern, String tenantId) {
-        var nodes = store.search(MindMapQuery.of(tenantId, 10_000)
-                .withType(SubgraphTypes.CONCERN_REGISTRY));
-        for (var node : nodes) {
-            if (node.name().equals("concern:" + concern.concernId())) {
-                store.updateNode(node.id(),
-                        NodeUpdate.empty().withPropertiesToSet(
-                                Map.of("status", ConcernStatus.APPLIED.name(),
-                                       "applied-at-run", Instant.now().toString())),
-                        tenantId);
-                return;
-            }
+    private void transitionToApplied(Concern concern,
+                                     Map<String, io.casehub.neocortex.mindmap.MindMapNode> nodesByConcernId,
+                                     String tenantId) {
+        var node = nodesByConcernId.get(concern.concernId());
+        if (node != null) {
+            store.updateNode(node.id(),
+                    NodeUpdate.empty().withPropertiesToSet(
+                            Map.of("status", ConcernStatus.APPLIED.name(),
+                                   "applied-at-run", Instant.now().toString())),
+                    tenantId);
         }
     }
 
-    private void markStale(Concern concern, String tenantId) {
-        var nodes = store.search(MindMapQuery.of(tenantId, 10_000)
-                .withType(SubgraphTypes.CONCERN_REGISTRY));
-        for (var node : nodes) {
-            if (node.name().equals("concern:" + concern.concernId())) {
-                store.updateNode(node.id(),
-                        NodeUpdate.empty().withPropertiesToSet(
-                                Map.of("stale", "true")),
-                        tenantId);
-                return;
-            }
+    private void markStale(Concern concern,
+                           Map<String, io.casehub.neocortex.mindmap.MindMapNode> nodesByConcernId,
+                           String tenantId) {
+        var node = nodesByConcernId.get(concern.concernId());
+        if (node != null) {
+            store.updateNode(node.id(),
+                    NodeUpdate.empty().withPropertiesToSet(
+                            Map.of("stale", "true")),
+                    tenantId);
         }
     }
 }
