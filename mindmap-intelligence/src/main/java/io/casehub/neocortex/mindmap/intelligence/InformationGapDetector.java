@@ -59,6 +59,11 @@ public class InformationGapDetector {
     static final Set<String> OPEN_QUESTION_VALUES = Set.of("?", "unknown", "tbd", "unclear");
     /** Comma-separated list of open questions about the node. */
     public static final String OPEN_QUESTIONS_PROPERTY = "open-questions";
+    private static final Set<String> EXCLUDED_TYPES = Set.of(
+            SubgraphTypes.TYPE_SYSTEM,
+            SubgraphTypes.BEHAVIORAL,
+            SubgraphTypes.COGNITIVE_SCHEMA,
+            SubgraphTypes.CONCERN_REGISTRY);
 
     private final MindMapStore store;
     private final @Nullable TypeRegistry typeRegistry;
@@ -93,7 +98,7 @@ public class InformationGapDetector {
         var schemaCache = new java.util.HashMap<String, Map<String, Double>>();
 
         for (MindMapSubgraph sg : subgraphs) {
-            if (SubgraphTypes.TYPE_SYSTEM.equals(sg.type())) continue;
+            if (EXCLUDED_TYPES.contains(sg.type())) continue;
 
             var nodes = store.search(MindMapQuery.of(tenantId, 2000)
                     .withSubgraphId(sg.id()));
