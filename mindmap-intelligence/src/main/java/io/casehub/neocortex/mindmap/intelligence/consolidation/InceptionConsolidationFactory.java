@@ -81,5 +81,11 @@ public static SurfacingAggregationPhase surfacingAggregation(
                                               new ConfidenceCalibrationConfig(10, 5, 3, 0.4, 0.4, 0.2));
     }
 
+    public static QualityInspectionPhase qualityInspection(
+            MindMapStore store, CaseMemoryStore memory) {
+        return new QualityInspectionPhase(store, memory,
+                                          new QualityInspectionConfig(0.2, 0.3, 0.5, 50, 0.5, 2, 100));
+    }
+
 
 }

@@ -32,6 +32,8 @@ import java.util.Set;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
 
+@jakarta.enterprise.context.ApplicationScoped
+@jakarta.annotation.Priority(50)
 public class QualityInspectionPhase implements ConsolidationPhase {
 
     private static final Logger LOG = Logger.getLogger(
@@ -49,6 +51,16 @@ public class QualityInspectionPhase implements ConsolidationPhase {
         this.memoryStore = memoryStore;
         this.config = config;
     }
+
+    @jakarta.inject.Inject
+    public QualityInspectionPhase(MindMapStore store, CaseMemoryStore memoryStore,
+                                  jakarta.enterprise.inject.Instance<QualityInspectionConfig> config) {
+        this.store       = store;
+        this.memoryStore = memoryStore;
+        QualityInspectionConfig c = config.isResolvable() ? config.get() : null;
+        this.config = c != null ? c : new QualityInspectionConfig(0.2, 0.3, 0.5, 50, 0.5, 2, 100);
+    }
+
 
     @Override
     public String name() {

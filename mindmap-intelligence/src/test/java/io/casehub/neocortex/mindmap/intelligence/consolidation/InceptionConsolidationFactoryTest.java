@@ -48,4 +48,14 @@ class InceptionConsolidationFactoryTest {
         assertEquals("confidence-calibration", phase.name());
     }
 
+    @Test
+    void qualityInspectionFactory() {
+        var store  = new InMemoryMindMapStore();
+        var memory = new InMemoryMemoryStore(principal);
+        var phase  = InceptionConsolidationFactory.qualityInspection(store, memory);
+        assertNotNull(phase);
+        assertEquals("quality-inspection", phase.name());
+    }
+
+
 }

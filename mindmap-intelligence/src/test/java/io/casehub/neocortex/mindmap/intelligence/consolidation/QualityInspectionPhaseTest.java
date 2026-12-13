@@ -229,5 +229,12 @@ class QualityInspectionPhaseTest {
         assertThat(second.delta().previousInspection()).isNotNull();
     }
 
+    @Test
+    void factoryCreatesPhase() {
+        var phase = InceptionConsolidationFactory.qualityInspection(store, memoryStore);
+        assertThat(phase).isNotNull();
+        assertThat(phase.name()).isEqualTo("quality-inspection");
+    }
+
 
 }
