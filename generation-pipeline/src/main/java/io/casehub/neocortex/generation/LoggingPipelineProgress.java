@@ -13,7 +13,7 @@ public class LoggingPipelineProgress implements PipelineProgress {
     @Override
     public ProgressScope beginStage(String name, String description, int totalItems) {
         LOG.info("[" + name + "] " + description
-                + (totalItems > 0 ? " (" + totalItems + " items)" : ""));
-        return new LoggingProgressScope(name, LOG, 1);
+                 + (totalItems > 0 ? " (" + totalItems + " items)" : ""));
+        return new LoggingProgressScope(name, LOG, 1, totalItems);
     }
 }

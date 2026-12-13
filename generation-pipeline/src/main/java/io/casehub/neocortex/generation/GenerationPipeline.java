@@ -1,8 +1,8 @@
 package io.casehub.neocortex.generation;
 
 import io.casehub.neocortex.caps.CapsEngine;
-import io.casehub.neocortex.cognition.progress.PipelineProgress;
 import io.casehub.neocortex.caps.SituationClassifier;
+import io.casehub.neocortex.cognition.progress.PipelineProgress;
 import io.casehub.neocortex.cognitive.index.CognitiveDefaultsRegistry;
 import io.casehub.neocortex.memory.CaseMemoryStore;
 import io.casehub.neocortex.memory.MemoryDomain;
@@ -36,7 +36,7 @@ public class GenerationPipeline {
     private final MindMapExtractor extractor;
     private final CognitiveDefaultsRegistry registry;
     private final GenerationConfig config;
-    private final io.casehub.neocortex.cognition.progress.PipelineProgress progress;
+    private final PipelineProgress progress;
 
 
     public GenerationPipeline(
@@ -65,12 +65,10 @@ public class GenerationPipeline {
 
         var trieProvider = new MindMapNameTrieProvider(
                 mindMap, Duration.ZERO, Clock.systemUTC());
-        var window    = new ArrayDeque<Set<String>>();
-        int entities  = 0;
-        int edges     = 0;
-        int memories  = 0;
-        int succeeded = 0;
-        int failed    = 0;
+        var window   = new ArrayDeque<Set<String>>();
+        int entities = 0;
+        int edges    = 0;
+        int memories = 0;
 
         try (var gen = progress.beginStage("generation", "Processing passages", passages.size())) {
             for (int i = 0; i < passages.size(); i++) {
@@ -95,8 +93,7 @@ public class GenerationPipeline {
                         passage.text());
                 memory.store(memoryInput);
                 memories++;
-                succeeded++;
-                gen.item(i + 1, succeeded, failed,
+                gen.item(i + 1, i + 1, 0,
                          passage.text().substring(0, Math.min(60, passage.text().length())));
             }
         }

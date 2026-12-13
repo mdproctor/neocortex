@@ -353,6 +353,8 @@ public List<MissingCapability> validateCapabilities(String tenantId,
         try (var consolidationScope = progressRoot.beginStage("consolidation",
                                                               "Consolidation tick " + tickCount, phases.size())) {
             int phaseIndex = 0;
+            int succeeded  = 0;
+            int failed     = 0;
             for (ConsolidationPhase phase : phases) {
                 try (var phaseScope = consolidationScope.beginSubStage(phase.name(), phase.name(), 0)) {
                     phase.setProgressScope(phaseScope);
@@ -382,16 +384,18 @@ public List<MissingCapability> validateCapabilities(String tenantId,
                             LOG.log(Level.WARNING, "Journal record failed for phase " + phase.name(), je);
                         }
                         LOG.info("Phase END: " + phase.name() + " [" + elapsed + "ms, tenant=" + tenantId + "]");
+                        succeeded++;
                     } catch (Exception e) {
                         phaseResults.add(new PhaseResult(phase.name(), phaseStart, clock.instant(), false, e.getMessage()));
                         LOG.log(Level.WARNING, "Phase " + phase.name()
                                                + " failed for tenant " + tenantId, e);
+                        failed++;
                     } finally {
                         MutationContext.clear();
                     }
                 }
                 phaseIndex++;
-                consolidationScope.item(phaseIndex, phaseIndex, 0, phase.name());
+                consolidationScope.item(phaseIndex, succeeded, failed, phase.name());
             }
         }
         long tickElapsed = (System.nanoTime() - tickStartNanos) / 1_000_000L;
