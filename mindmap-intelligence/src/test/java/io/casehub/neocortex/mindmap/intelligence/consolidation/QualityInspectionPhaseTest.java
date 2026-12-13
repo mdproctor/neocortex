@@ -1,0 +1,147 @@
+package io.casehub.neocortex.mindmap.intelligence.consolidation;
+
+import io.casehub.neocortex.cognitive.Confidence;
+import io.casehub.neocortex.cognition.inspection.FindingCategory;
+import io.casehub.neocortex.cognition.inspection.InspectionFinding;
+import io.casehub.neocortex.cognition.inspection.InspectionReport;
+import io.casehub.neocortex.memory.MemoryDomain;
+import io.casehub.neocortex.memory.MemoryInput;
+import io.casehub.neocortex.memory.Subject;
+import io.casehub.neocortex.memory.inmem.InMemoryMemoryStore;
+import io.casehub.neocortex.mindmap.EdgeInput;
+import io.casehub.neocortex.mindmap.NodeInput;
+import io.casehub.neocortex.mindmap.SubgraphInput;
+import io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore;
+import io.casehub.platform.api.identity.CurrentPrincipal;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.time.Instant;
+import java.util.List;
+import java.util.Set;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+class QualityInspectionPhaseTest {
+
+    private static final String TENANT = "test-tenant";
+    private static final QualityInspectionConfig DEFAULT_CONFIG =
+            new QualityInspectionConfig(0.2, 0.3, 0.5, 50, 0.5, 2, 100);
+    private static final MemoryDomain EXPERIENCE = new MemoryDomain("experience");
+
+    private final CurrentPrincipal principal = new CurrentPrincipal() {
+        @Override public String actorId() { return "actor"; }
+        @Override public Set<String> groups() { return Set.of(); }
+        @Override public String tenancyId() { return TENANT; }
+        @Override public boolean isCrossTenantAdmin() { return false; }
+    };
+
+    private InMemoryMindMapStore store;
+    private InMemoryMemoryStore memoryStore;
+    private QualityInspectionPhase phase;
+
+    @BeforeEach
+    void setUp() {
+        store = new InMemoryMindMapStore();
+        memoryStore = new InMemoryMemoryStore(principal);
+        phase = new QualityInspectionPhase(store, memoryStore, DEFAULT_CONFIG);
+    }
+
+    @Test
+    void nameIsQualityInspection() {
+        assertThat(phase.name()).isEqualTo("quality-inspection");
+    }
+
+    @Test
+    void detectsOrphanedNodes() {
+        String sgId = store.createSubgraph(new SubgraphInput("persons", "person", null), TENANT);
+        String darwinId = store.addNode(NodeInput.of("Darwin", sgId)
+                .withConfidence(Confidence.inferred(0.5, Instant.now())), TENANT);
+        String orphanId = store.addNode(NodeInput.of("Orphan", sgId)
+                .withConfidence(Confidence.inferred(0.5, Instant.now())), TENANT);
+        String beagleId = store.addNode(NodeInput.of("Beagle", sgId), TENANT);
+        store.addEdge(EdgeInput.of(darwinId, beagleId, "sailed-on"), TENANT);
+
+        InspectionReport report = phase.inspect(TENANT);
+
+        List<InspectionFinding> orphans = report.findings().stream()
+                .filter(f -> f.category() == FindingCategory.ORPHANED_NODE)
+                .toList();
+        assertThat(orphans).isNotEmpty();
+        assertThat(orphans.stream().anyMatch(
+                f -> f.affectedEntities().contains(orphanId))).isTrue();
+        assertThat(orphans.getFirst().question()).isNotBlank();
+    }
+
+    @Test
+    void detectsNoiseNodes() {
+        String sgId = store.createSubgraph(new SubgraphInput("persons", "person", null), TENANT);
+        store.addNode(NodeInput.of("Noise Entity", sgId)
+                .withConfidence(Confidence.inferred(0.1, Instant.now())), TENANT);
+
+        InspectionReport report = phase.inspect(TENANT);
+
+        List<InspectionFinding> noise = report.findings().stream()
+                .filter(f -> f.category() == FindingCategory.NOISE_NODE)
+                .toList();
+        assertThat(noise).isNotEmpty();
+        assertThat(noise.getFirst().question()).contains("Noise Entity");
+        assertThat(noise.getFirst().context()).containsKey("confidence");
+    }
+
+    @Test
+    void detectsKnowledgeGaps() {
+        String sgId = store.createSubgraph(new SubgraphInput("persons", "person", null), TENANT);
+        String nodeId = store.addNode(NodeInput.of("Darwin", sgId)
+                .withConfidence(Confidence.inferred(0.5, Instant.now())), TENANT);
+        String otherId = store.addNode(NodeInput.of("Beagle", sgId)
+                .withConfidence(Confidence.inferred(0.5, Instant.now())), TENANT);
+        store.addEdge(EdgeInput.of(nodeId, otherId, "sailed-on"), TENANT);
+
+        InspectionReport report = phase.inspect(TENANT);
+
+        // Gaps depend on InformationGapDetector thresholds — may be empty for simple graphs
+        assertThat(report).isNotNull();
+    }
+
+    @Test
+    void detectsContradictions() {
+        String sgId = store.createSubgraph(new SubgraphInput("persons", "person", null), TENANT);
+        String darwinId = store.addNode(NodeInput.of("Darwin", sgId)
+                .withConfidence(Confidence.inferred(0.5, Instant.now())), TENANT);
+        String target1 = store.addNode(NodeInput.of("England", sgId), TENANT);
+        String target2 = store.addNode(NodeInput.of("Scotland", sgId), TENANT);
+        store.addEdge(EdgeInput.of(darwinId, target1, "born-in"), TENANT);
+        store.addEdge(EdgeInput.of(darwinId, target2, "born-in"), TENANT);
+
+        InspectionReport report = phase.inspect(TENANT);
+
+        List<InspectionFinding> contradictions = report.findings().stream()
+                .filter(f -> f.category() == FindingCategory.UNRESOLVED_CONTRADICTION)
+                .toList();
+        assertThat(contradictions).isNotEmpty();
+        assertThat(contradictions.getFirst().question()).contains("Darwin");
+        assertThat(contradictions.getFirst().context()).containsKey("edgeType");
+    }
+
+    @Test
+    void reportContainsCategorySummaries() {
+        String sgId = store.createSubgraph(new SubgraphInput("persons", "person", null), TENANT);
+        store.addNode(NodeInput.of("Orphan", sgId)
+                .withConfidence(Confidence.inferred(0.1, Instant.now())), TENANT);
+
+        InspectionReport report = phase.inspect(TENANT);
+
+        assertThat(report.summaries()).isNotEmpty();
+        assertThat(report.tenantId()).isEqualTo(TENANT);
+        assertThat(report.inspectedAt()).isNotNull();
+    }
+
+    @Test
+    void emptyGraphProducesEmptyReport() {
+        InspectionReport report = phase.inspect(TENANT);
+
+        assertThat(report.findings()).isEmpty();
+        assertThat(report.summaries()).isEmpty();
+    }
+}

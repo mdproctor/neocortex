@@ -1,0 +1,293 @@
+package io.casehub.neocortex.mindmap.intelligence.consolidation;
+
+import io.casehub.neocortex.cognition.inspection.CategorySummary;
+import io.casehub.neocortex.cognition.inspection.FindingCategory;
+import io.casehub.neocortex.cognition.inspection.InspectionDelta;
+import io.casehub.neocortex.cognition.inspection.InspectionFinding;
+import io.casehub.neocortex.cognition.inspection.InspectionReport;
+import io.casehub.neocortex.cognition.inspection.InspectionSeverity;
+import io.casehub.neocortex.memory.CaseMemoryStore;
+import io.casehub.neocortex.memory.Memory;
+import io.casehub.neocortex.memory.MemoryScanRequest;
+import io.casehub.neocortex.mindmap.MindMapNode;
+import io.casehub.neocortex.mindmap.MindMapQuery;
+import io.casehub.neocortex.mindmap.MindMapStore;
+import io.casehub.neocortex.mindmap.MindMapSubgraph;
+import io.casehub.neocortex.mindmap.NodeInput;
+import io.casehub.neocortex.mindmap.NodeUpdate;
+import io.casehub.neocortex.mindmap.SubgraphTypes;
+import io.casehub.neocortex.mindmap.intelligence.InformationGapDetector;
+import io.casehub.neocortex.mindmap.intelligence.InformationGapScore;
+import io.casehub.neocortex.mindmap.intelligence.SubgraphUtils;
+import io.casehub.neocortex.mindmap.runtime.MindMapAnalyzer;
+
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+import java.util.logging.Logger;
+import java.util.stream.Collectors;
+
+public class QualityInspectionPhase implements ConsolidationPhase {
+
+    private static final Logger LOG = Logger.getLogger(
+            QualityInspectionPhase.class.getName());
+    private static final String SENTINEL_NAME = "_quality-inspection-state";
+
+    private final MindMapStore store;
+    private final CaseMemoryStore memoryStore;
+    private final QualityInspectionConfig config;
+    private volatile io.casehub.neocortex.cognition.progress.ProgressScope progressScope;
+
+    public QualityInspectionPhase(MindMapStore store, CaseMemoryStore memoryStore,
+                                   QualityInspectionConfig config) {
+        this.store = store;
+        this.memoryStore = memoryStore;
+        this.config = config;
+    }
+
+    @Override
+    public String name() {
+        return "quality-inspection";
+    }
+
+    @Override
+    public void setProgressScope(io.casehub.neocortex.cognition.progress.ProgressScope scope) {
+        this.progressScope = scope;
+    }
+
+    @Override
+    public void run(String tenantId, List<String> subgraphPriority) {
+        inspect(tenantId);
+    }
+
+    public InspectionReport inspect(String tenantId) {
+        var scope = progressScope != null ? progressScope
+                : io.casehub.neocortex.cognition.progress.ProgressScope.NOOP;
+
+        List<MindMapSubgraph> subgraphs = store.listSubgraphs(tenantId);
+        if (subgraphs.isEmpty()) {
+            return new InspectionReport(tenantId, Instant.now(), List.of(), Map.of(), null);
+        }
+
+        Map<String, Integer> mentionCache = buildMentionCache(tenantId);
+        List<InspectionFinding> allFindings = new ArrayList<>();
+
+        try (var detect = scope.beginSubStage("detect", "Running detectors", 4)) {
+            allFindings.addAll(detectOrphans(subgraphs, mentionCache, tenantId));
+            detect.item(1, 1, 0, "orphaned-nodes");
+
+            allFindings.addAll(detectNoiseNodes(subgraphs, mentionCache, tenantId));
+            detect.item(2, 2, 0, "noise-nodes");
+
+            allFindings.addAll(detectKnowledgeGaps(tenantId));
+            detect.item(3, 3, 0, "knowledge-gaps");
+
+            allFindings.addAll(detectContradictions(subgraphs, tenantId));
+            detect.item(4, 4, 0, "contradictions");
+        }
+
+        Map<FindingCategory, CategorySummary> summaries = buildSummaries(allFindings);
+        InspectionDelta delta = computeDelta(summaries, tenantId);
+        updateSentinel(summaries, tenantId);
+
+        var report = new InspectionReport(tenantId, Instant.now(), allFindings, summaries, delta);
+
+        LOG.info("Quality inspection: " + allFindings.size() + " findings across "
+                + summaries.size() + " categories [tenant=" + tenantId + "]");
+        return report;
+    }
+
+    List<InspectionFinding> detectOrphans(List<MindMapSubgraph> subgraphs,
+                                           Map<String, Integer> mentionCache,
+                                           String tenantId) {
+        List<InspectionFinding> findings = new ArrayList<>();
+        for (var sg : subgraphs) {
+            for (var orphan : MindMapAnalyzer.orphanNodes(store, sg.id(), tenantId)) {
+                int mentions = mentionCache.getOrDefault(orphan.name().toLowerCase(), 0);
+                if (mentions > 0) continue;
+                findings.add(new InspectionFinding(
+                        FindingCategory.ORPHANED_NODE,
+                        InspectionSeverity.MEDIUM,
+                        "Node '" + orphan.name() + "' has no edges and no memory references",
+                        List.of(orphan.nodeId()),
+                        "Who is " + orphan.name() + "? What is their relationship to the subject?",
+                        Map.of("entityName", orphan.name(),
+                               "subgraphType", sg.type(),
+                               "subgraphId", orphan.subgraphId())));
+                if (findings.size() >= config.maxFindingsPerCategory()) break;
+            }
+            if (findings.size() >= config.maxFindingsPerCategory()) break;
+        }
+        return findings;
+    }
+
+    List<InspectionFinding> detectNoiseNodes(List<MindMapSubgraph> subgraphs,
+                                              Map<String, Integer> mentionCache,
+                                              String tenantId) {
+        List<InspectionFinding> findings = new ArrayList<>();
+        for (var sg : subgraphs) {
+            for (var node : store.nodesIn(sg.id(), tenantId)) {
+                if (node.confidence().value() >= config.noiseConfidenceThreshold()) continue;
+                int edges = store.neighbors(node.id(), tenantId).size();
+                int mentions = mentionCache.getOrDefault(node.name().toLowerCase(), 0);
+                if (edges > 0 || mentions > 1) continue;
+                findings.add(new InspectionFinding(
+                        FindingCategory.NOISE_NODE,
+                        InspectionSeverity.LOW,
+                        "Node '" + node.name() + "' has low confidence ("
+                                + String.format("%.2f", node.confidence().value())
+                                + "), no corroboration",
+                        List.of(node.id()),
+                        "Is " + node.name() + " a distinct entity or a reference to another entity?",
+                        Map.of("entityName", node.name(),
+                               "confidence", String.format("%.2f", node.confidence().value()),
+                               "mentionCount", String.valueOf(mentions),
+                               "edgeCount", String.valueOf(edges))));
+                if (findings.size() >= config.maxFindingsPerCategory()) break;
+            }
+            if (findings.size() >= config.maxFindingsPerCategory()) break;
+        }
+        return findings;
+    }
+
+    List<InspectionFinding> detectKnowledgeGaps(String tenantId) {
+        var gapDetector = new InformationGapDetector(store);
+        List<InformationGapScore> gaps = gapDetector.detectGaps(tenantId, Set.of());
+        List<InspectionFinding> findings = new ArrayList<>();
+        for (var gap : gaps) {
+            if (gap.gapIntensity() < config.gapIntensityThreshold()) continue;
+            findings.add(new InspectionFinding(
+                    FindingCategory.KNOWLEDGE_GAP,
+                    gap.gapIntensity() > 0.8 ? InspectionSeverity.HIGH : InspectionSeverity.MEDIUM,
+                    "Knowledge gap for '" + gap.nodeName() + "' ("
+                            + gap.gapType() + ", completeness="
+                            + String.format("%.0f%%", gap.completeness() * 100) + ")",
+                    List.of(gap.nodeId()),
+                    "What do we know about " + gap.nodeName() + "'s missing information?",
+                    Map.of("entityName", gap.nodeName(),
+                           "subgraphType", gap.subgraphType(),
+                           "gapType", gap.gapType().name(),
+                           "completeness", String.format("%.2f", gap.completeness()),
+                           "gapIntensity", String.format("%.2f", gap.gapIntensity()))));
+            if (findings.size() >= config.maxGapsPerPass()) break;
+        }
+        return findings;
+    }
+
+    List<InspectionFinding> detectContradictions(List<MindMapSubgraph> subgraphs,
+                                                  String tenantId) {
+        List<InspectionFinding> findings = new ArrayList<>();
+        for (var sg : subgraphs) {
+            for (var cc : MindMapAnalyzer.contradictions(store, sg.id(), tenantId)) {
+                String targets = String.join(" and ", cc.conflictingTargets());
+                findings.add(new InspectionFinding(
+                        FindingCategory.UNRESOLVED_CONTRADICTION,
+                        InspectionSeverity.HIGH,
+                        "Contradictory '" + cc.edgeType() + "' edges from '"
+                                + cc.name() + "' to " + targets,
+                        List.of(cc.nodeId()),
+                        "Sources say both " + targets + " about " + cc.name()
+                                + " via " + cc.edgeType() + " — which is correct and why?",
+                        Map.of("entityName", cc.name(),
+                               "edgeType", cc.edgeType(),
+                               "conflictingTargets", String.join(",", cc.conflictingTargets()))));
+                if (findings.size() >= config.maxFindingsPerCategory()) break;
+            }
+            if (findings.size() >= config.maxFindingsPerCategory()) break;
+        }
+        return findings;
+    }
+
+    Map<String, Integer> buildMentionCache(String tenantId) {
+        Map<String, Integer> cache = new HashMap<>();
+        String cursor = null;
+        while (true) {
+            var request = new MemoryScanRequest(tenantId, "experience",
+                    null, null, 500, cursor);
+            List<Memory> page = memoryStore.scan(request);
+            if (page.isEmpty()) break;
+            for (Memory mem : page) {
+                String related = mem.attributes().getOrDefault("related_entities", "");
+                if (related.isBlank()) continue;
+                for (String part : related.split(",")) {
+                    String name = part.strip().toLowerCase();
+                    if (!name.isEmpty()) {
+                        cache.merge(name, 1, Integer::sum);
+                    }
+                }
+            }
+            cursor = page.getLast().memoryId();
+        }
+        return cache;
+    }
+
+    Map<FindingCategory, CategorySummary> buildSummaries(List<InspectionFinding> findings) {
+        Map<FindingCategory, List<InspectionFinding>> grouped = findings.stream()
+                .collect(Collectors.groupingBy(InspectionFinding::category));
+        Map<FindingCategory, CategorySummary> summaries = new EnumMap<>(FindingCategory.class);
+        for (var entry : grouped.entrySet()) {
+            Map<InspectionSeverity, Integer> dist = entry.getValue().stream()
+                    .collect(Collectors.groupingBy(InspectionFinding::severity,
+                             Collectors.summingInt(f -> 1)));
+            summaries.put(entry.getKey(),
+                    new CategorySummary(entry.getKey(), entry.getValue().size(), dist));
+        }
+        return summaries;
+    }
+
+    InspectionDelta computeDelta(Map<FindingCategory, CategorySummary> summaries,
+                                  String tenantId) {
+        Optional<MindMapNode> sentinel = findSentinelNode(tenantId);
+        if (sentinel.isEmpty()) return null;
+
+        Map<FindingCategory, Integer> previousCounts = new EnumMap<>(FindingCategory.class);
+        for (FindingCategory cat : FindingCategory.values()) {
+            sentinel.get().property("finding-count-" + cat.name().toLowerCase())
+                    .ifPresent(v -> previousCounts.put(cat, Integer.parseInt(v)));
+        }
+        if (previousCounts.isEmpty()) return null;
+
+        Map<FindingCategory, Integer> currentCounts = new EnumMap<>(FindingCategory.class);
+        for (var entry : summaries.entrySet()) {
+            currentCounts.put(entry.getKey(), entry.getValue().count());
+        }
+
+        Instant previousTime = sentinel.get().property("last-inspection")
+                .map(Instant::parse).orElse(Instant.EPOCH);
+        return new InspectionDelta(previousCounts, currentCounts, previousTime);
+    }
+
+    void updateSentinel(Map<FindingCategory, CategorySummary> summaries, String tenantId) {
+        Map<String, String> props = new HashMap<>();
+        props.put("last-inspection", Instant.now().toString());
+        for (FindingCategory cat : FindingCategory.values()) {
+            int count = summaries.containsKey(cat) ? summaries.get(cat).count() : 0;
+            props.put("finding-count-" + cat.name().toLowerCase(), String.valueOf(count));
+        }
+
+        Optional<MindMapNode> sentinel = findSentinelNode(tenantId);
+        if (sentinel.isEmpty()) {
+            String sgId = SubgraphUtils.ensureSubgraph(store,
+                    "Type System", SubgraphTypes.TYPE_SYSTEM, tenantId);
+            store.addNode(NodeInput.of(SENTINEL_NAME, sgId)
+                    .withProperties(props)
+                    .withProvenance("quality-inspection"), tenantId);
+        } else {
+            store.updateNode(sentinel.get().id(),
+                    NodeUpdate.empty().withPropertiesToSet(props), tenantId);
+        }
+    }
+
+    private Optional<MindMapNode> findSentinelNode(String tenantId) {
+        return store.search(
+                MindMapQuery.of(tenantId, 100).withType(SubgraphTypes.TYPE_SYSTEM))
+            .stream()
+            .filter(n -> SENTINEL_NAME.equals(n.name()))
+            .findFirst();
+    }
+}
