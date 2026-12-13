@@ -236,5 +236,23 @@ class QualityInspectionPhaseTest {
         assertThat(phase.name()).isEqualTo("quality-inspection");
     }
 
+    @Test
+    void producesInspectionCompletedArtifact() {
+        String sgId = store.createSubgraph(new SubgraphInput("persons", "person", null), TENANT);
+        store.addNode(NodeInput.of("Orphan", sgId)
+                               .withConfidence(Confidence.inferred(0.1, Instant.now())), TENANT);
+
+        phase.beginTick();
+        phase.inspect(TENANT);
+
+        var artifacts = phase.artifacts();
+        assertThat(artifacts).hasSize(1);
+        assertThat(artifacts.getFirst()).isInstanceOf(
+                io.casehub.neocortex.mindmap.ConsolidationArtifact.InspectionCompleted.class);
+        var completed = (io.casehub.neocortex.mindmap.ConsolidationArtifact.InspectionCompleted) artifacts.getFirst();
+        assertThat(completed.tenantId()).isEqualTo(TENANT);
+        assertThat(completed.findingCount()).isGreaterThan(0);
+    }
+
 
 }

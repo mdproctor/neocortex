@@ -9,6 +9,7 @@ import io.casehub.neocortex.cognition.inspection.InspectionSeverity;
 import io.casehub.neocortex.memory.CaseMemoryStore;
 import io.casehub.neocortex.memory.Memory;
 import io.casehub.neocortex.memory.MemoryScanRequest;
+import io.casehub.neocortex.mindmap.ConsolidationArtifact;
 import io.casehub.neocortex.mindmap.MindMapNode;
 import io.casehub.neocortex.mindmap.MindMapQuery;
 import io.casehub.neocortex.mindmap.MindMapStore;
@@ -44,6 +45,8 @@ public class QualityInspectionPhase implements ConsolidationPhase {
     private final CaseMemoryStore memoryStore;
     private final QualityInspectionConfig config;
     private volatile io.casehub.neocortex.cognition.progress.ProgressScope progressScope;
+    private final    List<ConsolidationArtifact>                           pendingArtifacts = new ArrayList<>();
+
 
     public QualityInspectionPhase(MindMapStore store, CaseMemoryStore memoryStore,
                                    QualityInspectionConfig config) {
@@ -71,6 +74,19 @@ public class QualityInspectionPhase implements ConsolidationPhase {
     public void setProgressScope(io.casehub.neocortex.cognition.progress.ProgressScope scope) {
         this.progressScope = scope;
     }
+
+    @Override
+    public void beginTick() {
+        pendingArtifacts.clear();
+    }
+
+    @Override
+    public List<ConsolidationArtifact> artifacts() {
+        var result = List.copyOf(pendingArtifacts);
+        pendingArtifacts.clear();
+        return result;
+    }
+
 
     @Override
     public void run(String tenantId, List<String> subgraphPriority) {
@@ -120,6 +136,9 @@ public class QualityInspectionPhase implements ConsolidationPhase {
         updateSentinel(summaries, tenantId);
 
         var report = new InspectionReport(tenantId, Instant.now(), allFindings, summaries, delta);
+
+        pendingArtifacts.add(new ConsolidationArtifact.InspectionCompleted(
+                tenantId, allFindings.size(), summaries.size(), report.inspectedAt()));
 
         LOG.info("Quality inspection: " + allFindings.size() + " findings across "
                 + summaries.size() + " categories [tenant=" + tenantId + "]");
