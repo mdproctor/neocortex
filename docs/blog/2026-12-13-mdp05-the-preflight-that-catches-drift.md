@@ -54,4 +54,4 @@ The audit found three CDI wiring bugs, one performance issue, nine silent phases
 
 The pattern is consistent: code arrives faster than its infrastructure. CDI annotations, progress reporting, test integration — these are second-order concerns that trail behind the primary implementation. Each phase is correct in isolation. The system-level properties — does CDI actually wire this? does the test actually run this? can you see what this phase is doing? — only emerge when someone stops building and starts checking.
 
-The pipeline is ready for the Darwin re-run.
+The pipeline is ready for the Darwin re-run.re
