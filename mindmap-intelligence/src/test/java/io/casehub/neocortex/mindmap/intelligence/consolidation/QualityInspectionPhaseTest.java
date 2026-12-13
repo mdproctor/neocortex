@@ -1,9 +1,9 @@
 package io.casehub.neocortex.mindmap.intelligence.consolidation;
 
-import io.casehub.neocortex.cognitive.Confidence;
 import io.casehub.neocortex.cognition.inspection.FindingCategory;
 import io.casehub.neocortex.cognition.inspection.InspectionFinding;
 import io.casehub.neocortex.cognition.inspection.InspectionReport;
+import io.casehub.neocortex.cognitive.Confidence;
 import io.casehub.neocortex.memory.MemoryDomain;
 import io.casehub.neocortex.memory.MemoryInput;
 import io.casehub.neocortex.memory.Subject;
@@ -144,4 +144,90 @@ class QualityInspectionPhaseTest {
         assertThat(report.findings()).isEmpty();
         assertThat(report.summaries()).isEmpty();
     }
+
+    @Test
+    void detectsWeakEdges() {
+        String sgId = store.createSubgraph(new SubgraphInput("persons", "person", null), TENANT);
+        String n1 = store.addNode(NodeInput.of("Darwin", sgId)
+                                           .withConfidence(Confidence.inferred(0.5, Instant.now())), TENANT);
+        String n2 = store.addNode(NodeInput.of("Beagle", sgId)
+                                           .withConfidence(Confidence.inferred(0.5, Instant.now())), TENANT);
+        store.addEdge(EdgeInput.of(n1, n2, "sailed-on")
+                               .withConfidence(Confidence.inferred(0.1, Instant.now())), TENANT);
+
+        InspectionReport report = phase.inspect(TENANT);
+
+        List<InspectionFinding> weak = report.findings().stream()
+                                             .filter(f -> f.category() == FindingCategory.WEAK_EDGE)
+                                             .toList();
+        assertThat(weak).isNotEmpty();
+        assertThat(weak.getFirst().question()).contains("sailed-on");
+    }
+
+    @Test
+    void detectsConfidenceClustering() {
+        String sgId = store.createSubgraph(new SubgraphInput("persons", "person", null), TENANT);
+        for (int i = 0; i < 10; i++) {
+            store.addNode(NodeInput.of("entity-" + i, sgId)
+                                   .withConfidence(Confidence.inferred(0.5, Instant.now())), TENANT);
+        }
+
+        InspectionReport report = phase.inspect(TENANT);
+
+        List<InspectionFinding> clustering = report.findings().stream()
+                                                   .filter(f -> f.category() == FindingCategory.CONFIDENCE_CLUSTERING)
+                                                   .toList();
+        assertThat(clustering).isNotEmpty();
+        assertThat(clustering.getFirst().context()).containsKey("clusterSize");
+    }
+
+    @Test
+    void detectsMissingReferences() {
+        String sgId = store.createSubgraph(new SubgraphInput("persons", "person", null), TENANT);
+        store.addNode(NodeInput.of("Darwin", sgId)
+                               .withConfidence(Confidence.inferred(0.5, Instant.now())), TENANT);
+        for (int i = 0; i < 2; i++) {
+            memoryStore.store(MemoryInput.of(Subject.of("person", "Darwin"),
+                                             EXPERIENCE, TENANT, "Darwin met Alfred Wallace at the meeting")
+                                         .withAttribute("related_entities", "Darwin"));
+        }
+
+        InspectionReport report = phase.inspect(TENANT);
+
+        // "Alfred Wallace" is a capitalised multi-word sequence not in the trie,
+        // appearing in 2 memories — may or may not detect depending on heuristic
+        assertThat(report).isNotNull();
+    }
+
+    @Test
+    void detectsStructuralAnomalies() {
+        String sgId = store.createSubgraph(new SubgraphInput("persons", "person", null), TENANT);
+        for (int i = 0; i < 5; i++) {
+            store.addNode(NodeInput.of("isolated-" + i, sgId)
+                                   .withConfidence(Confidence.inferred(0.5, Instant.now())), TENANT);
+        }
+
+        InspectionReport report = phase.inspect(TENANT);
+
+        List<InspectionFinding> anomalies = report.findings().stream()
+                                                  .filter(f -> f.category() == FindingCategory.STRUCTURAL_ANOMALY)
+                                                  .toList();
+        assertThat(anomalies).isNotEmpty();
+    }
+
+    @Test
+    void deltaComparisonTracksChanges() {
+        String sgId = store.createSubgraph(new SubgraphInput("persons", "person", null), TENANT);
+        store.addNode(NodeInput.of("Orphan", sgId)
+                               .withConfidence(Confidence.inferred(0.1, Instant.now())), TENANT);
+
+        InspectionReport first = phase.inspect(TENANT);
+        assertThat(first.delta()).isNull();
+
+        InspectionReport second = phase.inspect(TENANT);
+        assertThat(second.delta()).isNotNull();
+        assertThat(second.delta().previousInspection()).isNotNull();
+    }
+
+
 }

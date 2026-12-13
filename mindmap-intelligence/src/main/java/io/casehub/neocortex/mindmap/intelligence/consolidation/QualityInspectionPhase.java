@@ -77,7 +77,7 @@ public class QualityInspectionPhase implements ConsolidationPhase {
         Map<String, Integer> mentionCache = buildMentionCache(tenantId);
         List<InspectionFinding> allFindings = new ArrayList<>();
 
-        try (var detect = scope.beginSubStage("detect", "Running detectors", 4)) {
+        try (var detect = scope.beginSubStage("detect", "Running detectors", 8)) {
             allFindings.addAll(detectOrphans(subgraphs, mentionCache, tenantId));
             detect.item(1, 1, 0, "orphaned-nodes");
 
@@ -89,6 +89,18 @@ public class QualityInspectionPhase implements ConsolidationPhase {
 
             allFindings.addAll(detectContradictions(subgraphs, tenantId));
             detect.item(4, 4, 0, "contradictions");
+
+            allFindings.addAll(detectWeakEdges(subgraphs, tenantId));
+            detect.item(5, 5, 0, "weak-edges");
+
+            allFindings.addAll(detectConfidenceClustering(subgraphs, tenantId));
+            detect.item(6, 6, 0, "confidence-clustering");
+
+            allFindings.addAll(detectMissingReferences(tenantId));
+            detect.item(7, 7, 0, "missing-references");
+
+            allFindings.addAll(detectStructuralAnomalies(subgraphs, tenantId));
+            detect.item(8, 8, 0, "structural-anomalies");
         }
 
         Map<FindingCategory, CategorySummary> summaries = buildSummaries(allFindings);
@@ -202,6 +214,159 @@ public class QualityInspectionPhase implements ConsolidationPhase {
         }
         return findings;
     }
+
+    List<InspectionFinding> detectWeakEdges(List<MindMapSubgraph> subgraphs,
+                                            String tenantId) {
+        List<InspectionFinding> findings = new ArrayList<>();
+        for (var sg : subgraphs) {
+            for (var node : store.nodesIn(sg.id(), tenantId)) {
+                for (var edge : store.neighbors(node.id(), tenantId)) {
+                    if (edge.confidence() != null
+                        && edge.confidence().value() < config.weakEdgeConfidenceThreshold()) {
+                        String sourceNode = node.name();
+                        var targetNode = store.getNode(
+                                edge.sourceNodeId().equals(node.id())
+                                ? edge.targetNodeId() : edge.sourceNodeId(),
+                                tenantId);
+                        String targetName = targetNode != null ? targetNode.name() : "unknown";
+                        findings.add(new InspectionFinding(
+                                FindingCategory.WEAK_EDGE,
+                                InspectionSeverity.LOW,
+                                "Weak edge '" + edge.edgeType() + "' between '"
+                                + sourceNode + "' and '" + targetName + "'",
+                                List.of(edge.id()),
+                                "Is the relationship '" + edge.edgeType()
+                                + "' between " + sourceNode + " and " + targetName
+                                + " supported?",
+                                Map.of("sourceEntity", sourceNode,
+                                       "targetEntity", targetName,
+                                       "edgeType", edge.edgeType(),
+                                       "edgeConfidence", String.format("%.2f",
+                                                                       edge.confidence().value()))));
+                        if (findings.size() >= config.maxFindingsPerCategory()) {return findings;}
+                    }
+                }
+            }
+        }
+        return findings;
+    }
+
+    List<InspectionFinding> detectConfidenceClustering(List<MindMapSubgraph> subgraphs,
+                                                       String tenantId) {
+        List<InspectionFinding> findings = new ArrayList<>();
+        for (var sg : subgraphs) {
+            List<MindMapNode> nodes = store.nodesIn(sg.id(), tenantId);
+            if (nodes.size() < 3) {continue;}
+            Map<String, List<MindMapNode>> byConfidence = nodes.stream()
+                                                               .collect(Collectors.groupingBy(
+                                                                       n -> String.format("%.2f", n.confidence().value())));
+            for (var entry : byConfidence.entrySet()) {
+                double ratio = (double) entry.getValue().size() / nodes.size();
+                if (ratio >= config.clusteringDefaultRatio()) {
+                    for (var node : entry.getValue()) {
+                        findings.add(new InspectionFinding(
+                                FindingCategory.CONFIDENCE_CLUSTERING,
+                                InspectionSeverity.INFO,
+                                "Node '" + node.name() + "' shares confidence "
+                                + entry.getKey() + " with "
+                                + (entry.getValue().size() - 1) + " other nodes",
+                                List.of(node.id()),
+                                "How certain are we about " + node.name()
+                                + "'s information? What evidence supports or contradicts it?",
+                                Map.of("entityName", node.name(),
+                                       "confidence", entry.getKey(),
+                                       "clusterSize", String.valueOf(entry.getValue().size()),
+                                       "totalNodes", String.valueOf(nodes.size()))));
+                        if (findings.size() >= config.maxFindingsPerCategory()) {return findings;}
+                    }
+                }
+            }
+        }
+        return findings;
+    }
+
+    List<InspectionFinding> detectMissingReferences(String tenantId) {
+        var trie = RetokenisationPhase.buildTrieFromGraph(store, tenantId);
+        if (trie == null) {return List.of();}
+
+        Map<String, Integer> unreferencedMentions = new HashMap<>();
+        Map<String, String>  sampleExcerpts       = new HashMap<>();
+        String               cursor               = null;
+        while (true) {
+            var request = new MemoryScanRequest(tenantId, "experience",
+                                                null, null, 500, cursor);
+            List<Memory> page = memoryStore.scan(request);
+            if (page.isEmpty()) {break;}
+            for (Memory mem : page) {
+                String text = mem.text();
+                if (text == null || text.isBlank()) {continue;}
+                for (String word : extractCapitalisedSequences(text)) {
+                    var matches = trie.scan(word);
+                    if (matches.isEmpty()) {
+                        unreferencedMentions.merge(word, 1, Integer::sum);
+                        sampleExcerpts.putIfAbsent(word,
+                                                   text.length() > 200 ? text.substring(0, 200) : text);
+                    }
+                }
+            }
+            cursor = page.getLast().memoryId();
+        }
+
+        List<InspectionFinding> findings = new ArrayList<>();
+        for (var entry : unreferencedMentions.entrySet()) {
+            if (entry.getValue() < 2) {continue;}
+            findings.add(new InspectionFinding(
+                    FindingCategory.MISSING_REFERENCE,
+                    InspectionSeverity.LOW,
+                    "'" + entry.getKey() + "' appears in " + entry.getValue()
+                    + " memories but is not tokenised as an entity reference",
+                    List.of(),
+                    "Who or what is '" + entry.getKey() + "' in this context?",
+                    Map.of("surfaceForm", entry.getKey(),
+                           "memoryCount", String.valueOf(entry.getValue()),
+                           "memoryExcerpt", sampleExcerpts.getOrDefault(entry.getKey(), ""))));
+            if (findings.size() >= config.maxFindingsPerCategory()) {break;}
+        }
+        return findings;
+    }
+
+    static List<String> extractCapitalisedSequences(String text) {
+        List<String> sequences = new ArrayList<>();
+        var matcher = java.util.regex.Pattern.compile("\\b([A-Z][a-z]+(?:\\s+[A-Z][a-z]+)+)\\b")
+                                             .matcher(text);
+        while (matcher.find()) {
+            sequences.add(matcher.group(1));
+        }
+        return sequences;
+    }
+
+    List<InspectionFinding> detectStructuralAnomalies(List<MindMapSubgraph> subgraphs,
+                                                      String tenantId) {
+        List<InspectionFinding> findings = new ArrayList<>();
+        for (var sg : subgraphs) {
+            List<MindMapNode> nodes = store.nodesIn(sg.id(), tenantId);
+            if (nodes.size() < 3) {continue;}
+
+            var kCores = MindMapAnalyzer.kCores(store, sg.id(), tenantId, config.kCoreMinK());
+            if (kCores.isEmpty()) {
+                findings.add(new InspectionFinding(
+                        FindingCategory.STRUCTURAL_ANOMALY,
+                        InspectionSeverity.MEDIUM,
+                        "Subgraph '" + sg.name() + "' has no " + config.kCoreMinK()
+                        + "-core — graph is too sparse",
+                        List.of(sg.id()),
+                        "Should the entities in " + sg.name()
+                        + " be connected to the main graph? What relationships are missing?",
+                        Map.of("subgraphType", sg.type(),
+                               "subgraphName", sg.name(),
+                               "nodeCount", String.valueOf(nodes.size()),
+                               "kCoreMinK", String.valueOf(config.kCoreMinK()))));
+                if (findings.size() >= config.maxFindingsPerCategory()) {break;}
+            }
+        }
+        return findings;
+    }
+
 
     Map<String, Integer> buildMentionCache(String tenantId) {
         Map<String, Integer> cache = new HashMap<>();
