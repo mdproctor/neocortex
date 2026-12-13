@@ -330,6 +330,9 @@ class DarwinFullGestationTest {
             assertThat(postQuality.orphanRatio)
                     .as("orphan ratio should improve with LLM enrichment")
                     .isLessThan(preQuality.orphanRatio);
+            assertThat(postQuality.orphanRatio)
+                    .as("orphan ratio should meet acceptance criterion")
+                    .isLessThanOrEqualTo(0.55);
         }
 
         @Test

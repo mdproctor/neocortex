@@ -58,6 +58,10 @@ public class ConsolidationMediator {
             case ConsolidationArtifact.CommunitySummaryCreated c -> true;
             case ConsolidationArtifact.RecurringThoughtDetected r -> r.agentId().equals(agentId);
             case ConsolidationArtifact.GoalOutcomeDetected g -> g.agentId().equals(agentId);
+            case ConsolidationArtifact.InspectionCompleted i -> true;
+            case ConsolidationArtifact.RemediationCompleted r -> true;
+            case ConsolidationArtifact.ConcernRaised c -> true;
+            case ConsolidationArtifact.ConcernApplied c -> true;
         };
     }
 

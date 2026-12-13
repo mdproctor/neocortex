@@ -68,7 +68,8 @@ public class InformationGapDetector {
             SubgraphTypes.GENERAL,
             SubgraphTypes.GOAL,
             SubgraphTypes.ACTIVITY,
-            SubgraphTypes.PLACE);
+            SubgraphTypes.PLACE,
+            SubgraphTypes.CULTURAL);
 
     private final MindMapStore store;
     private final @Nullable TypeRegistry typeRegistry;
