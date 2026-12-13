@@ -135,17 +135,18 @@ public class GoalAffectPhase implements ConsolidationPhase {
         int updated = 0;
 
         for (MindMapNode node : store.nodesIn(goalSgId, tenantId)) {
+            boolean mutated;
             if (appraisal != null) {
-                applyOccAppraisal(node, tenantId, now);
+                mutated = applyOccAppraisal(node, tenantId, now);
             } else {
-                applyLegacyPad(node, tenantId, now);
+                mutated = applyLegacyPad(node, tenantId, now);
             }
-            updated++;
+            if (mutated) updated++;
         }
         return new PhaseOutcome(0, updated, 0, 0, 0);
     }
 
-    private void applyOccAppraisal(MindMapNode node, String tenantId, Instant now) {
+    private boolean applyOccAppraisal(MindMapNode node, String tenantId, Instant now) {
         int     surfacingCount  = intProperty(node, "surfacing-progress-gap", intProperty(node, "surfaced-count", 0));
         String  lastProgressStr = node.property("last-progress-at").orElse(null);
         Instant lastProgress    = lastProgressStr != null ? parseInstant(lastProgressStr) : null;
@@ -157,12 +158,12 @@ public class GoalAffectPhase implements ConsolidationPhase {
                                        AppraisalWeights.NEUTRAL);
 
         var emotions = appraisal.appraise(node, ctx);
-        if (emotions.isEmpty()) {return;}
+        if (emotions.isEmpty()) {return false;}
 
         var dominant = emotions.stream()
                                .max(java.util.Comparator.comparingDouble(CognitiveEmotion::intensity))
                                .orElse(null);
-        if (dominant == null) {return;}
+        if (dominant == null) {return false;}
 
         var nodeUpdate = NodeUpdate.empty().withPad(
                 dominant.pad().pleasure(),
@@ -216,9 +217,10 @@ public class GoalAffectPhase implements ConsolidationPhase {
                 agentId, tenantId, SignalCategory.AFFECT_CHANGE,
                 node.id(), node.name(), dominant.intensity(),
                 dominant.type() + " (intensity " + String.format("%.2f", dominant.intensity()) + ")"));
+        return true;
     }
 
-    private void applyLegacyPad(MindMapNode node, String tenantId, Instant now) {
+    private boolean applyLegacyPad(MindMapNode node, String tenantId, Instant now) {
         String status  = node.property("status").orElse("active");
         double urgency = GoalUrgency.computeUrgency(node, now);
 
@@ -269,7 +271,9 @@ public class GoalAffectPhase implements ConsolidationPhase {
                         SignalCategory.AFFECT_CHANGE, node.id(), node.name(), delta,
                         status + " — pleasure delta " + String.format("%.2f", delta)));
             }
+            return true;
         }
+        return false;
     }
 
     private String findGoalSubgraph(String tenantId) {

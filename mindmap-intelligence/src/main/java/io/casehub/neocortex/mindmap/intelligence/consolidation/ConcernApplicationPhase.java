@@ -84,6 +84,7 @@ public class ConcernApplicationPhase implements ConsolidationPhase {
         }
 
         int applied = 0, skipped = 0;
+        int removed = 0, updated = 0;
 
         for (var concern : accepted) {
             boolean isStale = concern.affectedEntityIds().stream()
@@ -99,6 +100,11 @@ public class ConcernApplicationPhase implements ConsolidationPhase {
                 applyRecommendation(concern, tenantId);
                 transitionToApplied(concern, nodesByConcernId, tenantId);
                 applied++;
+                if (concern.recommendation() == io.casehub.neocortex.cognition.inspection.ConcernRecommendation.REMOVE_NODE) {
+                    removed++;
+                } else if (concern.recommendation() == io.casehub.neocortex.cognition.inspection.ConcernRecommendation.KEEP_WITH_CAVEAT) {
+                    updated++;
+                }
             } catch (Exception e) {
                 LOG.log(Level.WARNING,
                         "Failed to apply concern " + concern.concernId(), e);
@@ -111,7 +117,7 @@ public class ConcernApplicationPhase implements ConsolidationPhase {
 
         LOG.info("Concern application: " + applied + " applied, "
                 + skipped + " skipped [tenant=" + tenantId + "]");
-        return new PhaseOutcome(0, 0, 0, 0, applied);
+        return new PhaseOutcome(0, updated, 0, 0, removed);
     }
 
     private void applyRecommendation(Concern concern, String tenantId) {

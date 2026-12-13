@@ -388,6 +388,7 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
                                               .withConfidence(MindMapConfidenceDefaults.forOrigin(
                                                       io.casehub.neocortex.cognitive.ConfidenceOrigin.INFERRED, clock.instant())),
                                      tenantId);
+                lastEdgesAdded++;
             } catch (Exception e) {
                 LOG.log(Level.FINE, "Failed to create edge from " + graduatedNodeId + " to " + entityNodeId, e);
             }
@@ -757,6 +758,7 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
                             .withConfidence(MindMapConfidenceDefaults.forOrigin(
                                     io.casehub.neocortex.cognitive.ConfidenceOrigin.INFERRED, clock.instant())),
                             tenantId);
+                    lastEdgesAdded++;
                 } catch (Exception e) {
                     LOG.log(Level.FINE, "Failed to create strengthen edge from " + nodeId + " to " + entityNodeId, e);
                 }
