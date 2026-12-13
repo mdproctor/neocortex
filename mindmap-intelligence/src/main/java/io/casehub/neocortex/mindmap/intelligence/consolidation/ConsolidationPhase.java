@@ -35,4 +35,8 @@ public interface ConsolidationPhase {
 
     default ConsolidationCapability capability()    {return ConsolidationCapability.empty();}
 
+    default PhaseOutcome runWithOutcome(String tenantId, List<String> subgraphPriority) {
+        run(tenantId, subgraphPriority);
+        return PhaseOutcome.ZERO;
+    }
 }
