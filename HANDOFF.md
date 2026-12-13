@@ -2,57 +2,63 @@
 
 ## Last Session
 
-Implemented #1363 (Java generation pipeline) and #1361 (KnowledgeEnrichmentPhase). Both reviewed and all findings fixed. Filed #1376 (PipelineProgress) and pivoted to it as next priority.
+Designed and implemented #1376 (PipelineProgress). Designed #1362 (ConfidenceCalibrationPhase) — spec done, implementation pending. Code reviewed #1376, all findings fixed.
 
-### #1363 — Java generation pipeline (done, on main in slot)
+### #1376 — PipelineProgress (done, on branch)
 
-New `generation-pipeline` module — two-pass architecture:
-- **Pass 1:** PassageEntityAnnotator (trie scan + JW candidates + co-occurrence) → MindMapExtractor.parse(AnnotatedPassage) → apply → memory store. Trie rebuilds per passage.
-- **Pass 2:** All consolidation phases via InceptionConsolidationFactory including the new KnowledgeEnrichmentPhase.
+Two interfaces in `cognition-api` for structured progress reporting:
+- **`PipelineProgress`** — root entry point (`@FunctionalInterface`), `beginStage(name, description, totalItems)` returns `ProgressScope`
+- **`ProgressScope`** — `AutoCloseable` tree node with `item(current, succeeded, failed, detail)`, `beginSubStage()`, `close()`. NOOP constants on both — zero cost when unwired.
 
-Key files: `PassageEntityAnnotator.java`, `GenerationPipeline.java`, `PassageLoader.java`, `GenerationConfig/Result` records. AnnotatedPassage/ResolvedEntity/CandidateEntity moved to mindmap-api. MindMapExtractor gained `parse(AnnotatedPassage, String)` overload with `buildAnnotatedPrompt`.
+**Key design decision:** Phases receive pre-created `ProgressScope` (not root `PipelineProgress`). Orchestrator owns tree structure, phases own internal reporting. Follows the hexagonal architecture pattern — neocortex defines thin callback interfaces, hosting app adapts to platform's `ProgressService`.
 
-Review findings fixed: perf bug (node search hoisted outside loop), co-occurrence resolved to names (was UUIDs), comprehensive tests added (21 effective tests, was 0).
+Wired into:
+- `ConsolidationPhase.setProgressScope()` — default no-op setter (same pattern as `setSessionPipeline`)
+- `GenerationPipeline` — passage loop + gestation loop, `PipelineProgress` as constructor param
+- `ConsolidationScheduler.runPhases()` — per-phase scope injection, CDI-aware
+- `KnowledgeEnrichmentPhase` — exemplar with discover/resolve sub-stages
+- `LoggingPipelineProgress` — debugging impl in generation-pipeline module
+- `WorldSnapshotCompletenessTest` — `pipelineProgress` registered as wiring
 
-### #1361 — KnowledgeEnrichmentPhase (done, on branch)
+Review findings fixed: LoggingProgressScope denominator (was showing current/current, now current/totalItems), ConsolidationScheduler succeeded/failed tracking, unused `failed` counter removed from GenerationPipeline.
 
-New consolidation phase using InformationGapDetector to find nodes with partial knowledge, then LLM fills gaps via MindMapExtractor. Groups by subgraph type, includes schema fields, lists actual missing field names. All additions marked INFERRED confidence with `source=llm-enrichment` provenance.
+Branch: `issue-1376-pipeline-progress` — 5 implementation commits + 1 review fix commit.
 
-Review findings fixed: dead ENRICHMENT_SYSTEM_PROMPT removed (instructions moved to user prompt), `forceInferred()` safety net added, provenance covers all entities not just new ones, unused concurrency field removed. 10 effective tests.
+### #1362 — ConfidenceCalibrationPhase (design done, implementation pending)
 
-Branch: `issue-1361-knowledge-enrichment-phase` — 7 commits on branch.
+Corroboration-based confidence adjustment. Spec committed at `docs/specs/issue-1362-confidence-calibration-phase/`.
 
-### #1376 — PipelineProgress (branch created, brainstorm pending)
+**Three signals:** edge count, memory mentions (cached full scan), source diversity (when `source-passages` present).
+**Scoring:** Weighted normalized sum with configurable saturation thresholds. `min(1.0, count / saturation)` per signal, weighted average.
+**Origin-aware:** STATED confidence never lowered (`max(original, score)`). INFERRED/SPECULATED replaced freely.
+**Provenance:** `confidence-calibrated=true` property on updated nodes.
 
-Structured progress reporting for generation and gestation pipeline. User-facing — designed for UI consumption, not just logging.
+Decisions captured in workspace: D1 (source diversity optional), D2 (weighted sum), D3 (memory cache per tick).
 
-**Key discovery:** The platform already has `casehub-work-progress` — a full tree-structured, event-sourced progress system with `ProgressInstance` (tree nodes), `ProgressDefinition`, `StepDefinition`, `RollupStrategy` (AveragePercentage, CountCompleted, WeightedPercentage), `ProgressUpdatedEvent` (CDI broadcast), REST endpoints, and JPA persistence. The generation pipeline should wire into this, not build its own.
+### Follow-up issues filed
 
-**Design model (from issue discussion):**
-- Stages contain tasks, tasks can be composite (sub-tasks)
-- Discovery → resolution pattern: phases find things, then act on them
-- `ProgressScope` with `AutoCloseable` for try-with-resources stage management
-- State field is `JsonNode` — `{current: 3, total: 100, succeeded: 2, failed: 1, detail: "Charles Darwin (person)"}`
+- **#1377** — Document foundation-tier port/adapter convention (XS/Low, docs only)
+- **#1378** — Confidence context — structured signals and prose rationale for confidence values
 
-**Investigation needed in brainstorm:**
-1. Does `StepDefinition` handle discovery→resolution (findings as subtree)?
-2. Can `ProgressDefinition` be loaded dynamically (phase list not fixed at definition time)?
-3. Where does the integration go — neocortex depends on work-progress directly, or through cognition layer?
+### Blog entries
 
-Branch: `issue-1376-pipeline-progress` — created, no commits yet.
+- `2026-12-12-mdp04-letting-the-pipeline-talk-back.md` — PipelineProgress design, tree ownership, hexagonal pattern
+- `2026-12-13-mdp01-confidence-that-earns-its-value.md` — ConfidenceCalibrationPhase design narrative (cross-session, to be revised)
 
 ## Immediate Next Step
 
-Brainstorm #1376. Read `casehub-work-progress` API (platform JARs), map to generation pipeline's needs, design integration. See issue #1376 and its three comments for full context.
+Invoke `writing-plans` for #1362 using the spec at `docs/specs/issue-1362-confidence-calibration-phase/2026-12-13-confidence-calibration-design.md`. Then execute the plan. The phase follows the standard consolidation pattern — single class, factory method, pipeline wiring.
 
 ## Queue State
 
-Active: #1376 (PipelineProgress). Done: #1363, #1361. Waiting: #1362 (ConfidenceCalibrationPhase — moved after #1376).
+Active: #1362 (ConfidenceCalibrationPhase). Done: #1376, #1361. Waiting: #1371, #1372, #1373, #1364, #1374, #1375, #1365.
 
 ## References
 
-- `generation-pipeline/` — new module (all files)
-- `KnowledgeEnrichmentPhase.java` — new consolidation phase
-- `InceptionConsolidationFactory.java:70-76` — knowledgeEnrichment factory method
-- GitHub #1376 + 3 comments — full progress design context
-- `casehub-work-progress` — platform progress API (in Maven repo, not in neocortex)
+- `cognition-api/src/main/java/io/casehub/neocortex/cognition/progress/` — PipelineProgress, ProgressScope
+- `generation-pipeline/src/main/java/io/casehub/neocortex/generation/LoggingPipelineProgress.java` — debugging impl
+- `generation-pipeline/src/main/java/io/casehub/neocortex/generation/GenerationPipeline.java` — progress wiring
+- `mindmap-intelligence/.../ConsolidationScheduler.java:342-408` — progress wiring in runPhases
+- `mindmap-intelligence/.../KnowledgeEnrichmentPhase.java` — exemplar with sub-stages
+- `docs/specs/issue-1362-confidence-calibration-phase/` — ConfidenceCalibrationPhase spec
+- `wsp-casehub-neocortex/specs/issue-1362-confidence-calibration-phase/decisions.md` — design decisions
