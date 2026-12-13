@@ -36,5 +36,8 @@ public sealed interface ConsolidationArtifact {
                                double emotionIntensity, String goalStatus,
                                Instant timestamp) implements ConsolidationArtifact {}
 
+    record InspectionCompleted(String tenantId, int findingCount,
+                               int categoryCount, Instant timestamp) implements ConsolidationArtifact {}
+
 
 }
