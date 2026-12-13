@@ -81,7 +81,7 @@ public class ConfidenceCalibrationPhase implements ConsolidationPhase {
             int processed = 0;
             for (MindMapNode node : allNodes) {
                 int edgeCount = store.neighbors(node.id(), tenantId).size();
-                int mentionCount = mentionCache.getOrDefault(node.name(), 0);
+                int mentionCount = mentionCache.getOrDefault(node.name().toLowerCase(), 0);
                 var sourceProp = node.property("source-passages");
                 boolean hasSourceDiversity = sourceProp.isPresent();
                 int sourceCount = sourceProp.map(s -> s.split(",").length).orElse(0);
@@ -127,7 +127,7 @@ public class ConfidenceCalibrationPhase implements ConsolidationPhase {
                 String related = mem.attributes().getOrDefault("related_entities", "");
                 if (related.isBlank()) continue;
                 for (String part : related.split(",")) {
-                    String name = part.strip();
+                    String name = part.strip().toLowerCase();
                     if (!name.isEmpty()) {
                         cache.merge(name, 1, Integer::sum);
                     }

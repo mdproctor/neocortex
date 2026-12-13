@@ -132,9 +132,26 @@ class ConfidenceCalibrationPhaseTest {
         }
 
         Map<String, Integer> cache = phase.buildMentionCache(TENANT);
-        assertThat(cache).containsEntry("Darwin", 3);
-        assertThat(cache).containsEntry("Beagle", 3);
+        assertThat(cache).containsEntry("darwin", 3);
+        assertThat(cache).containsEntry("beagle", 3);
     }
+
+    @Test
+    void mentionCacheIsCaseInsensitive() {
+        memoryStore.store(MemoryInput.of(Subject.of("person", "test"),
+                                         EXPERIENCE, TENANT, "memory 1")
+                                     .withAttribute("related_entities", "Darwin"));
+        memoryStore.store(MemoryInput.of(Subject.of("person", "test"),
+                                         EXPERIENCE, TENANT, "memory 2")
+                                     .withAttribute("related_entities", "darwin"));
+        memoryStore.store(MemoryInput.of(Subject.of("person", "test"),
+                                         EXPERIENCE, TENANT, "memory 3")
+                                     .withAttribute("related_entities", "DARWIN"));
+
+        Map<String, Integer> cache = phase.buildMentionCache(TENANT);
+        assertThat(cache).containsEntry("darwin", 3);
+    }
+
 
     @Test
     void noUpdateWhenConfidenceUnchanged() {
