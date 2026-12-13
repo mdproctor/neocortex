@@ -54,7 +54,7 @@ Each of the 17 phases returns its mutation counts. Most already track these in l
 
 | Phase | Current tracking | Change needed |
 |-------|-----------------|---------------|
-| AccessFrequencyPhase | none | Return ZERO (read-only phase, updates properties) |
+| AccessFrequencyPhase | none | Count property updates as nodesUpdated |
 | SurfacingAggregationPhase | none | Count node updates |
 | RetokenisationPhase | `int updated` | Return nodesUpdated=updated |
 | ExperienceConsolidationPhase | `formed.size()`, `strengthenings.size()` | Return nodesAdded=formed, nodesUpdated=strengthenings |
@@ -72,7 +72,7 @@ Each of the 17 phases returns its mutation counts. Most already track these in l
 | QualityInspectionPhase | findings count | Return ZERO (inspection is read-only) |
 | QualityRemediationPhase | remediation outcomes | Return counts from remediation |
 
-For `AccessFrequencyPhase` and `QualityInspectionPhase` which are read-only analysis phases, return `PhaseOutcome.ZERO`. Property updates on existing nodes count as `nodesUpdated`.
+`QualityInspectionPhase` is a read-only analysis phase — return `PhaseOutcome.ZERO`. All other phases that modify node properties (including `AccessFrequencyPhase`) count those as `nodesUpdated`.
 
 ### Default implementation
 
