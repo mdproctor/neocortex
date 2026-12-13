@@ -621,9 +621,11 @@ class DarwinGestationTest {
     }
 
     @Nested
+    @org.junit.jupiter.api.TestMethodOrder(org.junit.jupiter.api.MethodOrderer.OrderAnnotation.class)
     class ConcernLifecycle {
 
         @Test
+        @org.junit.jupiter.api.Order(1)
         void concernApplicationRemovesAcceptedNoiseNode() {
             var subgraphs = mindMap.listSubgraphs(TENANT);
             String sgId = subgraphs.stream()
@@ -675,6 +677,7 @@ class DarwinGestationTest {
         }
 
         @Test
+        @org.junit.jupiter.api.Order(2)
         void concernSuppressionFiltersRejectedFindings() {
             var subgraphs = mindMap.listSubgraphs(TENANT);
             String sgId = subgraphs.stream()
