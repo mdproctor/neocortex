@@ -161,4 +161,12 @@ class ConfidenceCalibrationPhaseTest {
         assertThat(updated.confidence().value()).isCloseTo(0.2, within(0.01));
         assertThat(updated.property("confidence-calibrated")).hasValue("true");
     }
+
+    @Test
+    void factoryCreatesPhase() {
+        var phase = InceptionConsolidationFactory.confidenceCalibration(store, memoryStore);
+        assertThat(phase).isNotNull();
+        assertThat(phase.name()).isEqualTo("confidence-calibration");
+    }
+
 }

@@ -75,5 +75,11 @@ public static SurfacingAggregationPhase surfacingAggregation(
                                             typeRegistry, 0.3, 20);
     }
 
+    public static ConfidenceCalibrationPhase confidenceCalibration(
+            MindMapStore store, CaseMemoryStore memory) {
+        return new ConfidenceCalibrationPhase(store, memory,
+                                              new ConfidenceCalibrationConfig(10, 5, 3, 0.4, 0.4, 0.2));
+    }
+
 
 }

@@ -14,6 +14,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.logging.Logger;
 
+@jakarta.enterprise.context.ApplicationScoped
+@jakarta.annotation.Priority(44)
 public class ConfidenceCalibrationPhase implements ConsolidationPhase {
 
     private static final Logger LOG = Logger.getLogger(
@@ -30,6 +32,16 @@ public class ConfidenceCalibrationPhase implements ConsolidationPhase {
         this.memoryStore = memoryStore;
         this.config = config;
     }
+
+    @jakarta.inject.Inject
+    public ConfidenceCalibrationPhase(MindMapStore store, CaseMemoryStore memoryStore,
+                                      jakarta.enterprise.inject.Instance<ConfidenceCalibrationConfig> config) {
+        this.store       = store;
+        this.memoryStore = memoryStore;
+        ConfidenceCalibrationConfig c = config.isResolvable() ? config.get() : null;
+        this.config = c != null ? c : new ConfidenceCalibrationConfig(10, 5, 3, 0.4, 0.4, 0.2);
+    }
+
 
     @Override
     public String name() {

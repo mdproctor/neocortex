@@ -7,7 +7,8 @@ import org.junit.jupiter.api.Test;
 
 import java.util.Set;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 class InceptionConsolidationFactoryTest {
 
@@ -37,4 +38,14 @@ class InceptionConsolidationFactoryTest {
         assertNotNull(phase);
         assertEquals("contradiction-resolution", phase.name());
     }
+
+    @Test
+    void confidenceCalibrationCreatesPhase() {
+        var store  = new InMemoryMindMapStore();
+        var memory = new InMemoryMemoryStore(principal);
+        var phase  = InceptionConsolidationFactory.confidenceCalibration(store, memory);
+        assertNotNull(phase);
+        assertEquals("confidence-calibration", phase.name());
+    }
+
 }
