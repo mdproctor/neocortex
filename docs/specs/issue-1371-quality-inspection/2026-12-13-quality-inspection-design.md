@@ -12,7 +12,7 @@ After gestation, graph quality is assessed by ad-hoc metric queries scattered ac
 
 ### Finding extension
 
-Extend the existing `Finding` record in `cognition-api` (`io.casehub.neocortex.cognition.world.review.Finding`) with two nullable fields:
+Extend the existing `Finding` record in `cognition` module (`io.casehub.neocortex.cognition.world.review.Finding`) with two nullable fields:
 
 ```java
 public record Finding(
@@ -45,7 +45,7 @@ public enum FindingCategory {
 }
 ```
 
-Lives in `cognition-api` alongside `Finding`. The `Finding.dimension` field carries the category name.
+Lives in `cognition` module alongside `Finding`. The `Finding.dimension` field carries the category name.
 
 ### Phase structure
 
@@ -111,7 +111,7 @@ Detects when too many nodes share the same default confidence value, indicating 
 
 #### 7. Missing references (`MISSING_REFERENCE`)
 
-Proper nouns in memory text that are not tokenised as entity references. Builds a surface form trie from graph nodes (same pattern as `RetokenisationPhase.buildTrieFromGraph()`), then scans memory text for unmatched proper-noun patterns using simple heuristics (capitalised words not in the trie and not common English words).
+Proper nouns in memory text that are not tokenised as entity references. Builds a surface form trie from graph nodes (same pattern as `RetokenisationPhase.buildTrieFromGraph()`), then scans memory text for capitalised multi-word sequences (proper noun heuristic). Sequences not matching any trie entry that appear in 2+ memories are reported as missing references.
 
 **Question template:** "Who or what is '{surfaceForm}' in this context?"
 **Context:** `surfaceForm`, `memoryExcerpt`, `nearbyEntities`.
@@ -218,6 +218,7 @@ Wire into `GenerationPipeline.runGestation()` phase list at the end, after `goal
 | Factory method and pipeline wiring | |
 | Progress reporting via `ProgressScope` | |
 | Tests for all detection categories | |
+| DarwinGestationTest can call phase via factory and inspect InspectionReport | |
 
 ## Decisions
 
