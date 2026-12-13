@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520">
+  <style>
+    text { font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; }
+    .title { font-size: 14px; font-weight: 600; fill: #1a1a2e; }
+    .phase { font-size: 9px; fill: #1a1a2e; }
+    .label { font-size: 10px; fill: #666; font-weight: 500; }
+    .legend { font-size: 9px; fill: #444; }
+    .priority { font-size: 8px; fill: #888; font-family: 'JetBrains Mono', monospace; }
+  </style>
+
+  <text x="380" y="24" text-anchor="middle" class="title">Consolidation Pipeline — Audit Status by Phase</text>
+  <text x="380" y="40" text-anchor="middle" class="label">Priority order (lower = earlier). Color = infrastructure state before audit.</text>
+
+  <!-- Legend -->
+  <rect x="20" y="56" width="12" height="12" rx="2" fill="#2d6a4f"/>
+  <text x="36" y="66" class="legend">Fully wired (CDI + progress + tests)</text>
+  <rect x="250" y="56" width="12" height="12" rx="2" fill="#e9c46a"/>
+  <text x="266" y="66" class="legend">Missing progress reporting</text>
+  <rect x="460" y="56" width="12" height="12" rx="2" fill="#e76f51"/>
+  <text x="476" y="66" class="legend">CDI bug or missing from test</text>
+
+  <!-- Phase rows — mindmap-intelligence module -->
+  <text x="20" y="94" class="label">mindmap-intelligence</text>
+
+  <!-- Row 1 -->
+  <rect x="20" y="100" width="170" height="22" rx="3" fill="#2d6a4f" opacity="0.85"/>
+  <text x="26" y="114" class="phase" fill="white">AccessFrequencyPhase</text>
+  <text x="184" y="114" class="priority" fill="white" text-anchor="end">10</text>
+
+  <rect x="195" y="100" width="170" height="22" rx="3" fill="#2d6a4f" opacity="0.85"/>
+  <text x="201" y="114" class="phase" fill="white">SurfacingAggregationPhase</text>
+  <text x="359" y="114" class="priority" fill="white" text-anchor="end">12</text>
+
+  <rect x="370" y="100" width="170" height="22" rx="3" fill="#2d6a4f" opacity="0.85"/>
+  <text x="376" y="114" class="phase" fill="white">RetokenisationPhase</text>
+  <text x="534" y="114" class="priority" fill="white" text-anchor="end">12</text>
+
+  <rect x="545" y="100" width="195" height="22" rx="3" fill="#2d6a4f" opacity="0.85"/>
+  <text x="551" y="114" class="phase" fill="white">ExperienceConsolidationPhase</text>
+  <text x="734" y="114" class="priority" fill="white" text-anchor="end">15</text>
+
+  <!-- Row 2 -->
+  <rect x="20" y="126" width="170" height="22" rx="3" fill="#2d6a4f" opacity="0.85"/>
+  <text x="26" y="140" class="phase" fill="white">SubThoughtConsolidationPhase</text>
+  <text x="184" y="140" class="priority" fill="white" text-anchor="end">16</text>
+
+  <rect x="195" y="126" width="170" height="22" rx="3" fill="#2d6a4f" opacity="0.85"/>
+  <text x="201" y="140" class="phase" fill="white">BehavioralSynthesisPhase</text>
+  <text x="359" y="140" class="priority" fill="white" text-anchor="end">19</text>
+
+  <rect x="370" y="126" width="170" height="22" rx="3" fill="#e9c46a" opacity="0.9"/>
+  <text x="376" y="140" class="phase">EdgeInferencePhase</text>
+  <text x="534" y="140" class="priority" text-anchor="end">22</text>
+
+  <rect x="545" y="126" width="195" height="22" rx="3" fill="#e9c46a" opacity="0.9"/>
+  <text x="551" y="140" class="phase">DriveDescriptionGenerationPhase</text>
+  <text x="734" y="140" class="priority" text-anchor="end">22</text>
+
+  <!-- Row 3 -->
+  <rect x="20" y="152" width="170" height="22" rx="3" fill="#e9c46a" opacity="0.9"/>
+  <text x="26" y="166" class="phase">SelfStandardDerivationPhase</text>
+  <text x="184" y="166" class="priority" text-anchor="end">23</text>
+
+  <rect x="195" y="152" width="170" height="22" rx="3" fill="#2d6a4f" opacity="0.85"/>
+  <text x="201" y="166" class="phase" fill="white">MergeDetectionPhase</text>
+  <text x="359" y="166" class="priority" fill="white" text-anchor="end">24</text>
+
+  <rect x="370" y="152" width="170" height="22" rx="3" fill="#e9c46a" opacity="0.9"/>
+  <text x="376" y="166" class="phase">OtherModelDerivationPhase</text>
+  <text x="534" y="166" class="priority" text-anchor="end">25</text>
+
+  <rect x="545" y="152" width="195" height="22" rx="3" fill="#2d6a4f" opacity="0.85"/>
+  <text x="551" y="166" class="phase" fill="white">RecurringThoughtPhase</text>
+  <text x="734" y="166" class="priority" fill="white" text-anchor="end">25</text>
+
+  <!-- Row 4 -->
+  <rect x="20" y="178" width="170" height="22" rx="3" fill="#2d6a4f" opacity="0.85"/>
+  <text x="26" y="192" class="phase" fill="white">SchemaDiscoveryPhase</text>
+  <text x="184" y="192" class="priority" fill="white" text-anchor="end">26</text>
+
+  <rect x="195" y="178" width="170" height="22" rx="3" fill="#e9c46a" opacity="0.9"/>
+  <text x="201" y="192" class="phase">PrioritySignatureDerivationPhase</text>
+  <text x="359" y="192" class="priority" text-anchor="end">27</text>
+
+  <rect x="370" y="178" width="170" height="22" rx="3" fill="#e9c46a" opacity="0.9"/>
+  <text x="376" y="192" class="phase">ContradictionResolutionPhase</text>
+  <text x="534" y="192" class="priority" text-anchor="end">28</text>
+
+  <rect x="545" y="178" width="195" height="22" rx="3" fill="#e9c46a" opacity="0.9"/>
+  <text x="551" y="192" class="phase">SearchBudgetDescGenPhase</text>
+  <text x="734" y="192" class="priority" text-anchor="end">28</text>
+
+  <!-- Row 5 -->
+  <rect x="20" y="204" width="170" height="22" rx="3" fill="#e9c46a" opacity="0.9"/>
+  <text x="26" y="218" class="phase">CuriosityDescGenPhase</text>
+  <text x="184" y="218" class="priority" text-anchor="end">29</text>
+
+  <rect x="195" y="204" width="170" height="22" rx="3" fill="#2d6a4f" opacity="0.85"/>
+  <text x="201" y="218" class="phase" fill="white">CommunitySummaryPhase</text>
+  <text x="359" y="218" class="priority" fill="white" text-anchor="end">30</text>
+
+  <rect x="370" y="204" width="170" height="22" rx="3" fill="#2d6a4f" opacity="0.85"/>
+  <text x="376" y="218" class="phase" fill="white">GoalResolutionPhase</text>
+  <text x="534" y="218" class="priority" fill="white" text-anchor="end">35</text>
+
+  <rect x="545" y="204" width="195" height="22" rx="3" fill="#2d6a4f" opacity="0.85"/>
+  <text x="551" y="218" class="phase" fill="white">GoalAffectPhase</text>
+  <text x="734" y="218" class="priority" fill="white" text-anchor="end">37</text>
+
+  <!-- Row 6 -->
+  <rect x="20" y="230" width="170" height="22" rx="3" fill="#2d6a4f" opacity="0.85"/>
+  <text x="26" y="244" class="phase" fill="white">GoalPrioritizationPhase</text>
+  <text x="184" y="244" class="priority" fill="white" text-anchor="end">38</text>
+
+  <rect x="195" y="230" width="170" height="22" rx="3" fill="#2d6a4f" opacity="0.85"/>
+  <text x="201" y="244" class="phase" fill="white">CuriosityRefreshPhase</text>
+  <text x="359" y="244" class="priority" fill="white" text-anchor="end">40</text>
+
+  <rect x="370" y="230" width="170" height="22" rx="3" fill="#e76f51" opacity="0.9"/>
+  <text x="376" y="244" class="phase" fill="white">ConfidenceCalibrationPhase</text>
+  <text x="534" y="244" class="priority" fill="white" text-anchor="end">44</text>
+
+  <rect x="545" y="230" width="195" height="22" rx="3" fill="#2d6a4f" opacity="0.85"/>
+  <text x="551" y="244" class="phase" fill="white">GoalRecognitionPhase</text>
+  <text x="734" y="244" class="priority" fill="white" text-anchor="end">45</text>
+
+  <!-- Row 7 — quality phases -->
+  <rect x="20" y="256" width="170" height="22" rx="3" fill="#e76f51" opacity="0.9"/>
+  <text x="26" y="270" class="phase" fill="white">ConcernApplicationPhase</text>
+  <text x="184" y="270" class="priority" fill="white" text-anchor="end">49</text>
+
+  <rect x="195" y="256" width="170" height="22" rx="3" fill="#e76f51" opacity="0.9"/>
+  <text x="201" y="270" class="phase" fill="white">QualityInspectionPhase</text>
+  <text x="359" y="270" class="priority" fill="white" text-anchor="end">50</text>
+
+  <rect x="370" y="256" width="170" height="22" rx="3" fill="#e76f51" opacity="0.9"/>
+  <text x="376" y="270" class="phase" fill="white">QualityRemediationPhase</text>
+  <text x="534" y="270" class="priority" fill="white" text-anchor="end">51</text>
+
+  <rect x="545" y="256" width="195" height="22" rx="3" fill="#2d6a4f" opacity="0.85"/>
+  <text x="551" y="270" class="phase" fill="white">KnowledgeEnrichmentPhase</text>
+  <text x="734" y="270" class="priority" fill="white" text-anchor="end">—</text>
+
+  <!-- cognition module -->
+  <text x="20" y="306" class="label">cognition</text>
+
+  <rect x="20" y="312" width="170" height="22" rx="3" fill="#2d6a4f" opacity="0.85"/>
+  <text x="26" y="326" class="phase" fill="white">BeliefRevisionPhase</text>
+  <text x="184" y="326" class="priority" fill="white" text-anchor="end">14</text>
+
+  <rect x="195" y="312" width="170" height="22" rx="3" fill="#e76f51" opacity="0.9"/>
+  <text x="201" y="326" class="phase" fill="white">DriveAdaptationPhase</text>
+  <text x="359" y="326" class="priority" fill="white" text-anchor="end">17</text>
+
+  <rect x="370" y="312" width="170" height="22" rx="3" fill="#e9c46a" opacity="0.9"/>
+  <text x="376" y="326" class="phase">DissonanceDetectionPhase</text>
+  <text x="534" y="326" class="priority" text-anchor="end">17</text>
+
+  <rect x="545" y="312" width="195" height="22" rx="3" fill="#2d6a4f" opacity="0.85"/>
+  <text x="551" y="326" class="phase" fill="white">RelationshipStagePhase</text>
+  <text x="734" y="326" class="priority" fill="white" text-anchor="end">18</text>
+
+  <rect x="20" y="338" width="170" height="22" rx="3" fill="#2d6a4f" opacity="0.85"/>
+  <text x="26" y="352" class="phase" fill="white">RelationalSchemaEvolution</text>
+  <text x="184" y="352" class="priority" fill="white" text-anchor="end">20</text>
+
+  <rect x="195" y="338" width="170" height="22" rx="3" fill="#2d6a4f" opacity="0.85"/>
+  <text x="201" y="352" class="phase" fill="white">SituationalDeformationPhase</text>
+  <text x="359" y="352" class="priority" fill="white" text-anchor="end">46</text>
+
+  <rect x="370" y="338" width="170" height="22" rx="3" fill="#2d6a4f" opacity="0.85"/>
+  <text x="376" y="352" class="phase" fill="white">HygieneAdaptationPhase</text>
+  <text x="534" y="352" class="priority" fill="white" text-anchor="end">48</text>
+
+  <rect x="545" y="338" width="195" height="22" rx="3" fill="#2d6a4f" opacity="0.85"/>
+  <text x="551" y="352" class="phase" fill="white">DispositionEvolutionPhase</text>
+  <text x="734" y="352" class="priority" fill="white" text-anchor="end">50</text>
+
+  <!-- Summary stats -->
+  <line x1="20" y1="378" x2="740" y2="378" stroke="#ddd" stroke-width="1"/>
+  <text x="20" y="400" class="label">Audit findings</text>
+
+  <rect x="20" y="410" width="220" height="44" rx="4" fill="#f8f9fa" stroke="#ddd"/>
+  <text x="130" y="428" text-anchor="middle" class="phase" font-weight="600">9 silent LLM phases</text>
+  <text x="130" y="442" text-anchor="middle" class="priority">no internal progress reporting</text>
+
+  <rect x="250" y="410" width="220" height="44" rx="4" fill="#f8f9fa" stroke="#ddd"/>
+  <text x="360" y="428" text-anchor="middle" class="phase" font-weight="600">5 CDI wiring bugs</text>
+  <text x="360" y="442" text-anchor="middle" class="priority">null injection, missing scope</text>
+
+  <rect x="480" y="410" width="260" height="44" rx="4" fill="#f8f9fa" stroke="#ddd"/>
+  <text x="610" y="428" text-anchor="middle" class="phase" font-weight="600">4 phases missing from DarwinTest</text>
+  <text x="610" y="442" text-anchor="middle" class="priority">newest phases not in integration loop</text>
+
+  <!-- Pattern callout -->
+  <rect x="20" y="470" width="720" height="36" rx="4" fill="#264653" opacity="0.08"/>
+  <text x="380" y="492" text-anchor="middle" class="phase" fill="#264653" font-weight="600">Pattern: infrastructure trails implementation. The newest phases had the most gaps.</text>
+</svg>
