@@ -1,0 +1,23 @@
+{
+  "subject": "darwin",
+  "timestamp": "2026-12-13T22:42:29.643976Z",
+  "pre_gestation": {
+    "nodes": 788, "edges": 1012, "memories": 438, "subgraphs": 10, "goals": 248,
+    "orphan_count": 407, "orphan_ratio": 0.516,
+    "contradiction_count": 123, "singleton_contradiction_count": 1,
+    "low_confidence_count": 0, "traited_node_count": 503,
+    "mean_gap_intensity": 0.256, "high_intensity_gaps": 0
+  },
+  "post_gestation": {
+    "nodes": 1371, "edges": 18343, "memories": 874,
+    "cognitive_nodes": 207, "behavioral_nodes": 504,
+    "orphan_count": 454, "orphan_ratio": 0.331,
+    "contradiction_count": 539, "singleton_contradiction_count": 0,
+    "low_confidence_count": 614, "traited_node_count": 942,
+    "mean_gap_intensity": 0.428, "high_intensity_gaps": 0
+  },
+  "entity_reference_coverage": {
+    "entity_nodes": 379, "referenced": 93, "coverage": 0.245,
+    "memories_scanned": 874, "memories_with_references": 610
+  }
+}

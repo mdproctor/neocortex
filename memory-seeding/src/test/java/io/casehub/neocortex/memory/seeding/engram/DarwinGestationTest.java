@@ -7,6 +7,10 @@ import io.casehub.neocortex.caps.CapsEngineSnapshot;
 import io.casehub.neocortex.caps.engine.RuleBasedSituationClassifier;
 import io.casehub.neocortex.caps.testing.InMemoryCapsEngine;
 import io.casehub.neocortex.cognitive.index.CognitiveDefaultsRegistry;
+import io.casehub.neocortex.entity.token.InMemoryEntityReferenceIndex;
+import io.casehub.neocortex.entity.token.SurfaceForm;
+import io.casehub.neocortex.entity.token.SurfaceFormTrie;
+import io.casehub.neocortex.memory.Memory;
 import io.casehub.neocortex.memory.MemoryDomain;
 import io.casehub.neocortex.memory.MemoryQuery;
 import io.casehub.neocortex.memory.MemoryScanRequest;
@@ -56,6 +60,10 @@ class DarwinGestationTest {
     private static final Subject SUBJECT = new Subject("person", "unknown");
     private static final Set<String> SINGLETON_CARDINALITY_TYPES =
             ContradictionResolutionPhase.SINGLETON_CARDINALITY_TYPES;
+    private static final Set<String> ENTITY_TYPES = Set.of(
+            SubgraphTypes.PERSON, SubgraphTypes.PROJECT, SubgraphTypes.RESEARCH_AREA,
+            SubgraphTypes.ORGANISATION, SubgraphTypes.CONCEPT, SubgraphTypes.GENERAL,
+            SubgraphTypes.GOAL, SubgraphTypes.ACTIVITY, SubgraphTypes.PLACE, SubgraphTypes.CULTURAL);
 
 
     private static Path resolveEngramPath() {
@@ -80,6 +88,11 @@ class DarwinGestationTest {
 
     // Quality metrics — pre vs post gestation
     private QualitySnapshot preQuality, postQuality;
+
+    // Entity reference coverage
+    private int entityNodeCount, referencedEntityCount, memoriesWithReferences, totalMemoriesScanned;
+    private double entityReferenceCoverage;
+    private java.util.Map<String, int[]> perTypeCoverage; // type -> [total, referenced]
 
     record QualitySnapshot(
             int orphanCount,
@@ -190,6 +203,9 @@ class DarwinGestationTest {
 
         postQuality = captureQuality();
 
+        // Entity reference coverage — build trie from entity nodes, scan memories
+        computeEntityReferenceCoverage();
+
         // Snapshots for roundtrip and export
         mindmapSnapshot = mindMap.snapshot(TENANT);
         memorySnapshot = memory.snapshot(TENANT);
@@ -199,6 +215,7 @@ class DarwinGestationTest {
         Files.writeString(connectomePath,
                 ConnectomeSerializer.serialize(mindmapSnapshot, memorySnapshot, capsSnapshot, INSTANCE));
 
+        writeQualityBaseline(connectomePath.getParent());
         printReport(connectomePath);
     }
 
@@ -252,12 +269,107 @@ class DarwinGestationTest {
                                    singletonContradictions, lowConfidence, meanGap, highGaps, traited, merged, densities);
     }
 
+    private void computeEntityReferenceCoverage() {
+        var subgraphs = mindMap.listSubgraphs(TENANT);
+        var forms = new java.util.ArrayList<SurfaceForm>();
+        var entityIds = new HashSet<String>();
+        var entityToType = new java.util.HashMap<String, String>();
+        perTypeCoverage = new java.util.LinkedHashMap<>();
+
+        for (var sg : subgraphs) {
+            if (!ENTITY_TYPES.contains(sg.type())) continue;
+            var nodes = mindMap.search(MindMapQuery.of(TENANT, 100_000).withSubgraphId(sg.id()));
+            perTypeCoverage.putIfAbsent(sg.type(), new int[]{0, 0});
+            for (var node : nodes) {
+                entityIds.add(node.id());
+                entityToType.put(node.id(), sg.type());
+                perTypeCoverage.get(sg.type())[0]++;
+                forms.add(new SurfaceForm(node.name(), "full", node.id()));
+            }
+        }
+        entityNodeCount = entityIds.size();
+
+        var trie = SurfaceFormTrie.build(forms);
+        var refIndex = new InMemoryEntityReferenceIndex();
+
+        var allMemories = memory.scan(new MemoryScanRequest(TENANT, null, null, null, 100_000, null));
+        totalMemoriesScanned = allMemories.size();
+        int memWithRef = 0;
+
+        for (Memory m : allMemories) {
+            if (m.text() == null || m.text().isBlank()) continue;
+            var matches = trie.scan(m.text());
+            if (!matches.isEmpty()) {
+                memWithRef++;
+                for (var match : matches) {
+                    refIndex.record(match.form().entityId(), "memory", m.memoryId(), TENANT);
+                }
+            }
+        }
+        memoriesWithReferences = memWithRef;
+
+        var mentionCounts = refIndex.entityMentionCounts(TENANT);
+        referencedEntityCount = (int) entityIds.stream().filter(mentionCounts::containsKey).count();
+        entityReferenceCoverage = entityNodeCount > 0
+                ? (double) referencedEntityCount / entityNodeCount : 0.0;
+
+        for (var id : entityIds) {
+            if (mentionCounts.containsKey(id)) {
+                perTypeCoverage.get(entityToType.get(id))[1]++;
+            }
+        }
+    }
+
     private Path resolveConnectomePath() throws IOException {
         var fromRoot = Path.of("biographies/darwin/connectome-0.json");
         var fromModule = Path.of("../biographies/darwin/connectome-0.json");
         Path target = Files.exists(Path.of("biographies")) ? fromRoot : fromModule;
         Files.createDirectories(target.getParent());
         return target;
+    }
+
+    private void writeQualityBaseline(Path dir) throws IOException {
+        var baseline = String.format("""
+                {
+                  "subject": "darwin",
+                  "timestamp": "%s",
+                  "pre_gestation": {
+                    "nodes": %d, "edges": %d, "memories": %d, "subgraphs": %d, "goals": %d,
+                    "orphan_count": %d, "orphan_ratio": %.3f,
+                    "contradiction_count": %d, "singleton_contradiction_count": %d,
+                    "low_confidence_count": %d, "traited_node_count": %d,
+                    "mean_gap_intensity": %.3f, "high_intensity_gaps": %d
+                  },
+                  "post_gestation": {
+                    "nodes": %d, "edges": %d, "memories": %d,
+                    "cognitive_nodes": %d, "behavioral_nodes": %d,
+                    "orphan_count": %d, "orphan_ratio": %.3f,
+                    "contradiction_count": %d, "singleton_contradiction_count": %d,
+                    "low_confidence_count": %d, "traited_node_count": %d,
+                    "mean_gap_intensity": %.3f, "high_intensity_gaps": %d
+                  },
+                  "entity_reference_coverage": {
+                    "entity_nodes": %d, "referenced": %d, "coverage": %.3f,
+                    "memories_scanned": %d, "memories_with_references": %d
+                  }
+                }
+                """,
+                java.time.Instant.now(),
+                preNodes, preEdges, preMemories, preSubgraphs, preGoals,
+                preQuality.orphanCount, preQuality.orphanRatio,
+                preQuality.contradictionCount, preQuality.singletonContradictionCount,
+                preQuality.lowConfidenceCount, preQuality.traitedNodeCount,
+                preQuality.meanGapIntensity, preQuality.highIntensityGaps,
+                postNodes, postEdges, postMemories,
+                cognitiveNodes, behavioralNodes,
+                postQuality.orphanCount, postQuality.orphanRatio,
+                postQuality.contradictionCount, postQuality.singletonContradictionCount,
+                postQuality.lowConfidenceCount, postQuality.traitedNodeCount,
+                postQuality.meanGapIntensity, postQuality.highIntensityGaps,
+                entityNodeCount, referencedEntityCount, entityReferenceCoverage,
+                totalMemoriesScanned, memoriesWithReferences);
+
+        Files.writeString(dir.resolve("quality-baseline.json"), baseline);
     }
 
     private void printReport(Path connectomePath) {
@@ -288,6 +400,20 @@ class DarwinGestationTest {
         printMetric("Nodes with traits", preQuality.traitedNodeCount, postQuality.traitedNodeCount);
         printMetric("Mean gap intensity %", (int)(preQuality.meanGapIntensity * 100), (int)(postQuality.meanGapIntensity * 100));
         printMetric("High-intensity gaps (>0.5)", preQuality.highIntensityGaps, postQuality.highIntensityGaps);
+        System.out.println();
+        System.out.println("--- Entity Reference Coverage ---");
+        System.out.printf("  Entity nodes: %d, Referenced: %d (%.1f%%)%n",
+                entityNodeCount, referencedEntityCount, entityReferenceCoverage * 100);
+        System.out.printf("  Memories scanned: %d, With references: %d (%.1f%%)%n",
+                totalMemoriesScanned, memoriesWithReferences,
+                totalMemoriesScanned > 0 ? (double) memoriesWithReferences / totalMemoriesScanned * 100 : 0.0);
+        System.out.printf("  %-20s %6s %6s %8s%n", "Type", "Total", "Ref'd", "Coverage");
+        for (var entry : perTypeCoverage.entrySet()) {
+            int total = entry.getValue()[0];
+            int refd = entry.getValue()[1];
+            double pct = total > 0 ? (double) refd / total * 100 : 0;
+            System.out.printf("  %-20s %6d %6d %7.1f%%%n", entry.getKey(), total, refd, pct);
+        }
         System.out.println();
         System.out.println("Connectome-0 exported to: " + connectomePath.toAbsolutePath());
         System.out.println("================================");
@@ -617,6 +743,112 @@ class DarwinGestationTest {
             assertThat(importResult.personalityDerived()).isTrue();
             var defaults = registry.forAgent(AGENT);
             assertThat(defaults).isPresent();
+        }
+    }
+
+    // ===========================
+    // 7. Entity reference coverage
+    // ===========================
+
+    @Nested
+    class EntityReferenceCoverageTests {
+
+        private static final Set<String> NAMED_ENTITY_TYPES = Set.of(
+                SubgraphTypes.PERSON, SubgraphTypes.PLACE, SubgraphTypes.ORGANISATION,
+                SubgraphTypes.PROJECT, SubgraphTypes.CONCEPT);
+
+        @Test
+        void namedEntityCoverageAboveThreshold() {
+            int namedTotal = 0, namedReferenced = 0;
+            for (var entry : perTypeCoverage.entrySet()) {
+                if (NAMED_ENTITY_TYPES.contains(entry.getKey())) {
+                    namedTotal += entry.getValue()[0];
+                    namedReferenced += entry.getValue()[1];
+                }
+            }
+            double namedCoverage = namedTotal > 0 ? (double) namedReferenced / namedTotal : 0.0;
+            assertThat(namedCoverage)
+                    .as("named entity coverage (persons, places, orgs, projects, concepts)")
+                    .isGreaterThanOrEqualTo(0.50);
+        }
+
+        @Test
+        void memoriesResolveEntityReferences() {
+            assertThat(memoriesWithReferences)
+                    .as("memories containing at least one entity reference")
+                    .isGreaterThan(0);
+            double memCoverage = (double) memoriesWithReferences / totalMemoriesScanned;
+            assertThat(memCoverage)
+                    .as("fraction of memories with entity references")
+                    .isGreaterThan(0.30);
+        }
+
+        @Test
+        void entityReferenceCoverageRecorded() {
+            System.out.printf("  Entity reference coverage (all): %d / %d = %.1f%%%n",
+                    referencedEntityCount, entityNodeCount, entityReferenceCoverage * 100);
+            for (var entry : perTypeCoverage.entrySet()) {
+                int total = entry.getValue()[0];
+                int refd = entry.getValue()[1];
+                double pct = total > 0 ? (double) refd / total * 100 : 0;
+                System.out.printf("    %-20s %d / %d = %.1f%%%n", entry.getKey(), refd, total, pct);
+            }
+        }
+    }
+
+    // ===========================
+    // 8. Regression baselines
+    // ===========================
+
+    @Nested
+    class RegressionBaselines {
+
+        @Test
+        void preGestationBaselines() {
+            assertThat(preNodes).as("pre-gestation nodes").isBetween(700, 900);
+            assertThat(preEdges).as("pre-gestation edges").isBetween(900, 1200);
+            assertThat(preMemories).as("pre-gestation memories").isBetween(400, 500);
+        }
+
+        @Test
+        void postGestationBaselines() {
+            assertThat(postNodes).as("post-gestation nodes").isGreaterThan(1200);
+            assertThat(postEdges).as("post-gestation edges").isGreaterThan(15000);
+            assertThat(postMemories).as("post-gestation memories").isGreaterThan(800);
+        }
+
+        @Test
+        void orphanRatioBaseline() {
+            assertThat(postQuality.orphanRatio)
+                    .as("post-gestation orphan ratio ≤ 55% (acceptance criterion)")
+                    .isLessThanOrEqualTo(0.55);
+        }
+
+        @Test
+        void singletonContradictionBaseline() {
+            assertThat(postQuality.singletonContradictionCount)
+                    .as("singleton contradictions resolved to zero")
+                    .isEqualTo(0);
+        }
+
+        @Test
+        void traitCoverageBaseline() {
+            assertThat(postQuality.traitedNodeCount)
+                    .as("post-gestation nodes with traits")
+                    .isGreaterThan(800);
+        }
+
+        @Test
+        void noHighIntensityGaps() {
+            assertThat(postQuality.highIntensityGaps)
+                    .as("high-intensity gaps (>0.5)")
+                    .isEqualTo(0);
+        }
+
+        @Test
+        void synthesisVolume() {
+            assertThat(cognitiveNodes).as("COGNITIVE graduated nodes").isGreaterThan(150);
+            assertThat(behavioralNodes).as("BEHAVIORAL attractor nodes").isGreaterThan(400);
         }
     }
 
