@@ -2,50 +2,26 @@
 
 ## Last Session
 
-Completed pipeline fitness audit (#1380) — the pre-flight gate before the Darwin re-run (#1364). Systematic audit of all 37 consolidation phases across four dimensions: wiring, progress reporting, performance, and test coverage.
+Validated Darwin through the full Java gestation pipeline (#1364) — including LLM-dependent phases (KnowledgeEnrichment, QualityRemediation) via Anthropic Vertex. Fixed the gap detector measurement artifact: synthesised nodes (behavioral, cognitive-schema, cognitive) were inflating gap intensity. Inverted to an entity-type allowlist — mean gap intensity now 25%→43% with zero high-intensity gaps (was 25%→70%).
 
-### #1380 — Pipeline fitness audit (done, on branch)
+Named the runtime synthetic agent: **Psyche** (#1381). Vocabulary: engram → inception → connectome → psyche. Cerebrum = structural substrate within the psyche.
 
-**CDI wiring fixes:**
-- QualityRemediationPhase CDI constructor now injects ConcernWriter via `Instance<>` (was hardcoded null)
-- QualityInspectionPhase CDI constructor now injects ConcernWriter via `Instance<>` (was relying on `setConcernWriter()` never called in CDI context)
-- DriveAdaptationPhase: added missing `@ApplicationScoped`
-- Note: ConcernWriter itself is not a CDI bean, so `Instance<>` will resolve only when a producer is added — structural improvement, not full fix
+Captured the polishing loop vision (#1383): iterative gestation cycles that converge, with entity-layer stability and synthesis-layer re-derivation between cycles. Prerequisite: idempotency testing (#1382).
 
-**Performance:**
-- ConcernApplicationPhase: O(n*m) concern registry lookup replaced with single-search lookup map
-- ConcernWriter: dual store search in `writeConcerns()` merged into single pass via overloaded `loadExistingConcerns()`
-- ConcernWriter.writeSnapshot() now uses ConcernSnapshot/ConcernEntry API records
-
-**Progress reporting:**
-- 9 LLM-using phases now report internal progress via ProgressScope.beginSubStage()
-- Simple phases (5): SelfStandard, OtherModel, PrioritySignature, SearchBudget, CuriosityDescription
-- Complex phases (4): EdgeInference (3 stages), DriveDescription (2 stages), ContradictionResolution (per-cluster), DissonanceDetection (per-agent)
-- All phases now call item() for completion visibility
-
-**Test coverage:**
-- DarwinGestationTest: added ConfidenceCalibration, ConcernApplication, QualityInspection, QualityRemediation to consolidation loop
-- BehavioralSynthesisPhase: now created via factory method
-- ConcernLifecycle test ordering enforced to fix store-sharing flake
-
-**Analyzed, no fix needed:**
-- 6 priority collisions — all order-independent (phases touch different data)
-- CommunitySummaryPhase — false positive (no actual LLM calls despite having SessionPipeline field)
-
-4 commits: bc5e070, d687c5e, 5edb51b, 045b7b2, 3e98748 (diary)
+7 commits: 2d236de, d7d626c, 1c6ab1f, 0a1b1df, 4064798, 6063540, 7194442 (diary)
 
 ## Immediate Next Step
 
-#1364 — Re-run Darwin through the complete Java pipeline. The fitness audit is done; the pipeline is ready. This is the actual validation run: re-generate, import, gestate, compare quality metrics against the #1351 baseline.
+#1364 — remaining acceptance criteria: entity reference coverage measurement, baseline updates in DarwinGestationTest. The pipeline validation is done; these are bookkeeping.
 
 ## Queue State
 
-Active: #1364 (Re-run Darwin through Java pipeline). Done on branch: #1376, #1362, #1371, #1372, #1361, #1373, #1380. Waiting: #1374, #1375, #1365.
+Active: #1364 (Re-run Darwin through Java pipeline). Done on branch: #1376, #1362, #1371, #1372, #1361, #1373, #1380. Waiting: #1374, #1375, #1365, #1381, #1382, #1383.
 
 ## References
 
-- `mindmap-intelligence/src/main/java/.../consolidation/` — all consolidation phases
-- `cognition/src/main/java/.../drive/DriveAdaptationPhase.java` — added @ApplicationScoped
-- `cognition/src/main/java/.../dissonance/DissonanceDetectionPhase.java` — added ProgressScope
-- `memory-seeding/src/test/java/.../DarwinGestationTest.java` — expanded consolidation loop
-- `docs/blog/2026-12-13-mdp05-the-preflight-that-catches-drift.md` — diary entry
+- `mindmap-intelligence/src/main/java/.../InformationGapDetector.java` — entity-type allowlist fix
+- `memory-seeding/src/test/java/.../DarwinFullGestationTest.java` — LLM-backed full gestation test
+- `generation-pipeline/src/test/java/.../DarwinGenerationTest.java` — Vertex LLM wiring (tagged llm-eval)
+- `cognition/src/main/java/.../ConsolidationMediator.java` — added missing switch cases
+- `docs/blog/2026-12-13-mdp06-what-the-gap-detector-was-actually-measuring.md` — diary entry
