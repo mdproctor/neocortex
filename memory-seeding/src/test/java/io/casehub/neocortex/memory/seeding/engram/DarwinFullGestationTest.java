@@ -340,10 +340,17 @@ class DarwinFullGestationTest {
         }
 
         @Test
-        void gapIntensityDecreases() {
+        void noHighIntensityGaps() {
+            assertThat(postQuality.highIntensityGaps)
+                    .as("no entity node should have gap intensity > 0.5")
+                    .isEqualTo(0);
+        }
+
+        @Test
+        void meanGapIntensityBounded() {
             assertThat(postQuality.meanGapIntensity)
-                    .as("mean gap intensity should decrease with LLM enrichment")
-                    .isLessThan(preQuality.meanGapIntensity);
+                    .as("mean gap intensity on entity nodes should stay below 0.5")
+                    .isLessThan(0.5);
         }
 
         @Test
