@@ -34,6 +34,7 @@ public class MergeDetectionPhase implements ConsolidationPhase {
     final         Object                embeddingModel;
     private final List<AttentionSignal> pendingSignals = new ArrayList<>();
     final         MergeDetectionConfig  config;
+    private int lastMergeCount;
 
     @Inject
     public MergeDetectionPhase(MindMapStore store,
@@ -82,6 +83,13 @@ public class MergeDetectionPhase implements ConsolidationPhase {
     @Override
     public void beginTick() {
         pendingSignals.clear();
+        lastMergeCount = 0;
+    }
+
+    @Override
+    public PhaseOutcome runWithOutcome(String tenantId, List<String> subgraphPriority) {
+        run(tenantId, subgraphPriority);
+        return new PhaseOutcome(0, 0, 0, lastMergeCount, 0);
     }
 
     @Override
@@ -129,6 +137,7 @@ public class MergeDetectionPhase implements ConsolidationPhase {
                 }
             }
         }
+        lastMergeCount = mergeCount;
     }
 
     List<MergeCandidate> detectCandidates(String subgraphId, String tenantId) {

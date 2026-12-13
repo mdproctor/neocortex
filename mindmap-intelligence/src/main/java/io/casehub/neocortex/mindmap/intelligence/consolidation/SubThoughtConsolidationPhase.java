@@ -57,6 +57,7 @@ public class SubThoughtConsolidationPhase implements ConsolidationPhase {
     private final List<AttentionSignal> pendingSignals = new ArrayList<>();
     private final List<String> unresolvedIntentions = new ArrayList<>();
     private final Map<String, Boolean> lastAffectPolarity = new HashMap<>();
+    private int lastNodesAdded, lastEdgesAdded;
 
     @Inject
     public SubThoughtConsolidationPhase(Instance<CaseMemoryStore> memoryStore,
@@ -91,6 +92,13 @@ public class SubThoughtConsolidationPhase implements ConsolidationPhase {
     public void beginTick() {
         pendingSignals.clear();
         unresolvedIntentions.clear();
+        lastNodesAdded = lastEdgesAdded = 0;
+    }
+
+    @Override
+    public PhaseOutcome runWithOutcome(String tenantId, List<String> subgraphPriority) {
+        run(tenantId, subgraphPriority);
+        return new PhaseOutcome(lastNodesAdded, 0, lastEdgesAdded, 0, 0);
     }
 
     @Override
@@ -270,6 +278,7 @@ public class SubThoughtConsolidationPhase implements ConsolidationPhase {
                                  "cognitiveKind", pair.type(),
                                  "source-count", String.valueOf(sources.size()))),
                 tenantId);
+        lastNodesAdded++;
 
         for (var source : sources) {
             try {
@@ -306,6 +315,7 @@ public class SubThoughtConsolidationPhase implements ConsolidationPhase {
                 EdgeInput.of(causalEntries.get(i).getValue(), causalEntries.get(i + 1).getValue(), "causal-link")
                     .withProvenance("sub-thought-graduation"),
                 tenantId);
+            lastEdgesAdded++;
         }
     }
 

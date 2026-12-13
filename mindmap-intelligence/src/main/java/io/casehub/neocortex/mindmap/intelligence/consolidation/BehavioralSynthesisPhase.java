@@ -76,6 +76,7 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
     private final CapsEngine capsEngine;
     private final SituationClassifier classifier;
     private final int maxPerPass;
+    int lastNodesAdded, lastNodesUpdated, lastEdgesAdded;
     private final double emaRetention;
     private final double reinforcementBoostCap;
     private final int reinforcementScale;
@@ -229,6 +230,17 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
     }
 
     @Override
+    public void beginTick() {
+        lastNodesAdded = lastNodesUpdated = lastEdgesAdded = 0;
+    }
+
+    @Override
+    public PhaseOutcome runWithOutcome(String tenantId, List<String> subgraphPriority) {
+        run(tenantId, subgraphPriority);
+        return new PhaseOutcome(lastNodesAdded, lastNodesUpdated, lastEdgesAdded, 0, 0);
+    }
+
+    @Override
     public void run(String tenantId, List<String> subgraphPriority) {
         if (capsEngine == null || classifier == null) {
             LOG.fine("CAPS engine or classifier not available, skipping behavioral synthesis");
@@ -365,6 +377,7 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
                                                   io.casehub.neocortex.mindmap.NodeUpdate.empty()
                                                                                          .withPropertiesToSet(Map.of("strength", String.valueOf(decayed))),
                                                   tenantId);
+                                 lastNodesUpdated++;
                              });
                     }
 
@@ -418,6 +431,7 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
                                      NodeUpdate.empty().withPropertiesToSet(
                                          Map.of(CONTEXT_OUTCOME_EMA, String.valueOf(newEma))),
                                      tenantId);
+                                 lastNodesUpdated++;
                              });
                     }
                 }
@@ -439,6 +453,7 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
                                                     CAPS_PROCESSED_COUNT, String.valueOf(observationCount(node)),
                                                     ExperienceConsolidationPhase.PENDING_OBSERVATIONS, "")),
                                      tenantId);
+                    lastNodesUpdated++;
                 }
 
                 selectForPrompt(tenantId, agentId);
@@ -531,6 +546,7 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
             store.updateNode(node.id(),
                              NodeUpdate.empty().withPropertiesToSet(props),
                              tenantId);
+            lastNodesUpdated++;
             createCrystallisedEdges(node.id(), sourceNodeIds, tenantId);
         } else {
             String names = String.join(", ", sourceNodeNames);
@@ -562,6 +578,7 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
                              .withTraits(Set.of(CAPS_GENERATED_TRAIT))
                              .withProperties(props),
                     tenantId);
+            lastNodesAdded++;
             createCrystallisedEdges(attractorNodeId, sourceNodeIds, tenantId);
         }
     }
@@ -581,6 +598,7 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
                                            .withConfidence(MindMapConfidenceDefaults.forOrigin(
                                                    io.casehub.neocortex.cognitive.ConfidenceOrigin.INFERRED, clock.instant())),
                                   tenantId);
+                    lastEdgesAdded++;
                 } catch (Exception e) {
                     LOG.log(Level.FINE, "Failed to create edge from " + attractorNodeId + " to " + sourceId, e);
                 }
@@ -655,6 +673,7 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
             NodeUpdate update = NodeUpdate.empty().withPropertiesToSet(set);
             if (!remove.isEmpty()) update = update.withPropertiesToRemove(remove);
             store.updateNode(node.id(), update, tenantId);
+            lastNodesUpdated++;
         }
     }
 

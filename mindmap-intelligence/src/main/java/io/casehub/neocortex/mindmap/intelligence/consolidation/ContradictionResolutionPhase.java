@@ -109,6 +109,11 @@ public class ContradictionResolutionPhase implements ConsolidationPhase {
 
     @Override
     public void run(String tenantId, List<String> subgraphPriority) {
+        runWithOutcome(tenantId, subgraphPriority);
+    }
+
+    @Override
+    public PhaseOutcome runWithOutcome(String tenantId, List<String> subgraphPriority) {
         var scope = progressScope != null ? progressScope
                 : io.casehub.neocortex.cognition.progress.ProgressScope.NOOP;
         List<String> subgraphIds = orderedSubgraphs(tenantId, subgraphPriority);
@@ -153,6 +158,7 @@ public class ContradictionResolutionPhase implements ConsolidationPhase {
         if (resolved > 0) {
             LOG.info("Contradiction resolution: resolved " + resolved + " clusters");
         }
+        return new PhaseOutcome(0, resolved, 0, 0, 0);
     }
 
     List<MindMapEdge> edgesForCluster(

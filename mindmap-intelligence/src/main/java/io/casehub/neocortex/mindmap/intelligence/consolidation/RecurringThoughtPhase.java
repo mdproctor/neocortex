@@ -77,6 +77,12 @@ public class RecurringThoughtPhase implements ConsolidationPhase {
     public String name() { return "recurring-thought"; }
 
     @Override
+    public PhaseOutcome runWithOutcome(String tenantId, List<String> subgraphPriority) {
+        run(tenantId, subgraphPriority);
+        return PhaseOutcome.ZERO;
+    }
+
+    @Override
     public void beginTick() {
         pendingSignals.clear();
         pendingArtifacts.clear();

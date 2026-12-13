@@ -101,6 +101,12 @@ public class QualityInspectionPhase implements ConsolidationPhase {
         inspect(tenantId);
     }
 
+    @Override
+    public PhaseOutcome runWithOutcome(String tenantId, List<String> subgraphPriority) {
+        inspect(tenantId);
+        return PhaseOutcome.ZERO;
+    }
+
     public InspectionReport inspect(String tenantId) {
         var scope = progressScope != null ? progressScope
                 : io.casehub.neocortex.cognition.progress.ProgressScope.NOOP;

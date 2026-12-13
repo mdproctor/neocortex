@@ -25,6 +25,7 @@ public class SchemaDiscoveryPhase implements ConsolidationPhase {
     private final double threshold;
     private final int minSamples;
     private final double requiredThreshold;
+    private int lastNodesUpdated;
 
     @Inject
     public SchemaDiscoveryPhase(MindMapStore store,
@@ -58,6 +59,13 @@ public class SchemaDiscoveryPhase implements ConsolidationPhase {
     @Override
     public String name() {
         return "schema-discovery";
+    }
+
+    @Override
+    public PhaseOutcome runWithOutcome(String tenantId, List<String> subgraphPriority) {
+        lastNodesUpdated = 0;
+        run(tenantId, subgraphPriority);
+        return new PhaseOutcome(0, lastNodesUpdated, 0, 0, 0);
     }
 
     @Override
@@ -142,6 +150,7 @@ public class SchemaDiscoveryPhase implements ConsolidationPhase {
             store.updateNode(typeNode.id(), new NodeUpdate(
                 null, null, null, null, null, null, null, null,
                 null, null, null, updates, null), tenantId);
+            lastNodesUpdated++;
             LOG.info("Discovered schema field(s) for type '" + typeName
                 + "' in tenant '" + tenantId + "'");
         }

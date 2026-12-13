@@ -121,12 +121,18 @@ public class GoalAffectPhase implements ConsolidationPhase {
 
     @Override
     public void run(String tenantId, List<String> subgraphPriority) {
-        if (store == null) {return;}
+        runWithOutcome(tenantId, subgraphPriority);
+    }
+
+    @Override
+    public PhaseOutcome runWithOutcome(String tenantId, List<String> subgraphPriority) {
+        if (store == null) {return PhaseOutcome.ZERO;}
 
         String goalSgId = findGoalSubgraph(tenantId);
-        if (goalSgId == null) {return;}
+        if (goalSgId == null) {return PhaseOutcome.ZERO;}
 
         Instant now = clock.instant();
+        int updated = 0;
 
         for (MindMapNode node : store.nodesIn(goalSgId, tenantId)) {
             if (appraisal != null) {
@@ -134,7 +140,9 @@ public class GoalAffectPhase implements ConsolidationPhase {
             } else {
                 applyLegacyPad(node, tenantId, now);
             }
+            updated++;
         }
+        return new PhaseOutcome(0, updated, 0, 0, 0);
     }
 
     private void applyOccAppraisal(MindMapNode node, String tenantId, Instant now) {

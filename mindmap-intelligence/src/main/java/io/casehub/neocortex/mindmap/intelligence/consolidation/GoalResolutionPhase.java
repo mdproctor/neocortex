@@ -42,6 +42,7 @@ public class GoalResolutionPhase implements ConsolidationPhase {
     private final CognitiveGoalDecomposer decomposer;
     private final GoalLifecycleProvider lifecycleProvider;
     private final List<AttentionSignal> pendingSignals = new ArrayList<>();
+    private int _nodesAdded, _nodesUpdated, _edgesAdded, _nodesMerged, _nodesRemoved;
 
     @Inject
     public GoalResolutionPhase(Instance<MindMapStore> store,
@@ -95,13 +96,19 @@ public class GoalResolutionPhase implements ConsolidationPhase {
 
     @Override
     public void run(String tenantId, List<String> subgraphPriority) {
-        if (store == null) {return;}
+        runWithOutcome(tenantId, subgraphPriority);
+    }
+
+    @Override
+    public PhaseOutcome runWithOutcome(String tenantId, List<String> subgraphPriority) {
+        _nodesAdded = 0; _nodesUpdated = 0; _edgesAdded = 0; _nodesMerged = 0; _nodesRemoved = 0;
+        if (store == null) {return PhaseOutcome.ZERO;}
 
         String goalSgId = findGoalSubgraph(tenantId);
-        if (goalSgId == null) {return;}
+        if (goalSgId == null) {return PhaseOutcome.ZERO;}
 
         List<MindMapNode> goalNodes = store.nodesIn(goalSgId, tenantId);
-        if (goalNodes.isEmpty()) {return;}
+        if (goalNodes.isEmpty()) {return PhaseOutcome.ZERO;}
 
         prune(goalNodes, tenantId);
         expand(tenantId, goalSgId);
@@ -109,6 +116,7 @@ public class GoalResolutionPhase implements ConsolidationPhase {
         revise(tenantId, goalSgId);
         sync(tenantId, goalSgId);
         computeProgress(tenantId, goalSgId);
+        return new PhaseOutcome(_nodesAdded, _nodesUpdated, _edgesAdded, _nodesMerged, _nodesRemoved);
     }
 
     private void prune(List<MindMapNode> goalNodes, String tenantId) {
@@ -132,6 +140,7 @@ public class GoalResolutionPhase implements ConsolidationPhase {
             for (MindMapEdge edge : decomposeEdges) {
                 try {
                     store.eraseNode(edge.targetNodeId(), tenantId);
+                    _nodesRemoved++;
                 } catch (Exception e) {
                     LOG.fine("Could not remove sub-goal: " + e.getMessage());
                 }
@@ -140,6 +149,7 @@ public class GoalResolutionPhase implements ConsolidationPhase {
             store.updateNode(node.id(),
                     NodeUpdate.empty().withPropertiesToSet(Map.of("resolution", "low")),
                     tenantId);
+            _nodesUpdated++;
             LOG.fine("Pruned sub-goals for distant goal: " + node.name());
         }
     }
@@ -179,6 +189,7 @@ public class GoalResolutionPhase implements ConsolidationPhase {
 
                 String subId = store.addNode(NodeInput.of(subGoal.description(), goalSgId)
                                                       .withProperties(props), tenantId);
+                _nodesAdded++;
                 nameToId.put(subGoal.description(), subId);
             }
 
@@ -187,12 +198,14 @@ public class GoalResolutionPhase implements ConsolidationPhase {
                 String targetId = nameToId.get(rel.targetDescription());
                 if (sourceId != null && targetId != null) {
                     store.addEdge(EdgeInput.of(sourceId, targetId, rel.edgeType()), tenantId);
+                    _edgesAdded++;
                 }
             }
 
             store.updateNode(node.id(),
                              NodeUpdate.empty().withPropertiesToSet(Map.of("resolution", "high")),
                              tenantId);
+            _nodesUpdated++;
             LOG.fine("Expanded goal: " + node.name() + " into " + result.subGoals().size() + " sub-goals");
         }
     }
@@ -242,6 +255,7 @@ public class GoalResolutionPhase implements ConsolidationPhase {
                 if (domainCompatible) {
                     try {
                         store.mergeNodes(a.id(), b.id(), tenantId);
+                        _nodesMerged++;
                         merged.add(b.id());
 
                         List<String> parentsOfB = parentsByChild.getOrDefault(b.id(), List.of());
@@ -305,6 +319,7 @@ public class GoalResolutionPhase implements ConsolidationPhase {
                 store.updateNode(node.id(),
                         NodeUpdate.empty().withPropertiesToSet(Map.of("status", "active")),
                         tenantId);
+                _nodesUpdated++;
                 pendingSignals.add(new AttentionSignal(
                     node.property("agent-id").orElse(null), tenantId,
                     SignalCategory.BLOCKER_RESOLVED, node.id(), node.name(),
@@ -395,6 +410,7 @@ public class GoalResolutionPhase implements ConsolidationPhase {
                                 .withPropertiesToSet(propsToSet)
                                 .withPropertiesToRemove(propsToRemove),
                         tenantId);
+                _nodesUpdated++;
                 LOG.fine("Synced goal '" + node.name() + "' status to: " + newStatus);
             }
         }
@@ -440,6 +456,7 @@ public class GoalResolutionPhase implements ConsolidationPhase {
                 props.putAll(io.casehub.neocortex.mindmap.NodeActivity.observed(parent, clock.instant()).propertiesToSet());
             }
             store.updateNode(parentId, NodeUpdate.empty().withPropertiesToSet(props), tenantId);
+            _nodesUpdated++;
         }
     }
 

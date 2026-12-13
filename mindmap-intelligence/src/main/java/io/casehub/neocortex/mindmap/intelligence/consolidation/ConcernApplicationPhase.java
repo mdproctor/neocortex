@@ -53,10 +53,15 @@ public class ConcernApplicationPhase implements ConsolidationPhase {
 
     @Override
     public void run(String tenantId, List<String> subgraphPriority) {
+        runWithOutcome(tenantId, subgraphPriority);
+    }
+
+    @Override
+    public PhaseOutcome runWithOutcome(String tenantId, List<String> subgraphPriority) {
         if (concernWriter == null) {
             pendingArtifacts.add(new ConsolidationArtifact.ConcernApplied(
                     tenantId, 0, 0, Instant.now()));
-            return;
+            return PhaseOutcome.ZERO;
         }
         var allConcerns = concernWriter.loadExistingConcerns(tenantId);
         var accepted = allConcerns.values().stream()
@@ -66,7 +71,7 @@ public class ConcernApplicationPhase implements ConsolidationPhase {
         if (accepted.isEmpty()) {
             pendingArtifacts.add(new ConsolidationArtifact.ConcernApplied(
                     tenantId, 0, 0, Instant.now()));
-            return;
+            return PhaseOutcome.ZERO;
         }
 
         var registryNodes = store.search(MindMapQuery.of(tenantId, 10_000)
@@ -106,6 +111,7 @@ public class ConcernApplicationPhase implements ConsolidationPhase {
 
         LOG.info("Concern application: " + applied + " applied, "
                 + skipped + " skipped [tenant=" + tenantId + "]");
+        return new PhaseOutcome(0, 0, 0, 0, applied);
     }
 
     private void applyRecommendation(Concern concern, String tenantId) {

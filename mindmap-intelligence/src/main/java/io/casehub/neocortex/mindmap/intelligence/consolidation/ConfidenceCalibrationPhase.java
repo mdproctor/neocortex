@@ -55,6 +55,11 @@ public class ConfidenceCalibrationPhase implements ConsolidationPhase {
 
     @Override
     public void run(String tenantId, List<String> subgraphPriority) {
+        runWithOutcome(tenantId, subgraphPriority);
+    }
+
+    @Override
+    public PhaseOutcome runWithOutcome(String tenantId, List<String> subgraphPriority) {
         var scope = progressScope != null ? progressScope
                 : io.casehub.neocortex.cognition.progress.ProgressScope.NOOP;
 
@@ -72,7 +77,7 @@ public class ConfidenceCalibrationPhase implements ConsolidationPhase {
                     "found " + allNodes.size() + " nodes across " + subgraphs.size() + " subgraphs");
         }
 
-        if (allNodes.isEmpty()) return;
+        if (allNodes.isEmpty()) return PhaseOutcome.ZERO;
 
         int updated = 0;
         int failed = 0;
@@ -113,6 +118,7 @@ public class ConfidenceCalibrationPhase implements ConsolidationPhase {
 
         LOG.info("Confidence calibration: " + updated + " of " + allNodes.size()
                 + " nodes updated [tenant=" + tenantId + "]");
+        return new PhaseOutcome(0, updated, 0, 0, 0);
     }
 
     Map<String, Integer> buildMentionCache(String tenantId) {

@@ -37,10 +37,18 @@ public class AccessFrequencyPhase implements ConsolidationPhase {
     private AccessSnapshot cachedSnapshot;
     private long lastSnapshotTick;
     private long currentTick;
+    private int lastNodesUpdated;
 
     @Override
     public void beginTick() {
         currentTick++;
+        lastNodesUpdated = 0;
+    }
+
+    @Override
+    public PhaseOutcome runWithOutcome(String tenantId, List<String> subgraphPriority) {
+        run(tenantId, subgraphPriority);
+        return new PhaseOutcome(0, lastNodesUpdated, 0, 0, 0);
     }
 
     @Override
@@ -70,6 +78,7 @@ public class AccessFrequencyPhase implements ConsolidationPhase {
                         "storageStrength", String.valueOf(newStrength),
                         "lastAccessed", lastAccessed)),
                     tenantId);
+                lastNodesUpdated++;
             } catch (Exception e) {
                 // node may have been erased between snapshot and flush
             }

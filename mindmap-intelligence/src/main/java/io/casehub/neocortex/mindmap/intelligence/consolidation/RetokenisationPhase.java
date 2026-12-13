@@ -48,6 +48,7 @@ public class RetokenisationPhase implements ConsolidationPhase {
     private final MindMapStore mindMapStore;
     private final Function<String, SurfaceFormTrie> trieProvider;
     private final int batchSize;
+    private int lastUpdated;
 
     @Inject
     public RetokenisationPhase(
@@ -71,6 +72,13 @@ public class RetokenisationPhase implements ConsolidationPhase {
     @Override
     public String name() {
         return "retokenisation";
+    }
+
+    @Override
+    public PhaseOutcome runWithOutcome(String tenantId, List<String> subgraphPriority) {
+        lastUpdated = 0;
+        run(tenantId, subgraphPriority);
+        return new PhaseOutcome(0, lastUpdated, 0, 0, 0);
     }
 
     @Override
@@ -116,6 +124,7 @@ public class RetokenisationPhase implements ConsolidationPhase {
             saveCursor(tenantId, lastProcessedId);
         }
 
+        lastUpdated = updated;
         if (updated > 0) {
             int count = updated;
             LOG.info(() -> "Retokenised " + count + " memories for tenant " + tenantId);

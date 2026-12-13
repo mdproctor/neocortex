@@ -101,12 +101,20 @@ public class QualityRemediationPhase implements ConsolidationPhase {
 
     @Override
     public void run(String tenantId, List<String> subgraphPriority) {
+        runWithOutcome(tenantId, subgraphPriority);
+    }
+
+    @Override
+    public PhaseOutcome runWithOutcome(String tenantId, List<String> subgraphPriority) {
         if (extractor == null) {
             LOG.info("Quality remediation skipped — no MindMapExtractor");
-            return;
+            return PhaseOutcome.ZERO;
         }
         InspectionReport report = inspectionPhase.inspect(tenantId);
-        remediate(report, tenantId);
+        var remReport = remediate(report, tenantId);
+        int resolved = remReport.outcomeSummary().getOrDefault(RemediationOutcome.RESOLVED, 0);
+        int removed = remReport.outcomeSummary().getOrDefault(RemediationOutcome.REMOVAL_RECOMMENDED, 0);
+        return new PhaseOutcome(resolved, 0, 0, 0, removed);
     }
 
     public RemediationReport remediate(InspectionReport report, String tenantId) {

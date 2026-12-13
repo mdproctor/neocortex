@@ -28,6 +28,7 @@ public class SurfacingAggregationPhase implements ConsolidationPhase {
 
     private final MindMapStore mindMapStore;
     private final CaseMemoryStore memoryStore;
+    private int lastNodesUpdated;
 
     @Inject
     public SurfacingAggregationPhase(Instance<MindMapStore> mindMapStore,
@@ -44,6 +45,13 @@ public class SurfacingAggregationPhase implements ConsolidationPhase {
     @Override
     public String name() {
         return "surfacing-aggregation";
+    }
+
+    @Override
+    public PhaseOutcome runWithOutcome(String tenantId, List<String> subgraphPriority) {
+        lastNodesUpdated = 0;
+        run(tenantId, subgraphPriority);
+        return new PhaseOutcome(0, lastNodesUpdated, 0, 0, 0);
     }
 
     @Override
@@ -104,6 +112,7 @@ public class SurfacingAggregationPhase implements ConsolidationPhase {
 
             mindMapStore.updateNode(goalNodeId,
                     NodeUpdate.empty().withPropertiesToSet(props), tenantId);
+            lastNodesUpdated++;
         }
     }
 

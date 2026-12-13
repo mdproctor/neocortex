@@ -62,6 +62,7 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
     private final CaseMemoryStore memoryStore;
     private final MindMapStore mindMapStore;
     private final List<AttentionSignal> pendingSignals = new ArrayList<>();
+    private int lastNodesAdded, lastNodesUpdated, lastEdgesAdded;
     private final GraduationScorer scorer;
     private final GraduationClassifier classifier;
     private final double threshold;
@@ -170,6 +171,13 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
     @Override
     public void beginTick() {
         pendingSignals.clear();
+        lastNodesAdded = lastNodesUpdated = lastEdgesAdded = 0;
+    }
+
+    @Override
+    public PhaseOutcome runWithOutcome(String tenantId, List<String> subgraphPriority) {
+        run(tenantId, subgraphPriority);
+        return new PhaseOutcome(lastNodesAdded, lastNodesUpdated, lastEdgesAdded, 0, 0);
     }
 
     @Override
@@ -329,6 +337,7 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
         for (var entry : strengthenings.entrySet()) {
             try {
                 strengthen(strengthened.get(entry.getKey()), entry.getValue(), tenantId);
+                lastNodesUpdated++;
             } catch (Exception e) {
                 LOG.log(Level.WARNING, "Failed to strengthen node " + entry.getKey() + " for tenant " + tenantId, e);
             }
@@ -342,6 +351,7 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
                 graduatedInputs.add(graduatedNode(cluster, tenantId, agentSubgraphs));
             }
             List<String> createdIds = mindMapStore.addNodes(graduatedInputs, tenantId);
+            lastNodesAdded += createdIds.size();
             for (int i = 0; i < formed.size(); i++) {
                 NodeInput input = graduatedInputs.get(i);
                 String nodeId = createdIds.get(i);

@@ -106,10 +106,15 @@ public class GoalPrioritizationPhase implements ConsolidationPhase {
 
     @Override
     public void run(String tenantId, List<String> subgraphPriority) {
-        if (store == null) {return;}
+        runWithOutcome(tenantId, subgraphPriority);
+    }
+
+    @Override
+    public PhaseOutcome runWithOutcome(String tenantId, List<String> subgraphPriority) {
+        if (store == null) {return PhaseOutcome.ZERO;}
 
         String goalSgId = findGoalSubgraph(tenantId);
-        if (goalSgId == null) {return;}
+        if (goalSgId == null) {return PhaseOutcome.ZERO;}
 
         List<MindMapNode> goalNodes = store.nodesIn(goalSgId, tenantId);
         List<MindMapNode> activeGoals = goalNodes.stream()
@@ -117,14 +122,16 @@ public class GoalPrioritizationPhase implements ConsolidationPhase {
                                                  .toList();
 
         heldThisPass.clear();
+        int updated = 0;
         if (!activeGoals.isEmpty()) {
-            prioritize(activeGoals, tenantId);
+            updated += prioritize(activeGoals, tenantId);
         }
 
-        decay(goalNodes, tenantId);
+        updated += decay(goalNodes, tenantId);
 
         String tenantPrefix = tenantId + "|";
         latched.removeIf(key -> key.startsWith(tenantPrefix) && !heldThisPass.contains(key));
+        return new PhaseOutcome(0, updated, 0, 0, 0);
     }
 
     /** True the first time a condition is seen; false while it continues to hold. */
@@ -134,7 +141,7 @@ public class GoalPrioritizationPhase implements ConsolidationPhase {
         return latched.add(scoped) && emittedSignals.add(key);
     }
 
-    private void prioritize(List<MindMapNode> activeGoals, String tenantId) {
+    private int prioritize(List<MindMapNode> activeGoals, String tenantId) {
         Instant now        = clock.instant();
         int     maxInbound = 1;
         for (MindMapNode node : activeGoals) {
@@ -184,9 +191,11 @@ public class GoalPrioritizationPhase implements ConsolidationPhase {
                                             "importance", Double.toString(importance))),
                              tenantId);
         }
+        return activeGoals.size();
     }
 
-    private void decay(List<MindMapNode> allGoalNodes, String tenantId) {
+    private int decay(List<MindMapNode> allGoalNodes, String tenantId) {
+        int updated = 0;
         for (MindMapNode node : allGoalNodes) {
             if (!"active".equals(node.property("status").orElse(null))) {continue;}
 
@@ -210,6 +219,7 @@ public class GoalPrioritizationPhase implements ConsolidationPhase {
                                                     "abandonment-reason", "Extended inactivity with declining affect")),
                                      tenantId);
                 }
+                updated++;
                 if (newlyTrue(tenantId, decayKey)) {
                     pendingSignals.add(new AttentionSignal(
                             principalId, tenantId, SignalCategory.DECAY_DETECTED,
@@ -229,6 +239,7 @@ public class GoalPrioritizationPhase implements ConsolidationPhase {
                                              Map.of("status", "dormant")),
                                      tenantId);
                 }
+                updated++;
                 if (newlyTrue(tenantId, decayKey)) {
                     pendingSignals.add(new AttentionSignal(
                             principalId, tenantId, SignalCategory.DECAY_DETECTED,
@@ -238,6 +249,7 @@ public class GoalPrioritizationPhase implements ConsolidationPhase {
                 LOG.fine("Decay: dormant goal '" + node.name() + "'");
             }
         }
+        return updated;
     }
 
     private int countImportanceEdges(MindMapNode node, String tenantId) {
