@@ -165,6 +165,7 @@ public class PrioritySignatureDerivationPhase implements ConsolidationPhase {
         var scope = progressScope != null ? progressScope : io.casehub.neocortex.cognition.progress.ProgressScope.NOOP;
         try (var sub = scope.beginSubStage("derive", "Deriving priority signatures", tasks.size())) {
             ParallelLlmExecutor.execute(pipeline, "consolidation", 6, SYSTEM_PROMPT, "priority-signature-derivation", tasks);
+            sub.item(tasks.size(), tasks.size(), 0, "priority signatures derived");
         }
     }
 

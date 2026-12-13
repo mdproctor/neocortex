@@ -153,6 +153,7 @@ public class SearchBudgetDescriptionGenerationPhase implements ConsolidationPhas
             try (var sub = scope.beginSubStage("generate", "Generating search-budget descriptions", tasks.size())) {
                 ParallelLlmExecutor.execute(sessionPipeline, "consolidation", 6,
                         SYSTEM_PROMPT_UNIFIED, "search-budget-description", tasks);
+                sub.item(tasks.size(), tasks.size(), 0, "search-budget descriptions generated");
             } catch (Exception e) {
                 LOG.log(Level.WARNING, "LLM search budget description generation failed", e);
                 for (var entry : agentConfigs) {

@@ -186,6 +186,7 @@ public class OtherModelDerivationPhase implements ConsolidationPhase {
         var scope = progressScope != null ? progressScope : io.casehub.neocortex.cognition.progress.ProgressScope.NOOP;
         try (var sub = scope.beginSubStage("derive", "Deriving other-models", tasks.size())) {
             ParallelLlmExecutor.execute(pipeline, "consolidation", 6, SYSTEM_PROMPT, "other-model-derivation", tasks);
+            sub.item(tasks.size(), tasks.size(), 0, "other-models derived");
         }
     }
 

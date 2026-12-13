@@ -175,6 +175,7 @@ public class SelfStandardDerivationPhase implements ConsolidationPhase {
         var scope = progressScope != null ? progressScope : io.casehub.neocortex.cognition.progress.ProgressScope.NOOP;
         try (var sub = scope.beginSubStage("derive", "Deriving self-standards", tasks.size())) {
             ParallelLlmExecutor.execute(pipeline, "consolidation", 6, SYSTEM_PROMPT, "self-standard-derivation", tasks);
+            sub.item(tasks.size(), tasks.size(), 0, "self-standards derived");
         }
     }
 

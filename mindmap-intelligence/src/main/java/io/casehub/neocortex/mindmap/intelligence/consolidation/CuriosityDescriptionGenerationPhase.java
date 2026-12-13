@@ -151,6 +151,7 @@ public class CuriosityDescriptionGenerationPhase implements ConsolidationPhase {
             try (var sub = scope.beginSubStage("generate", "Generating curiosity descriptions", tasks.size())) {
                 ParallelLlmExecutor.execute(sessionPipeline, "consolidation", 6,
                         SYSTEM_PROMPT, "curiosity-description", tasks);
+                sub.item(tasks.size(), tasks.size(), 0, "curiosity descriptions generated");
             } catch (Exception e) {
                 LOG.log(Level.WARNING, "LLM curiosity description generation failed", e);
                 for (var entry : agentChannels) {

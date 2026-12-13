@@ -39,8 +39,8 @@ public class ConcernWriter {
 
     public WriteReport writeConcerns(List<RemediationResult> results,
                                       String tenantId, Instant runTimestamp) {
-        Map<String, Concern> existing = loadExistingConcerns(tenantId);
-        Map<String, String> nodeIdByConcernId = loadConcernNodeIds(tenantId);
+        Map<String, String> nodeIdByConcernId = new LinkedHashMap<>();
+        Map<String, Concern> existing = loadExistingConcerns(tenantId, nodeIdByConcernId);
         int created = 0, updated = 0, skipped = 0;
 
         for (var result : results) {
@@ -86,12 +86,21 @@ public class ConcernWriter {
     }
 
     public Map<String, Concern> loadExistingConcerns(String tenantId) {
+        return loadExistingConcerns(tenantId, null);
+    }
+
+    private Map<String, Concern> loadExistingConcerns(String tenantId,
+                                                       Map<String, String> nodeIdByConcernId) {
         var nodes = store.search(MindMapQuery.of(tenantId, 10_000)
                 .withType(SubgraphTypes.CONCERN_REGISTRY));
         Map<String, Concern> concerns = new LinkedHashMap<>();
         for (var node : nodes) {
             if (node.name().startsWith("_concern-snapshot-")) continue;
             if (!node.name().startsWith("concern:")) continue;
+            String cid = node.name().substring("concern:".length());
+            if (nodeIdByConcernId != null) {
+                nodeIdByConcernId.put(cid, node.id());
+            }
             var concern = fromNode(node);
             if (concern != null) concerns.put(concern.concernId(), concern);
         }
@@ -147,18 +156,6 @@ public class ConcernWriter {
         store.addNode(NodeInput.of("concern:" + concernId, sgId)
                 .withProperties(props)
                 .withProvenance("quality-remediation"), tenantId);
-    }
-
-    private Map<String, String> loadConcernNodeIds(String tenantId) {
-        var nodes = store.search(MindMapQuery.of(tenantId, 10_000)
-                .withType(SubgraphTypes.CONCERN_REGISTRY));
-        Map<String, String> nodeIdByConcernId = new LinkedHashMap<>();
-        for (var node : nodes) {
-            if (node.name().startsWith("concern:")) {
-                nodeIdByConcernId.put(node.name().substring("concern:".length()), node.id());
-            }
-        }
-        return nodeIdByConcernId;
     }
 
     private void writeSnapshot(String tenantId, Instant runTimestamp) {
