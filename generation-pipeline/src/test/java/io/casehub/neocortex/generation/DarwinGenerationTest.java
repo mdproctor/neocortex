@@ -7,17 +7,27 @@ import io.casehub.neocortex.memory.inmem.InMemoryMemoryStore;
 import io.casehub.neocortex.mindmap.MindMapQuery;
 import io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore;
 import io.casehub.neocortex.mindmap.intelligence.MindMapExtractor;
+import io.casehub.platform.agent.AgentProvider;
+import io.casehub.platform.agent.claude.ClaudeAgentClient;
+import io.casehub.platform.agent.claude.ClaudeAgentProperties;
+import io.casehub.platform.agent.claude.ClaudeAgentProvider;
 import io.casehub.platform.api.identity.CurrentPrincipal;
+import jakarta.enterprise.inject.Instance;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 
 import java.io.IOException;
+import java.time.Duration;
+import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
+@Tag("llm-eval")
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class DarwinGenerationTest {
 
@@ -83,6 +93,60 @@ class DarwinGenerationTest {
 
     private MindMapExtractor createExtractorOrSkip(
             InMemoryMindMapStore store) {
-        return null;
+        String projectId = System.getenv("ANTHROPIC_VERTEX_PROJECT_ID");
+        if (projectId == null || projectId.isBlank()) return null;
+
+        var props = new ClaudeAgentProperties() {
+            @Override public Optional<String> binaryPath() { return Optional.empty(); }
+            @Override public Duration defaultTimeout() { return Duration.ofMinutes(5); }
+            @Override public int maxConcurrentSessions() { return 10; }
+        };
+        var env = Map.of(
+                "CLAUDE_CODE_USE_VERTEX", "1",
+                "ANTHROPIC_VERTEX_PROJECT_ID", projectId,
+                "ANTHROPIC_VERTEX_REGION", System.getenv().getOrDefault("ANTHROPIC_VERTEX_REGION", "us-east5"));
+        var client = new ClaudeAgentClient(props, env);
+        var backend = new ClaudeAgentProvider(client);
+        AgentProvider provider = new AgentProvider() {
+            @Override public io.smallrye.mutiny.Multi<io.casehub.platform.agent.AgentEvent> invoke(io.casehub.platform.agent.AgentSessionConfig config) { return backend.invoke(config); }
+            @Override public io.casehub.platform.agent.AgentSession openSession(io.casehub.platform.agent.AgentSessionInit init) { return backend.openSession(init); }
+        };
+        Instance<AgentProvider> agentInstance = satisfiedInstance(provider);
+        return new MindMapExtractor(store, agentInstance,
+                unsatisfiedInstance(), unsatisfiedInstance(), unsatisfiedInstance());
+    }
+
+    @SuppressWarnings("unchecked")
+    private static <T> Instance<T> satisfiedInstance(T value) {
+        return new Instance<>() {
+            @Override public T get() { return value; }
+            @Override public boolean isUnsatisfied() { return false; }
+            @Override public boolean isResolvable() { return true; }
+            @Override public boolean isAmbiguous() { return false; }
+            @Override public Instance<T> select(java.lang.annotation.Annotation... q) { return this; }
+            @Override public <U extends T> Instance<U> select(Class<U> s, java.lang.annotation.Annotation... q) { throw new UnsupportedOperationException(); }
+            @Override public <U extends T> Instance<U> select(jakarta.enterprise.util.TypeLiteral<U> s, java.lang.annotation.Annotation... q) { throw new UnsupportedOperationException(); }
+            @Override public void destroy(T i) {}
+            @Override public Handle<T> getHandle() { throw new UnsupportedOperationException(); }
+            @Override public Iterable<Handle<T>> handles() { throw new UnsupportedOperationException(); }
+            @Override public java.util.Iterator<T> iterator() { return java.util.List.of(value).iterator(); }
+        };
+    }
+
+    @SuppressWarnings("unchecked")
+    private static <T> Instance<T> unsatisfiedInstance() {
+        return new Instance<>() {
+            @Override public T get() { throw new IllegalStateException("unsatisfied"); }
+            @Override public boolean isUnsatisfied() { return true; }
+            @Override public boolean isResolvable() { return false; }
+            @Override public boolean isAmbiguous() { return false; }
+            @Override public Instance<T> select(java.lang.annotation.Annotation... q) { return this; }
+            @Override public <U extends T> Instance<U> select(Class<U> s, java.lang.annotation.Annotation... q) { throw new UnsupportedOperationException(); }
+            @Override public <U extends T> Instance<U> select(jakarta.enterprise.util.TypeLiteral<U> s, java.lang.annotation.Annotation... q) { throw new UnsupportedOperationException(); }
+            @Override public void destroy(T i) {}
+            @Override public Handle<T> getHandle() { throw new UnsupportedOperationException(); }
+            @Override public Iterable<Handle<T>> handles() { throw new UnsupportedOperationException(); }
+            @Override public java.util.Iterator<T> iterator() { return java.util.Collections.emptyIterator(); }
+        };
     }
 }
