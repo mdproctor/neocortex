@@ -90,6 +90,7 @@ public class DriveDescriptionGenerationPhase implements ConsolidationPhase {
     private final DomainActivation domainActivation;
     private final MentalModelLookup mentalModelLookup;
     private volatile SessionPipeline sessionPipeline;
+    private volatile io.casehub.neocortex.cognition.progress.ProgressScope progressScope;
 
     private static final int MAX_ENTITIES = 5;
     private static final int MEMORY_LIMIT = 5;
@@ -136,6 +137,11 @@ public class DriveDescriptionGenerationPhase implements ConsolidationPhase {
                 Set.of(DESCRIPTION_TRAIT));
     }
 
+
+    @Override
+    public void setProgressScope(io.casehub.neocortex.cognition.progress.ProgressScope scope) {
+        this.progressScope = scope;
+    }
 
     @Override
     public void setSessionPipeline(SessionPipeline pipeline) {
@@ -311,8 +317,16 @@ public class DriveDescriptionGenerationPhase implements ConsolidationPhase {
             LOG.warning("Drive description generation skipped — no SessionPipeline");
             return;
         }
-        ParallelLlmExecutor.execute(pipeline, "consolidation", 6, SYSTEM_PROMPT, "drive-description", descTasks);
-        ParallelLlmExecutor.execute(pipeline, "consolidation", 6, DISCRIMINATION_SYSTEM, "drive-discrimination", discTasks);
+        var scope = progressScope != null ? progressScope
+                : io.casehub.neocortex.cognition.progress.ProgressScope.NOOP;
+        try (var describe = scope.beginSubStage("describe", "Generating drive descriptions", descTasks.size())) {
+            ParallelLlmExecutor.execute(pipeline, "consolidation", 6, SYSTEM_PROMPT, "drive-description", descTasks);
+            describe.item(1, descTasks.size(), 0, descTasks.size() + " descriptions generated");
+        }
+        try (var discriminate = scope.beginSubStage("discriminate", "Generating discrimination text", discTasks.size())) {
+            ParallelLlmExecutor.execute(pipeline, "consolidation", 6, DISCRIMINATION_SYSTEM, "drive-discrimination", discTasks);
+            discriminate.item(1, discTasks.size(), 0, discTasks.size() + " discriminations generated");
+        }
     }
 
     private void generateAndStore(AgentSession session, String tenantId, String agentId, String subgraphId,

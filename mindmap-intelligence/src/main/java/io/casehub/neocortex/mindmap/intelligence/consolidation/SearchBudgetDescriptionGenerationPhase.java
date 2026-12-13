@@ -74,6 +74,7 @@ public class SearchBudgetDescriptionGenerationPhase implements ConsolidationPhas
     private final MindMapStore store;
     private final EffectiveCognitiveDefaults effectiveDefaults;
     private final @Nullable SessionPipeline sessionPipeline;
+    private volatile io.casehub.neocortex.cognition.progress.ProgressScope progressScope;
 
     @Inject
     public SearchBudgetDescriptionGenerationPhase(
@@ -98,6 +99,11 @@ public class SearchBudgetDescriptionGenerationPhase implements ConsolidationPhas
     @Override
     public String name() {
         return "search-budget-description";
+    }
+
+    @Override
+    public void setProgressScope(io.casehub.neocortex.cognition.progress.ProgressScope scope) {
+        this.progressScope = scope;
     }
 
     @Override
@@ -143,7 +149,8 @@ public class SearchBudgetDescriptionGenerationPhase implements ConsolidationPhas
         }
 
         if (!tasks.isEmpty() && sessionPipeline != null) {
-            try {
+            var scope = progressScope != null ? progressScope : io.casehub.neocortex.cognition.progress.ProgressScope.NOOP;
+            try (var sub = scope.beginSubStage("generate", "Generating search-budget descriptions", tasks.size())) {
                 ParallelLlmExecutor.execute(sessionPipeline, "consolidation", 6,
                         SYSTEM_PROMPT_UNIFIED, "search-budget-description", tasks);
             } catch (Exception e) {

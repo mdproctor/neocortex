@@ -55,6 +55,7 @@ public class SelfStandardDerivationPhase implements ConsolidationPhase {
 
     private final MindMapStore store;
     private volatile SessionPipeline sessionPipeline;
+    private volatile io.casehub.neocortex.cognition.progress.ProgressScope progressScope;
 
     @Inject
     public SelfStandardDerivationPhase(MindMapStore store) {
@@ -71,6 +72,10 @@ public class SelfStandardDerivationPhase implements ConsolidationPhase {
         this.sessionPipeline = pipeline;
     }
 
+    @Override
+    public void setProgressScope(io.casehub.neocortex.cognition.progress.ProgressScope scope) {
+        this.progressScope = scope;
+    }
 
     @Override
     public void run(String tenantId, List<String> subgraphPriority) {
@@ -167,7 +172,10 @@ public class SelfStandardDerivationPhase implements ConsolidationPhase {
             LOG.warning("Self-standard derivation skipped — no SessionPipeline");
             return;
         }
-        ParallelLlmExecutor.execute(pipeline, "consolidation", 6, SYSTEM_PROMPT, "self-standard-derivation", tasks);
+        var scope = progressScope != null ? progressScope : io.casehub.neocortex.cognition.progress.ProgressScope.NOOP;
+        try (var sub = scope.beginSubStage("derive", "Deriving self-standards", tasks.size())) {
+            ParallelLlmExecutor.execute(pipeline, "consolidation", 6, SYSTEM_PROMPT, "self-standard-derivation", tasks);
+        }
     }
 
     private void generateAndStore(AgentSession session, String tenantId, String agentId, String subgraphId,

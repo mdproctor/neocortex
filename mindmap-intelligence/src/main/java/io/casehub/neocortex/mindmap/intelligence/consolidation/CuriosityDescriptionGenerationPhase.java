@@ -66,6 +66,7 @@ public class CuriosityDescriptionGenerationPhase implements ConsolidationPhase {
     private final EffectiveCognitiveDefaults effectiveDefaults;
     private final @Nullable SessionPipeline sessionPipeline;
     private final @Nullable RecurringThoughtPhase recurringThoughtPhase;
+    private volatile io.casehub.neocortex.cognition.progress.ProgressScope progressScope;
 
 
     @Inject
@@ -101,6 +102,11 @@ public class CuriosityDescriptionGenerationPhase implements ConsolidationPhase {
     @Override
     public String name() {
         return "curiosity-description";
+    }
+
+    @Override
+    public void setProgressScope(io.casehub.neocortex.cognition.progress.ProgressScope scope) {
+        this.progressScope = scope;
     }
 
     @Override
@@ -141,7 +147,8 @@ public class CuriosityDescriptionGenerationPhase implements ConsolidationPhase {
         }
 
         if (!tasks.isEmpty() && sessionPipeline != null) {
-            try {
+            var scope = progressScope != null ? progressScope : io.casehub.neocortex.cognition.progress.ProgressScope.NOOP;
+            try (var sub = scope.beginSubStage("generate", "Generating curiosity descriptions", tasks.size())) {
                 ParallelLlmExecutor.execute(sessionPipeline, "consolidation", 6,
                         SYSTEM_PROMPT, "curiosity-description", tasks);
             } catch (Exception e) {

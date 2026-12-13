@@ -81,6 +81,7 @@ public class OtherModelDerivationPhase implements ConsolidationPhase {
 
     private final MindMapStore store;
     private volatile SessionPipeline sessionPipeline;
+    private volatile io.casehub.neocortex.cognition.progress.ProgressScope progressScope;
 
     @Inject
     public OtherModelDerivationPhase(MindMapStore store) {
@@ -97,6 +98,10 @@ public class OtherModelDerivationPhase implements ConsolidationPhase {
         this.sessionPipeline = pipeline;
     }
 
+    @Override
+    public void setProgressScope(io.casehub.neocortex.cognition.progress.ProgressScope scope) {
+        this.progressScope = scope;
+    }
 
     @Override
     public void run(String tenantId, List<String> subgraphPriority) {
@@ -178,7 +183,10 @@ public class OtherModelDerivationPhase implements ConsolidationPhase {
             LOG.warning("Other-model derivation skipped — no SessionPipeline");
             return;
         }
-        ParallelLlmExecutor.execute(pipeline, "consolidation", 6, SYSTEM_PROMPT, "other-model-derivation", tasks);
+        var scope = progressScope != null ? progressScope : io.casehub.neocortex.cognition.progress.ProgressScope.NOOP;
+        try (var sub = scope.beginSubStage("derive", "Deriving other-models", tasks.size())) {
+            ParallelLlmExecutor.execute(pipeline, "consolidation", 6, SYSTEM_PROMPT, "other-model-derivation", tasks);
+        }
     }
 
     private void generateAndStore(AgentSession session, String tenantId, String agentId, String targetId,

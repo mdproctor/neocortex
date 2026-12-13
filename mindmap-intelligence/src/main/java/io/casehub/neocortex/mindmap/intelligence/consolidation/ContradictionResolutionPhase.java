@@ -69,6 +69,7 @@ public class ContradictionResolutionPhase implements ConsolidationPhase {
 
     final MindMapStore store;
     private volatile SessionPipeline sessionPipeline;
+    private volatile io.casehub.neocortex.cognition.progress.ProgressScope progressScope;
     final int maxPerPass;
 
     private volatile java.time.Clock clock = java.time.Clock.systemUTC();
@@ -92,6 +93,11 @@ public class ContradictionResolutionPhase implements ConsolidationPhase {
     }
 
     @Override
+    public void setProgressScope(io.casehub.neocortex.cognition.progress.ProgressScope scope) {
+        this.progressScope = scope;
+    }
+
+    @Override
     public void setSessionPipeline(SessionPipeline pipeline) {
         this.sessionPipeline = pipeline;
     }
@@ -103,33 +109,42 @@ public class ContradictionResolutionPhase implements ConsolidationPhase {
 
     @Override
     public void run(String tenantId, List<String> subgraphPriority) {
+        var scope = progressScope != null ? progressScope
+                : io.casehub.neocortex.cognition.progress.ProgressScope.NOOP;
         List<String> subgraphIds = orderedSubgraphs(tenantId, subgraphPriority);
         int resolved = 0;
+        int processed = 0;
 
-        for (String sgId : subgraphIds) {
-            if (resolved >= maxPerPass) break;
-
-            var clusters = MindMapAnalyzer.contradictions(store, sgId, tenantId);
-            for (var cluster : clusters) {
+        try (var resolve = scope.beginSubStage("resolve", "Resolving contradictions", 0)) {
+            for (String sgId : subgraphIds) {
                 if (resolved >= maxPerPass) break;
-                if (!SINGLETON_CARDINALITY_TYPES.contains(cluster.edgeType())) continue;
 
-                var edges = edgesForCluster(cluster, tenantId);
-                if (edges.size() < 2) continue;
+                var clusters = MindMapAnalyzer.contradictions(store, sgId, tenantId);
+                for (var cluster : clusters) {
+                    if (resolved >= maxPerPass) break;
+                    if (!SINGLETON_CARDINALITY_TYPES.contains(cluster.edgeType())) continue;
 
-                if (tryTemporalResolution(edges)) continue;
-                if (trySubsumptionResolution(cluster, edges, tenantId)) {
-                    resolved++;
-                    continue;
-                }
+                    var edges = edgesForCluster(cluster, tenantId);
+                    if (edges.size() < 2) continue;
 
-                if (sessionPipeline != null) {
-                    if (tryLlmResolution(cluster, edges, tenantId)) {
+                    processed++;
+                    if (tryTemporalResolution(edges)) continue;
+                    if (trySubsumptionResolution(cluster, edges, tenantId)) {
                         resolved++;
+                        resolve.item(processed, resolved, 0, cluster.name() + " — subsumption");
+                        continue;
                     }
-                } else {
-                    if (fallbackConfidenceResolution(cluster, edges, tenantId)) {
-                        resolved++;
+
+                    if (sessionPipeline != null) {
+                        if (tryLlmResolution(cluster, edges, tenantId)) {
+                            resolved++;
+                            resolve.item(processed, resolved, 0, cluster.name() + " — LLM");
+                        }
+                    } else {
+                        if (fallbackConfidenceResolution(cluster, edges, tenantId)) {
+                            resolved++;
+                            resolve.item(processed, resolved, 0, cluster.name() + " — confidence");
+                        }
                     }
                 }
             }

@@ -70,6 +70,7 @@ public class PrioritySignatureDerivationPhase implements ConsolidationPhase {
 
     private final MindMapStore store;
     private volatile SessionPipeline sessionPipeline;
+    private volatile io.casehub.neocortex.cognition.progress.ProgressScope progressScope;
 
     @Inject
     public PrioritySignatureDerivationPhase(MindMapStore store) {
@@ -86,6 +87,10 @@ public class PrioritySignatureDerivationPhase implements ConsolidationPhase {
         this.sessionPipeline = pipeline;
     }
 
+    @Override
+    public void setProgressScope(io.casehub.neocortex.cognition.progress.ProgressScope scope) {
+        this.progressScope = scope;
+    }
 
     @Override
     public void run(String tenantId, List<String> subgraphPriority) {
@@ -157,7 +162,10 @@ public class PrioritySignatureDerivationPhase implements ConsolidationPhase {
             LOG.warning("Priority signature derivation skipped — no SessionPipeline");
             return;
         }
-        ParallelLlmExecutor.execute(pipeline, "consolidation", 6, SYSTEM_PROMPT, "priority-signature-derivation", tasks);
+        var scope = progressScope != null ? progressScope : io.casehub.neocortex.cognition.progress.ProgressScope.NOOP;
+        try (var sub = scope.beginSubStage("derive", "Deriving priority signatures", tasks.size())) {
+            ParallelLlmExecutor.execute(pipeline, "consolidation", 6, SYSTEM_PROMPT, "priority-signature-derivation", tasks);
+        }
     }
 
     private List<String[]> generatePairs(List<MindMapNode> driveNodes) {

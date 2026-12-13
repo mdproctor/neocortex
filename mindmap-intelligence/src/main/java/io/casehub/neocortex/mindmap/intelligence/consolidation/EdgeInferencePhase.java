@@ -71,6 +71,7 @@ public class EdgeInferencePhase implements ConsolidationPhase {
     final double embeddingSimilarityThreshold;
     private volatile SessionPipeline sessionPipeline;
     private volatile EffectiveCognitiveDefaults effectiveDefaults;
+    private volatile io.casehub.neocortex.cognition.progress.ProgressScope progressScope;
 
     @Inject
     public EdgeInferencePhase(MindMapStore mindMapStore,
@@ -177,6 +178,11 @@ public class EdgeInferencePhase implements ConsolidationPhase {
     }
 
     @Override
+    public void setProgressScope(io.casehub.neocortex.cognition.progress.ProgressScope scope) {
+        this.progressScope = scope;
+    }
+
+    @Override
     public void setSessionPipeline(SessionPipeline pipeline) {
         this.sessionPipeline = pipeline;
     }
@@ -189,37 +195,50 @@ public class EdgeInferencePhase implements ConsolidationPhase {
             LOG.fine("Edge inference skipped: no SessionPipeline or CaseMemoryStore");
             return;
         }
+        var scope = progressScope != null ? progressScope
+                : io.casehub.neocortex.cognition.progress.ProgressScope.NOOP;
 
-        List<MindMapNode> underConnected = findUnderConnectedNodes(tenantId);
-        if (underConnected.isEmpty()) return;
+        List<MindMapNode> underConnected;
+        List<CandidatePair> candidates;
+        try (var discover = scope.beginSubStage("discover", "Finding candidate pairs", 0)) {
+            underConnected = findUnderConnectedNodes(tenantId);
+            if (underConnected.isEmpty()) return;
 
-        List<CandidatePair> coOccurrenceCandidates = buildCandidates(underConnected, tenantId);
+            List<CandidatePair> coOccurrenceCandidates = buildCandidates(underConnected, tenantId);
 
-        Set<String> existingPairKeys = new HashSet<>();
-        for (CandidatePair cp : coOccurrenceCandidates) {
-            existingPairKeys.add(pairKey(cp.nodeIdA(), cp.nodeIdB()));
+            Set<String> existingPairKeys = new HashSet<>();
+            for (CandidatePair cp : coOccurrenceCandidates) {
+                existingPairKeys.add(pairKey(cp.nodeIdA(), cp.nodeIdB()));
+            }
+
+            int remaining = maxCandidates - coOccurrenceCandidates.size();
+            List<CandidatePair> embeddingCandidates = remaining > 0
+                ? buildEmbeddingCandidates(underConnected, existingPairKeys, tenantId)
+                : List.of();
+
+            candidates = new ArrayList<>(coOccurrenceCandidates);
+            if (!embeddingCandidates.isEmpty()) {
+                candidates.addAll(embeddingCandidates.subList(0, Math.min(remaining, embeddingCandidates.size())));
+            }
+
+            if (candidates.isEmpty()) return;
+            discover.item(1, candidates.size(), 0, candidates.size() + " pairs from " + underConnected.size() + " nodes");
         }
 
-        int remaining = maxCandidates - coOccurrenceCandidates.size();
-        List<CandidatePair> embeddingCandidates = remaining > 0
-            ? buildEmbeddingCandidates(underConnected, existingPairKeys, tenantId)
-            : List.of();
-
-        List<CandidatePair> candidates = new ArrayList<>(coOccurrenceCandidates);
-        if (!embeddingCandidates.isEmpty()) {
-            candidates.addAll(embeddingCandidates.subList(0, Math.min(remaining, embeddingCandidates.size())));
-        }
-
-        if (candidates.isEmpty()) return;
-
-        LOG.info("Edge inference: " + candidates.size() + " candidate pairs ("
-                 + coOccurrenceCandidates.size() + " co-occurrence, "
-                 + (candidates.size() - coOccurrenceCandidates.size()) + " embedding) from "
+        LOG.info("Edge inference: " + candidates.size() + " candidate pairs from "
                  + underConnected.size() + " under-connected nodes");
 
-        List<ParsedRelationship> inferred = invokeEdgeInference(candidates);
+        List<ParsedRelationship> inferred;
+        try (var infer = scope.beginSubStage("infer", "Inferring edges via LLM", candidates.size())) {
+            inferred = invokeEdgeInference(candidates);
+            infer.item(1, inferred.size(), 0, inferred.size() + " relationships inferred");
+        }
+
         if (!inferred.isEmpty()) {
-            persistEdges(inferred, tenantId);
+            try (var persist = scope.beginSubStage("persist", "Persisting inferred edges", inferred.size())) {
+                persistEdges(inferred, tenantId);
+                persist.item(1, inferred.size(), 0, inferred.size() + " edges persisted");
+            }
         }
     }
 

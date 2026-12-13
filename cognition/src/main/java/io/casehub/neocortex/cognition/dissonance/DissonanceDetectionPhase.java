@@ -66,6 +66,7 @@ public class DissonanceDetectionPhase implements ConsolidationPhase, DissonanceA
     private final    MindMapStore                                     store;
     private final    DissonanceDetectionConfig                        config;
     private volatile SessionPipeline                                  sessionPipeline;
+    private volatile io.casehub.neocortex.cognition.progress.ProgressScope progressScope;
     private final    ConcurrentHashMap<String, List<TensionSnapshot>> cache = new ConcurrentHashMap<>();
 
     @Inject
@@ -81,6 +82,11 @@ public class DissonanceDetectionPhase implements ConsolidationPhase, DissonanceA
 
     @Override
     public String name() {return "dissonance-detection";}
+
+    @Override
+    public void setProgressScope(io.casehub.neocortex.cognition.progress.ProgressScope scope) {
+        this.progressScope = scope;
+    }
 
     @Override
     public void setSessionPipeline(SessionPipeline pipeline) {
@@ -159,15 +165,22 @@ public class DissonanceDetectionPhase implements ConsolidationPhase, DissonanceA
 
         if (beliefs.isEmpty()) {return;}
 
-        for (var agentId : beliefs.keySet()) {
-            try {
-                processAgent(agentId, beliefs.get(agentId),
-                             attractors.getOrDefault(agentId, List.of()),
-                             existingTensions.getOrDefault(agentId, List.of()),
-                             tenantId, cognitiveSubgraphs.getFirst().id());
-            } catch (Exception e) {
-                LOG.log(Level.WARNING,
-                        agentId + ": dissonance detection failed (non-fatal)", e);
+        var scope = progressScope != null ? progressScope
+                : io.casehub.neocortex.cognition.progress.ProgressScope.NOOP;
+        int processed = 0;
+        try (var detect = scope.beginSubStage("detect", "Detecting dissonance", beliefs.keySet().size())) {
+            for (var agentId : beliefs.keySet()) {
+                processed++;
+                try {
+                    processAgent(agentId, beliefs.get(agentId),
+                                 attractors.getOrDefault(agentId, List.of()),
+                                 existingTensions.getOrDefault(agentId, List.of()),
+                                 tenantId, cognitiveSubgraphs.getFirst().id());
+                    detect.item(processed, processed, 0, agentId);
+                } catch (Exception e) {
+                    LOG.log(Level.WARNING,
+                            agentId + ": dissonance detection failed (non-fatal)", e);
+                }
             }
         }
     }
