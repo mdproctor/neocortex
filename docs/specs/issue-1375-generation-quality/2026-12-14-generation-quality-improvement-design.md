@@ -15,6 +15,12 @@ The generation pipeline uses a single monolithic LLM prompt (`MindMapExtractor.S
 
 Additionally, the quality baseline (`quality-baseline.json`) is overwritten on every test run, making it impossible to measure improvement. Run-to-run variance (observed: 1369 vs 1370 nodes, 18235 vs 18303 edges) has not been characterized.
 
+Note: the contradiction explosion (123→540) is primarily a gestation problem — consolidation phases create contradictions that other phases then flag, producing an oscillation at ~280 mutations/pass that never converges (#1387). Multi-pass extraction may add more raw material for this cycle (more relationships = more contradiction surface area), but the root cause is in the gestation phases, not extraction quality. This spec does not modify gestation phases.
+
+### Acceptance criteria coverage
+
+This spec covers ACs 1 (cross-subject comparison framework), 2 (prompt versioning and quality tracking), and partially AC 4 (extraction utilities — the multi-pass architecture itself is a reusable extraction pattern). ACs 3 (multi-angle experiment documented with results) and 5 (measurable quality improvement documented with metrics) require running the pipeline and documenting results, which is execution work following this spec. Those ACs are inherently iterative per the issue description.
+
 ## Solution
 
 Three workstreams:
@@ -62,7 +68,7 @@ public record MetricRange(
 
 A dedicated test class `GenerationVarianceTest` (tagged `llm-eval-variance`, excluded from normal CI) runs the generation pipeline N times (configurable, default 5) on the same passages and computes the variance envelope. The envelope is written to `biographies/<subject>/variance-envelope.json`.
 
-Quality improvement claims require: `(new_mean - old_mean) > 2 * max(new_stddev, old_stddev)` — a signal-to-noise threshold.
+Quality improvement claims require: `(new_mean - old_mean) > 2 * sqrt(new_stddev^2/n + old_stddev^2/n)` — using combined standard error for a ~95% confidence threshold under normality. With n=5 this is not formally significant but provides a defensible heuristic.
 
 #### DarwinGenerationTest baseline
 
@@ -72,8 +78,14 @@ Quality improvement claims require: `(new_mean - old_mean) > 2 * max(new_stddev,
 public record GenerationBaseline(
     String subject,
     String promptVersion,
+    String pipeline,          // "generation" or "engram-import" — provenance
     Instant generatedAt,
     int passagesProcessed,
+    QualitySnapshot preGestation,
+    QualitySnapshot postGestation
+) {}
+
+public record QualitySnapshot(
     int nodes,
     int edges,
     int memories,
@@ -85,6 +97,8 @@ public record GenerationBaseline(
     Map<String, Integer> edgesByType
 ) {}
 ```
+
+The pre/post-gestation distinction separates extraction quality (pre) from gestation quality (post). The `pipeline` field disambiguates `generation-baseline.json` (generation pathway) from `quality-baseline.json` (engram import pathway).
 
 Written to `biographies/darwin/generation-baseline.json` (pinned) and `biographies/darwin/generation-latest.json` (per-run).
 
@@ -192,17 +206,20 @@ Rules:
 - Respond with valid JSON only
 ```
 
-The user prompt includes: the passage text, the list of entities from Pass 1, and the type schemas from TypeRegistry.
+The user prompt includes: the passage text, the list of entities from Pass 1, type schemas from TypeRegistry, and **existing graph state** for each entity (current properties and neighbour edges from the store). The graph context is essential for contradiction detection — without it, Pass 2 can only detect intra-passage contradictions, not conflicts with existing graph data.
+
+**Interaction with KnowledgeEnrichmentPhase:** Pass 2 enriches from passage text evidence. `KnowledgeEnrichmentPhase` (during gestation) enriches from general knowledge via gap detection. These serve different purposes — Pass 2 captures what the text says; the gestation phase fills gaps the text doesn't cover. If they produce conflicting property values, `ContradictionResolutionPhase` resolves them normally. No special coordination is needed.
 
 #### Pass 3 — Cross-Passage Synthesis (once per generation run)
 
 After all passages are processed, one LLM call receives all extracted entity names grouped by type, and asks for missed cross-passage relationships:
 
 ```
-You are a knowledge graph synthesis agent. Below is a complete list of
-entities extracted from a biographical text, grouped by type. Identify
-RELATIONSHIPS between entities that were mentioned in different passages
-and may not have been connected during per-passage extraction.
+You are a knowledge graph synthesis agent. Below is a list of entities
+extracted from a biographical text, grouped by type, along with passage
+excerpts where each entity was mentioned. Identify RELATIONSHIPS between
+entities that appeared in different passages and were not connected during
+per-passage extraction.
 
 Focus on:
 - Mentor/student, collaborator, rival, friend relationships
@@ -214,15 +231,16 @@ Respond with JSON:
 {
   "relationships": [
     {"source": "entity name", "target": "entity name", "type": "relationship-type",
-     "confidence": "INFERRED", "reason": "brief explanation"}
+     "confidence": "INFERRED", "reason": "textual evidence from the passages"}
   ]
 }
 
-Only include relationships that are well-supported by common knowledge about
-this subject. Do not speculate.
+Only include relationships supported by the passage text provided. Do not
+add relationships from general knowledge — the extraction pipeline captures
+only what the source text contains.
 ```
 
-The user prompt includes: all entity names grouped by subgraph type, the subject name, and registered edge types.
+The user prompt includes: entity names grouped by subgraph type with passage excerpts where each entity was mentioned, the subject name, and registered edge types. To manage token budget, entities are capped at 500 (prioritized by edge count — entities with fewer edges benefit most from synthesis). If the entity count exceeds 500, synthesis runs in chunked passes partitioned by subgraph type.
 
 #### MindMapExtractor changes
 
@@ -303,7 +321,8 @@ to:
 for each passage:
     structure = extractor.parseStructure(annotated, tenantId)
     extractor.apply(structure, tenantId, principalId)  // entities + relationships into graph
-    enrichment = extractor.parseEnrichment(passage.text(), structure.entityNames(), tenantId)
+    entityNames = structure.entities().stream().map(ParsedEntity::name).toList()
+    enrichment = extractor.parseEnrichment(passage.text(), entityNames, tenantId)
     applyEnrichment(enrichment, tenantId)  // property updates, PAD, cognitive entities
 
 after all passages:
@@ -313,18 +332,11 @@ after all passages:
 
 The `applyEnrichment()` method:
 1. For each `EntityEnrichment`: resolve the entity by name, call `store.updateNode()` with the new properties and PAD values.
-2. For each `cognitiveEntity`: create a new node in the COGNITIVE subgraph with `cognitiveKind` property, then create a `holds` edge from the holder entity to the cognitive entity. The holder is resolved by name from the graph.
+2. For each `cognitiveEntity`: create a new node in the COGNITIVE subgraph with `cognitiveKind` property, then create a typed edge from the holder entity to the cognitive entity using the specific edge type `holds-{cognitiveKind}` (e.g. `holds-belief`, `holds-intention`, `holds-fear`). These edge types are registered via `store.registerEdgeType()` in `GenerationPipeline.createSubgraphs()`. The holder is resolved by name from the graph.
 
 #### Backward compatibility
 
-The existing single-pass `parse()` and `extract()` methods remain. `GenerationConfig` gains a new field:
-
-```java
-public record GenerationConfig(
-    // ... existing fields ...
-    boolean multiPassEnabled   // default true for new code, false preserves old behaviour
-) {}
-```
+The existing `parse(String, String, List<String>)` and `extract()` methods remain on `MindMapExtractor` for the conversation pathway (they serve a different caller — real-time conversation extraction, not batch generation). The `parse(AnnotatedPassage, String)` overload is removed — `GenerationPipeline` uses the multi-pass methods unconditionally. No `multiPassEnabled` flag — pre-release, no consumers.
 
 ### Workstream 3: Prompt Versioning
 
@@ -377,8 +389,15 @@ This is infrastructure only — exercised when Franklin (#1365) produces its fir
 
 ### Integration tests (tagged `llm-eval`)
 
-- `DarwinGenerationTest` — updated to use multi-pass extraction, produce `generation-latest.json`, assert against pinned `generation-baseline.json`
-- New assertions: orphan ratio < pinned baseline, entity reference coverage > pinned baseline, contradiction count < pinned baseline
+**Experimental protocol — control before treatment:**
+
+1. First: run `DarwinGenerationTest` with 26 passages using the existing single-pass extraction (`v1-monolithic`). This establishes `generation-baseline.json` as the control — the pinned reference.
+2. Then: switch to multi-pass extraction (`v2-multipass`) and run again. Compare `generation-latest.json` against the pinned control.
+
+This isolates the extraction method as the only variable. Without step 1, changing both passage count (10→26) and extraction method simultaneously confounds the comparison.
+
+- `DarwinGenerationTest` — updated to run all 26 passages, produce `generation-latest.json`, assert against pinned `generation-baseline.json`
+- New assertions: `postGestation.orphanRatio` < pinned baseline, `preGestation.orphanRatio` < pinned baseline (extraction quality), `postGestation.entityReferenceCoverage` > pinned baseline
 
 ### Variance test (tagged `llm-eval-variance`)
 
@@ -402,15 +421,16 @@ This is infrastructure only — exercised when Franklin (#1365) produces its fir
 | # | Title | Scale | Depends on |
 |---|-------|-------|-----------|
 | 1 | Variance envelope infrastructure (`VarianceEnvelope`, `MetricRange`, file I/O) | S/Low | — |
-| 2 | Baseline pinning (`GenerationBaseline`, split baseline/latest, `.gitignore`) | S/Low | — |
+| 2 | Baseline pinning (`GenerationBaseline`, `QualitySnapshot`, split baseline/latest, `.gitignore`) | S/Low | — |
 | 3 | Prompt version constant and quality file format | XS/Low | #2 |
-| 4 | Structure extraction prompt + `parseStructure()` + `ExtractionJsonParser` reuse | M/Med | — |
-| 5 | Enrichment extraction prompt + `parseEnrichment()` + `EnrichmentJsonParser` | M/Med | — |
-| 6 | Cross-passage synthesis prompt + `parseSynthesis()` | S/Med | — |
-| 7 | `GenerationPipeline` multi-pass wiring + `GenerationConfig.multiPassEnabled` | M/Med | #4, #5, #6 |
-| 8 | `DarwinGenerationTest` update — full 26 passages, quality assertions, baseline output | M/Med | #2, #3, #7 |
-| 9 | Cross-subject comparison framework (`QualityComparison`) | S/Low | #2 |
-| 10 | `GenerationVarianceTest` — multi-run variance measurement | S/Med | #1, #7 |
+| 4 | `DarwinGenerationTest` update — full 26 passages, quality assertions, baseline output (v1 control) | M/Med | #2, #3 |
+| 5 | Structure extraction prompt + `parseStructure()` + `ExtractionJsonParser` reuse | M/Med | — |
+| 6 | Enrichment extraction prompt + `parseEnrichment()` + `EnrichmentJsonParser` + graph context | M/Med | — |
+| 7 | Cross-passage synthesis prompt + `parseSynthesis()` + entity cap + chunking | S/Med | — |
+| 8 | `GenerationPipeline` multi-pass wiring, remove `parse(AnnotatedPassage)`, register cognitive edge types | M/Med | #5, #6, #7 |
+| 9 | Run DarwinGenerationTest with multi-pass (v2), compare against v1 control baseline | M/Med | #4, #8 |
+| 10 | Cross-subject comparison framework (`QualityComparison`) | S/Low | #2 |
+| 11 | `GenerationVarianceTest` — multi-run variance measurement | S/Med | #1, #8 |
 
 ## References
 
