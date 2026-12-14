@@ -2,35 +2,47 @@
 
 ## Last Session
 
-Completed two issues: #1364 (Darwin pipeline validation bookkeeping) and #1374 (convergence verification).
+Completed #1375 — Generation quality improvement (Phase E of pipeline cycle epic #1370).
 
-**#1364:** Added entity reference coverage measurement (named entities 66%, places 83%, goals 3.6%), quality-baseline.json regression baseline, and RegressionBaselines test class with bounded assertions. All acceptance criteria checked and issue updated.
+Split the monolithic LLM extraction prompt into three focused sequential passes:
+- **Pass 1 (Structure):** entities + relationships only, with connectivity enforcement
+- **Pass 2 (Enrichment):** properties, PAD affect, cognitive entities with graph context
+- **Pass 3 (Synthesis):** cross-passage relationship discovery after all passages processed
 
-**#1374:** Added `PhaseOutcome` mutation counting to all 17 consolidation phases. Empirical convergence result: 7463→281 mutations in 3 passes (96% reduction), then plateau at ~280 from idempotent property writes. Added `PassResult`, `ConvergenceResult` records and `ConvergenceVerification` test class. Filed #1386 (QualityRemediation semantic mismatch) and #1387 (idempotent write inflation) from code review.
+Added quality measurement infrastructure:
+- `GenerationBaseline` / `QualitySnapshot` records with pre/post-gestation distinction and pipeline provenance
+- `BaselineIO` for Jackson-based JSON serialization
+- `VarianceEnvelope` / `MetricRange` with Bessel-corrected sample stdDev and combined standard error significance test
+- `QualityComparison` for cross-subject analysis (framework ready, exercised when Franklin lands)
+- Prompt version tracking via `MindMapExtractor.PROMPT_VERSION` ("v2-multipass")
 
-Key architectural insight: an engram is just a lesser connectome — re-ingestion is not a separate pipeline, it's continuing gestation passes on the same stores.
+Updated `DarwinGenerationTest` to use all 26 biography passages (was 10) with quality baseline output. Registered cognitive edge types (`holds-belief`, `holds-intention`, etc.) in `GenerationPipeline.createSubgraphs()`.
 
-9 commits on issue-1374 branch, 1 commit on issue-1380 branch (entity ref coverage).
+Code review applied 6 fixes: Bessel's correction in variance, holder assertion in EnrichmentJsonParserTest, nodesBySubgraph computation in test snapshot, entity query limit increase (1000→10000), subgraph lookup hoist, .gitignore additions.
 
 ## Immediate Next Step
 
-#1375 — Generation quality improvement. This is Phase E of the pipeline cycle epic (#1370). Not yet started. The convergence work provides the measurement infrastructure; #1375 is about improving the quality of the extraction itself.
+#1365 — Commission Franklin through Java pipeline (L/Med). This is the next queue item. The generation pipeline now has multi-pass extraction, quality baselines, and variance measurement — Franklin would be the first subject to exercise the cross-subject comparison framework.
 
 ## Queue State
 
-Active: #1375 (Generation quality improvement). Done on branch: #1364, #1374, #1376, #1362, #1371, #1372, #1361, #1373, #1380. Waiting: #1365, #1381, #1382, #1383.
+Active: #1365. Waiting: #1380, #1381, #1382, #1383. Deferred: GenerationVarianceTest multi-run class (S/Low).
 
-## Open Issues Filed This Session
+## Review Notes (not filed as issues)
 
-- #1386 — QualityRemediationPhase maps RESOLVED to nodesAdded incorrectly (S/Med)
-- #1387 — GoalPrioritizationPhase idempotent writes inflate mutation count (M/Med, blocks #1382)
+- `parseEnrichment` user prompt includes entity properties but not neighbour edges (spec says both — improvement opportunity)
+- `parseSynthesis` lists entity names but not passage excerpts (token budget tradeoff)
+- `QualityComparison` outlier threshold changed from >0.2 to >=0.15 (framework not exercised yet)
+- PROMPT_VERSION started at v2 (spec said start v1, switch to v2 — control run hasn't happened)
 
 ## References
 
-- `mindmap-intelligence/.../PhaseOutcome.java` — mutation counting record
-- `mindmap-intelligence/.../PassResult.java` — per-pass aggregation
-- `mindmap-intelligence/.../ConvergenceResult.java` — convergence state
-- `memory-seeding/.../DarwinGestationTest.java` — convergence test (ConvergenceVerification class)
-- `docs/specs/issue-1374-re-ingestion-convergence/` — convergence verification design spec
-- `docs/blog/2026-12-13-mdp07-does-the-graph-settle.md` — diary entry
-- `biographies/darwin/quality-baseline.json` — regression baseline with convergence metadata
+- `docs/specs/issue-1375-generation-quality/2026-12-14-generation-quality-improvement-design.md` — design spec
+- `docs/plans/2026-12-14-generation-quality-improvement.md` — implementation plan
+- `docs/blog/2026-12-14-mdp08-why-the-graph-was-half-orphans.md` — diary entry
+- `mindmap-intelligence/.../MindMapExtractor.java` — 3 new prompts + parse methods
+- `mindmap-intelligence/.../EnrichmentJsonParser.java` — enrichment response parser
+- `generation-pipeline/.../GenerationPipeline.java` — multi-pass wiring
+- `generation-pipeline/.../GenerationBaseline.java` — quality baseline record
+- `generation-pipeline/.../VarianceEnvelope.java` — variance measurement
+- `generation-pipeline/.../QualityComparison.java` — cross-subject comparison
