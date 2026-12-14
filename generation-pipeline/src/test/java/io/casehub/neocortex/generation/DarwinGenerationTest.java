@@ -72,7 +72,7 @@ class DarwinGenerationTest {
 
     @Test
     void allPassagesProcessed() {
-        assertThat(result.passagesProcessed()).isEqualTo(10);
+        assertThat(result.passagesProcessed()).isEqualTo(26);
     }
 
     @Test
@@ -82,7 +82,7 @@ class DarwinGenerationTest {
 
     @Test
     void memoriesCreated() {
-        assertThat(result.memoriesCreated()).isEqualTo(10);
+        assertThat(result.memoriesCreated()).isEqualTo(26);
     }
 
     @Test
@@ -90,6 +90,42 @@ class DarwinGenerationTest {
         var nodes = mindMap.search(MindMapQuery.of(TENANT, 1000));
         assertThat(nodes).hasSizeGreaterThan(5);
     }
+
+    @Test
+    void qualityBaselineWritten() throws Exception {
+        var allNodes   = mindMap.search(MindMapQuery.of(TENANT, 10000));
+        int totalNodes = allNodes.size();
+        int orphans    = 0;
+        for (var node : allNodes) {
+            if (mindMap.neighbors(node.id(), TENANT).isEmpty()) {orphans++;}
+        }
+        double orphanRatio = totalNodes > 0 ? (double) orphans / totalNodes : 0;
+
+        var snapshot = new QualitySnapshot(
+                totalNodes,
+                result.edgesCreated(),
+                result.memoriesCreated(),
+                orphanRatio,
+                0.0,
+                0,
+                0,
+                java.util.Map.of(),
+                java.util.Map.of());
+        var baseline = new GenerationBaseline("darwin", io.casehub.neocortex.mindmap.intelligence.MindMapExtractor.PROMPT_VERSION,
+                                              "generation", java.time.Instant.now(), result.passagesProcessed(), snapshot, snapshot);
+
+        java.nio.file.Path latestPath = java.nio.file.Path.of("biographies/darwin/generation-latest.json");
+        if (java.nio.file.Files.exists(latestPath.getParent())) {
+            BaselineIO.write(baseline, latestPath);
+        }
+
+        System.out.println("=== Quality Snapshot ===");
+        System.out.printf("Prompt version: %s%n", baseline.promptVersion());
+        System.out.printf("Nodes: %d, Edges: %d, Memories: %d%n", snapshot.nodes(), snapshot.edges(), snapshot.memories());
+        System.out.printf("Orphan ratio: %.3f (%d/%d)%n", snapshot.orphanRatio(), orphans, totalNodes);
+        System.out.println("========================");
+    }
+
 
     private MindMapExtractor createExtractorOrSkip(
             InMemoryMindMapStore store) {
