@@ -101,6 +101,12 @@ class DarwinGenerationTest {
         }
         double orphanRatio = totalNodes > 0 ? (double) orphans / totalNodes : 0;
 
+        var nodesBySubgraph = new java.util.LinkedHashMap<String, Integer>();
+        for (var sg : mindMap.listSubgraphs(TENANT)) {
+            int count = mindMap.nodesIn(sg.id(), TENANT).size();
+            if (count > 0) nodesBySubgraph.put(sg.type(), count);
+        }
+
         var snapshot = new QualitySnapshot(
                 totalNodes,
                 result.edgesCreated(),
@@ -109,7 +115,7 @@ class DarwinGenerationTest {
                 0.0,
                 0,
                 0,
-                java.util.Map.of(),
+                nodesBySubgraph,
                 java.util.Map.of());
         var baseline = new GenerationBaseline("darwin", io.casehub.neocortex.mindmap.intelligence.MindMapExtractor.PROMPT_VERSION,
                                               "generation", java.time.Instant.now(), result.passagesProcessed(), snapshot, snapshot);

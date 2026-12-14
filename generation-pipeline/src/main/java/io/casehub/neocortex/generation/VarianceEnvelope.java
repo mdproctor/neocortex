@@ -54,7 +54,7 @@ public record VarianceEnvelope(
         for (double v : values) {
             variance += (v - mean) * (v - mean);
         }
-        double stdDev = Math.sqrt(variance / values.length);
+        double stdDev = values.length > 1 ? Math.sqrt(variance / (values.length - 1)) : 0;
         double cv = mean != 0 ? stdDev / Math.abs(mean) : 0;
         metrics.put(name, new MetricRange(mean, stdDev, min, max, cv));
     }
