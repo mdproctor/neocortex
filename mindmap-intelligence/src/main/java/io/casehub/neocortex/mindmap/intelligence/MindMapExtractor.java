@@ -48,7 +48,7 @@ public class MindMapExtractor {
 
     private static final Logger LOG = Logger.getLogger(MindMapExtractor.class.getName());
     private static final int MAX_CONTEXT_NODES = 20;
-    public static final  String PROMPT_VERSION = "v1-monolithic";
+    public static final  String PROMPT_VERSION = "v2-multipass";
     private static final String STRUCTURE_PROMPT = """
                                                    You are a knowledge graph structure extraction agent. Given a text passage \
                                                    and existing graph context, extract ENTITIES and RELATIONSHIPS.
@@ -296,14 +296,6 @@ public class MindMapExtractor {
         if (llmResponse == null) {return null;}
 
         return ExtractionJsonParser.parse(llmResponse);
-    }
-
-    public ParsedExtraction parse(AnnotatedPassage annotated, String tenantId) {
-        String enrichedText = buildAnnotatedPrompt(annotated);
-        List<String> recentEntityNames = annotated.trieMatches().stream()
-                                                  .map(ResolvedEntity::entityName)
-                                                  .toList();
-        return parse(enrichedText, tenantId, recentEntityNames);
     }
 
     public ParsedExtraction parseStructure(AnnotatedPassage annotated, String tenantId) {
