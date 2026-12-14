@@ -6,7 +6,6 @@ import io.casehub.neocortex.cognitive.index.CognitiveDefaults;
 import io.casehub.neocortex.cognitive.index.EffectiveCognitiveDefaults;
 import io.casehub.neocortex.cognitive.index.ExtractionBiasDefaults;
 import io.casehub.neocortex.mindmap.AnnotatedPassage;
-import io.casehub.neocortex.mindmap.CandidateEntity;
 import io.casehub.neocortex.mindmap.EdgeInput;
 import io.casehub.neocortex.mindmap.EdgeTypeDefinition;
 import io.casehub.neocortex.mindmap.MindMapConfidenceDefaults;
@@ -17,8 +16,8 @@ import io.casehub.neocortex.mindmap.MindMapStore;
 import io.casehub.neocortex.mindmap.MindMapSubgraph;
 import io.casehub.neocortex.mindmap.NodeActivity;
 import io.casehub.neocortex.mindmap.NodeInput;
-import io.casehub.neocortex.mindmap.ResolvedEntity;
 import io.casehub.neocortex.mindmap.NodeUpdate;
+import io.casehub.neocortex.mindmap.ResolvedEntity;
 import io.casehub.neocortex.mindmap.SchemaField;
 import io.casehub.neocortex.mindmap.SubgraphInput;
 import io.casehub.neocortex.mindmap.SubgraphTypes;
@@ -49,6 +48,8 @@ public class MindMapExtractor {
 
     private static final Logger LOG = Logger.getLogger(MindMapExtractor.class.getName());
     private static final int MAX_CONTEXT_NODES = 20;
+    public static final  String PROMPT_VERSION = "v1-monolithic";
+
 
     private static final String SYSTEM_PROMPT = """
                                                 You are a knowledge graph extraction agent. Given a conversation turn \
