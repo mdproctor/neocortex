@@ -51,6 +51,40 @@ public class MindMapExtractor {
     private static final Logger LOG = Logger.getLogger(MindMapExtractor.class.getName());
     private static final int MAX_CONTEXT_NODES = 20;
     public static final  String PROMPT_VERSION = "v1-monolithic";
+    private static final String STRUCTURE_PROMPT = """
+                                                   You are a knowledge graph structure extraction agent. Given a text passage \
+                                                   and existing graph context, extract ENTITIES and RELATIONSHIPS.
+                                                   
+                                                   Your primary goal is CONNECTIVITY: every entity MUST connect to at least one \
+                                                   other entity via a relationship. An isolated entity with no relationships is \
+                                                   a failure.
+                                                   
+                                                   Respond with a JSON object:
+                                                   {
+                                                     "entities": [
+                                                       {"name": "...", "type": "PERSON|PROJECT|RESEARCH_AREA|ORGANISATION|CONCEPT|GENERAL|PLACE|ACTIVITY", \
+                                                   "confidence": "STATED|INFERRED|SPECULATED"}
+                                                     ],
+                                                     "relationships": [
+                                                       {"source": "entity name", "target": "entity name", "type": "relationship-type", \
+                                                   "confidence": "STATED|INFERRED|SPECULATED"}
+                                                     ],
+                                                     "mentions": [
+                                                       {"entity": "canonical entity name", "surface": "exact text", "index": 0}
+                                                     ]
+                                                   }
+                                                   
+                                                   Rules:
+                                                   - Extract entities and relationships explicitly or strongly implied in the text
+                                                   - EVERY entity MUST have at least one relationship. If you cannot find a \
+                                                   relationship for an entity, do not extract it
+                                                   - Create cross-type relationships: person→concept (influenced-by), \
+                                                   person→project (created, contributed-to), person→place (lived-in, visited), \
+                                                   person→organisation (member-of), person→goal (pursues)
+                                                   - Use existing graph context to avoid duplicates
+                                                   - Use recently mentioned entities to resolve pronouns
+                                                   - Report every mention (including pronouns and definite descriptions)
+                                                   - Respond with valid JSON only""";
 
 
     private static final String SYSTEM_PROMPT = """
@@ -232,6 +266,21 @@ public class MindMapExtractor {
                                                   .map(ResolvedEntity::entityName)
                                                   .toList();
         return parse(enrichedText, tenantId, recentEntityNames);
+    }
+
+    public ParsedExtraction parseStructure(AnnotatedPassage annotated, String tenantId) {
+        if (annotated == null || annotated.originalText().isBlank()) {return null;}
+        if (agentProviderInstance.isUnsatisfied()) {return null;}
+
+        String enrichedText = buildAnnotatedPrompt(annotated);
+        List<String> recentEntityNames = annotated.trieMatches().stream()
+                                                  .map(ResolvedEntity::entityName).toList();
+        Map<String, List<MindMapEdge>> context =
+                retrieveContext(enrichedText, tenantId, recentEntityNames);
+        String userPrompt  = buildUserPrompt(enrichedText, context, recentEntityNames, tenantId);
+        String llmResponse = invokeLlm(STRUCTURE_PROMPT, userPrompt);
+        if (llmResponse == null) {return null;}
+        return ExtractionJsonParser.parse(llmResponse);
     }
 
 
