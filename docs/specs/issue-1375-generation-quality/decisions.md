@@ -55,3 +55,15 @@
 **Sources:** `biographies/darwin/corpus/passages.json` (26 passages, ~2800 chars avg)
 **Exploration:** quick
 **Status:** captured
+
+## D6: Prompt versioning — version constant in code
+
+**Choice:** A `PROMPT_VERSION` string constant in `MindMapExtractor` (e.g. `"v2-multipass"`), written into `quality-latest.json` alongside the metrics. Git history provides the full prompt diff.
+**Alternatives:**
+- Externalized prompt template files — more flexible but adds file management for prompts tightly coupled to Java code (schema fields, entity types)
+- Prompt registry with metadata — full audit trail but heavy for iterative test-suite work
+**Rationale:** We're iterating prompts in a test suite, not running A/B experiments across deployments. A version constant plus git history is sufficient to correlate prompt changes with quality outcomes.
+**Trade-offs:** No runtime prompt swapping. Prompt changes require code changes. Acceptable since prompts reference Java-specific types and schemas.
+**Sources:** `MindMapExtractor.java` (current prompt structure)
+**Exploration:** quick
+**Status:** captured
