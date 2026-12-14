@@ -1,0 +1,2719 @@
+{
+  "subject" : "Charles Darwin",
+  "entities" : [ {
+    "id" : "charles-darwin",
+    "name" : "Charles Robert Darwin",
+    "type" : "PERSON",
+    "significance" : "Subject — English naturalist (1809–1882), originator of the theory of evolution by natural selection"
+  }, {
+    "id" : "robert-waring-darwin",
+    "name" : "Robert Waring Darwin",
+    "type" : "PERSON",
+    "significance" : "Father; wealthy physician in Shrewsbury; initially opposed Beagle voyage; financed Darwin's career"
+  }, {
+    "id" : "susannah-darwin",
+    "name" : "Susannah Darwin (née Wedgwood)",
+    "type" : "PERSON",
+    "significance" : "Mother; daughter of Josiah Wedgwood I; died when Darwin was eight"
+  }, {
+    "id" : "erasmus-darwin-grandfather",
+    "name" : "Erasmus Darwin (grandfather)",
+    "type" : "PERSON",
+    "significance" : "Paternal grandfather; physician, poet, natural philosopher; author of Zoonomia proposing proto-evolutionary ideas"
+  }, {
+    "id" : "josiah-wedgwood-i",
+    "name" : "Josiah Wedgwood I",
+    "type" : "PERSON",
+    "significance" : "Maternal grandfather; founder of Wedgwood pottery; anti-slavery campaigner; source of family wealth"
+  }, {
+    "id" : "josiah-wedgwood-ii",
+    "name" : "Josiah Wedgwood II",
+    "type" : "PERSON",
+    "significance" : "Uncle and father-in-law; persuaded Robert Darwin to allow Charles to join the Beagle voyage"
+  }, {
+    "id" : "emma-darwin",
+    "name" : "Emma Darwin (née Wedgwood)",
+    "type" : "PERSON",
+    "significance" : "Wife; first cousin; married 1839; devoted caregiver during his chronic illness; devout Christian whose faith contrasted with his doubts"
+  }, {
+    "id" : "erasmus-alvey-darwin",
+    "name" : "Erasmus Alvey Darwin",
+    "type" : "PERSON",
+    "significance" : "Elder brother; companion in childhood chemistry experiments; London socialite; lifelong confidant"
+  }, {
+    "id" : "caroline-darwin",
+    "name" : "Caroline Darwin (later Wedgwood)",
+    "type" : "PERSON",
+    "significance" : "Eldest sister; partly raised Charles after their mother's death; married Josiah Wedgwood III"
+  }, {
+    "id" : "susan-darwin",
+    "name" : "Susan Elizabeth Darwin",
+    "type" : "PERSON",
+    "significance" : "Sister; helped manage The Mount household; frequent correspondent during Beagle voyage"
+  }, {
+    "id" : "marianne-darwin",
+    "name" : "Marianne Darwin (later Parker)",
+    "type" : "PERSON",
+    "significance" : "Eldest Darwin sibling; married Henry Parker"
+  }, {
+    "id" : "catherine-darwin",
+    "name" : "Emily Catherine Darwin (later Langton)",
+    "type" : "PERSON",
+    "significance" : "Youngest sister; correspondent during Beagle voyage"
+  }, {
+    "id" : "william-erasmus-darwin",
+    "name" : "William Erasmus Darwin",
+    "type" : "PERSON",
+    "significance" : "Eldest son; banker at Southampton; subject of Darwin's infant observation diary; botanical collaborator"
+  }, {
+    "id" : "anne-elizabeth-darwin",
+    "name" : "Anne Elizabeth Darwin (Annie)",
+    "type" : "PERSON",
+    "significance" : "Favourite daughter; died aged 10 in 1851 at Malvern; her death shattered Darwin's remaining religious faith"
+  }, {
+    "id" : "mary-eleanor-darwin",
+    "name" : "Mary Eleanor Darwin",
+    "type" : "PERSON",
+    "significance" : "Third child; died aged three weeks in 1842"
+  }, {
+    "id" : "henrietta-darwin",
+    "name" : "Henrietta Emma Darwin (Etty, later Litchfield)",
+    "type" : "PERSON",
+    "significance" : "Daughter; edited The Descent of Man proofs and Darwin's posthumous Autobiography"
+  }, {
+    "id" : "george-howard-darwin",
+    "name" : "George Howard Darwin",
+    "type" : "PERSON",
+    "significance" : "Son; astronomer and mathematician at Cambridge; Plumian Professor; worked on tidal theory"
+  }, {
+    "id" : "elizabeth-darwin-daughter",
+    "name" : "Elizabeth Darwin (Bessy)",
+    "type" : "PERSON",
+    "significance" : "Daughter; lived at Down House her whole life; unmarried"
+  }, {
+    "id" : "francis-darwin",
+    "name" : "Francis Darwin",
+    "type" : "PERSON",
+    "significance" : "Son; botanist; Darwin's research assistant and secretary; co-author of The Power of Movement in Plants; editor of Darwin's letters and autobiography"
+  }, {
+    "id" : "leonard-darwin",
+    "name" : "Leonard Darwin",
+    "type" : "PERSON",
+    "significance" : "Son; army officer, politician, eugenics advocate; president of the Eugenics Education Society"
+  }, {
+    "id" : "horace-darwin",
+    "name" : "Horace Darwin",
+    "type" : "PERSON",
+    "significance" : "Youngest surviving son; founded the Cambridge Scientific Instrument Company"
+  }, {
+    "id" : "charles-waring-darwin",
+    "name" : "Charles Waring Darwin",
+    "type" : "PERSON",
+    "significance" : "Youngest child; died aged 18 months of scarlet fever in June 1858, days before the Linnean Society reading"
+  }, {
+    "id" : "john-stevens-henslow",
+    "name" : "John Stevens Henslow",
+    "type" : "PERSON",
+    "significance" : "Botany professor at Cambridge; Darwin's most important mentor; recommended him for the Beagle voyage; received Darwin's specimens and letters during the voyage"
+  }, {
+    "id" : "adam-sedgwick",
+    "name" : "Adam Sedgwick",
+    "type" : "PERSON",
+    "significance" : "Geology professor at Cambridge; took Darwin on a geological field trip to Wales in 1831; later critic of Origin"
+  }, {
+    "id" : "charles-lyell",
+    "name" : "Charles Lyell",
+    "type" : "PERSON",
+    "significance" : "Foremost geologist of the age; uniformitarianism deeply influenced Darwin; closest scientific advisor; urged Darwin to publish; arranged the Linnean Society joint presentation"
+  }, {
+    "id" : "joseph-dalton-hooker",
+    "name" : "Joseph Dalton Hooker",
+    "type" : "PERSON",
+    "significance" : "Botanist; director of Kew Gardens; Darwin's closest friend and first confidant on transmutation (1844); co-arranged Linnean Society presentation"
+  }, {
+    "id" : "thomas-henry-huxley",
+    "name" : "Thomas Henry Huxley",
+    "type" : "PERSON",
+    "significance" : "'Darwin's Bulldog'; foremost public defender of evolution; debated Wilberforce at Oxford 1860; comparative anatomist"
+  }, {
+    "id" : "alfred-russel-wallace",
+    "name" : "Alfred Russel Wallace",
+    "type" : "PERSON",
+    "significance" : "Co-discoverer of natural selection; his 1858 Ternate letter precipitated publication of Origin; independent field naturalist in Malay Archipelago"
+  }, {
+    "id" : "asa-gray",
+    "name" : "Asa Gray",
+    "type" : "PERSON",
+    "significance" : "Harvard botanist; Darwin's chief American ally; argued natural selection was compatible with theism; arranged pirated US edition of Origin"
+  }, {
+    "id" : "ernst-haeckel",
+    "name" : "Ernst Haeckel",
+    "type" : "PERSON",
+    "significance" : "German zoologist; chief continental champion of Darwinism; coined 'ecology' and 'phylogeny'; biogenetic law"
+  }, {
+    "id" : "robert-fitzroy",
+    "name" : "Robert FitzRoy",
+    "type" : "PERSON",
+    "significance" : "Captain of HMS Beagle; aristocrat; needed a gentleman companion for the voyage; later became meteorology pioneer; opposed Origin; died by suicide 1865"
+  }, {
+    "id" : "richard-owen",
+    "name" : "Richard Owen",
+    "type" : "PERSON",
+    "significance" : "Leading comparative anatomist; initially described Darwin's fossil mammals; coined 'dinosaur'; became Darwin's most formidable scientific opponent; anonymous hostile reviews"
+  }, {
+    "id" : "john-gould",
+    "name" : "John Gould",
+    "type" : "PERSON",
+    "significance" : "Ornithologist at Zoological Society; identified Galápagos specimens as distinct species of finch, catalysing Darwin's thinking on speciation"
+  }, {
+    "id" : "thomas-robert-malthus",
+    "name" : "Thomas Robert Malthus",
+    "type" : "PERSON",
+    "significance" : "Clergyman-economist; his Essay on the Principle of Population (read September 1838) gave Darwin the mechanism of natural selection via struggle for existence"
+  }, {
+    "id" : "jean-baptiste-lamarck",
+    "name" : "Jean-Baptiste Lamarck",
+    "type" : "PERSON",
+    "significance" : "French naturalist; proposed inheritance of acquired characteristics; Darwin's chief evolutionary predecessor; Darwin distanced himself from Lamarckism but pangenesis partially resembled it"
+  }, {
+    "id" : "alexander-von-humboldt",
+    "name" : "Alexander von Humboldt",
+    "type" : "PERSON",
+    "significance" : "Prussian explorer-naturalist; his Personal Narrative inspired Darwin to travel to the tropics; model for scientific exploration"
+  }, {
+    "id" : "john-lubbock",
+    "name" : "John Lubbock (Lord Avebury)",
+    "type" : "PERSON",
+    "significance" : "Downe neighbour; protégé; archaeologist and entomologist; pallbearer at Darwin's funeral; Liberal MP"
+  }, {
+    "id" : "herbert-spencer",
+    "name" : "Herbert Spencer",
+    "type" : "PERSON",
+    "significance" : "Philosopher; coined 'survival of the fittest'; Darwin adopted the phrase in later editions of Origin; Social Darwinism (which Darwin did not endorse)"
+  }, {
+    "id" : "francis-galton",
+    "name" : "Francis Galton",
+    "type" : "PERSON",
+    "significance" : "Half-cousin; polymath; founded eugenics and biometrics; inspired by Origin; developed statistical methods for heredity"
+  }, {
+    "id" : "robert-grant",
+    "name" : "Robert Edmond Grant",
+    "type" : "PERSON",
+    "significance" : "Edinburgh mentor; Lamarckian zoologist; introduced Darwin to invertebrate marine biology and transmutation ideas"
+  }, {
+    "id" : "robert-chambers",
+    "name" : "Robert Chambers",
+    "type" : "PERSON",
+    "significance" : "Anonymous author of Vestiges of the Natural History of Creation (1844); tested public reaction to evolution; controversial reception warned Darwin"
+  }, {
+    "id" : "samuel-wilberforce",
+    "name" : "Samuel Wilberforce (Bishop)",
+    "type" : "PERSON",
+    "significance" : "Bishop of Oxford; debated Huxley at the 1860 Oxford meeting of the BAAS; coached by Owen; iconic moment in the evolution controversy"
+  }, {
+    "id" : "st-george-mivart",
+    "name" : "St. George Jackson Mivart",
+    "type" : "PERSON",
+    "significance" : "Catholic zoologist; initially supportive then leading critic with On the Genesis of Species (1871); attacked natural selection's sufficiency; personal break with Darwin"
+  }, {
+    "id" : "fleeming-jenkin",
+    "name" : "Fleeming Jenkin",
+    "type" : "PERSON",
+    "significance" : "Engineer; 1867 review raised the blending inheritance objection — favourable variations would be swamped; spurred Darwin to emphasise individual variation"
+  }, {
+    "id" : "lord-kelvin",
+    "name" : "William Thomson (Lord Kelvin)",
+    "type" : "PERSON",
+    "significance" : "Physicist; calculated the Earth's age as far too short for gradual evolution; a major challenge Darwin never resolved in his lifetime"
+  }, {
+    "id" : "louis-agassiz",
+    "name" : "Louis Agassiz",
+    "type" : "PERSON",
+    "significance" : "Swiss-American zoologist at Harvard; leading scientific opponent of evolution; argued for separate divine creations; catastrophism"
+  }, {
+    "id" : "henry-walter-bates",
+    "name" : "Henry Walter Bates",
+    "type" : "PERSON",
+    "significance" : "Naturalist; discovered Batesian mimicry in Amazonian butterflies; powerful evidence for natural selection; Darwin helped publish his work"
+  }, {
+    "id" : "fritz-muller",
+    "name" : "Fritz Müller",
+    "type" : "PERSON",
+    "significance" : "German-Brazilian naturalist; Für Darwin (1864) provided embryological evidence; discovered Müllerian mimicry; extensive correspondent"
+  }, {
+    "id" : "george-robert-waterhouse",
+    "name" : "George Robert Waterhouse",
+    "type" : "PERSON",
+    "significance" : "Entomologist; curator at British Museum; described many of Darwin's Beagle insect specimens"
+  }, {
+    "id" : "leonard-jenyns",
+    "name" : "Leonard Jenyns (later Blomefield)",
+    "type" : "PERSON",
+    "significance" : "Clergyman-naturalist; Henslow's brother-in-law; nearly took the Beagle post himself; described Darwin's Beagle fish specimens"
+  }, {
+    "id" : "syms-covington",
+    "name" : "Syms Covington",
+    "type" : "PERSON",
+    "significance" : "Servant and shooting assistant on the Beagle; became Darwin's personal assistant; collected and labelled specimens; emigrated to Australia"
+  }, {
+    "id" : "john-murray",
+    "name" : "John Murray III",
+    "type" : "PERSON",
+    "significance" : "Publisher at Albemarle Street, London; published Origin of Species and most of Darwin's subsequent books"
+  }, {
+    "id" : "william-whewell",
+    "name" : "William Whewell",
+    "type" : "PERSON",
+    "significance" : "Cambridge polymath; coined 'scientist'; his philosophy of consilience of inductions shaped Darwin's argumentative strategy in Origin"
+  }, {
+    "id" : "patrick-matthew",
+    "name" : "Patrick Matthew",
+    "type" : "PERSON",
+    "significance" : "Scottish landowner; published a concept of natural selection in an appendix to Naval Timber and Arboriculture (1831); priority claim after Origin"
+  }, {
+    "id" : "edward-blyth",
+    "name" : "Edward Blyth",
+    "type" : "PERSON",
+    "significance" : "Zoologist; curator of museum of Asiatic Society of Bengal; extensive correspondent on variation and species in India; some argue he anticipated natural selection"
+  }, {
+    "id" : "charles-darwin-fox",
+    "name" : "William Darwin Fox",
+    "type" : "PERSON",
+    "significance" : "Second cousin; closest friend at Cambridge; fellow beetle collector; lifelong correspondent on natural history and family matters"
+  }, {
+    "id" : "fanny-owen",
+    "name" : "Fanny Owen (later Biddulph)",
+    "type" : "PERSON",
+    "significance" : "Early romantic interest in Shrewsbury before the Beagle voyage; married another while Darwin was at sea"
+  }, {
+    "id" : "james-manby-gully",
+    "name" : "James Manby Gully",
+    "type" : "PERSON",
+    "significance" : "Hydropathy doctor at Malvern; treated Darwin's chronic illness with water cure from 1849; Annie died under his care"
+  }, {
+    "id" : "edward-wickstead-lane",
+    "name" : "Edward Wickstead Lane",
+    "type" : "PERSON",
+    "significance" : "Hydropathy doctor at Moor Park, Farnham; treated Darwin in the late 1850s during the Origin writing period"
+  }, {
+    "id" : "bartholomew-james-sulivan",
+    "name" : "Bartholomew James Sulivan",
+    "type" : "PERSON",
+    "significance" : "Beagle lieutenant; lifelong friend; later admiral; corresponded on Falkland Islands natural history"
+  }, {
+    "id" : "john-clements-wickham",
+    "name" : "John Clements Wickham",
+    "type" : "PERSON",
+    "significance" : "First lieutenant on the Beagle; succeeded FitzRoy as captain on a later voyage"
+  }, {
+    "id" : "philip-gidley-king",
+    "name" : "Philip Gidley King",
+    "type" : "PERSON",
+    "significance" : "Midshipman on the Beagle; became friend; later settled in Australia"
+  }, {
+    "id" : "jemmy-button",
+    "name" : "Jemmy Button (Orundellico)",
+    "type" : "PERSON",
+    "significance" : "Fuegian taken to England by FitzRoy on the first Beagle voyage; returned to Tierra del Fuego; deeply impressed Darwin with questions about human nature"
+  }, {
+    "id" : "york-minster-fuegian",
+    "name" : "York Minster (El'leparu)",
+    "type" : "PERSON",
+    "significance" : "Fuegian taken to England and returned on the second Beagle voyage"
+  }, {
+    "id" : "fuegia-basket",
+    "name" : "Fuegia Basket (Yokcushlu)",
+    "type" : "PERSON",
+    "significance" : "Fuegian girl taken to England and returned on the second Beagle voyage"
+  }, {
+    "id" : "richard-matthews",
+    "name" : "Richard Matthews",
+    "type" : "PERSON",
+    "significance" : "Missionary who accompanied the Fuegians back; his failed mission illustrated the gap between 'civilised' expectations and indigenous life"
+  }, {
+    "id" : "augustus-earle",
+    "name" : "Augustus Earle",
+    "type" : "PERSON",
+    "significance" : "Artist on the Beagle for the first part of the voyage; left due to ill health in Montevideo"
+  }, {
+    "id" : "conrad-martens",
+    "name" : "Conrad Martens",
+    "type" : "PERSON",
+    "significance" : "Artist who replaced Earle on the Beagle; painted landscapes Darwin later purchased"
+  }, {
+    "id" : "george-brettingham-sowerby",
+    "name" : "George Brettingham Sowerby II",
+    "type" : "PERSON",
+    "significance" : "Conchologist and illustrator; drew plates for Darwin's barnacle monographs"
+  }, {
+    "id" : "george-john-romanes",
+    "name" : "George John Romanes",
+    "type" : "PERSON",
+    "significance" : "Protégé in Darwin's later years; pursued animal intelligence and comparative psychology; Darwin's intellectual heir in that field"
+  }, {
+    "id" : "chauncey-wright",
+    "name" : "Chauncey Wright",
+    "type" : "PERSON",
+    "significance" : "American philosopher; wrote defence of natural selection against Mivart; Darwin had it reprinted as a pamphlet"
+  }, {
+    "id" : "anton-dohrn",
+    "name" : "Anton Dohrn",
+    "type" : "PERSON",
+    "significance" : "German zoologist; founded the Stazione Zoologica in Naples; Darwin financially supported the station"
+  }, {
+    "id" : "john-scott-botanist",
+    "name" : "John Scott",
+    "type" : "PERSON",
+    "significance" : "Edinburgh gardener; Darwin mentored and financially supported him; collaborated on plant fertilisation experiments"
+  }, {
+    "id" : "benjamin-dann-walsh",
+    "name" : "Benjamin Dann Walsh",
+    "type" : "PERSON",
+    "significance" : "State entomologist of Illinois; Cambridge contemporary; extensive correspondent on insect variation and phytophagic species"
+  }, {
+    "id" : "karl-marx",
+    "name" : "Karl Marx",
+    "type" : "PERSON",
+    "significance" : "Sent Darwin a copy of Das Kapital; admired Darwin's materialist explanation of nature; Darwin politely acknowledged but was not deeply engaged"
+  }, {
+    "id" : "gregor-mendel",
+    "name" : "Gregor Mendel",
+    "type" : "PERSON",
+    "significance" : "Augustinian friar; discovered laws of inheritance (1866) that would later resolve Darwin's heredity problem; Darwin almost certainly never read his work"
+  }, {
+    "id" : "william-paley",
+    "name" : "William Paley",
+    "type" : "PERSON",
+    "significance" : "Theologian; Natural Theology and the watchmaker argument deeply influenced the young Darwin at Cambridge; Origin provided a naturalistic alternative"
+  }, {
+    "id" : "georges-cuvier",
+    "name" : "Georges Cuvier",
+    "type" : "PERSON",
+    "significance" : "French comparative anatomist; established extinction as a fact; catastrophism; his work on fossil vertebrates informed Darwin's thinking"
+  }, {
+    "id" : "frederick-william-hope",
+    "name" : "Frederick William Hope",
+    "type" : "PERSON",
+    "significance" : "Entomologist; early mentor in beetle collecting at Cambridge; founded the Hope Department of Entomology at Oxford"
+  }, {
+    "id" : "john-obadiah-westwood",
+    "name" : "John Obadiah Westwood",
+    "type" : "PERSON",
+    "significance" : "Entomologist; corresponded with Darwin on insect morphology"
+  }, {
+    "id" : "hewett-cottrell-watson",
+    "name" : "Hewett Cottrell Watson",
+    "type" : "PERSON",
+    "significance" : "Botanist; phytogeographer; one of the first to write to Darwin in support after reading Origin"
+  }, {
+    "id" : "thomas-woolner",
+    "name" : "Thomas Woolner",
+    "type" : "PERSON",
+    "significance" : "Pre-Raphaelite sculptor; informed Darwin of the 'Woolner's tip' on the human ear, which Darwin cited in Descent of Man"
+  }, {
+    "id" : "john-tyndall",
+    "name" : "John Tyndall",
+    "type" : "PERSON",
+    "significance" : "Irish physicist; X Club member; public champion of scientific naturalism; Belfast Address (1874) championed Darwinism"
+  }, {
+    "id" : "joseph-parslow",
+    "name" : "Joseph Parslow",
+    "type" : "PERSON",
+    "significance" : "Darwin's butler at Down House for over 30 years; trusted household fixture"
+  }, {
+    "id" : "william-fox-darwin-cousin",
+    "name" : "William Darwin Fox",
+    "type" : "PERSON",
+    "significance" : "Second cousin; introduced Darwin to entomology at Cambridge; lifelong correspondent"
+  }, {
+    "id" : "hugh-falconer",
+    "name" : "Hugh Falconer",
+    "type" : "PERSON",
+    "significance" : "Palaeontologist; studied Indian fossils; friendly critic who pushed Darwin on rate of change"
+  }, {
+    "id" : "andrew-ramsay",
+    "name" : "Andrew Crombie Ramsay",
+    "type" : "PERSON",
+    "significance" : "Geologist; director of the Geological Survey; ally on glaciation and geological processes"
+  }, {
+    "id" : "duke-of-argyll",
+    "name" : "George Campbell, 8th Duke of Argyll",
+    "type" : "PERSON",
+    "significance" : "Politician and author; critic of natural selection from a theistic design perspective; Reign of Law (1867)"
+  }, {
+    "id" : "the-mount-shrewsbury",
+    "name" : "The Mount, Shrewsbury",
+    "type" : "PLACE",
+    "significance" : "Darwin's birthplace and childhood home; large Georgian house built by his father"
+  }, {
+    "id" : "shrewsbury",
+    "name" : "Shrewsbury",
+    "type" : "PLACE",
+    "significance" : "Town in Shropshire; Darwin's birthplace; home of the Darwin and Owen families"
+  }, {
+    "id" : "shrewsbury-school",
+    "name" : "Shrewsbury School",
+    "type" : "PLACE",
+    "significance" : "Boarding school under Samuel Butler; Darwin was an indifferent student; developed passion for collecting"
+  }, {
+    "id" : "university-of-edinburgh",
+    "name" : "University of Edinburgh",
+    "type" : "PLACE",
+    "significance" : "Medical school where Darwin studied 1825–1827; abandoned medicine; encountered Grant and Lamarckian ideas; studied marine invertebrates"
+  }, {
+    "id" : "christs-college-cambridge",
+    "name" : "Christ's College, Cambridge",
+    "type" : "PLACE",
+    "significance" : "Studied for BA 1828–1831; Paley's rooms; met Henslow, Sedgwick, Fox; beetle collecting; intended for the clergy"
+  }, {
+    "id" : "hms-beagle",
+    "name" : "HMS Beagle",
+    "type" : "PLACE",
+    "significance" : "Ten-gun brig-sloop; second surveying voyage 1831–1836 with Darwin as gentleman naturalist; transformative five-year circumnavigation"
+  }, {
+    "id" : "cape-verde-islands",
+    "name" : "Cape Verde Islands (São Tiago)",
+    "type" : "PLACE",
+    "significance" : "First major landfall; Darwin observed volcanic geology and elevated coral beds; Lyell's Principles confirmed in the field"
+  }, {
+    "id" : "bahia-brazil",
+    "name" : "Bahia (Salvador), Brazil",
+    "type" : "PLACE",
+    "significance" : "First South American landfall; tropical forest rapture; witnessed slavery, reinforcing Darwin's abolitionist convictions"
+  }, {
+    "id" : "rio-de-janeiro",
+    "name" : "Rio de Janeiro, Brazil",
+    "type" : "PLACE",
+    "significance" : "Extended stay; collected extensively in tropical forests; revulsion at slavery"
+  }, {
+    "id" : "montevideo",
+    "name" : "Montevideo, Uruguay",
+    "type" : "PLACE",
+    "significance" : "Port of call; collected fossils at nearby sites"
+  }, {
+    "id" : "punta-alta",
+    "name" : "Punta Alta, Argentina",
+    "type" : "PLACE",
+    "significance" : "Discovery site of giant fossil mammals — Megatherium, Toxodon, Mylodon — that raised questions about extinction and succession"
+  }, {
+    "id" : "buenos-aires",
+    "name" : "Buenos Aires, Argentina",
+    "type" : "PLACE",
+    "significance" : "Port of call; inland expeditions on the pampas"
+  }, {
+    "id" : "patagonia",
+    "name" : "Patagonia",
+    "type" : "PLACE",
+    "significance" : "Extensive geological and palaeontological fieldwork; Rhea darwinii discovery; raised beds proving elevation"
+  }, {
+    "id" : "tierra-del-fuego",
+    "name" : "Tierra del Fuego",
+    "type" : "PLACE",
+    "significance" : "Encounters with Fuegian peoples profoundly shaped Darwin's thinking on human origins and the continuum between 'savages' and 'civilised' peoples"
+  }, {
+    "id" : "falkland-islands",
+    "name" : "Falkland Islands",
+    "type" : "PLACE",
+    "significance" : "Two visits; collected the Falkland Islands wolf (warrah), later extinct; geological observations"
+  }, {
+    "id" : "strait-of-magellan",
+    "name" : "Strait of Magellan",
+    "type" : "PLACE",
+    "significance" : "Navigated during Beagle voyage; geological and zoological observations"
+  }, {
+    "id" : "chiloe-island",
+    "name" : "Chiloé Island, Chile",
+    "type" : "PLACE",
+    "significance" : "Extended visits; natural history collecting; witnessed Osorno volcano eruption"
+  }, {
+    "id" : "valparaiso",
+    "name" : "Valparaíso, Chile",
+    "type" : "PLACE",
+    "significance" : "Base for Andean expeditions; fell ill; geological fieldwork in the Andes"
+  }, {
+    "id" : "concepcion-chile",
+    "name" : "Concepción, Chile",
+    "type" : "PLACE",
+    "significance" : "Witnessed aftermath of February 1835 earthquake and tsunami; confirmed Lyell's geological uplift theories"
+  }, {
+    "id" : "andes-mountains",
+    "name" : "Andes Mountains",
+    "type" : "PLACE",
+    "significance" : "Darwin crossed the Andes; found marine fossils at altitude; confirmed geological uplift; petrified forest at Agua de la Zorra"
+  }, {
+    "id" : "galapagos-islands",
+    "name" : "Galápagos Islands",
+    "type" : "PLACE",
+    "significance" : "Visited September–October 1835; observed tortoises, finches, mockingbirds, and iguanas varying by island; pivotal evidence for transmutation"
+  }, {
+    "id" : "tahiti",
+    "name" : "Tahiti",
+    "type" : "PLACE",
+    "significance" : "Visited November 1835; coral reef observations; admired the missionaries' work"
+  }, {
+    "id" : "new-zealand",
+    "name" : "New Zealand",
+    "type" : "PLACE",
+    "significance" : "Brief visit December 1835; less impressed than with Tahiti; noted introduced species and Māori culture"
+  }, {
+    "id" : "sydney-australia",
+    "name" : "Sydney, Australia",
+    "type" : "PLACE",
+    "significance" : "Visited January 1836; observed platypus; Blue Mountains excursion; noted marsupial-placental parallels"
+  }, {
+    "id" : "hobart-tasmania",
+    "name" : "Hobart, Tasmania",
+    "type" : "PLACE",
+    "significance" : "Visited February 1836; natural history observations"
+  }, {
+    "id" : "cocos-keeling-islands",
+    "name" : "Cocos (Keeling) Islands",
+    "type" : "PLACE",
+    "significance" : "Visited April 1836; tested and confirmed his coral reef subsidence theory in the field"
+  }, {
+    "id" : "mauritius",
+    "name" : "Mauritius",
+    "type" : "PLACE",
+    "significance" : "Visited April–May 1836; coral reef observations; admired the island"
+  }, {
+    "id" : "cape-of-good-hope",
+    "name" : "Cape of Good Hope, South Africa",
+    "type" : "PLACE",
+    "significance" : "Visited June 1836; met John Herschel who had written on the 'mystery of mysteries' of species origins"
+  }, {
+    "id" : "st-helena",
+    "name" : "St Helena",
+    "type" : "PLACE",
+    "significance" : "Visited July 1836; geological survey of the volcanic island"
+  }, {
+    "id" : "ascension-island",
+    "name" : "Ascension Island",
+    "type" : "PLACE",
+    "significance" : "Visited July 1836; geological observations; last significant stop before return"
+  }, {
+    "id" : "london-gower-street",
+    "name" : "12 Upper Gower Street, London ('Macaw Cottage')",
+    "type" : "PLACE",
+    "significance" : "Darwin's first married home 1839–1842; period of intense London scientific activity"
+  }, {
+    "id" : "down-house",
+    "name" : "Down House, Downe, Kent",
+    "type" : "PLACE",
+    "significance" : "Darwin's home from 1842 until his death; laboratory, greenhouse, and setting for 40 years of research; now a museum"
+  }, {
+    "id" : "sandwalk",
+    "name" : "The Sandwalk",
+    "type" : "PLACE",
+    "significance" : "'Darwin's thinking path' at Down House; gravel walk where he took daily constitutionals and worked through ideas"
+  }, {
+    "id" : "maer-hall",
+    "name" : "Maer Hall, Staffordshire",
+    "type" : "PLACE",
+    "significance" : "Home of the Wedgwood family; Darwin's favourite childhood retreat; where Josiah II persuaded Robert to allow the Beagle voyage; Emma's home"
+  }, {
+    "id" : "malvern",
+    "name" : "Malvern, Worcestershire",
+    "type" : "PLACE",
+    "significance" : "Site of Dr Gully's hydropathic establishment; Darwin took the water cure here; Annie died here in 1851"
+  }, {
+    "id" : "moor-park",
+    "name" : "Moor Park, Farnham",
+    "type" : "PLACE",
+    "significance" : "Dr Lane's hydropathic establishment; Darwin sought treatment during Origin's writing"
+  }, {
+    "id" : "ilkley-yorkshire",
+    "name" : "Ilkley, Yorkshire",
+    "type" : "PLACE",
+    "significance" : "Hydropathic establishment where Darwin stayed when Origin was published in November 1859"
+  }, {
+    "id" : "westminster-abbey",
+    "name" : "Westminster Abbey",
+    "type" : "PLACE",
+    "significance" : "Darwin's burial place; funeral 26 April 1882; interred near Isaac Newton; arranged by parliamentary and scientific lobbying"
+  }, {
+    "id" : "geological-society-burlington-house",
+    "name" : "Burlington House, London",
+    "type" : "PLACE",
+    "significance" : "Home of the Geological Society and other learned societies; Darwin served as secretary of the Geological Society 1838–1841"
+  }, {
+    "id" : "linnean-society-burlington-house",
+    "name" : "Linnean Society rooms, Burlington House",
+    "type" : "PLACE",
+    "significance" : "Site of the joint Darwin–Wallace reading on 1 July 1858"
+  }, {
+    "id" : "oxford-university-museum",
+    "name" : "Oxford University Museum of Natural History",
+    "type" : "PLACE",
+    "significance" : "Site of the 1860 Huxley–Wilberforce debate at the BAAS meeting"
+  }, {
+    "id" : "downe-village",
+    "name" : "Downe, Kent",
+    "type" : "PLACE",
+    "significance" : "Village where Down House is located; Darwin was active in parish life, served as magistrate"
+  }, {
+    "id" : "royal-society",
+    "name" : "Royal Society of London",
+    "type" : "ORGANISATION",
+    "significance" : "Elected Fellow 1839; awarded Royal Medal 1853 for geology and barnacle work; Copley Medal 1864"
+  }, {
+    "id" : "linnean-society",
+    "name" : "Linnean Society of London",
+    "type" : "ORGANISATION",
+    "significance" : "Site of the joint Darwin–Wallace paper reading (1 July 1858); Darwin was a Fellow"
+  }, {
+    "id" : "geological-society-london",
+    "name" : "Geological Society of London",
+    "type" : "ORGANISATION",
+    "significance" : "Darwin served as secretary 1838–1841; awarded Wollaston Medal 1859; central to his early London career"
+  }, {
+    "id" : "zoological-society-london",
+    "name" : "Zoological Society of London",
+    "type" : "ORGANISATION",
+    "significance" : "Gould identified Darwin's Beagle bird specimens here; Darwin attended meetings and contributed specimens"
+  }, {
+    "id" : "british-association",
+    "name" : "British Association for the Advancement of Science (BAAS)",
+    "type" : "ORGANISATION",
+    "significance" : "Annual meeting at Oxford in 1860 was the setting for the Huxley–Wilberforce debate"
+  }, {
+    "id" : "x-club",
+    "name" : "X Club",
+    "type" : "ORGANISATION",
+    "significance" : "Dining club of nine scientific naturalists (Huxley, Hooker, Tyndall, Spencer, Lubbock, etc.) who promoted Darwinism and professionalised science"
+  }, {
+    "id" : "plinian-society",
+    "name" : "Plinian Society (Edinburgh)",
+    "type" : "ORGANISATION",
+    "significance" : "Student natural history society; Darwin presented his first scientific finding (bryozoan ova) here in 1827; Grant's influence"
+  }, {
+    "id" : "glutton-club",
+    "name" : "Glutton Club (Cambridge)",
+    "type" : "ORGANISATION",
+    "significance" : "Dining club Darwin founded at Cambridge to eat unusual animals; reflected his naturalist enthusiasm"
+  }, {
+    "id" : "wedgwood-pottery",
+    "name" : "Wedgwood (company)",
+    "type" : "ORGANISATION",
+    "significance" : "Family pottery business founded by Josiah I; source of the Wedgwood-Darwin family wealth that funded Darwin's independent research career"
+  }, {
+    "id" : "john-murray-publishers",
+    "name" : "John Murray (publishing house)",
+    "type" : "ORGANISATION",
+    "significance" : "Published Origin of Species and most of Darwin's major works from 1859 onwards"
+  }, {
+    "id" : "beagle-voyage",
+    "name" : "Voyage of HMS Beagle (1831–1836)",
+    "type" : "ACTIVITY",
+    "significance" : "Five-year circumnavigation that transformed Darwin from a Cambridge graduate into a world-class naturalist; foundational observations for all later work"
+  }, {
+    "id" : "1835-concepcion-earthquake",
+    "name" : "Concepción Earthquake (February 1835)",
+    "type" : "ACTIVITY",
+    "significance" : "Darwin witnessed the aftermath; measured land uplift; powerfully confirmed Lyell's uniformitarian geology"
+  }, {
+    "id" : "malthus-reading-1838",
+    "name" : "Reading of Malthus (28 September 1838)",
+    "type" : "ACTIVITY",
+    "significance" : "Darwin read Malthus's Essay on Population 'for amusement' and immediately saw how struggle for existence could drive natural selection — the eureka moment"
+  }, {
+    "id" : "linnean-society-presentation-1858",
+    "name" : "Linnean Society Joint Presentation (1 July 1858)",
+    "type" : "ACTIVITY",
+    "significance" : "Darwin and Wallace's papers on natural selection read jointly; neither author was present; Darwin's son Charles Waring had just died"
+  }, {
+    "id" : "publication-of-origin",
+    "name" : "Publication of On the Origin of Species (24 November 1859)",
+    "type" : "ACTIVITY",
+    "significance" : "First edition of 1,250 copies sold out on the first day; launched the Darwinian revolution in biology"
+  }, {
+    "id" : "oxford-debate-1860",
+    "name" : "Oxford Evolution Debate (30 June 1860)",
+    "type" : "ACTIVITY",
+    "significance" : "BAAS meeting: Huxley debated Wilberforce; iconic confrontation between science and established religion on evolution"
+  }, {
+    "id" : "death-of-annie-1851",
+    "name" : "Death of Annie Darwin (23 April 1851)",
+    "type" : "ACTIVITY",
+    "significance" : "Annie died at Malvern aged 10; devastating personal loss; extinguished Darwin's remaining religious belief"
+  }, {
+    "id" : "barnacle-monograph-work",
+    "name" : "Barnacle Monograph Project (1846–1854)",
+    "type" : "ACTIVITY",
+    "significance" : "Eight years of exhaustive taxonomic work on living and fossil cirripedes; established Darwin's credibility as a systematic biologist before Origin"
+  }, {
+    "id" : "darwin-funeral",
+    "name" : "Darwin's Funeral at Westminster Abbey (26 April 1882)",
+    "type" : "ACTIVITY",
+    "significance" : "State funeral; pallbearers included Huxley, Hooker, Wallace, Lubbock; buried near Newton; symbolised national acceptance of his work"
+  }, {
+    "id" : "down-house-experiments",
+    "name" : "Down House Experimental Programme",
+    "type" : "ACTIVITY",
+    "significance" : "Decades of meticulous experiments on pigeons, orchids, insectivorous plants, climbing plants, earthworms, seed dispersal, and cross-fertilisation"
+  }, {
+    "id" : "pigeon-breeding",
+    "name" : "Pigeon Breeding Studies",
+    "type" : "ACTIVITY",
+    "significance" : "Darwin kept and bred fancy pigeons to study variation under domestication; joined London pigeon clubs; key evidence in Origin's opening chapters"
+  }, {
+    "id" : "seed-dispersal-experiments",
+    "name" : "Seed Dispersal Experiments",
+    "type" : "ACTIVITY",
+    "significance" : "Tested survival of seeds in salt water, in bird crops, on floating debris; addressed biogeography objections to common descent"
+  }, {
+    "id" : "orchid-pollination-studies",
+    "name" : "Orchid Pollination Studies",
+    "type" : "ACTIVITY",
+    "significance" : "Detailed study of orchid-insect coevolution; demonstrated natural selection's power to explain complex adaptations"
+  }, {
+    "id" : "earthworm-experiments",
+    "name" : "Earthworm Experiments",
+    "type" : "ACTIVITY",
+    "significance" : "Decades-long study of earthworm behaviour and soil formation; published as his last book (1881); demonstrated slow geological agency"
+  }, {
+    "id" : "insectivorous-plant-studies",
+    "name" : "Insectivorous Plant Studies",
+    "type" : "ACTIVITY",
+    "significance" : "Detailed experiments on sundews (Drosera) and other carnivorous plants; published 1875"
+  }, {
+    "id" : "climbing-plant-studies",
+    "name" : "Climbing Plant Studies",
+    "type" : "ACTIVITY",
+    "significance" : "Investigated tendrils, twiners, and leaf-climbers; published 1875; demonstrated plant movement adaptations"
+  }, {
+    "id" : "cross-fertilisation-experiments",
+    "name" : "Cross and Self-Fertilisation Experiments",
+    "type" : "ACTIVITY",
+    "significance" : "Eleven years of experiments showing cross-fertilised plants' vigour advantage; published 1876; addressed inbreeding depression"
+  }, {
+    "id" : "emotional-expression-research",
+    "name" : "Emotional Expression Research",
+    "type" : "ACTIVITY",
+    "significance" : "Collected data worldwide via questionnaires and photographs; studied infant expressions; argued emotions are evolved and universal"
+  }, {
+    "id" : "transmutation-notebooks",
+    "name" : "Transmutation Notebooks (B, C, D, E; 1837–1839)",
+    "type" : "ACTIVITY",
+    "significance" : "Private notebooks where Darwin first developed his theory; Notebook B contains the famous 'I think' tree-of-life sketch"
+  }, {
+    "id" : "1842-sketch",
+    "name" : "1842 Pencil Sketch",
+    "type" : "ACTIVITY",
+    "significance" : "Darwin's first written outline of his theory of natural selection; 35 pages; kept secret"
+  }, {
+    "id" : "1844-essay",
+    "name" : "1844 Essay",
+    "type" : "ACTIVITY",
+    "significance" : "Expanded 230-page outline of his theory; Darwin instructed Emma to publish it if he died; still kept secret"
+  }, {
+    "id" : "big-species-book",
+    "name" : "Natural Selection (the 'Big Species Book', unfinished)",
+    "type" : "PROJECT",
+    "significance" : "Massive work Darwin was writing when Wallace's letter arrived in 1858; abandoned in favour of the 'abstract' that became Origin"
+  }, {
+    "id" : "origin-of-species",
+    "name" : "On the Origin of Species (1859)",
+    "type" : "PROJECT",
+    "significance" : "Darwin's masterwork; 'one long argument' for evolution by natural selection; six editions published in his lifetime; transformed biology"
+  }, {
+    "id" : "voyage-of-the-beagle-book",
+    "name" : "Journal of Researches / The Voyage of the Beagle (1839)",
+    "type" : "PROJECT",
+    "significance" : "Narrative of the Beagle voyage; best-selling travel book; established Darwin's public reputation"
+  }, {
+    "id" : "descent-of-man",
+    "name" : "The Descent of Man, and Selection in Relation to Sex (1871)",
+    "type" : "PROJECT",
+    "significance" : "Applied natural selection and sexual selection to human evolution; argued humans descended from ape-like ancestors; controversial"
+  }, {
+    "id" : "expression-of-emotions",
+    "name" : "The Expression of the Emotions in Man and Animals (1872)",
+    "type" : "PROJECT",
+    "significance" : "Argued emotional expressions are evolved and universal across cultures; pioneered use of photographs in scientific publication"
+  }, {
+    "id" : "variation-under-domestication",
+    "name" : "The Variation of Animals and Plants under Domestication (1868)",
+    "type" : "PROJECT",
+    "significance" : "Two-volume work on variation in domestic species; proposed pangenesis as a theory of heredity; extensive pigeon and other examples"
+  }, {
+    "id" : "coral-reefs-book",
+    "name" : "The Structure and Distribution of Coral Reefs (1842)",
+    "type" : "PROJECT",
+    "significance" : "Darwin's subsidence theory of coral atoll formation; his first major geological publication; still largely accepted"
+  }, {
+    "id" : "volcanic-islands-book",
+    "name" : "Geological Observations on the Volcanic Islands (1844)",
+    "type" : "PROJECT",
+    "significance" : "Geological observations from Beagle voyage on volcanic islands"
+  }, {
+    "id" : "geological-observations-south-america",
+    "name" : "Geological Observations on South America (1846)",
+    "type" : "PROJECT",
+    "significance" : "Third volume of Beagle geology; completed the geological trilogy"
+  }, {
+    "id" : "barnacle-monograph",
+    "name" : "A Monograph on the Sub-Class Cirripedia (1851–1854)",
+    "type" : "PROJECT",
+    "significance" : "Four volumes on living and fossil barnacles; definitive taxonomy; established Darwin as an authoritative systematic biologist"
+  }, {
+    "id" : "orchids-book",
+    "name" : "On the Various Contrivances by which British and Foreign Orchids are Fertilised by Insects (1862)",
+    "type" : "PROJECT",
+    "significance" : "First book after Origin; demonstrated natural selection's power through orchid-pollinator adaptations; predicted the existence of a moth with a very long proboscis"
+  }, {
+    "id" : "insectivorous-plants-book",
+    "name" : "Insectivorous Plants (1875)",
+    "type" : "PROJECT",
+    "significance" : "Detailed study of carnivorous plants, especially Drosera; demonstrated plant sensitivity and adaptation"
+  }, {
+    "id" : "climbing-plants-book",
+    "name" : "The Movements and Habits of Climbing Plants (1875)",
+    "type" : "PROJECT",
+    "significance" : "Study of plant movement adaptations for climbing"
+  }, {
+    "id" : "cross-self-fertilisation-book",
+    "name" : "The Effects of Cross and Self Fertilisation in the Vegetable Kingdom (1876)",
+    "type" : "PROJECT",
+    "significance" : "Results of eleven years of crossing experiments; demonstrated hybrid vigour"
+  }, {
+    "id" : "different-forms-of-flowers",
+    "name" : "The Different Forms of Flowers on Plants of the Same Species (1877)",
+    "type" : "PROJECT",
+    "significance" : "Study of heterostyly and plant reproductive strategies"
+  }, {
+    "id" : "power-of-movement-in-plants",
+    "name" : "The Power of Movement in Plants (1880)",
+    "type" : "PROJECT",
+    "significance" : "Co-authored with Francis Darwin; argued all plant movements derive from modified circumnutation; proposed root-tip as plant 'brain'"
+  }, {
+    "id" : "earthworm-book",
+    "name" : "The Formation of Vegetable Mould through the Action of Worms (1881)",
+    "type" : "PROJECT",
+    "significance" : "Darwin's last book; earthworms as geological agents; best-selling in his lifetime; demonstrated slow cumulative change"
+  }, {
+    "id" : "autobiography",
+    "name" : "Autobiography (written 1876, published posthumously 1887)",
+    "type" : "PROJECT",
+    "significance" : "Written for his family; passages on religion excised by Emma and Francis; full text not published until 1958 by Nora Barlow"
+  }, {
+    "id" : "darwin-correspondence",
+    "name" : "Darwin's Correspondence (c. 15,000 letters)",
+    "type" : "PROJECT",
+    "significance" : "Vast letter archive; primary source for intellectual development; ongoing publication by Cambridge's Darwin Correspondence Project"
+  }, {
+    "id" : "zoology-of-the-beagle",
+    "name" : "The Zoology of the Voyage of H.M.S. Beagle (1838–1843)",
+    "type" : "PROJECT",
+    "significance" : "Five-part edited work with contributions from Owen, Waterhouse, Gould, Jenyns, and Bell on Beagle specimens"
+  }, {
+    "id" : "natural-selection",
+    "name" : "Natural Selection",
+    "type" : "CONCEPT",
+    "significance" : "Core mechanism: differential survival and reproduction of organisms with heritable traits better suited to their environment; Darwin's central contribution"
+  }, {
+    "id" : "sexual-selection",
+    "name" : "Sexual Selection",
+    "type" : "CONCEPT",
+    "significance" : "Selection driven by competition for mates (intrasexual) and mate choice (intersexual); explains ornament, weaponry, and sexual dimorphism"
+  }, {
+    "id" : "common-descent",
+    "name" : "Common Descent",
+    "type" : "CONCEPT",
+    "significance" : "All life descended from one or a few original forms; the tree of life; central argument of Origin"
+  }, {
+    "id" : "tree-of-life",
+    "name" : "Tree of Life",
+    "type" : "CONCEPT",
+    "significance" : "Branching metaphor for the relatedness of all organisms; sketched in Notebook B (1837); the only illustration in Origin"
+  }, {
+    "id" : "descent-with-modification",
+    "name" : "Descent with Modification",
+    "type" : "CONCEPT",
+    "significance" : "Darwin's preferred phrase for evolution; species change gradually through inherited variation over generations"
+  }, {
+    "id" : "struggle-for-existence",
+    "name" : "Struggle for Existence",
+    "type" : "CONCEPT",
+    "significance" : "Competition for resources among and between species; Malthusian insight applied to nature; drives natural selection"
+  }, {
+    "id" : "survival-of-the-fittest",
+    "name" : "Survival of the Fittest",
+    "type" : "CONCEPT",
+    "significance" : "Herbert Spencer's phrase adopted by Darwin in the 5th edition of Origin as a synonym for natural selection"
+  }, {
+    "id" : "artificial-selection",
+    "name" : "Artificial Selection (Selective Breeding)",
+    "type" : "CONCEPT",
+    "significance" : "Human-directed breeding; Darwin's analogy to natural selection; pigeon and dog breeds as evidence; opens Origin"
+  }, {
+    "id" : "divergence-of-character",
+    "name" : "Divergence of Character",
+    "type" : "CONCEPT",
+    "significance" : "Darwin's principle that natural selection favours increasingly divergent forms to fill different ecological niches; explains adaptive radiation"
+  }, {
+    "id" : "gradualism",
+    "name" : "Gradualism",
+    "type" : "CONCEPT",
+    "significance" : "Evolution proceeds by small, incremental changes over vast time — natura non facit saltum; core Darwinian tenet"
+  }, {
+    "id" : "pangenesis",
+    "name" : "Pangenesis",
+    "type" : "CONCEPT",
+    "significance" : "Darwin's speculative hypothesis of heredity (1868): cells shed 'gemmules' that collect in reproductive organs; wrong but showed his desperation to explain inheritance"
+  }, {
+    "id" : "coral-reef-subsidence-theory",
+    "name" : "Coral Reef Subsidence Theory",
+    "type" : "CONCEPT",
+    "significance" : "Atolls form as coral grows upward while volcanic islands slowly subside; Darwin's first major theoretical contribution; largely confirmed"
+  }, {
+    "id" : "uniformitarianism",
+    "name" : "Uniformitarianism",
+    "type" : "CONCEPT",
+    "significance" : "Lyell's principle that geological processes operate at the same rates over vast time; foundational to Darwin's gradualist thinking"
+  }, {
+    "id" : "biogeography",
+    "name" : "Biogeography",
+    "type" : "CONCEPT",
+    "significance" : "Geographic distribution of species as evidence for evolution; island species, Galápagos patterns, South American fossil-living parallels"
+  }, {
+    "id" : "coevolution",
+    "name" : "Coevolution",
+    "type" : "CONCEPT",
+    "significance" : "Reciprocal adaptation between interacting species; Darwin's orchid-pollinator studies are founding examples; predicted the hawk moth"
+  }, {
+    "id" : "tangled-bank",
+    "name" : "Tangled Bank",
+    "type" : "CONCEPT",
+    "significance" : "Closing image of Origin: an entangled bank of diverse organisms produced by natural laws; metaphor for ecological interdependence"
+  }, {
+    "id" : "warm-little-pond",
+    "name" : "Warm Little Pond",
+    "type" : "CONCEPT",
+    "significance" : "Darwin's 1871 speculation (in a letter to Hooker) on the chemical origin of life; foundational idea for abiogenesis research"
+  }, {
+    "id" : "emotional-universality",
+    "name" : "Universality of Emotional Expression",
+    "type" : "CONCEPT",
+    "significance" : "Emotions and their expressions are innate, evolved, and shared across human cultures and with other animals; pioneered cross-cultural psychology"
+  }, {
+    "id" : "blending-inheritance",
+    "name" : "Blending Inheritance (problem)",
+    "type" : "CONCEPT",
+    "significance" : "Prevailing theory that parental traits blend in offspring; Jenkin showed it would swamp favourable variations; unresolved in Darwin's lifetime"
+  }, {
+    "id" : "age-of-earth-controversy",
+    "name" : "Age of the Earth Controversy",
+    "type" : "CONCEPT",
+    "significance" : "Kelvin's thermodynamic calculation gave Earth ~100 million years — too short for gradual evolution; resolved only after discovery of radioactivity"
+  }, {
+    "id" : "imperfection-of-fossil-record",
+    "name" : "Imperfection of the Geological Record",
+    "type" : "CONCEPT",
+    "significance" : "Darwin's argument that gaps in the fossil record reflect incomplete preservation, not absence of intermediate forms; two chapters in Origin"
+  }, {
+    "id" : "rudimentary-organs",
+    "name" : "Rudimentary (Vestigial) Organs",
+    "type" : "CONCEPT",
+    "significance" : "Organs without apparent function (e.g., human appendix, whale pelvic bones) as evidence of descent with modification from ancestors where they were functional"
+  }, {
+    "id" : "homology",
+    "name" : "Homology",
+    "type" : "CONCEPT",
+    "significance" : "Shared structural plan across different species (e.g., vertebrate forelimb) explained by common descent rather than independent creation"
+  }, {
+    "id" : "embryological-evidence",
+    "name" : "Embryological Recapitulation",
+    "type" : "CONCEPT",
+    "significance" : "Embryos of different species resemble each other more than adults do; Darwin saw this as powerful evidence for common ancestry"
+  }, {
+    "id" : "species-problem",
+    "name" : "The Species Problem (Mystery of Mysteries)",
+    "type" : "CONCEPT",
+    "significance" : "How new species originate — the central question Darwin set out to answer; Herschel's phrase 'that mystery of mysteries'"
+  }, {
+    "id" : "abolitionism",
+    "name" : "Abolitionism / Anti-Slavery",
+    "type" : "CONCEPT",
+    "significance" : "Deep family tradition (Wedgwood cameo); Darwin was viscerally anti-slavery; common descent implied unity of human races"
+  }, {
+    "id" : "loss-of-faith",
+    "name" : "Loss of Religious Faith",
+    "type" : "CONCEPT",
+    "significance" : "Gradual process from orthodox Christianity through deism to agnosticism; accelerated by Annie's death and the problem of suffering"
+  }, {
+    "id" : "darwins-illness",
+    "name" : "Darwin's Chronic Illness",
+    "type" : "CONCEPT",
+    "significance" : "Decades of nausea, vomiting, heart palpitations, and fatigue; never diagnosed; theories include Chagas disease, psychosomatic anxiety, cyclical vomiting syndrome"
+  }, {
+    "id" : "marriage-pros-cons-list",
+    "name" : "Marriage Pros and Cons List",
+    "type" : "CONCEPT",
+    "significance" : "Famous 1838 note weighing marriage vs. bachelorhood; decided 'Marry — Marry — Marry Q.E.D.'; reveals his methodical temperament"
+  }, {
+    "id" : "consilience-of-inductions",
+    "name" : "Consilience of Inductions",
+    "type" : "CONCEPT",
+    "significance" : "Whewell's term for independent lines of evidence converging on one conclusion; Darwin's rhetorical strategy in Origin — biogeography, embryology, morphology, fossils all point to common descent"
+  }, {
+    "id" : "batesian-mimicry",
+    "name" : "Batesian Mimicry",
+    "type" : "CONCEPT",
+    "significance" : "Bates's discovery that palatable species mimic unpalatable ones; powerful evidence for natural selection that Darwin championed"
+  }, {
+    "id" : "mullerian-mimicry",
+    "name" : "Müllerian Mimicry",
+    "type" : "CONCEPT",
+    "significance" : "Fritz Müller's insight that unpalatable species converge on similar warning patterns; further evidence for selection"
+  }, {
+    "id" : "group-selection-problem",
+    "name" : "Group Selection / Altruism Problem",
+    "type" : "CONCEPT",
+    "significance" : "Darwin recognised that traits benefiting the group but costly to the individual were hard to explain by individual selection; discussed in Descent of Man"
+  }, {
+    "id" : "sexual-dimorphism",
+    "name" : "Sexual Dimorphism",
+    "type" : "CONCEPT",
+    "significance" : "Differences between sexes explained by sexual selection; peacock's tail, deer antlers, birdsong"
+  }, {
+    "id" : "human-evolution",
+    "name" : "Human Evolution",
+    "type" : "CONCEPT",
+    "significance" : "Darwin argued humans evolved from ape-like ancestors via natural and sexual selection; Africa as probable origin; Descent of Man (1871)"
+  }, {
+    "id" : "ecological-niche",
+    "name" : "Ecological Niche / Economy of Nature",
+    "type" : "CONCEPT",
+    "significance" : "Darwin's understanding that species occupy specific roles in nature; drove his principle of divergence"
+  }, {
+    "id" : "galton-eugenics",
+    "name" : "Eugenics",
+    "type" : "CONCEPT",
+    "significance" : "Founded by Galton inspired by Darwin's work; Darwin expressed cautious interest in Descent of Man but also emphasised human sympathy"
+  }, {
+    "id" : "social-darwinism",
+    "name" : "Social Darwinism",
+    "type" : "CONCEPT",
+    "significance" : "Misapplication of natural selection to human society by Spencer and others; Darwin largely did not endorse this; legacy controversy"
+  }, {
+    "id" : "vestiges-controversy",
+    "name" : "Vestiges of the Natural History of Creation (1844)",
+    "type" : "CONCEPT",
+    "significance" : "Chambers's anonymously published evolutionary work; savage critical reception taught Darwin to build an irrefutable case before going public"
+  }, {
+    "id" : "zoonomia",
+    "name" : "Zoonomia (Erasmus Darwin, 1794)",
+    "type" : "CONCEPT",
+    "significance" : "Grandfather's work proposing evolutionary ideas; influenced the young Darwin's awareness that transmutation was thinkable"
+  }, {
+    "id" : "principles-of-geology",
+    "name" : "Principles of Geology (Lyell)",
+    "type" : "CONCEPT",
+    "significance" : "Lyell's masterwork which Darwin read on the Beagle; uniformitarianism gave Darwin the deep time needed for gradual evolution"
+  }, {
+    "id" : "essay-on-population",
+    "name" : "An Essay on the Principle of Population (Malthus)",
+    "type" : "CONCEPT",
+    "significance" : "Malthus's argument that population grows geometrically while resources grow arithmetically; gave Darwin the selection mechanism"
+  }, {
+    "id" : "natural-theology",
+    "name" : "Natural Theology (Paley)",
+    "type" : "CONCEPT",
+    "significance" : "Paley's argument from design; deeply admired by the young Darwin at Cambridge; natural selection provided an alternative explanation"
+  }, {
+    "id" : "personal-narrative",
+    "name" : "Personal Narrative (Humboldt)",
+    "type" : "CONCEPT",
+    "significance" : "Humboldt's account of his South American travels; inspired Darwin to plan a tropical voyage; model for scientific travel writing"
+  }, {
+    "id" : "galapagos-finches",
+    "name" : "Galápagos Finches ('Darwin's Finches')",
+    "type" : "CONCEPT",
+    "significance" : "Thirteen species with varied beak shapes on different islands; Gould's identification as distinct species was pivotal evidence for speciation; actually recognised retrospectively"
+  }, {
+    "id" : "galapagos-mockingbirds",
+    "name" : "Galápagos Mockingbirds",
+    "type" : "CONCEPT",
+    "significance" : "Darwin noticed island-specific forms during the voyage; mockingbirds, more than finches, first raised the species question for him"
+  }, {
+    "id" : "galapagos-tortoises",
+    "name" : "Galápagos Giant Tortoises",
+    "type" : "CONCEPT",
+    "significance" : "Island-specific shell shapes; vice-governor Lawson told Darwin he could identify the island by the tortoise's shell; evidence for geographic speciation"
+  }, {
+    "id" : "galapagos-iguanas",
+    "name" : "Galápagos Iguanas (marine and land)",
+    "type" : "CONCEPT",
+    "significance" : "Marine iguana uniquely adapted to ocean feeding; land vs. marine forms on the same islands illustrated adaptation"
+  }, {
+    "id" : "fossil-mammals-south-america",
+    "name" : "South American Fossil Mammals",
+    "type" : "CONCEPT",
+    "significance" : "Megatherium, Toxodon, Mylodon, Macrauchenia — giant extinct forms related to living South American species; succession of types suggested transmutation"
+  }, {
+    "id" : "rhea-darwinii",
+    "name" : "Rhea darwinii (Lesser Rhea/Darwin's Rhea)",
+    "type" : "CONCEPT",
+    "significance" : "Second species of rhea in Patagonia; geographical replacement of allied species was key evidence for transmutation"
+  }, {
+    "id" : "falkland-islands-wolf",
+    "name" : "Falkland Islands Wolf (Warrah)",
+    "type" : "CONCEPT",
+    "significance" : "Fearless endemic canid Darwin observed; went extinct shortly after; example of island tameness and vulnerability"
+  }, {
+    "id" : "copley-medal",
+    "name" : "Copley Medal (1864)",
+    "type" : "CONCEPT",
+    "significance" : "Royal Society's highest honour; awarded to Darwin; controversial debate over whether it was for Origin specifically"
+  }, {
+    "id" : "royal-medal",
+    "name" : "Royal Medal (1853)",
+    "type" : "CONCEPT",
+    "significance" : "Awarded by the Royal Society for Darwin's geological and barnacle work, before Origin"
+  }, {
+    "id" : "wollaston-medal",
+    "name" : "Wollaston Medal (1859)",
+    "type" : "CONCEPT",
+    "significance" : "Geological Society's highest award; given to Darwin for his geological contributions"
+  }, {
+    "id" : "solve-species-origins",
+    "name" : "Solve the Origin of Species",
+    "type" : "GOAL",
+    "significance" : "Darwin's central life project: to explain how species arise through natural causes rather than special creation"
+  }, {
+    "id" : "build-irrefutable-case",
+    "name" : "Build an Irrefutable Case for Evolution",
+    "type" : "GOAL",
+    "significance" : "Learned from Vestiges controversy; spent 20 years amassing evidence before publishing; aimed for overwhelming weight of evidence"
+  }, {
+    "id" : "explain-human-origins",
+    "name" : "Explain Human Origins Naturally",
+    "type" : "GOAL",
+    "significance" : "Deferred from Origin ('light will be thrown'); addressed in Descent of Man (1871) and Expression of Emotions (1872)"
+  }, {
+    "id" : "solve-heredity",
+    "name" : "Explain the Mechanism of Heredity",
+    "type" : "GOAL",
+    "significance" : "Darwin recognised inheritance was crucial to natural selection but never solved it; pangenesis was his failed attempt; not resolved until Mendelian genetics was rediscovered"
+  }, {
+    "id" : "complete-beagle-publications",
+    "name" : "Complete the Beagle Publications",
+    "type" : "GOAL",
+    "significance" : "Systematic publication of voyage results: Journal, Zoology, Geology trilogy — a decade-long project 1837–1846"
+  }, {
+    "id" : "establish-scientific-credibility",
+    "name" : "Establish Scientific Credibility Before Publishing on Species",
+    "type" : "GOAL",
+    "significance" : "The barnacle monograph was partly strategic — building taxonomic authority before making radical claims about species"
+  }, {
+    "id" : "nora-barlow",
+    "name" : "Nora Barlow (granddaughter)",
+    "type" : "PERSON",
+    "significance" : "Granddaughter; published the unexpurgated Autobiography (1958) and edited several volumes of Darwin's correspondence and notebooks"
+  }, {
+    "id" : "john-herschel",
+    "name" : "John Herschel",
+    "type" : "PERSON",
+    "significance" : "Astronomer; his Preliminary Discourse on Natural Philosophy influenced Darwin's scientific method; coined 'that mystery of mysteries' about species origins; Darwin met him at the Cape"
+  }, {
+    "id" : "charles-whitley",
+    "name" : "Charles Thomas Whitley",
+    "type" : "PERSON",
+    "significance" : "Close Cambridge friend; member of the Glutton Club; lifelong correspondent"
+  }, {
+    "id" : "nicholas-lawson",
+    "name" : "Nicholas O. Lawson",
+    "type" : "PERSON",
+    "significance" : "Vice-governor of the Galápagos; told Darwin that tortoise shells differed by island; pivotal observation Darwin initially undervalued"
+  }, {
+    "id" : "samuel-butler-author",
+    "name" : "Samuel Butler (author)",
+    "type" : "PERSON",
+    "significance" : "Novelist and critic; initially admired Darwin, then attacked him in Evolution, Old and New (1879); accused Darwin of not crediting Erasmus Darwin and Lamarck; bitter public feud"
+  }, {
+    "id" : "thomas-bell",
+    "name" : "Thomas Bell",
+    "type" : "PERSON",
+    "significance" : "Zoologist; described Beagle reptiles; president of Linnean Society who famously said 1858 had not been marked by any striking discoveries"
+  }, {
+    "id" : "benjamin-disraeli",
+    "name" : "Benjamin Disraeli",
+    "type" : "PERSON",
+    "significance" : "Prime Minister; 'Is man an ape or an angel? I am on the side of the angels' — the political reception of Darwinism"
+  }, {
+    "id" : "darwin-wedgwood-family",
+    "name" : "Darwin–Wedgwood Family",
+    "type" : "ORGANISATION",
+    "significance" : "Intermarried dynasty of industrialists, scientists, and intellectuals; wealth and social position enabled Darwin's independent research career"
+  }, {
+    "id" : "i-think-sketch",
+    "name" : "'I think' Tree of Life Sketch (Notebook B, 1837)",
+    "type" : "CONCEPT",
+    "significance" : "Darwin's first diagram of branching descent; iconic image of evolutionary thinking"
+  }, {
+    "id" : "angraecum-sesquipedale",
+    "name" : "Angraecum sesquipedale / Star of Madagascar Orchid",
+    "type" : "CONCEPT",
+    "significance" : "Darwin predicted a moth with a foot-long proboscis to pollinate this orchid's deep nectary; Xanthopan morganii praedicta was discovered decades later"
+  }, {
+    "id" : "drosera-sundew",
+    "name" : "Drosera (Sundew)",
+    "type" : "CONCEPT",
+    "significance" : "Genus of carnivorous plants that became Darwin's obsession; he declared 'I care more about Drosera than the origin of all the species in the world'"
+  }, {
+    "id" : "beagle-diary",
+    "name" : "Beagle Diary",
+    "type" : "PROJECT",
+    "significance" : "Darwin's daily journal during the voyage; primary source for the published Journal of Researches"
+  }, {
+    "id" : "geological-map-wales",
+    "name" : "Welsh Geological Fieldwork with Sedgwick (1831)",
+    "type" : "ACTIVITY",
+    "significance" : "Three-week geological field trip with Sedgwick in North Wales immediately before the Beagle offer; Darwin's first systematic fieldwork training"
+  }, {
+    "id" : "glen-roy",
+    "name" : "Glen Roy, Scotland",
+    "type" : "PLACE",
+    "significance" : "Darwin argued the 'parallel roads' were raised beaches (marine terraces); later shown to be glacial lake shorelines; Darwin called it his 'great failure'"
+  }, {
+    "id" : "darwin-wallace-medal",
+    "name" : "Darwin–Wallace Medal",
+    "type" : "CONCEPT",
+    "significance" : "Medal awarded by the Linnean Society from 1908 for major advances in evolutionary biology; symbolises the joint priority"
+  }, {
+    "id" : "ternate-letter",
+    "name" : "Wallace's Ternate Letter (1858)",
+    "type" : "ACTIVITY",
+    "significance" : "Wallace's letter and manuscript from Ternate outlining natural selection; received by Darwin June 1858; precipitated the rush to publish"
+  }, {
+    "id" : "down-house-greenhouse",
+    "name" : "Down House Greenhouse and Gardens",
+    "type" : "PLACE",
+    "significance" : "Site of Darwin's plant experiments: orchid pollination, insectivorous plants, climbing plants, cross-fertilisation studies"
+  }, {
+    "id" : "stazione-zoologica-naples",
+    "name" : "Stazione Zoologica, Naples",
+    "type" : "ORGANISATION",
+    "significance" : "Marine biology research station founded by Dohrn; Darwin financially supported it; became a major centre for evolutionary research"
+  }, {
+    "id" : "cambridge-darwin-correspondence-project",
+    "name" : "Darwin Correspondence Project (Cambridge)",
+    "type" : "ORGANISATION",
+    "significance" : "Ongoing scholarly project publishing Darwin's complete correspondence; essential resource for understanding his intellectual development"
+  }, {
+    "id" : "chagas-disease-theory",
+    "name" : "Chagas Disease Theory",
+    "type" : "CONCEPT",
+    "significance" : "Hypothesis that Darwin contracted Chagas disease from a benchuca bug bite in South America during the Beagle voyage; debated but unconfirmed"
+  }, {
+    "id" : "water-cure-hydropathy",
+    "name" : "Hydropathy / Water Cure",
+    "type" : "CONCEPT",
+    "significance" : "Victorian water treatment Darwin repeatedly sought for his chronic illness; Malvern, Moor Park, Ilkley; partial symptom relief"
+  }, {
+    "id" : "mendota-darwin",
+    "name" : "Mendota / Tierra del Fuego Mission",
+    "type" : "ACTIVITY",
+    "significance" : "FitzRoy's attempt to establish a Christian mission in Tierra del Fuego using the returned Fuegians; failed; raised questions about civilisation and human nature for Darwin"
+  }, {
+    "id" : "osorno-volcano",
+    "name" : "Osorno Volcano Eruption (January 1835)",
+    "type" : "ACTIVITY",
+    "significance" : "Darwin witnessed the eruption from Chiloé; linked it to the Concepción earthquake; evidence for geological interconnection"
+  }, {
+    "id" : "edinburgh-marine-invertebrates",
+    "name" : "Edinburgh Marine Invertebrate Studies",
+    "type" : "ACTIVITY",
+    "significance" : "With Grant at Edinburgh, Darwin studied sea sponges and bryozoans in the Firth of Forth; his first scientific work; presented findings to Plinian Society"
+  }, {
+    "id" : "beetle-collecting",
+    "name" : "Beetle Collecting",
+    "type" : "ACTIVITY",
+    "significance" : "Darwin's youthful passion at Cambridge; published in Stephens's Illustrations of British Entomology; famous anecdote of putting a beetle in his mouth"
+  }, {
+    "id" : "parallel-roads-paper",
+    "name" : "Glen Roy 'Parallel Roads' Paper (1839)",
+    "type" : "PROJECT",
+    "significance" : "Darwin argued the terraces were marine; later proved wrong (glacial lakes); he called it 'a great failure'"
+  }, {
+    "id" : "dovecote-down-house",
+    "name" : "Down House Pigeon Loft",
+    "type" : "PLACE",
+    "significance" : "Darwin kept and bred fancy pigeons for his variation studies; maintained multiple breeds; corresponded with pigeon fanciers"
+  }, {
+    "id" : "down-house-study",
+    "name" : "Down House Study",
+    "type" : "PLACE",
+    "significance" : "Darwin's workplace for 40 years; where Origin and all subsequent books were written; preserved as a museum"
+  }, {
+    "id" : "sexual-selection-mate-choice",
+    "name" : "Female Choice (Mate Choice)",
+    "type" : "CONCEPT",
+    "significance" : "Darwin's radical argument that females actively choose mates based on aesthetic criteria; contentious even among allies; Wallace disagreed"
+  }, {
+    "id" : "races-of-man-debate",
+    "name" : "Unity vs. Plurality of Human Races",
+    "type" : "CONCEPT",
+    "significance" : "Darwin argued for monogenism — all human races share common ancestry; opposed polygenist racialism; treated in Descent of Man"
+  }, {
+    "id" : "worm-stone",
+    "name" : "Worm Stone at Down House",
+    "type" : "CONCEPT",
+    "significance" : "Stone placed in Darwin's garden to measure earthworm soil-burial rate over decades; quantified worm activity for his last book"
+  }, {
+    "id" : "reciprocal-dimorphism",
+    "name" : "Heterostyly (Reciprocal Dimorphism)",
+    "type" : "CONCEPT",
+    "significance" : "Darwin discovered that some plant species have flowers with different style and stamen lengths promoting cross-pollination; Primula studies"
+  }, {
+    "id" : "contraction-of-species",
+    "name" : "Transmutation of Species",
+    "type" : "CONCEPT",
+    "significance" : "Pre-Darwinian term for the idea that species could change into other species; what Darwin's theory finally explained mechanistically"
+  } ],
+  "relationships" : [ {
+    "source" : "robert-waring-darwin",
+    "target" : "charles-darwin",
+    "type" : "parent-of"
+  }, {
+    "source" : "susannah-darwin",
+    "target" : "charles-darwin",
+    "type" : "parent-of"
+  }, {
+    "source" : "erasmus-darwin-grandfather",
+    "target" : "robert-waring-darwin",
+    "type" : "parent-of"
+  }, {
+    "source" : "josiah-wedgwood-i",
+    "target" : "susannah-darwin",
+    "type" : "parent-of"
+  }, {
+    "source" : "josiah-wedgwood-i",
+    "target" : "josiah-wedgwood-ii",
+    "type" : "parent-of"
+  }, {
+    "source" : "josiah-wedgwood-ii",
+    "target" : "emma-darwin",
+    "type" : "parent-of"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "emma-darwin",
+    "type" : "married-to"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "erasmus-alvey-darwin",
+    "type" : "sibling-of"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "caroline-darwin",
+    "type" : "sibling-of"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "susan-darwin",
+    "type" : "sibling-of"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "marianne-darwin",
+    "type" : "sibling-of"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "catherine-darwin",
+    "type" : "sibling-of"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "william-erasmus-darwin",
+    "type" : "parent-of"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "anne-elizabeth-darwin",
+    "type" : "parent-of"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "mary-eleanor-darwin",
+    "type" : "parent-of"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "henrietta-darwin",
+    "type" : "parent-of"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "george-howard-darwin",
+    "type" : "parent-of"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "elizabeth-darwin-daughter",
+    "type" : "parent-of"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "francis-darwin",
+    "type" : "parent-of"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "leonard-darwin",
+    "type" : "parent-of"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "horace-darwin",
+    "type" : "parent-of"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "charles-waring-darwin",
+    "type" : "parent-of"
+  }, {
+    "source" : "nora-barlow",
+    "target" : "charles-darwin",
+    "type" : "child-of"
+  }, {
+    "source" : "john-stevens-henslow",
+    "target" : "charles-darwin",
+    "type" : "mentor-of"
+  }, {
+    "source" : "adam-sedgwick",
+    "target" : "charles-darwin",
+    "type" : "mentor-of"
+  }, {
+    "source" : "charles-lyell",
+    "target" : "charles-darwin",
+    "type" : "mentor-of"
+  }, {
+    "source" : "charles-lyell",
+    "target" : "charles-darwin",
+    "type" : "friend-of"
+  }, {
+    "source" : "joseph-dalton-hooker",
+    "target" : "charles-darwin",
+    "type" : "friend-of"
+  }, {
+    "source" : "joseph-dalton-hooker",
+    "target" : "charles-darwin",
+    "type" : "colleague-of"
+  }, {
+    "source" : "thomas-henry-huxley",
+    "target" : "charles-darwin",
+    "type" : "friend-of"
+  }, {
+    "source" : "thomas-henry-huxley",
+    "target" : "charles-darwin",
+    "type" : "championed"
+  }, {
+    "source" : "alfred-russel-wallace",
+    "target" : "charles-darwin",
+    "type" : "colleague-of"
+  }, {
+    "source" : "asa-gray",
+    "target" : "charles-darwin",
+    "type" : "friend-of"
+  }, {
+    "source" : "asa-gray",
+    "target" : "charles-darwin",
+    "type" : "championed"
+  }, {
+    "source" : "ernst-haeckel",
+    "target" : "charles-darwin",
+    "type" : "championed"
+  }, {
+    "source" : "robert-fitzroy",
+    "target" : "charles-darwin",
+    "type" : "colleague-of"
+  }, {
+    "source" : "robert-fitzroy",
+    "target" : "hms-beagle",
+    "type" : "at"
+  }, {
+    "source" : "richard-owen",
+    "target" : "charles-darwin",
+    "type" : "rival-of"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "natural-selection",
+    "type" : "created"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "sexual-selection",
+    "type" : "created"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "common-descent",
+    "type" : "created"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "pangenesis",
+    "type" : "created"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "coral-reef-subsidence-theory",
+    "type" : "created"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "divergence-of-character",
+    "type" : "created"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "tree-of-life",
+    "type" : "created"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "origin-of-species",
+    "type" : "created"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "descent-of-man",
+    "type" : "created"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "expression-of-emotions",
+    "type" : "created"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "variation-under-domestication",
+    "type" : "created"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "voyage-of-the-beagle-book",
+    "type" : "created"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "coral-reefs-book",
+    "type" : "created"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "volcanic-islands-book",
+    "type" : "created"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "geological-observations-south-america",
+    "type" : "created"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "barnacle-monograph",
+    "type" : "created"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "orchids-book",
+    "type" : "created"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "insectivorous-plants-book",
+    "type" : "created"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "climbing-plants-book",
+    "type" : "created"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "cross-self-fertilisation-book",
+    "type" : "created"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "different-forms-of-flowers",
+    "type" : "created"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "power-of-movement-in-plants",
+    "type" : "created"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "earthworm-book",
+    "type" : "created"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "autobiography",
+    "type" : "created"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "zoology-of-the-beagle",
+    "type" : "created"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "beagle-diary",
+    "type" : "created"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "parallel-roads-paper",
+    "type" : "created"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "big-species-book",
+    "type" : "created"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "transmutation-notebooks",
+    "type" : "created"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "1842-sketch",
+    "type" : "created"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "1844-essay",
+    "type" : "created"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "darwin-correspondence",
+    "type" : "created"
+  }, {
+    "source" : "francis-darwin",
+    "target" : "power-of-movement-in-plants",
+    "type" : "contributed-to"
+  }, {
+    "source" : "francis-darwin",
+    "target" : "autobiography",
+    "type" : "contributed-to"
+  }, {
+    "source" : "henrietta-darwin",
+    "target" : "descent-of-man",
+    "type" : "contributed-to"
+  }, {
+    "source" : "henrietta-darwin",
+    "target" : "autobiography",
+    "type" : "contributed-to"
+  }, {
+    "source" : "nora-barlow",
+    "target" : "autobiography",
+    "type" : "published"
+  }, {
+    "source" : "john-murray",
+    "target" : "origin-of-species",
+    "type" : "published"
+  }, {
+    "source" : "john-murray",
+    "target" : "descent-of-man",
+    "type" : "published"
+  }, {
+    "source" : "john-murray-publishers",
+    "target" : "origin-of-species",
+    "type" : "published"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "beagle-voyage",
+    "type" : "participated-in"
+  }, {
+    "source" : "robert-fitzroy",
+    "target" : "beagle-voyage",
+    "type" : "participated-in"
+  }, {
+    "source" : "syms-covington",
+    "target" : "beagle-voyage",
+    "type" : "participated-in"
+  }, {
+    "source" : "augustus-earle",
+    "target" : "beagle-voyage",
+    "type" : "participated-in"
+  }, {
+    "source" : "conrad-martens",
+    "target" : "beagle-voyage",
+    "type" : "participated-in"
+  }, {
+    "source" : "bartholomew-james-sulivan",
+    "target" : "beagle-voyage",
+    "type" : "participated-in"
+  }, {
+    "source" : "john-clements-wickham",
+    "target" : "beagle-voyage",
+    "type" : "participated-in"
+  }, {
+    "source" : "philip-gidley-king",
+    "target" : "beagle-voyage",
+    "type" : "participated-in"
+  }, {
+    "source" : "jemmy-button",
+    "target" : "beagle-voyage",
+    "type" : "participated-in"
+  }, {
+    "source" : "york-minster-fuegian",
+    "target" : "beagle-voyage",
+    "type" : "participated-in"
+  }, {
+    "source" : "fuegia-basket",
+    "target" : "beagle-voyage",
+    "type" : "participated-in"
+  }, {
+    "source" : "richard-matthews",
+    "target" : "beagle-voyage",
+    "type" : "participated-in"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "linnean-society-presentation-1858",
+    "type" : "participated-in"
+  }, {
+    "source" : "alfred-russel-wallace",
+    "target" : "linnean-society-presentation-1858",
+    "type" : "participated-in"
+  }, {
+    "source" : "charles-lyell",
+    "target" : "linnean-society-presentation-1858",
+    "type" : "contributed-to"
+  }, {
+    "source" : "joseph-dalton-hooker",
+    "target" : "linnean-society-presentation-1858",
+    "type" : "contributed-to"
+  }, {
+    "source" : "thomas-henry-huxley",
+    "target" : "oxford-debate-1860",
+    "type" : "participated-in"
+  }, {
+    "source" : "samuel-wilberforce",
+    "target" : "oxford-debate-1860",
+    "type" : "participated-in"
+  }, {
+    "source" : "richard-owen",
+    "target" : "samuel-wilberforce",
+    "type" : "mentor-of"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "the-mount-shrewsbury",
+    "type" : "at"
+  }, {
+    "source" : "the-mount-shrewsbury",
+    "target" : "shrewsbury",
+    "type" : "located-in"
+  }, {
+    "source" : "shrewsbury-school",
+    "target" : "shrewsbury",
+    "type" : "located-in"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "shrewsbury-school",
+    "type" : "at"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "university-of-edinburgh",
+    "type" : "at"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "christs-college-cambridge",
+    "type" : "at"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "down-house",
+    "type" : "at"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "london-gower-street",
+    "type" : "at"
+  }, {
+    "source" : "down-house",
+    "target" : "downe-village",
+    "type" : "located-in"
+  }, {
+    "source" : "sandwalk",
+    "target" : "down-house",
+    "type" : "located-in"
+  }, {
+    "source" : "down-house-greenhouse",
+    "target" : "down-house",
+    "type" : "located-in"
+  }, {
+    "source" : "dovecote-down-house",
+    "target" : "down-house",
+    "type" : "located-in"
+  }, {
+    "source" : "down-house-study",
+    "target" : "down-house",
+    "type" : "located-in"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "westminster-abbey",
+    "type" : "at"
+  }, {
+    "source" : "darwin-funeral",
+    "target" : "westminster-abbey",
+    "type" : "at"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "galapagos-islands",
+    "type" : "at"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "tierra-del-fuego",
+    "type" : "at"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "patagonia",
+    "type" : "at"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "concepcion-chile",
+    "type" : "at"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "valparaiso",
+    "type" : "at"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "andes-mountains",
+    "type" : "at"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "bahia-brazil",
+    "type" : "at"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "rio-de-janeiro",
+    "type" : "at"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "cape-verde-islands",
+    "type" : "at"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "cocos-keeling-islands",
+    "type" : "at"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "sydney-australia",
+    "type" : "at"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "tahiti",
+    "type" : "at"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "new-zealand",
+    "type" : "at"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "cape-of-good-hope",
+    "type" : "at"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "falkland-islands",
+    "type" : "at"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "malvern",
+    "type" : "at"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "moor-park",
+    "type" : "at"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "maer-hall",
+    "type" : "at"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "glen-roy",
+    "type" : "at"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "ilkley-yorkshire",
+    "type" : "at"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "royal-society",
+    "type" : "member-of"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "linnean-society",
+    "type" : "member-of"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "geological-society-london",
+    "type" : "member-of"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "plinian-society",
+    "type" : "member-of"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "glutton-club",
+    "type" : "member-of"
+  }, {
+    "source" : "thomas-henry-huxley",
+    "target" : "x-club",
+    "type" : "member-of"
+  }, {
+    "source" : "joseph-dalton-hooker",
+    "target" : "x-club",
+    "type" : "member-of"
+  }, {
+    "source" : "john-lubbock",
+    "target" : "x-club",
+    "type" : "member-of"
+  }, {
+    "source" : "john-tyndall",
+    "target" : "x-club",
+    "type" : "member-of"
+  }, {
+    "source" : "herbert-spencer",
+    "target" : "x-club",
+    "type" : "member-of"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "darwin-wedgwood-family",
+    "type" : "member-of"
+  }, {
+    "source" : "emma-darwin",
+    "target" : "darwin-wedgwood-family",
+    "type" : "member-of"
+  }, {
+    "source" : "josiah-wedgwood-i",
+    "target" : "wedgwood-pottery",
+    "type" : "created"
+  }, {
+    "source" : "darwin-wedgwood-family",
+    "target" : "wedgwood-pottery",
+    "type" : "at"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "solve-species-origins",
+    "type" : "pursues"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "build-irrefutable-case",
+    "type" : "pursues"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "explain-human-origins",
+    "type" : "pursues"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "solve-heredity",
+    "type" : "pursues"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "complete-beagle-publications",
+    "type" : "pursues"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "establish-scientific-credibility",
+    "type" : "pursues"
+  }, {
+    "source" : "barnacle-monograph-work",
+    "target" : "establish-scientific-credibility",
+    "type" : "enables"
+  }, {
+    "source" : "natural-selection",
+    "target" : "solve-species-origins",
+    "type" : "enables"
+  }, {
+    "source" : "pangenesis",
+    "target" : "solve-heredity",
+    "type" : "enables"
+  }, {
+    "source" : "blending-inheritance",
+    "target" : "solve-heredity",
+    "type" : "blocks"
+  }, {
+    "source" : "age-of-earth-controversy",
+    "target" : "gradualism",
+    "type" : "blocks"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "natural-selection",
+    "type" : "influenced-by"
+  }, {
+    "source" : "natural-selection",
+    "target" : "essay-on-population",
+    "type" : "inspired-by"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "thomas-robert-malthus",
+    "type" : "influenced-by"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "charles-lyell",
+    "type" : "influenced-by"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "alexander-von-humboldt",
+    "type" : "influenced-by"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "william-paley",
+    "type" : "influenced-by"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "john-herschel",
+    "type" : "influenced-by"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "erasmus-darwin-grandfather",
+    "type" : "influenced-by"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "uniformitarianism",
+    "type" : "influenced-by"
+  }, {
+    "source" : "origin-of-species",
+    "target" : "principles-of-geology",
+    "type" : "inspired-by"
+  }, {
+    "source" : "origin-of-species",
+    "target" : "essay-on-population",
+    "type" : "inspired-by"
+  }, {
+    "source" : "origin-of-species",
+    "target" : "natural-theology",
+    "type" : "inspired-by"
+  }, {
+    "source" : "beagle-voyage",
+    "target" : "personal-narrative",
+    "type" : "inspired-by"
+  }, {
+    "source" : "robert-grant",
+    "target" : "charles-darwin",
+    "type" : "mentor-of"
+  }, {
+    "source" : "robert-grant",
+    "target" : "jean-baptiste-lamarck",
+    "type" : "influenced-by"
+  }, {
+    "source" : "john-gould",
+    "target" : "galapagos-finches",
+    "type" : "contributed-to"
+  }, {
+    "source" : "george-robert-waterhouse",
+    "target" : "zoology-of-the-beagle",
+    "type" : "contributed-to"
+  }, {
+    "source" : "leonard-jenyns",
+    "target" : "zoology-of-the-beagle",
+    "type" : "contributed-to"
+  }, {
+    "source" : "richard-owen",
+    "target" : "zoology-of-the-beagle",
+    "type" : "contributed-to"
+  }, {
+    "source" : "thomas-bell",
+    "target" : "zoology-of-the-beagle",
+    "type" : "contributed-to"
+  }, {
+    "source" : "george-brettingham-sowerby",
+    "target" : "barnacle-monograph",
+    "type" : "contributed-to"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "barnacle-monograph-work",
+    "type" : "participated-in"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "pigeon-breeding",
+    "type" : "participated-in"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "seed-dispersal-experiments",
+    "type" : "participated-in"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "orchid-pollination-studies",
+    "type" : "participated-in"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "earthworm-experiments",
+    "type" : "participated-in"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "insectivorous-plant-studies",
+    "type" : "participated-in"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "climbing-plant-studies",
+    "type" : "participated-in"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "cross-fertilisation-experiments",
+    "type" : "participated-in"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "emotional-expression-research",
+    "type" : "participated-in"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "down-house-experiments",
+    "type" : "participated-in"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "beetle-collecting",
+    "type" : "participated-in"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "edinburgh-marine-invertebrates",
+    "type" : "participated-in"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "geological-map-wales",
+    "type" : "participated-in"
+  }, {
+    "source" : "adam-sedgwick",
+    "target" : "geological-map-wales",
+    "type" : "participated-in"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "1835-concepcion-earthquake",
+    "type" : "participated-in"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "malthus-reading-1838",
+    "type" : "participated-in"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "publication-of-origin",
+    "type" : "participated-in"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "death-of-annie-1851",
+    "type" : "participated-in"
+  }, {
+    "source" : "anne-elizabeth-darwin",
+    "target" : "death-of-annie-1851",
+    "type" : "at"
+  }, {
+    "source" : "death-of-annie-1851",
+    "target" : "malvern",
+    "type" : "at"
+  }, {
+    "source" : "death-of-annie-1851",
+    "target" : "loss-of-faith",
+    "type" : "enables"
+  }, {
+    "source" : "james-manby-gully",
+    "target" : "charles-darwin",
+    "type" : "treated-by"
+  }, {
+    "source" : "edward-wickstead-lane",
+    "target" : "charles-darwin",
+    "type" : "treated-by"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "water-cure-hydropathy",
+    "type" : "participated-in"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "darwins-illness",
+    "type" : "at"
+  }, {
+    "source" : "fleeming-jenkin",
+    "target" : "blending-inheritance",
+    "type" : "championed"
+  }, {
+    "source" : "lord-kelvin",
+    "target" : "age-of-earth-controversy",
+    "type" : "championed"
+  }, {
+    "source" : "samuel-wilberforce",
+    "target" : "charles-darwin",
+    "type" : "rival-of"
+  }, {
+    "source" : "st-george-mivart",
+    "target" : "charles-darwin",
+    "type" : "rival-of"
+  }, {
+    "source" : "louis-agassiz",
+    "target" : "charles-darwin",
+    "type" : "rival-of"
+  }, {
+    "source" : "duke-of-argyll",
+    "target" : "charles-darwin",
+    "type" : "rival-of"
+  }, {
+    "source" : "samuel-butler-author",
+    "target" : "charles-darwin",
+    "type" : "rival-of"
+  }, {
+    "source" : "patrick-matthew",
+    "target" : "natural-selection",
+    "type" : "contributed-to"
+  }, {
+    "source" : "alfred-russel-wallace",
+    "target" : "natural-selection",
+    "type" : "contributed-to"
+  }, {
+    "source" : "alfred-russel-wallace",
+    "target" : "ternate-letter",
+    "type" : "created"
+  }, {
+    "source" : "ternate-letter",
+    "target" : "linnean-society-presentation-1858",
+    "type" : "enables"
+  }, {
+    "source" : "linnean-society-presentation-1858",
+    "target" : "publication-of-origin",
+    "type" : "enables"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "charles-darwin-fox",
+    "type" : "friend-of"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "john-lubbock",
+    "type" : "mentor-of"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "george-john-romanes",
+    "type" : "mentor-of"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "john-scott-botanist",
+    "type" : "mentor-of"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "anton-dohrn",
+    "type" : "friend-of"
+  }, {
+    "source" : "anton-dohrn",
+    "target" : "stazione-zoologica-naples",
+    "type" : "created"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "stazione-zoologica-naples",
+    "type" : "contributed-to"
+  }, {
+    "source" : "henry-walter-bates",
+    "target" : "batesian-mimicry",
+    "type" : "created"
+  }, {
+    "source" : "fritz-muller",
+    "target" : "mullerian-mimicry",
+    "type" : "created"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "henry-walter-bates",
+    "type" : "friend-of"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "fritz-muller",
+    "type" : "friend-of"
+  }, {
+    "source" : "herbert-spencer",
+    "target" : "survival-of-the-fittest",
+    "type" : "created"
+  }, {
+    "source" : "herbert-spencer",
+    "target" : "social-darwinism",
+    "type" : "contributed-to"
+  }, {
+    "source" : "francis-galton",
+    "target" : "galton-eugenics",
+    "type" : "created"
+  }, {
+    "source" : "francis-galton",
+    "target" : "charles-darwin",
+    "type" : "influenced-by"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "abolitionism",
+    "type" : "championed"
+  }, {
+    "source" : "josiah-wedgwood-i",
+    "target" : "abolitionism",
+    "type" : "championed"
+  }, {
+    "source" : "robert-chambers",
+    "target" : "vestiges-controversy",
+    "type" : "created"
+  }, {
+    "source" : "vestiges-controversy",
+    "target" : "build-irrefutable-case",
+    "type" : "enables"
+  }, {
+    "source" : "erasmus-darwin-grandfather",
+    "target" : "zoonomia",
+    "type" : "created"
+  }, {
+    "source" : "charles-lyell",
+    "target" : "principles-of-geology",
+    "type" : "created"
+  }, {
+    "source" : "thomas-robert-malthus",
+    "target" : "essay-on-population",
+    "type" : "created"
+  }, {
+    "source" : "william-paley",
+    "target" : "natural-theology",
+    "type" : "created"
+  }, {
+    "source" : "alexander-von-humboldt",
+    "target" : "personal-narrative",
+    "type" : "created"
+  }, {
+    "source" : "william-whewell",
+    "target" : "consilience-of-inductions",
+    "type" : "created"
+  }, {
+    "source" : "origin-of-species",
+    "target" : "consilience-of-inductions",
+    "type" : "inspired-by"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "i-think-sketch",
+    "type" : "created"
+  }, {
+    "source" : "i-think-sketch",
+    "target" : "transmutation-notebooks",
+    "type" : "at"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "warm-little-pond",
+    "type" : "created"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "emotional-universality",
+    "type" : "created"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "reciprocal-dimorphism",
+    "type" : "created"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "worm-stone",
+    "type" : "created"
+  }, {
+    "source" : "orchids-book",
+    "target" : "angraecum-sesquipedale",
+    "type" : "at"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "drosera-sundew",
+    "type" : "at"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "galapagos-finches",
+    "type" : "at"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "galapagos-mockingbirds",
+    "type" : "at"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "galapagos-tortoises",
+    "type" : "at"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "galapagos-iguanas",
+    "type" : "at"
+  }, {
+    "source" : "nicholas-lawson",
+    "target" : "galapagos-tortoises",
+    "type" : "contributed-to"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "fossil-mammals-south-america",
+    "type" : "at"
+  }, {
+    "source" : "fossil-mammals-south-america",
+    "target" : "punta-alta",
+    "type" : "at"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "rhea-darwinii",
+    "type" : "at"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "falkland-islands-wolf",
+    "type" : "at"
+  }, {
+    "source" : "gregor-mendel",
+    "target" : "solve-heredity",
+    "type" : "enables"
+  }, {
+    "source" : "john-herschel",
+    "target" : "species-problem",
+    "type" : "contributed-to"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "species-problem",
+    "type" : "pursues"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "marriage-pros-cons-list",
+    "type" : "created"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "copley-medal",
+    "type" : "at"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "royal-medal",
+    "type" : "at"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "wollaston-medal",
+    "type" : "at"
+  }, {
+    "source" : "chauncey-wright",
+    "target" : "charles-darwin",
+    "type" : "championed"
+  }, {
+    "source" : "john-tyndall",
+    "target" : "charles-darwin",
+    "type" : "championed"
+  }, {
+    "source" : "josiah-wedgwood-ii",
+    "target" : "beagle-voyage",
+    "type" : "enables"
+  }, {
+    "source" : "robert-waring-darwin",
+    "target" : "beagle-voyage",
+    "type" : "enables"
+  }, {
+    "source" : "john-stevens-henslow",
+    "target" : "beagle-voyage",
+    "type" : "enables"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "mendota-darwin",
+    "type" : "participated-in"
+  }, {
+    "source" : "jemmy-button",
+    "target" : "mendota-darwin",
+    "type" : "participated-in"
+  }, {
+    "source" : "richard-matthews",
+    "target" : "mendota-darwin",
+    "type" : "participated-in"
+  }, {
+    "source" : "charles-darwin",
+    "target" : "osorno-volcano",
+    "type" : "participated-in"
+  }, {
+    "source" : "beagle-voyage",
+    "target" : "hms-beagle",
+    "type" : "at"
+  }, {
+    "source" : "oxford-debate-1860",
+    "target" : "oxford-university-museum",
+    "type" : "at"
+  }, {
+    "source" : "oxford-debate-1860",
+    "target" : "british-association",
+    "type" : "at"
+  }, {
+    "source" : "linnean-society-presentation-1858",
+    "target" : "linnean-society-burlington-house",
+    "type" : "at"
+  }, {
+    "source" : "publication-of-origin",
+    "target" : "john-murray-publishers",
+    "type" : "at"
+  }, {
+    "source" : "darwin-funeral",
+    "target" : "john-lubbock",
+    "type" : "contributed-to"
+  }, {
+    "source" : "darwin-funeral",
+    "target" : "thomas-henry-huxley",
+    "type" : "contributed-to"
+  }, {
+    "source" : "darwin-funeral",
+    "target" : "joseph-dalton-hooker",
+    "type" : "contributed-to"
+  }, {
+    "source" : "darwin-funeral",
+    "target" : "alfred-russel-wallace",
+    "type" : "contributed-to"
+  }, {
+    "source" : "darwin-correspondence",
+    "target" : "cambridge-darwin-correspondence-project",
+    "type" : "at"
+  }, {
+    "source" : "descent-of-man",
+    "target" : "human-evolution",
+    "type" : "at"
+  }, {
+    "source" : "descent-of-man",
+    "target" : "sexual-selection",
+    "type" : "at"
+  }, {
+    "source" : "descent-of-man",
+    "target" : "races-of-man-debate",
+    "type" : "at"
+  }, {
+    "source" : "expression-of-emotions",
+    "target" : "emotional-universality",
+    "type" : "at"
+  }, {
+    "source" : "variation-under-domestication",
+    "target" : "pangenesis",
+    "type" : "at"
+  }, {
+    "source" : "variation-under-domestication",
+    "target" : "artificial-selection",
+    "type" : "at"
+  }, {
+    "source" : "origin-of-species",
+    "target" : "natural-selection",
+    "type" : "at"
+  }, {
+    "source" : "origin-of-species",
+    "target" : "common-descent",
+    "type" : "at"
+  }, {
+    "source" : "origin-of-species",
+    "target" : "descent-with-modification",
+    "type" : "at"
+  }, {
+    "source" : "origin-of-species",
+    "target" : "struggle-for-existence",
+    "type" : "at"
+  }, {
+    "source" : "origin-of-species",
+    "target" : "gradualism",
+    "type" : "at"
+  }, {
+    "source" : "origin-of-species",
+    "target" : "divergence-of-character",
+    "type" : "at"
+  }, {
+    "source" : "origin-of-species",
+    "target" : "biogeography",
+    "type" : "at"
+  }, {
+    "source" : "origin-of-species",
+    "target" : "imperfection-of-fossil-record",
+    "type" : "at"
+  }, {
+    "source" : "origin-of-species",
+    "target" : "homology",
+    "type" : "at"
+  }, {
+    "source" : "origin-of-species",
+    "target" : "rudimentary-organs",
+    "type" : "at"
+  }, {
+    "source" : "origin-of-species",
+    "target" : "embryological-evidence",
+    "type" : "at"
+  }, {
+    "source" : "origin-of-species",
+    "target" : "tangled-bank",
+    "type" : "at"
+  }, {
+    "source" : "origin-of-species",
+    "target" : "tree-of-life",
+    "type" : "at"
+  }, {
+    "source" : "origin-of-species",
+    "target" : "artificial-selection",
+    "type" : "at"
+  }, {
+    "source" : "coral-reefs-book",
+    "target" : "coral-reef-subsidence-theory",
+    "type" : "at"
+  }, {
+    "source" : "earthworm-book",
+    "target" : "worm-stone",
+    "type" : "at"
+  }, {
+    "source" : "orchids-book",
+    "target" : "coevolution",
+    "type" : "at"
+  }, {
+    "source" : "insectivorous-plants-book",
+    "target" : "drosera-sundew",
+    "type" : "at"
+  }, {
+    "source" : "sexual-selection-mate-choice",
+    "target" : "sexual-selection",
+    "type" : "at"
+  }, {
+    "source" : "sexual-dimorphism",
+    "target" : "sexual-selection",
+    "type" : "at"
+  }, {
+    "source" : "group-selection-problem",
+    "target" : "descent-of-man",
+    "type" : "at"
+  }, {
+    "source" : "ecological-niche",
+    "target" : "divergence-of-character",
+    "type" : "enables"
+  }, {
+    "source" : "contraction-of-species",
+    "target" : "natural-selection",
+    "type" : "enables"
+  }, {
+    "source" : "chagas-disease-theory",
+    "target" : "darwins-illness",
+    "type" : "at"
+  }, {
+    "source" : "darwin-wallace-medal",
+    "target" : "linnean-society",
+    "type" : "at"
+  }, {
+    "source" : "darwin-wallace-medal",
+    "target" : "charles-darwin",
+    "type" : "at"
+  }, {
+    "source" : "darwin-wallace-medal",
+    "target" : "alfred-russel-wallace",
+    "type" : "at"
+  }, {
+    "source" : "parallel-roads-paper",
+    "target" : "glen-roy",
+    "type" : "at"
+  }, {
+    "source" : "john-gould",
+    "target" : "zoological-society-london",
+    "type" : "member-of"
+  }, {
+    "source" : "thomas-woolner",
+    "target" : "descent-of-man",
+    "type" : "contributed-to"
+  }, {
+    "source" : "hewett-cottrell-watson",
+    "target" : "origin-of-species",
+    "type" : "championed"
+  }, {
+    "source" : "joseph-parslow",
+    "target" : "down-house",
+    "type" : "at"
+  }, {
+    "source" : "edward-blyth",
+    "target" : "charles-darwin",
+    "type" : "colleague-of"
+  }, {
+    "source" : "benjamin-dann-walsh",
+    "target" : "charles-darwin",
+    "type" : "colleague-of"
+  }, {
+    "source" : "andrew-ramsay",
+    "target" : "charles-darwin",
+    "type" : "colleague-of"
+  }, {
+    "source" : "hugh-falconer",
+    "target" : "charles-darwin",
+    "type" : "colleague-of"
+  }, {
+    "source" : "benjamin-disraeli",
+    "target" : "charles-darwin",
+    "type" : "rival-of"
+  }, {
+    "source" : "thomas-bell",
+    "target" : "linnean-society-presentation-1858",
+    "type" : "at"
+  }, {
+    "source" : "karl-marx",
+    "target" : "charles-darwin",
+    "type" : "influenced-by"
+  }, {
+    "source" : "fanny-owen",
+    "target" : "charles-darwin",
+    "type" : "friend-of"
+  }, {
+    "source" : "frederick-william-hope",
+    "target" : "charles-darwin",
+    "type" : "mentor-of"
+  }, {
+    "source" : "john-obadiah-westwood",
+    "target" : "charles-darwin",
+    "type" : "colleague-of"
+  }, {
+    "source" : "charles-whitley",
+    "target" : "charles-darwin",
+    "type" : "friend-of"
+  }, {
+    "source" : "charles-whitley",
+    "target" : "glutton-club",
+    "type" : "member-of"
+  }, {
+    "source" : "loss-of-faith",
+    "target" : "charles-darwin",
+    "type" : "at"
+  }, {
+    "source" : "social-darwinism",
+    "target" : "natural-selection",
+    "type" : "inspired-by"
+  } ]
+}

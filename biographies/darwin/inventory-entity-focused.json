@@ -1,0 +1,6013 @@
+{
+  "subject": "Charles Darwin",
+  "approach": "entity-focused",
+  "entities": [
+    {
+      "id": "charles-darwin",
+      "name": "Charles Robert Darwin",
+      "type": "PERSON",
+      "aliases": [
+        "Darwin",
+        "C. Darwin",
+        "Charles Darwin"
+      ],
+      "significance": "Subject — English naturalist (1809–1882), originator of the theory of evolution by natural selection",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "robert-waring-darwin",
+      "name": "Robert Waring Darwin",
+      "type": "PERSON",
+      "aliases": [
+        "Dr Darwin",
+        "Robert Darwin"
+      ],
+      "significance": "Father; wealthy Shrewsbury physician; initially opposed Beagle voyage; financed Darwin's career",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "susannah-darwin",
+      "name": "Susannah Darwin",
+      "type": "PERSON",
+      "aliases": [
+        "Susannah Wedgwood"
+      ],
+      "significance": "Mother; née Wedgwood; daughter of Josiah Wedgwood I; died when Darwin was eight",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "erasmus-darwin-grandfather",
+      "name": "Erasmus Darwin",
+      "type": "PERSON",
+      "aliases": [
+        "Dr Erasmus Darwin"
+      ],
+      "significance": "Paternal grandfather; physician, poet, natural philosopher; author of Zoonomia proposing proto-evolutionary ideas",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "josiah-wedgwood-i",
+      "name": "Josiah Wedgwood I",
+      "type": "PERSON",
+      "aliases": [
+        "Josiah Wedgwood"
+      ],
+      "significance": "Maternal grandfather; founder of Wedgwood pottery; anti-slavery campaigner; source of family wealth",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "josiah-wedgwood-ii",
+      "name": "Josiah Wedgwood II",
+      "type": "PERSON",
+      "aliases": [
+        "Uncle Jos"
+      ],
+      "significance": "Uncle and father-in-law; persuaded Robert Darwin to allow Charles to join Beagle voyage",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "emma-darwin",
+      "name": "Emma Darwin",
+      "type": "PERSON",
+      "aliases": [
+        "Emma Wedgwood",
+        "Emmy"
+      ],
+      "significance": "Wife; first cousin; married 1839; devoted caregiver; devout Christian whose faith contrasted with his doubts",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "erasmus-alvey-darwin",
+      "name": "Erasmus Alvey Darwin",
+      "type": "PERSON",
+      "aliases": [
+        "Eras",
+        "Erasmus Darwin (brother)"
+      ],
+      "significance": "Elder brother; companion in childhood chemistry experiments; London socialite; lifelong confidant",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "caroline-darwin",
+      "name": "Caroline Sarah Darwin",
+      "type": "PERSON",
+      "aliases": [
+        "Caroline Wedgwood"
+      ],
+      "significance": "Eldest surviving sister; partly raised Charles after mother's death; married Josiah Wedgwood III",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "susan-elizabeth-darwin",
+      "name": "Susan Elizabeth Darwin",
+      "type": "PERSON",
+      "aliases": [
+        "Susan Darwin"
+      ],
+      "significance": "Sister; helped manage The Mount household; frequent correspondent during Beagle voyage",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "marianne-darwin",
+      "name": "Marianne Darwin",
+      "type": "PERSON",
+      "aliases": [
+        "Marianne Parker"
+      ],
+      "significance": "Eldest Darwin sibling; married Henry Parker",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "emily-catherine-darwin",
+      "name": "Emily Catherine Darwin",
+      "type": "PERSON",
+      "aliases": [
+        "Catherine Darwin",
+        "Catherine Langton"
+      ],
+      "significance": "Youngest sister; correspondent during Beagle voyage; later married Charles Langton",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "william-erasmus-darwin",
+      "name": "William Erasmus Darwin",
+      "type": "PERSON",
+      "aliases": [
+        "Willy",
+        "William Darwin"
+      ],
+      "significance": "Eldest son; banker at Southampton; subject of Darwin's infant observation diary; botanical collaborator",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "anne-elizabeth-darwin",
+      "name": "Anne Elizabeth Darwin",
+      "type": "PERSON",
+      "aliases": [
+        "Annie Darwin",
+        "Annie"
+      ],
+      "significance": "Favourite daughter; died aged 10 in 1851 at Malvern; her death shattered Darwin's remaining religious faith",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "mary-eleanor-darwin",
+      "name": "Mary Eleanor Darwin",
+      "type": "PERSON",
+      "aliases": [
+        "Mary Darwin"
+      ],
+      "significance": "Third child; died aged three weeks in 1842",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "henrietta-darwin",
+      "name": "Henrietta Emma Darwin",
+      "type": "PERSON",
+      "aliases": [
+        "Etty",
+        "Henrietta Litchfield"
+      ],
+      "significance": "Daughter; edited The Expression of Emotions proofs and Darwin's letters; married Richard Litchfield",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "george-howard-darwin",
+      "name": "George Howard Darwin",
+      "type": "PERSON",
+      "aliases": [
+        "George Darwin"
+      ],
+      "significance": "Son; astronomer and mathematician at Cambridge; worked on tidal theory and planetary motion",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "elizabeth-darwin-daughter",
+      "name": "Elizabeth Darwin",
+      "type": "PERSON",
+      "aliases": [
+        "Bessy"
+      ],
+      "significance": "Daughter; never married; lived at Down House; helped with experiments",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "francis-darwin",
+      "name": "Francis Darwin",
+      "type": "PERSON",
+      "aliases": [
+        "Frank Darwin"
+      ],
+      "significance": "Son; botanist; closest scientific collaborator in later years; editor of Life and Letters; co-author of Power of Movement in Plants",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "leonard-darwin",
+      "name": "Leonard Darwin",
+      "type": "PERSON",
+      "aliases": [
+        "Leonard"
+      ],
+      "significance": "Son; military officer; later president of Eugenics Education Society",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "horace-darwin",
+      "name": "Horace Darwin",
+      "type": "PERSON",
+      "aliases": [
+        "Horace"
+      ],
+      "significance": "Youngest surviving son; founder of Cambridge Scientific Instrument Company",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "charles-waring-darwin",
+      "name": "Charles Waring Darwin",
+      "type": "PERSON",
+      "aliases": [
+        "Baby Darwin"
+      ],
+      "significance": "Last child; born 1856, died 1858 of scarlet fever during the Wallace crisis; possibly had Down syndrome",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "mary-howard",
+      "name": "Mary Howard",
+      "type": "PERSON",
+      "aliases": [],
+      "significance": "Paternal grandmother; Robert Darwin's first wife; died when Robert was young",
+      "confidence": "STATED",
+      "confidence_reason": "Documented in family records"
+    },
+    {
+      "id": "elizabeth-wedgwood-allen",
+      "name": "Elizabeth Wedgwood",
+      "type": "PERSON",
+      "aliases": [
+        "Elizabeth Allen"
+      ],
+      "significance": "Emma's mother; née Allen; aunt of Darwin through marriage to Josiah Wedgwood II",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented family member"
+    },
+    {
+      "id": "josiah-wedgwood-iii",
+      "name": "Josiah Wedgwood III",
+      "type": "PERSON",
+      "aliases": [
+        "Jos III"
+      ],
+      "significance": "Cousin; married sister Caroline; heir to Wedgwood pottery",
+      "confidence": "STATED",
+      "confidence_reason": "Family records"
+    },
+    {
+      "id": "hensleigh-wedgwood",
+      "name": "Hensleigh Wedgwood",
+      "type": "PERSON",
+      "aliases": [
+        "Hensleigh"
+      ],
+      "significance": "Emma's brother; philologist; London neighbour; intellectual companion of Erasmus Alvey Darwin",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "fanny-wedgwood",
+      "name": "Frances Wedgwood",
+      "type": "PERSON",
+      "aliases": [
+        "Fanny Wedgwood",
+        "Fanny Hensleigh"
+      ],
+      "significance": "Emma's sister; married Hensleigh; part of the extended Wedgwood-Darwin social circle",
+      "confidence": "STATED",
+      "confidence_reason": "Family correspondence"
+    },
+    {
+      "id": "sarah-elizabeth-wedgwood",
+      "name": "Sarah Elizabeth Wedgwood",
+      "type": "PERSON",
+      "aliases": [
+        "Elizabeth Wedgwood",
+        "Aunt Sarah"
+      ],
+      "significance": "Emma's elder sister; never married; lived at Petleys; close to Darwin family",
+      "confidence": "STATED",
+      "confidence_reason": "Family correspondence"
+    },
+    {
+      "id": "william-darwin-fox",
+      "name": "William Darwin Fox",
+      "type": "PERSON",
+      "aliases": [
+        "Fox",
+        "W.D. Fox"
+      ],
+      "significance": "Second cousin; introduced Darwin to entomology at Cambridge; lifelong correspondent; clergyman-naturalist",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "francis-galton",
+      "name": "Francis Galton",
+      "type": "PERSON",
+      "aliases": [
+        "Galton"
+      ],
+      "significance": "Half-cousin; polymath; founded eugenics and statistical methods; influenced by Origin",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "charles-langton",
+      "name": "Charles Langton",
+      "type": "PERSON",
+      "aliases": [],
+      "significance": "Brother-in-law; married Catherine Darwin; later married Charlotte Wedgwood; clergyman",
+      "confidence": "INFERRED",
+      "confidence_reason": "Known through family connections, less documented interactions"
+    },
+    {
+      "id": "richard-litchfield",
+      "name": "Richard Buckley Litchfield",
+      "type": "PERSON",
+      "aliases": [],
+      "significance": "Son-in-law; married Henrietta; founder of Working Men's College music program",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented through Henrietta's memoirs"
+    },
+    {
+      "id": "robert-fitzroy",
+      "name": "Robert FitzRoy",
+      "type": "PERSON",
+      "aliases": [
+        "Captain FitzRoy",
+        "FitzRoy"
+      ],
+      "significance": "Captain of HMS Beagle; aristocratic surveyor; shared cabin with Darwin; later meteorologist; committed suicide 1865",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "syms-covington",
+      "name": "Syms Covington",
+      "type": "PERSON",
+      "aliases": [
+        "Covington"
+      ],
+      "significance": "Servant and specimen collector on Beagle; continued collecting for Darwin after emigrating to Australia",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "augustus-earle",
+      "name": "Augustus Earle",
+      "type": "PERSON",
+      "aliases": [
+        "Earle"
+      ],
+      "significance": "Ship's artist on Beagle first leg; replaced by Conrad Martens at Montevideo due to illness",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "conrad-martens",
+      "name": "Conrad Martens",
+      "type": "PERSON",
+      "aliases": [
+        "Martens"
+      ],
+      "significance": "Ship's artist; joined Beagle at Montevideo; painted landscapes Darwin later purchased",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "benjamin-bynoe",
+      "name": "Benjamin Bynoe",
+      "type": "PERSON",
+      "aliases": [
+        "Bynoe"
+      ],
+      "significance": "Assistant surgeon on Beagle; treated Darwin during illness; collected specimens",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "robert-mccormick",
+      "name": "Robert McCormick",
+      "type": "PERSON",
+      "aliases": [
+        "McCormick"
+      ],
+      "significance": "Ship's surgeon on Beagle; left at Rio de Janeiro resentful that Darwin usurped his naturalist role",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "john-clements-wickham",
+      "name": "John Clements Wickham",
+      "type": "PERSON",
+      "aliases": [
+        "Wickham"
+      ],
+      "significance": "First lieutenant on Beagle; later commanded the ship's third voyage",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "bartholomew-james-sulivan",
+      "name": "Bartholomew James Sulivan",
+      "type": "PERSON",
+      "aliases": [
+        "Sulivan",
+        "B.J. Sulivan"
+      ],
+      "significance": "Lieutenant on Beagle; lifelong friend; later admiral; corresponded about natural history",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "philip-gidley-king",
+      "name": "Philip Gidley King",
+      "type": "PERSON",
+      "aliases": [
+        "King"
+      ],
+      "significance": "Midshipman on Beagle; son of previous Beagle captain Phillip Parker King",
+      "confidence": "STATED",
+      "confidence_reason": "Beagle records"
+    },
+    {
+      "id": "john-lort-stokes",
+      "name": "John Lort Stokes",
+      "type": "PERSON",
+      "aliases": [
+        "Stokes"
+      ],
+      "significance": "Mate and surveyor on Beagle; shared poop cabin with Darwin; later admiral",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "richard-matthews",
+      "name": "Richard Matthews",
+      "type": "PERSON",
+      "aliases": [
+        "Matthews"
+      ],
+      "significance": "Missionary on Beagle; accompanied Fuegians home; mission failed within days",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "jemmy-button",
+      "name": "Jemmy Button",
+      "type": "PERSON",
+      "aliases": [
+        "Orundellico"
+      ],
+      "significance": "Fuegian taken to England; returned on Beagle; reverted to indigenous life; deeply affected Darwin's views on human nature",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "york-minster",
+      "name": "York Minster",
+      "type": "PERSON",
+      "aliases": [
+        "El'leparu"
+      ],
+      "significance": "Fuegian taken to England; returned on Beagle; reportedly robbed Jemmy Button",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "fuegia-basket",
+      "name": "Fuegia Basket",
+      "type": "PERSON",
+      "aliases": [
+        "Yokcushlu"
+      ],
+      "significance": "Young Fuegian woman taken to England; returned on Beagle; married York Minster",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "phillip-parker-king",
+      "name": "Phillip Parker King",
+      "type": "PERSON",
+      "aliases": [
+        "Captain King"
+      ],
+      "significance": "Captain of Beagle's first voyage; supervised FitzRoy; co-authored published narrative",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "john-stevens-henslow",
+      "name": "John Stevens Henslow",
+      "type": "PERSON",
+      "aliases": [
+        "Henslow",
+        "Professor Henslow"
+      ],
+      "significance": "Cambridge botany professor; closest mentor; recommended Darwin for Beagle; lifelong correspondent; 'the man who walks with Henslow'",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "adam-sedgwick",
+      "name": "Adam Sedgwick",
+      "type": "PERSON",
+      "aliases": [
+        "Sedgwick",
+        "Professor Sedgwick"
+      ],
+      "significance": "Cambridge geology professor; took Darwin on 1831 Welsh tour; later critic of Origin but maintained personal friendship",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "robert-edmond-grant",
+      "name": "Robert Edmond Grant",
+      "type": "PERSON",
+      "aliases": [
+        "Grant",
+        "Dr Grant"
+      ],
+      "significance": "Edinburgh zoologist; Lamarckian; introduced Darwin to invertebrate anatomy and transmutation ideas",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "charles-lyell",
+      "name": "Charles Lyell",
+      "type": "PERSON",
+      "aliases": [
+        "Lyell",
+        "Sir Charles Lyell"
+      ],
+      "significance": "Geologist; uniformitarianism; Principles of Geology shaped Darwin's worldview; closest senior friend; champion of Darwin's work",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "alexander-von-humboldt",
+      "name": "Alexander von Humboldt",
+      "type": "PERSON",
+      "aliases": [
+        "Humboldt",
+        "Baron von Humboldt"
+      ],
+      "significance": "Prussian naturalist-explorer; Personal Narrative inspired Darwin's desire to travel; model of scientific observation",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "joseph-dalton-hooker",
+      "name": "Joseph Dalton Hooker",
+      "type": "PERSON",
+      "aliases": [
+        "Hooker",
+        "J.D. Hooker"
+      ],
+      "significance": "Botanist; Director of Kew Gardens; Darwin's closest scientific friend and confidant; first told of species theory in 1844",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "thomas-henry-huxley",
+      "name": "Thomas Henry Huxley",
+      "type": "PERSON",
+      "aliases": [
+        "Huxley",
+        "T.H. Huxley",
+        "Darwin's Bulldog"
+      ],
+      "significance": "Comparative anatomist; 'Darwin's Bulldog'; championed evolution publicly; debated Wilberforce at Oxford 1860",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "alfred-russel-wallace",
+      "name": "Alfred Russel Wallace",
+      "type": "PERSON",
+      "aliases": [
+        "Wallace",
+        "A.R. Wallace"
+      ],
+      "significance": "Co-discoverer of natural selection; sent Ternate paper 1858 triggering publication crisis; differed on human evolution and sexual selection",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "asa-gray",
+      "name": "Asa Gray",
+      "type": "PERSON",
+      "aliases": [
+        "Gray",
+        "Professor Gray"
+      ],
+      "significance": "Harvard botanist; Darwin's chief American ally; arranged US publication of Origin; reconciled evolution with theism",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "richard-owen",
+      "name": "Richard Owen",
+      "type": "PERSON",
+      "aliases": [
+        "Owen",
+        "Professor Owen"
+      ],
+      "significance": "Comparative anatomist; described Beagle fossils; coined 'Dinosauria'; initially supportive then became Darwin's fiercest establishment critic",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "john-gould",
+      "name": "John Gould",
+      "type": "PERSON",
+      "aliases": [
+        "Gould"
+      ],
+      "significance": "Ornithologist; identified Galápagos specimens as distinct species of finch, catalysing Darwin's species thinking",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "thomas-bell",
+      "name": "Thomas Bell",
+      "type": "PERSON",
+      "aliases": [
+        "Bell"
+      ],
+      "significance": "Zoologist; described Beagle reptiles and amphibians; later president of Linnean Society",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "george-robert-waterhouse",
+      "name": "George Robert Waterhouse",
+      "type": "PERSON",
+      "aliases": [
+        "Waterhouse"
+      ],
+      "significance": "Entomologist and mammalogist; described Beagle mammals; curator at British Museum",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "leonard-jenyns",
+      "name": "Leonard Jenyns",
+      "type": "PERSON",
+      "aliases": [
+        "Jenyns",
+        "Leonard Blomefield"
+      ],
+      "significance": "Clergyman-naturalist; described Beagle fish; nearly took Darwin's place on the voyage",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "hewett-cottrell-watson",
+      "name": "Hewett Cottrell Watson",
+      "type": "PERSON",
+      "aliases": [
+        "Watson",
+        "H.C. Watson"
+      ],
+      "significance": "Phytogeographer; early convert to Darwin's theory; provided plant distribution data",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "henry-walter-bates",
+      "name": "Henry Walter Bates",
+      "type": "PERSON",
+      "aliases": [
+        "Bates",
+        "H.W. Bates"
+      ],
+      "significance": "Amazonian naturalist; discovered Batesian mimicry; provided key evidence for natural selection",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "fritz-muller",
+      "name": "Fritz Müller",
+      "type": "PERSON",
+      "aliases": [
+        "Müller",
+        "Friedrich Müller",
+        "Fritz Mueller"
+      ],
+      "significance": "German-Brazilian naturalist; discovered Müllerian mimicry; independently confirmed Darwin's ideas on crustacea",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "ernst-haeckel",
+      "name": "Ernst Haeckel",
+      "type": "PERSON",
+      "aliases": [
+        "Haeckel"
+      ],
+      "significance": "German zoologist; chief continental champion of Darwinism; coined ecology, phylogeny, ontogeny",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "george-john-romanes",
+      "name": "George John Romanes",
+      "type": "PERSON",
+      "aliases": [
+        "Romanes"
+      ],
+      "significance": "Protégé; founded comparative psychology; Darwin's chosen intellectual heir for animal intelligence research",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "john-lubbock",
+      "name": "John Lubbock",
+      "type": "PERSON",
+      "aliases": [
+        "Lubbock",
+        "Lord Avebury",
+        "Sir John Lubbock"
+      ],
+      "significance": "Neighbour at Down; archaeologist and banker; coined Palaeolithic/Neolithic; Darwin's protégé from boyhood",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "john-tyndall",
+      "name": "John Tyndall",
+      "type": "PERSON",
+      "aliases": [
+        "Tyndall"
+      ],
+      "significance": "Physicist; X Club member; champion of scientific naturalism; defended Darwin's ideas",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "herbert-spencer",
+      "name": "Herbert Spencer",
+      "type": "PERSON",
+      "aliases": [
+        "Spencer"
+      ],
+      "significance": "Philosopher; coined 'survival of the fittest'; synthetic philosophy; Darwin adopted his phrase reluctantly",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "george-bentham",
+      "name": "George Bentham",
+      "type": "PERSON",
+      "aliases": [
+        "Bentham"
+      ],
+      "significance": "Botanist; initially sceptical, converted by Origin; president of Linnean Society; Genera Plantarum co-author",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "william-henry-flower",
+      "name": "William Henry Flower",
+      "type": "PERSON",
+      "aliases": [
+        "Flower"
+      ],
+      "significance": "Comparative anatomist; successor to Owen at British Museum; supporter of Darwin",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "william-benjamin-carpenter",
+      "name": "William Benjamin Carpenter",
+      "type": "PERSON",
+      "aliases": [
+        "Carpenter"
+      ],
+      "significance": "Physiologist; wrote influential review of Origin; invertebrate zoology; unconscious cerebration theory",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "st-george-jackson-mivart",
+      "name": "St George Jackson Mivart",
+      "type": "PERSON",
+      "aliases": [
+        "Mivart"
+      ],
+      "significance": "Catholic zoologist; initially ally then major critic; Genesis of Species attacked natural selection; eventually excommunicated",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "hugh-falconer",
+      "name": "Hugh Falconer",
+      "type": "PERSON",
+      "aliases": [
+        "Falconer"
+      ],
+      "significance": "Palaeontologist; friendly critic; urged Darwin to publish before Wallace; elephant and mastodon specialist",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "andrew-crombie-ramsay",
+      "name": "Andrew Crombie Ramsay",
+      "type": "PERSON",
+      "aliases": [
+        "Ramsay"
+      ],
+      "significance": "Geologist; Geological Survey director; glacial erosion theorist; friend",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "william-whewell",
+      "name": "William Whewell",
+      "type": "PERSON",
+      "aliases": [
+        "Whewell"
+      ],
+      "significance": "Philosopher of science; Master of Trinity; coined 'scientist'; his philosophy influenced Darwin's methodology",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "louis-agassiz",
+      "name": "Louis Agassiz",
+      "type": "PERSON",
+      "aliases": [
+        "Agassiz"
+      ],
+      "significance": "Swiss-American naturalist; glacial theory; leading opponent of evolution; insisted on special creation",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "fleeming-jenkin",
+      "name": "Fleeming Jenkin",
+      "type": "PERSON",
+      "aliases": [
+        "Jenkin"
+      ],
+      "significance": "Scottish engineer; 1867 review posed 'swamping' objection to blending inheritance; drove Darwin to emphasise variation",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "william-thomson-kelvin",
+      "name": "William Thomson, Lord Kelvin",
+      "type": "PERSON",
+      "aliases": [
+        "Lord Kelvin",
+        "Thomson"
+      ],
+      "significance": "Physicist; calculated Earth's age too young for gradual evolution; major challenge to Darwin's timescale",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "samuel-wilberforce",
+      "name": "Samuel Wilberforce",
+      "type": "PERSON",
+      "aliases": [
+        "Soapy Sam",
+        "Bishop Wilberforce"
+      ],
+      "significance": "Bishop of Oxford; debated Huxley at 1860 BAAS meeting; coached by Owen; 'Soapy Sam'",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "baden-powell",
+      "name": "Baden Powell",
+      "type": "PERSON",
+      "aliases": [
+        "Rev. Baden Powell"
+      ],
+      "significance": "Savilian Professor; liberal Anglican; wrote in Essays and Reviews supporting Darwin's laws of nature argument",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented through Essays and Reviews"
+    },
+    {
+      "id": "charles-kingsley",
+      "name": "Charles Kingsley",
+      "type": "PERSON",
+      "aliases": [
+        "Kingsley"
+      ],
+      "significance": "Clergyman and novelist; wrote to Darwin accepting Origin; phrase about 'laws impressed on matter' quoted in later editions",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "john-william-dawson",
+      "name": "John William Dawson",
+      "type": "PERSON",
+      "aliases": [
+        "Dawson"
+      ],
+      "significance": "Canadian geologist; principal of McGill; persistent anti-Darwinian; debated fossil record interpretation",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "samuel-butler-novelist",
+      "name": "Samuel Butler",
+      "type": "PERSON",
+      "aliases": [
+        "Butler"
+      ],
+      "significance": "Novelist; initially enthusiastic about Darwin; turned hostile in Unconscious Memory; accused Darwin of dishonesty about Erasmus Darwin's contributions",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented public dispute"
+    },
+    {
+      "id": "august-weismann",
+      "name": "August Weismann",
+      "type": "PERSON",
+      "aliases": [
+        "Weismann"
+      ],
+      "significance": "German biologist; germ plasm theory; argued against inheritance of acquired characteristics; strengthened selectionism",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "anton-dohrn",
+      "name": "Anton Dohrn",
+      "type": "PERSON",
+      "aliases": [
+        "Dohrn"
+      ],
+      "significance": "German zoologist; founded Stazione Zoologica in Naples; Darwin contributed financially and morally",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "max-muller",
+      "name": "Friedrich Max Müller",
+      "type": "PERSON",
+      "aliases": [
+        "Max Müller",
+        "Max Mueller"
+      ],
+      "significance": "Oxford linguist; argued language capacity separates humans from animals; opposed Darwin on language evolution",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "chauncey-wright",
+      "name": "Chauncey Wright",
+      "type": "PERSON",
+      "aliases": [
+        "Wright"
+      ],
+      "significance": "American philosopher; wrote devastating review of Mivart that Darwin had reprinted as pamphlet",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "john-scott",
+      "name": "John Scott",
+      "type": "PERSON",
+      "aliases": [
+        "Scott"
+      ],
+      "significance": "Edinburgh gardener; conducted crossing experiments at Darwin's direction; sent to India with Darwin's financial support",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "william-tegetmeier",
+      "name": "William Bernhard Tegetmeier",
+      "type": "PERSON",
+      "aliases": [
+        "Tegetmeier"
+      ],
+      "significance": "Pigeon and poultry expert; key informant on domestic breeding for Variation under Domestication",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "john-jenner-weir",
+      "name": "John Jenner Weir",
+      "type": "PERSON",
+      "aliases": [
+        "Weir",
+        "J.J. Weir"
+      ],
+      "significance": "Entomologist; conducted bird feeding experiments for Darwin on insect coloration and palatability",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "alfred-newton",
+      "name": "Alfred Newton",
+      "type": "PERSON",
+      "aliases": [
+        "Newton"
+      ],
+      "significance": "Cambridge ornithologist; early convert; provided bird data for Descent of Man",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "edward-forbes",
+      "name": "Edward Forbes",
+      "type": "PERSON",
+      "aliases": [
+        "Forbes"
+      ],
+      "significance": "Naturalist; biogeography, especially Atlantic island theory; died young 1854; influenced Darwin's distribution thinking",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "thomas-vernon-wollaston",
+      "name": "Thomas Vernon Wollaston",
+      "type": "PERSON",
+      "aliases": [
+        "Wollaston"
+      ],
+      "significance": "Entomologist; Madeira beetle specialist; debated island biogeography with Darwin; opposed transmutation",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "moritz-wagner",
+      "name": "Moritz Wagner",
+      "type": "PERSON",
+      "aliases": [
+        "Wagner"
+      ],
+      "significance": "German naturalist; argued geographic isolation essential for speciation; Darwin disagreed but engaged respectfully",
+      "confidence": "STATED",
+      "confidence_reason": "Documented correspondence"
+    },
+    {
+      "id": "karl-ernst-von-baer",
+      "name": "Karl Ernst von Baer",
+      "type": "PERSON",
+      "aliases": [
+        "von Baer",
+        "Baer"
+      ],
+      "significance": "Estonian embryologist; laws of embryology cited by Darwin as evidence for common descent",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "james-dwight-dana",
+      "name": "James Dwight Dana",
+      "type": "PERSON",
+      "aliases": [
+        "Dana"
+      ],
+      "significance": "American geologist and zoologist; initially sceptical, eventually accepted Darwin's views; Yale professor",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "daniel-oliver",
+      "name": "Daniel Oliver",
+      "type": "PERSON",
+      "aliases": [
+        "Oliver"
+      ],
+      "significance": "Kew botanist; keeper of herbarium; corresponded on insectivorous plants and plant movements",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "alphonse-de-candolle",
+      "name": "Alphonse de Candolle",
+      "type": "PERSON",
+      "aliases": [
+        "de Candolle"
+      ],
+      "significance": "Swiss botanist; plant geography; corresponded on variation and heredity; sent Darwin sociological questionnaire",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "thomas-woolner",
+      "name": "Thomas Woolner",
+      "type": "PERSON",
+      "aliases": [
+        "Woolner"
+      ],
+      "significance": "Pre-Raphaelite sculptor; pointed out 'Woolner's tip' on human ears, cited in Descent as vestigial",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "john-murray",
+      "name": "John Murray III",
+      "type": "PERSON",
+      "aliases": [
+        "Murray",
+        "John Murray"
+      ],
+      "significance": "Publisher of Origin and most of Darwin's major works; Albemarle Street; took risk on Origin",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "robert-chambers",
+      "name": "Robert Chambers",
+      "type": "PERSON",
+      "aliases": [
+        "Chambers"
+      ],
+      "significance": "Scottish journalist; anonymous author of Vestiges of the Natural History of Creation (1844); prepared public for transmutation",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "harriet-martineau",
+      "name": "Harriet Martineau",
+      "type": "PERSON",
+      "aliases": [
+        "Martineau"
+      ],
+      "significance": "Social theorist and writer; close friend of Erasmus Alvey Darwin; neighbour; Malthusian political economy",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "charles-babbage",
+      "name": "Charles Babbage",
+      "type": "PERSON",
+      "aliases": [
+        "Babbage"
+      ],
+      "significance": "Mathematician; attended his London soirées; Bridgewater Treatises; natural laws argument",
+      "confidence": "STATED",
+      "confidence_reason": "Documented social contact in London period"
+    },
+    {
+      "id": "thomas-carlyle",
+      "name": "Thomas Carlyle",
+      "type": "PERSON",
+      "aliases": [
+        "Carlyle"
+      ],
+      "significance": "Essayist and historian; part of Erasmus Darwin's London circle; Darwin found him brilliant but disagreeable",
+      "confidence": "STATED",
+      "confidence_reason": "Mentioned in Autobiography"
+    },
+    {
+      "id": "fanny-owen",
+      "name": "Fanny Owen",
+      "type": "PERSON",
+      "aliases": [
+        "Fanny Mostyn Owen",
+        "Fanny Biddulph"
+      ],
+      "significance": "Early romantic interest; flirtatious relationship before Beagle; married Biddulph while Darwin was away; loss affected him",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "james-manby-gully",
+      "name": "James Manby Gully",
+      "type": "PERSON",
+      "aliases": [
+        "Dr Gully"
+      ],
+      "significance": "Malvern water-cure physician; treated Darwin and Annie; Darwin credited initial improvement; Annie died under his care",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "edward-wickstead-lane",
+      "name": "Edward Wickstead Lane",
+      "type": "PERSON",
+      "aliases": [
+        "Dr Lane"
+      ],
+      "significance": "Moor Park hydropathist; Darwin's preferred doctor in late 1850s; provided both treatment and intellectual company",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "henry-holland",
+      "name": "Sir Henry Holland",
+      "type": "PERSON",
+      "aliases": [
+        "Dr Holland",
+        "Holland"
+      ],
+      "significance": "Physician; distant relation; treated Darwin in London; wrote on heredity and variation",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "henry-bence-jones",
+      "name": "Henry Bence Jones",
+      "type": "PERSON",
+      "aliases": [
+        "Bence Jones"
+      ],
+      "significance": "Physician; treated Darwin in 1860s; strict diet regimen; chemical pathologist",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "andrew-clark",
+      "name": "Andrew Clark",
+      "type": "PERSON",
+      "aliases": [
+        "Dr Clark",
+        "Sir Andrew Clark"
+      ],
+      "significance": "Physician; Darwin's last doctor; attended during final illness 1882",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "joseph-parslow",
+      "name": "Joseph Parslow",
+      "type": "PERSON",
+      "aliases": [
+        "Parslow"
+      ],
+      "significance": "Butler at Down House for 36 years; most trusted servant; accompanied Darwin on travels; observed worm experiments",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "john-brodie-innes",
+      "name": "John Brodie Innes",
+      "type": "PERSON",
+      "aliases": [
+        "Innes",
+        "Rev. Innes"
+      ],
+      "significance": "Vicar of Downe; close friend despite religious differences; they agreed to disagree on evolution; co-managed parish affairs",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "charles-whitley",
+      "name": "Charles Thomas Whitley",
+      "type": "PERSON",
+      "aliases": [
+        "Whitley"
+      ],
+      "significance": "Cambridge friend; introduced Darwin to art and culture; reader at Durham",
+      "confidence": "INFERRED",
+      "confidence_reason": "Mentioned in Autobiography but details of influence sparse"
+    },
+    {
+      "id": "john-price",
+      "name": "John Price",
+      "type": "PERSON",
+      "aliases": [
+        "Price"
+      ],
+      "significance": "Shrewsbury School friend; lifelong correspondent; shared beetle collecting enthusiasm",
+      "confidence": "INFERRED",
+      "confidence_reason": "Known from school records and correspondence but interaction details limited"
+    },
+    {
+      "id": "frederick-hope",
+      "name": "Frederick William Hope",
+      "type": "PERSON",
+      "aliases": [
+        "Hope"
+      ],
+      "significance": "Entomologist; Christ Church Oxford; helped Darwin with beetle identification; founded Hope Entomological Collections",
+      "confidence": "INFERRED",
+      "confidence_reason": "Known from entomological records but personal relationship details limited"
+    },
+    {
+      "id": "james-stephens",
+      "name": "James Francis Stephens",
+      "type": "PERSON",
+      "aliases": [
+        "Stephens"
+      ],
+      "significance": "Entomologist; Illustrations of British Entomology; acknowledged Darwin's beetle specimens with 'captured by C. Darwin Esq.'",
+      "confidence": "INFERRED",
+      "confidence_reason": "Published acknowledgment but depth of interaction uncertain"
+    },
+    {
+      "id": "charles-bell",
+      "name": "Sir Charles Bell",
+      "type": "PERSON",
+      "aliases": [
+        "Bell",
+        "Sir Charles Bell"
+      ],
+      "significance": "Anatomist; Anatomy and Philosophy of Expression (1806); Darwin built on and challenged his work in Expression of Emotions",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "guillaume-duchenne",
+      "name": "Guillaume-Benjamin-Amand Duchenne de Boulogne",
+      "type": "PERSON",
+      "aliases": [
+        "Duchenne",
+        "Duchenne de Boulogne"
+      ],
+      "significance": "French neurologist; electrical stimulation of facial muscles; photographs used extensively in Expression of Emotions",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "oscar-rejlander",
+      "name": "Oscar Gustave Rejlander",
+      "type": "PERSON",
+      "aliases": [
+        "Rejlander"
+      ],
+      "significance": "Swedish photographer; created composite photographs of emotional expressions used in Expression of Emotions",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "thomas-malthus",
+      "name": "Thomas Robert Malthus",
+      "type": "PERSON",
+      "aliases": [
+        "Malthus",
+        "Rev. Malthus"
+      ],
+      "significance": "Political economist; Essay on the Principle of Population (1798) triggered Darwin's insight about struggle for existence (Sep 1838)",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "william-paley",
+      "name": "William Paley",
+      "type": "PERSON",
+      "aliases": [
+        "Paley",
+        "Archdeacon Paley"
+      ],
+      "significance": "Theologian; Natural Theology (1802) and Evidences of Christianity shaped young Darwin; later rejected design argument",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "john-herschel",
+      "name": "John Herschel",
+      "type": "PERSON",
+      "aliases": [
+        "Herschel",
+        "Sir John Herschel"
+      ],
+      "significance": "Astronomer; Preliminary Discourse on the Study of Natural Philosophy; 'mystery of mysteries' phrase; met Darwin at Cape Town 1836",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "jean-baptiste-lamarck",
+      "name": "Jean-Baptiste Lamarck",
+      "type": "PERSON",
+      "aliases": [
+        "Lamarck"
+      ],
+      "significance": "French naturalist; transmutation theory; inheritance of acquired characteristics; Darwin invoked Lamarckian mechanisms alongside selection",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "georges-cuvier",
+      "name": "Georges Cuvier",
+      "type": "PERSON",
+      "aliases": [
+        "Cuvier",
+        "Baron Cuvier"
+      ],
+      "significance": "French anatomist; founded comparative anatomy; catastrophism; extinction as fact; anti-transmutation",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "etienne-geoffroy-saint-hilaire",
+      "name": "Étienne Geoffroy Saint-Hilaire",
+      "type": "PERSON",
+      "aliases": [
+        "Geoffroy",
+        "Geoffroy Saint-Hilaire"
+      ],
+      "significance": "French naturalist; unity of plan; debated Cuvier; influenced Darwin's thinking on homology",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "patrick-matthew",
+      "name": "Patrick Matthew",
+      "type": "PERSON",
+      "aliases": [
+        "Matthew"
+      ],
+      "significance": "Scottish horticulturalist; published natural selection concept in 1831 appendix to Naval Timber; Darwin acknowledged priority",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "edward-blyth",
+      "name": "Edward Blyth",
+      "type": "PERSON",
+      "aliases": [
+        "Blyth"
+      ],
+      "significance": "Zoologist in Calcutta; wrote on selection in nature; some argue anticipated Darwin; extensive correspondent on Indian fauna",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "adam-smith",
+      "name": "Adam Smith",
+      "type": "PERSON",
+      "aliases": [
+        "Smith"
+      ],
+      "significance": "Political economist; division of labour concept may have influenced Darwin's principle of divergence",
+      "confidence": "INFERRED",
+      "confidence_reason": "Scholarly debate about influence; no direct citation by Darwin"
+    },
+    {
+      "id": "juan-manuel-de-rosas",
+      "name": "Juan Manuel de Rosas",
+      "type": "PERSON",
+      "aliases": [
+        "General Rosas",
+        "de Rosas"
+      ],
+      "significance": "Argentine governor; Darwin travelled with his soldiers across the pampas; initially admired his strength, later reconsidered",
+      "confidence": "STATED",
+      "confidence_reason": "Described in Voyage of the Beagle"
+    },
+    {
+      "id": "mary-treat",
+      "name": "Mary Treat",
+      "type": "PERSON",
+      "aliases": [
+        "Mrs Treat"
+      ],
+      "significance": "American naturalist; corresponded with Darwin about insectivorous plants; independent observer",
+      "confidence": "STATED",
+      "confidence_reason": "Documented correspondence"
+    },
+    {
+      "id": "hermann-muller",
+      "name": "Hermann Müller",
+      "type": "PERSON",
+      "aliases": [
+        "H. Müller"
+      ],
+      "significance": "German botanist; Fritz Müller's brother; pollination biology; The Fertilisation of Flowers",
+      "confidence": "STATED",
+      "confidence_reason": "Documented correspondence"
+    },
+    {
+      "id": "george-henslow",
+      "name": "George Henslow",
+      "type": "PERSON",
+      "aliases": [
+        "G. Henslow"
+      ],
+      "significance": "Botanist; son of John Stevens Henslow; corresponded with Darwin on plant morphology",
+      "confidence": "STATED",
+      "confidence_reason": "Known through correspondence"
+    },
+    {
+      "id": "julia-margaret-cameron",
+      "name": "Julia Margaret Cameron",
+      "type": "PERSON",
+      "aliases": [
+        "Mrs Cameron"
+      ],
+      "significance": "Photographer; took iconic portraits of Darwin at her Isle of Wight studio 1868",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented photographic sessions"
+    },
+    {
+      "id": "thomas-eyton",
+      "name": "Thomas Campbell Eyton",
+      "type": "PERSON",
+      "aliases": [
+        "Eyton"
+      ],
+      "significance": "Naturalist; Cambridge friend; skeleton collection; helped with Beagle bird descriptions; pigeon expert",
+      "confidence": "STATED",
+      "confidence_reason": "Cambridge and later correspondence"
+    },
+    {
+      "id": "albert-way",
+      "name": "Albert Way",
+      "type": "PERSON",
+      "aliases": [
+        "Way"
+      ],
+      "significance": "Cambridge friend; antiquary; part of Darwin's undergraduate circle",
+      "confidence": "INFERRED",
+      "confidence_reason": "Named in Cambridge recollections but personal interaction details sparse"
+    },
+    {
+      "id": "george-kendall",
+      "name": "George Henry Kendall",
+      "type": "PERSON",
+      "aliases": [
+        "Kendall"
+      ],
+      "significance": "Cambridge friend; part of undergraduate natural history circle",
+      "confidence": "SPECULATED",
+      "confidence_reason": "Named in some accounts of Cambridge period but details uncertain"
+    },
+    {
+      "id": "nicholas-lawson",
+      "name": "Nicholas Lawson",
+      "type": "PERSON",
+      "aliases": [
+        "Lawson"
+      ],
+      "significance": "Vice-governor of Galápagos; told Darwin that tortoise shells differed by island; pivotal anecdote",
+      "confidence": "STATED",
+      "confidence_reason": "Described in Voyage of the Beagle"
+    },
+    {
+      "id": "alexander-burns-usborne",
+      "name": "Alexander Burns Usborne",
+      "type": "PERSON",
+      "aliases": [
+        "Usborne"
+      ],
+      "significance": "Master's assistant on Beagle; helped with surveying; later surveyed Falklands",
+      "confidence": "INFERRED",
+      "confidence_reason": "Known from Beagle records but individual interactions with Darwin undocumented"
+    },
+    {
+      "id": "samuel-butler-headmaster",
+      "name": "Samuel Butler (headmaster)",
+      "type": "PERSON",
+      "aliases": [
+        "Dr Butler"
+      ],
+      "significance": "Headmaster of Shrewsbury School; grandfather of the novelist; classical education Darwin found unstimulating",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented in Autobiography"
+    },
+    {
+      "id": "john-edmonston",
+      "name": "John Edmonston",
+      "type": "PERSON",
+      "aliases": [
+        "Edmonston"
+      ],
+      "significance": "Freed slave in Edinburgh; taught Darwin taxidermy; first meaningful interaction with a Black person",
+      "confidence": "STATED",
+      "confidence_reason": "Named in Autobiography as taxidermy teacher"
+    },
+    {
+      "id": "henry-denny",
+      "name": "Henry Denny",
+      "type": "PERSON",
+      "aliases": [
+        "Denny"
+      ],
+      "significance": "Entomologist; studied Darwin's collection of parasitic lice from Beagle; species-specificity of parasites relevant to transmutation",
+      "confidence": "INFERRED",
+      "confidence_reason": "Corresponded with Darwin but depth of personal relationship unclear"
+    },
+    {
+      "id": "robert-brown",
+      "name": "Robert Brown",
+      "type": "PERSON",
+      "aliases": [
+        "Brown",
+        "R. Brown"
+      ],
+      "significance": "Botanist; 'facile princeps botanicorum'; British Museum keeper; Brownian motion; Darwin consulted him on plant morphology",
+      "confidence": "STATED",
+      "confidence_reason": "Multiple documented meetings"
+    },
+    {
+      "id": "mary-everest-boole",
+      "name": "Mary Everest Boole",
+      "type": "PERSON",
+      "aliases": [
+        "Mrs Boole"
+      ],
+      "significance": "Mathematician and educator; wrote to Darwin about implications of his theory for theology; received notable reply",
+      "confidence": "INFERRED",
+      "confidence_reason": "Single documented correspondence exchange"
+    },
+    {
+      "id": "cuthbert-collingwood",
+      "name": "Cuthbert Collingwood",
+      "type": "PERSON",
+      "aliases": [
+        "Collingwood"
+      ],
+      "significance": "Naturalist; corresponded with Darwin about marine organisms; collected in China Seas",
+      "confidence": "INFERRED",
+      "confidence_reason": "Known from correspondence but peripheral to Darwin's core network"
+    },
+    {
+      "id": "charles-wentworth-dilke",
+      "name": "Sir Charles Wentworth Dilke",
+      "type": "PERSON",
+      "aliases": [
+        "Dilke"
+      ],
+      "significance": "Politician; neighbour near Down; called on Darwin; link to liberal political circles",
+      "confidence": "SPECULATED",
+      "confidence_reason": "Some evidence of social contact but significance to Darwin's inner life uncertain"
+    },
+    {
+      "id": "gustav-jaeger",
+      "name": "Gustav Jäger",
+      "type": "PERSON",
+      "aliases": [
+        "Jaeger",
+        "Jäger"
+      ],
+      "significance": "German naturalist; proposed scent-based theory of heredity; corresponded with Darwin",
+      "confidence": "INFERRED",
+      "confidence_reason": "Documented correspondence but limited intellectual influence"
+    },
+    {
+      "id": "john-obadiah-westwood",
+      "name": "John Obadiah Westwood",
+      "type": "PERSON",
+      "aliases": [
+        "Westwood"
+      ],
+      "significance": "Entomologist; Hope Professor at Oxford; corresponded with Darwin on insect classification; anti-transmutation",
+      "confidence": "INFERRED",
+      "confidence_reason": "Known from entomological correspondence"
+    },
+    {
+      "id": "william-sharp-macleay",
+      "name": "William Sharp Macleay",
+      "type": "PERSON",
+      "aliases": [
+        "Macleay"
+      ],
+      "significance": "Entomologist; quinary classification system; corresponded with Darwin from Australia; challenged by Darwin's approach",
+      "confidence": "INFERRED",
+      "confidence_reason": "Documented correspondence but significance debated"
+    },
+    {
+      "id": "henry-fawcett",
+      "name": "Henry Fawcett",
+      "type": "PERSON",
+      "aliases": [
+        "Fawcett"
+      ],
+      "significance": "Blind Cambridge economist and politician; early public defender of Origin; wrote positive review",
+      "confidence": "INFERRED",
+      "confidence_reason": "Documented review but personal relationship details limited"
+    },
+    {
+      "id": "giuseppe-mazzini",
+      "name": "Giuseppe Mazzini",
+      "type": "PERSON",
+      "aliases": [
+        "Mazzini"
+      ],
+      "significance": "Italian nationalist; part of Erasmus Darwin's London radical circle; may have dined with Charles",
+      "confidence": "SPECULATED",
+      "confidence_reason": "In Erasmus's social circle but no documented direct interaction with Charles"
+    },
+    {
+      "id": "jenny-orangutan",
+      "name": "Jenny (Orangutan)",
+      "type": "PERSON",
+      "aliases": [
+        "Jenny the orangutan"
+      ],
+      "significance": "Orangutan at London Zoo; Darwin visited March 1838; observations on her human-like expressions profoundly affected his view of human-animal continuity",
+      "confidence": "STATED",
+      "confidence_reason": "Documented in notebooks and correspondence"
+    },
+    {
+      "id": "rhea-darwinii",
+      "name": "Darwin's Rhea",
+      "type": "CONCEPT",
+      "aliases": [
+        "Rhea darwinii",
+        "Rhea pennata",
+        "Lesser Rhea",
+        "Petise"
+      ],
+      "significance": "Second species of rhea discovered in Patagonia; nearly eaten before Darwin recognised it; described by Gould; evidence of geographic replacement of species",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented specimen and description"
+    },
+    {
+      "id": "warrah-fox",
+      "name": "Warrah (Falkland Islands Fox)",
+      "type": "CONCEPT",
+      "aliases": [
+        "Falkland Islands Wolf",
+        "Dusicyon australis"
+      ],
+      "significance": "Fearless endemic canid; Darwin predicted its extinction due to tameness; extinct by 1876; island biogeography example",
+      "confidence": "STATED",
+      "confidence_reason": "Documented specimen collection and prediction"
+    },
+    {
+      "id": "darwins-finches",
+      "name": "Darwin's Finches",
+      "type": "CONCEPT",
+      "aliases": [
+        "Galápagos finches",
+        "Geospizinae"
+      ],
+      "significance": "13+ species of finches in Galápagos; adaptive radiation from common ancestor; beak diversity; not fully appreciated by Darwin until Gould's identification",
+      "confidence": "STATED",
+      "confidence_reason": "Central to evolution narrative though Darwin's own recognition was gradual"
+    },
+    {
+      "id": "marry-not-marry-list",
+      "name": "Marry/Not Marry List",
+      "type": "ACTIVITY",
+      "aliases": [
+        "Marriage pros and cons"
+      ],
+      "significance": "Pros and cons list Darwin wrote in 1838 deciding whether to marry; famously concluded 'Marry — Marry — Marry Q.E.D.'",
+      "confidence": "STATED",
+      "confidence_reason": "Preserved manuscript"
+    },
+    {
+      "id": "loss-of-religious-faith",
+      "name": "Loss of Religious Faith",
+      "type": "CONCEPT",
+      "aliases": [
+        "Darwin's agnosticism",
+        "Religious doubt"
+      ],
+      "significance": "Gradual process from Cambridge Anglicanism to agnosticism; driven by problem of suffering, Annie's death, and evolutionary explanations of morality",
+      "confidence": "STATED",
+      "confidence_reason": "Described in Autobiography"
+    },
+    {
+      "id": "chronic-illness",
+      "name": "Darwin's Chronic Illness",
+      "type": "ACTIVITY",
+      "aliases": [
+        "Darwin's illness",
+        "Darwin's health problems"
+      ],
+      "significance": "Mysterious condition from late 1830s: nausea, vomiting, heart palpitations, fatigue; shaped daily routine; cause debated (Chagas, psychosomatic, etc.)",
+      "confidence": "STATED",
+      "confidence_reason": "Extensively documented in letters and medical records"
+    },
+    {
+      "id": "slavery-opposition",
+      "name": "Opposition to Slavery",
+      "type": "CONCEPT",
+      "aliases": [
+        "Abolitionism",
+        "Anti-slavery"
+      ],
+      "significance": "Deep moral revulsion at slavery witnessed in Brazil; family tradition (Wedgwood abolitionists); argued against race-based hierarchy; quarrelled with FitzRoy over it",
+      "confidence": "STATED",
+      "confidence_reason": "Documented in letters, Voyage, and Autobiography"
+    },
+    {
+      "id": "the-mount-shrewsbury",
+      "name": "The Mount, Shrewsbury",
+      "type": "PLACE",
+      "aliases": [
+        "The Mount"
+      ],
+      "significance": "Childhood home; large Georgian house on the River Severn; site of formative years and chemistry experiments with Erasmus",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "shrewsbury-school",
+      "name": "Shrewsbury School",
+      "type": "PLACE",
+      "aliases": [
+        "Shrewsbury"
+      ],
+      "significance": "Boarding school under Samuel Butler (headmaster); Darwin found classical curriculum stifling; 1818–1825",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "edinburgh-university",
+      "name": "University of Edinburgh",
+      "type": "PLACE",
+      "aliases": [
+        "Edinburgh"
+      ],
+      "significance": "Medical school 1825–1827; abandoned medicine; discovered marine biology with Grant; attended Plinian Society",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "christs-college-cambridge",
+      "name": "Christ's College, Cambridge",
+      "type": "PLACE",
+      "aliases": [
+        "Cambridge",
+        "Christ's College"
+      ],
+      "significance": "BA 1828–1831; pivotal period — met Henslow, Sedgwick; beetle collecting; Paley's works; occupied Paley's former rooms",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "maer-hall",
+      "name": "Maer Hall, Staffordshire",
+      "type": "PLACE",
+      "aliases": [
+        "Maer"
+      ],
+      "significance": "Wedgwood family home; happy visits; where Uncle Jos persuaded Robert to allow Beagle voyage; courted Emma here",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "great-marlborough-street",
+      "name": "36 Great Marlborough Street, London",
+      "type": "PLACE",
+      "aliases": [
+        "Marlborough Street"
+      ],
+      "significance": "Lodgings 1836–1837 after Beagle; near Erasmus; began species theorising; wrote up geology",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "upper-gower-street",
+      "name": "12 Upper Gower Street, London",
+      "type": "PLACE",
+      "aliases": [
+        "Macaw Cottage",
+        "Gower Street"
+      ],
+      "significance": "First married home 1839–1842; nicknamed 'Macaw Cottage'; William born here; wrote 1842 sketch",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "down-house",
+      "name": "Down House, Downe, Kent",
+      "type": "PLACE",
+      "aliases": [
+        "Down House",
+        "Down",
+        "Downe"
+      ],
+      "significance": "Home from 1842 until death; centre of experiments, correspondence, and family life for 40 years",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "the-sandwalk",
+      "name": "The Sandwalk",
+      "type": "PLACE",
+      "aliases": [
+        "Sand Walk",
+        "Sand-walk"
+      ],
+      "significance": "Gravel path at Down House; Darwin's 'thinking path'; daily walks for exercise and contemplation",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "downe-village",
+      "name": "Downe, Kent",
+      "type": "PLACE",
+      "aliases": [
+        "Downe"
+      ],
+      "significance": "Village around Down House; Darwin served as magistrate and parish administrator",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "british-museum",
+      "name": "British Museum",
+      "type": "PLACE",
+      "aliases": [
+        "BM"
+      ],
+      "significance": "Repository for many Beagle specimens; Darwin consulted collections here",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "geological-society-burlington-house",
+      "name": "Geological Society, Burlington House",
+      "type": "PLACE",
+      "aliases": [
+        "Geological Society"
+      ],
+      "significance": "Darwin served as Secretary 1838–1841; presented Beagle geology papers; centre of geological community",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "kew-gardens",
+      "name": "Royal Botanic Gardens, Kew",
+      "type": "PLACE",
+      "aliases": [
+        "Kew",
+        "Kew Gardens"
+      ],
+      "significance": "Hooker's base; Darwin visited and corresponded constantly; sent specimens for identification",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "malvern",
+      "name": "Malvern, Worcestershire",
+      "type": "PLACE",
+      "aliases": [
+        "Great Malvern"
+      ],
+      "significance": "Water cure establishment; Darwin treated 1849; Annie died here 1851; associated with both hope and grief",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "moor-park",
+      "name": "Moor Park, Farnham",
+      "type": "PLACE",
+      "aliases": [
+        "Moor Park"
+      ],
+      "significance": "Dr Lane's hydropathic establishment; Darwin's favourite retreat in late 1850s",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "ilkley",
+      "name": "Ilkley, Yorkshire",
+      "type": "PLACE",
+      "aliases": [
+        "Ilkley Wells"
+      ],
+      "significance": "Hydropathic establishment; Darwin stayed Oct-Dec 1859 during Origin publication; anxious period",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "hms-beagle",
+      "name": "HMS Beagle",
+      "type": "PLACE",
+      "aliases": [
+        "The Beagle",
+        "Beagle"
+      ],
+      "significance": "Survey vessel; Cherokee-class brig-sloop; second voyage 1831–1836; Darwin's floating home and laboratory for five years",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "devonport-plymouth",
+      "name": "Devonport, Plymouth",
+      "type": "PLACE",
+      "aliases": [
+        "Plymouth",
+        "Devonport"
+      ],
+      "significance": "Departure port 27 Dec 1831; multiple weather delays tested Darwin's resolve",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "cape-verde-islands",
+      "name": "Cape Verde Islands",
+      "type": "PLACE",
+      "aliases": [
+        "São Tiago",
+        "St Jago",
+        "Cape de Verd"
+      ],
+      "significance": "First landfall; São Tiago; Darwin's first geological observations in the tropics; raised coral reef band",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "bahia-brazil",
+      "name": "Bahia (Salvador), Brazil",
+      "type": "PLACE",
+      "aliases": [
+        "Salvador",
+        "Bahia",
+        "San Salvador"
+      ],
+      "significance": "First South American port; tropical forest ecstasy; witnessed slavery",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "rio-de-janeiro",
+      "name": "Rio de Janeiro",
+      "type": "PLACE",
+      "aliases": [
+        "Rio"
+      ],
+      "significance": "Extended stay; collected in Tijuca forest; rented cottage; witnessed slavery horrors",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "montevideo",
+      "name": "Montevideo, Uruguay",
+      "type": "PLACE",
+      "aliases": [
+        "Monte Video"
+      ],
+      "significance": "Multiple visits; base for pampas expeditions; Martens joined ship here",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "bahia-blanca",
+      "name": "Bahía Blanca, Argentina",
+      "type": "PLACE",
+      "aliases": [
+        "Bahia Blanca"
+      ],
+      "significance": "Major fossil site; megatherium and other giant mammal bones at Punta Alta",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "punta-alta",
+      "name": "Punta Alta",
+      "type": "PLACE",
+      "aliases": [
+        "Punta Alta fossil beds"
+      ],
+      "significance": "Fossil cliff near Bahía Blanca; Darwin excavated giant ground sloth, glyptodon, and other megafauna bones",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "buenos-aires",
+      "name": "Buenos Aires",
+      "type": "PLACE",
+      "aliases": [
+        "BA"
+      ],
+      "significance": "Major port; gateway to pampas; political instability witnessed",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "patagonia",
+      "name": "Patagonia",
+      "type": "PLACE",
+      "aliases": [
+        "Patagonian steppe"
+      ],
+      "significance": "Vast region explored; fossils, rhea sighting (Rhea darwinii); geological observations",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "tierra-del-fuego",
+      "name": "Tierra del Fuego",
+      "type": "PLACE",
+      "aliases": [
+        "Fireland"
+      ],
+      "significance": "Southernmost South America; returned Fuegians; profoundly affected views on human variation and 'savagery'",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "falkland-islands",
+      "name": "Falkland Islands",
+      "type": "PLACE",
+      "aliases": [
+        "East Falkland",
+        "Malvinas"
+      ],
+      "significance": "Two visits; collected Warrah fox (now extinct); geological survey",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "chiloe-island",
+      "name": "Chiloé Island, Chile",
+      "type": "PLACE",
+      "aliases": [
+        "Chiloé"
+      ],
+      "significance": "Extended stay; dense forests; observed Osorno volcano eruption from here",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "valparaiso",
+      "name": "Valparaíso, Chile",
+      "type": "PLACE",
+      "aliases": [
+        "Valparaíso"
+      ],
+      "significance": "Major Chilean port; base for Andes crossings; fell ill here",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "concepcion",
+      "name": "Concepción, Chile",
+      "type": "PLACE",
+      "aliases": [
+        "Concepción"
+      ],
+      "significance": "Witnessed aftermath of devastating 1835 earthquake; raised coastline proved geological uplift",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "andes-mountains",
+      "name": "Andes Mountains",
+      "type": "PLACE",
+      "aliases": [
+        "The Andes",
+        "Cordillera"
+      ],
+      "significance": "Multiple crossings; found marine fossils at altitude; confirmed Lyellian uplift; peak experience of voyage",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "galapagos-islands",
+      "name": "Galápagos Islands",
+      "type": "PLACE",
+      "aliases": [
+        "Galápagos",
+        "Galapagos"
+      ],
+      "significance": "Five weeks Sep-Oct 1835; tortoises, finches, mockingbirds, marine iguanas; catalysed species thinking",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "charles-island-floreana",
+      "name": "Charles Island (Floreana)",
+      "type": "PLACE",
+      "aliases": [
+        "Floreana"
+      ],
+      "significance": "Galápagos island; penal colony; mockingbird specimens differed from other islands",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "chatham-island-san-cristobal",
+      "name": "Chatham Island (San Cristóbal)",
+      "type": "PLACE",
+      "aliases": [
+        "San Cristóbal"
+      ],
+      "significance": "First Galápagos island visited; lava fields; marine iguanas",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "james-island-santiago",
+      "name": "James Island (Santiago)",
+      "type": "PLACE",
+      "aliases": [
+        "Santiago"
+      ],
+      "significance": "Galápagos; nine-day camp; most intensive collecting; land iguanas, finches",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "albemarle-island-isabela",
+      "name": "Albemarle Island (Isabela)",
+      "type": "PLACE",
+      "aliases": [
+        "Isabela"
+      ],
+      "significance": "Largest Galápagos island; volcanic craters; giant tortoises",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "tahiti",
+      "name": "Tahiti",
+      "type": "PLACE",
+      "aliases": [
+        "Otaheite"
+      ],
+      "significance": "Brief visit; coral reefs observed; admired Polynesian people",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "new-zealand-bay-of-islands",
+      "name": "Bay of Islands, New Zealand",
+      "type": "PLACE",
+      "aliases": [
+        "New Zealand",
+        "Bay of Islands"
+      ],
+      "significance": "Brief visit; unimpressed by both Māori and missionaries",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "sydney-australia",
+      "name": "Sydney, Australia",
+      "type": "PLACE",
+      "aliases": [
+        "Sydney"
+      ],
+      "significance": "Visited Jan 1836; noted marsupial/placental parallel; Blue Mountains excursion",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "hobart-tasmania",
+      "name": "Hobart, Tasmania",
+      "type": "PLACE",
+      "aliases": [
+        "Hobart Town",
+        "Van Diemen's Land"
+      ],
+      "significance": "Brief visit Feb 1836; noted decline of Aboriginal Tasmanians",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "cocos-keeling-islands",
+      "name": "Cocos (Keeling) Islands",
+      "type": "PLACE",
+      "aliases": [
+        "Keeling Islands"
+      ],
+      "significance": "Key observation site for coral reef subsidence theory; mapped atoll structure",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "mauritius",
+      "name": "Mauritius",
+      "type": "PLACE",
+      "aliases": [
+        "Isle de France"
+      ],
+      "significance": "Brief visit; coral reefs; admired the island's beauty",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "cape-town",
+      "name": "Cape Town, South Africa",
+      "type": "PLACE",
+      "aliases": [
+        "Cape of Good Hope"
+      ],
+      "significance": "Met John Herschel; visited Herschel's observatory; geological observations",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "st-helena",
+      "name": "St Helena",
+      "type": "PLACE",
+      "aliases": [
+        "Saint Helena"
+      ],
+      "significance": "Brief visit; geological survey; Napoleon's exile island",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "ascension-island",
+      "name": "Ascension Island",
+      "type": "PLACE",
+      "aliases": [
+        "Ascension"
+      ],
+      "significance": "Brief visit; volcanic geology; received Sedgwick's praise letter via Henslow",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "glen-roy-scotland",
+      "name": "Glen Roy, Scotland",
+      "type": "PLACE",
+      "aliases": [
+        "Glen Roy",
+        "Parallel Roads"
+      ],
+      "significance": "Investigated 'parallel roads' (1838); concluded marine origin; later proved wrong (glacial lake); his 'greatest blunder'",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "north-wales-geology-tour",
+      "name": "North Wales",
+      "type": "PLACE",
+      "aliases": [
+        "Snowdonia",
+        "Welsh tour"
+      ],
+      "significance": "1831 geological tour with Sedgwick; learned fieldwork methods just before Beagle offer",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "westminster-abbey",
+      "name": "Westminster Abbey",
+      "type": "PLACE",
+      "aliases": [
+        "The Abbey"
+      ],
+      "significance": "Burial site 26 April 1882; interred near Newton and Herschel; arranged by Galton, Huxley, and Lubbock",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "oxford-university-museum",
+      "name": "Oxford University Museum",
+      "type": "PLACE",
+      "aliases": [
+        "Oxford Museum"
+      ],
+      "significance": "Site of 1860 Huxley-Wilberforce debate at BAAS meeting; iconic moment in evolution's public reception",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "tenerife",
+      "name": "Tenerife, Canary Islands",
+      "type": "PLACE",
+      "aliases": [
+        "Canary Islands",
+        "Teneriffe"
+      ],
+      "significance": "Original dream destination inspired by Humboldt; never visited due to quarantine restrictions",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "barmouth-wales",
+      "name": "Barmouth, Wales",
+      "type": "PLACE",
+      "aliases": [
+        "Barmouth"
+      ],
+      "significance": "Reading party location; entomological collecting with Cambridge friends",
+      "confidence": "STATED",
+      "confidence_reason": "Mentioned in Autobiography"
+    },
+    {
+      "id": "zoological-gardens-london",
+      "name": "Zoological Gardens, London",
+      "type": "PLACE",
+      "aliases": [
+        "London Zoo",
+        "Regent's Park Zoo"
+      ],
+      "significance": "Visited orangutan 'Jenny' 1838; observations on primate expressions influenced thinking about human-animal continuity",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "pampas",
+      "name": "Pampas, Argentina",
+      "type": "PLACE",
+      "aliases": [
+        "Argentine pampas"
+      ],
+      "significance": "Vast grasslands; rode with gauchos; fossil collecting; observed rheas and other fauna",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "royal-society",
+      "name": "Royal Society of London",
+      "type": "ORGANISATION",
+      "aliases": [
+        "Royal Society",
+        "FRS"
+      ],
+      "significance": "Elected Fellow 1839; awarded Royal Medal 1853 and Copley Medal 1864; Britain's premier scientific body",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "linnean-society",
+      "name": "Linnean Society of London",
+      "type": "ORGANISATION",
+      "aliases": [
+        "Linnean Society"
+      ],
+      "significance": "Site of Darwin-Wallace joint reading 1 July 1858; Darwin elected Fellow",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "geological-society",
+      "name": "Geological Society of London",
+      "type": "ORGANISATION",
+      "aliases": [
+        "Geological Society",
+        "Geol. Soc."
+      ],
+      "significance": "Darwin served as Secretary 1838–1841; presented key papers; Wollaston Medal 1859",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "zoological-society",
+      "name": "Zoological Society of London",
+      "type": "ORGANISATION",
+      "aliases": [
+        "Zoological Society",
+        "ZSL"
+      ],
+      "significance": "Beagle specimens deposited here; Gould described birds here",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "british-association",
+      "name": "British Association for the Advancement of Science",
+      "type": "ORGANISATION",
+      "aliases": [
+        "BAAS",
+        "British Association"
+      ],
+      "significance": "Annual meetings; site of 1860 Oxford debate; popular science forum",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "plinian-society",
+      "name": "Plinian Society",
+      "type": "ORGANISATION",
+      "aliases": [
+        "Plinian Natural History Society"
+      ],
+      "significance": "Edinburgh student natural history society; Darwin presented marine invertebrate findings; Grant's influence here",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "glutton-club",
+      "name": "Glutton Club",
+      "type": "ORGANISATION",
+      "aliases": [
+        "The Glutton Club",
+        "Gourmet Club"
+      ],
+      "significance": "Cambridge dining club; ate exotic animals; Darwin was a member with other naturalist undergraduates",
+      "confidence": "STATED",
+      "confidence_reason": "Mentioned in Autobiography"
+    },
+    {
+      "id": "x-club",
+      "name": "X Club",
+      "type": "ORGANISATION",
+      "aliases": [
+        "The X Club"
+      ],
+      "significance": "Huxley's informal dining club of nine scientific naturalists; shaped Victorian science policy; Darwin was sympathetic but not a member",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "entomological-society",
+      "name": "Entomological Society of London",
+      "type": "ORGANISATION",
+      "aliases": [
+        "Entomological Society"
+      ],
+      "significance": "Darwin was a member; presented on beetle collecting; corresponded with members",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "royal-geographical-society",
+      "name": "Royal Geographical Society",
+      "type": "ORGANISATION",
+      "aliases": [
+        "RGS"
+      ],
+      "significance": "FitzRoy presented Beagle results; Darwin was a Fellow",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "down-friendly-society",
+      "name": "Down Friendly Club",
+      "type": "ORGANISATION",
+      "aliases": [
+        "Downe Friendly Society",
+        "Down Friendly Society"
+      ],
+      "significance": "Local benefit society; Darwin served as treasurer for 30 years; charitable involvement in village",
+      "confidence": "STATED",
+      "confidence_reason": "Documented in Down House archives"
+    },
+    {
+      "id": "church-missionary-society",
+      "name": "Church Missionary Society",
+      "type": "ORGANISATION",
+      "aliases": [
+        "CMS"
+      ],
+      "significance": "Sponsored Fuegian mission; FitzRoy's project to Christianise Tierra del Fuego",
+      "confidence": "STATED",
+      "confidence_reason": "Documented in Beagle voyage records"
+    },
+    {
+      "id": "beagle-voyage",
+      "name": "Voyage of HMS Beagle (1831–1836)",
+      "type": "ACTIVITY",
+      "aliases": [
+        "Beagle voyage",
+        "Second voyage of the Beagle"
+      ],
+      "significance": "Five-year circumnavigation; transformed Darwin from Cambridge graduate to world-class naturalist; foundation of all later work",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "concepcion-earthquake-1835",
+      "name": "Concepción Earthquake (1835)",
+      "type": "ACTIVITY",
+      "aliases": [
+        "Chile earthquake 1835"
+      ],
+      "significance": "Devastating earthquake witnessed by Darwin; raised coastline confirmed Lyellian geology; published as evidence of gradual uplift",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "galapagos-visit-1835",
+      "name": "Galápagos Visit (Sep–Oct 1835)",
+      "type": "ACTIVITY",
+      "aliases": [
+        "Galápagos expedition"
+      ],
+      "significance": "Five weeks across four islands; collected finches, mockingbirds, tortoises, iguanas; catalysed species transmutation thinking",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "marriage-to-emma-1839",
+      "name": "Marriage to Emma Wedgwood (Jan 1839)",
+      "type": "ACTIVITY",
+      "aliases": [
+        "Darwin's marriage"
+      ],
+      "significance": "Married 29 January at Maer; preceded by famous 'Marry/Not Marry' pros and cons list",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "move-to-down-house-1842",
+      "name": "Move to Down House (Sep 1842)",
+      "type": "ACTIVITY",
+      "aliases": [
+        "Down House move"
+      ],
+      "significance": "Left London for rural Kent; began 40-year period of intense home-based research",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "death-of-annie-1851",
+      "name": "Death of Annie Darwin (Apr 1851)",
+      "type": "ACTIVITY",
+      "aliases": [
+        "Annie's death"
+      ],
+      "significance": "Daughter Annie died aged 10 at Malvern under Gully's care; most emotionally devastating event of Darwin's life; ended residual religious faith",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "linnean-society-reading-1858",
+      "name": "Linnean Society Joint Reading (Jul 1858)",
+      "type": "ACTIVITY",
+      "aliases": [
+        "Darwin-Wallace reading",
+        "Linnean Society 1858"
+      ],
+      "significance": "Darwin-Wallace papers read jointly 1 July 1858; Lyell and Hooker arranged to establish Darwin's priority",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "publication-origin-1859",
+      "name": "Publication of On the Origin of Species (Nov 1859)",
+      "type": "ACTIVITY",
+      "aliases": [
+        "Origin publication"
+      ],
+      "significance": "Published 24 November 1859; 1,250 copies sold on first day; revolutionised biology",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "oxford-debate-1860",
+      "name": "Oxford Evolution Debate (Jun 1860)",
+      "type": "ACTIVITY",
+      "aliases": [
+        "Huxley-Wilberforce debate",
+        "Oxford 1860"
+      ],
+      "significance": "BAAS meeting; Huxley vs Wilberforce; iconic public confrontation over evolution; Darwin absent due to illness",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "copley-medal-1864",
+      "name": "Copley Medal Award (1864)",
+      "type": "ACTIVITY",
+      "aliases": [
+        "Copley Medal"
+      ],
+      "significance": "Royal Society's highest honour; awarded to Darwin; controversial because council avoided citing Origin explicitly",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "burial-westminster-abbey-1882",
+      "name": "Burial at Westminster Abbey (Apr 1882)",
+      "type": "ACTIVITY",
+      "aliases": [
+        "Darwin's funeral",
+        "Darwin's burial"
+      ],
+      "significance": "Darwin died 19 April, buried 26 April near Newton; arranged by parliamentary petition; Huxley, Hooker, Wallace as pallbearers",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "welsh-geological-tour-1831",
+      "name": "Welsh Geological Tour with Sedgwick (1831)",
+      "type": "ACTIVITY",
+      "aliases": [
+        "Sedgwick tour"
+      ],
+      "significance": "Three-week walking tour of North Wales; learned geological fieldwork; immediately preceded Beagle offer",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "glen-roy-investigation-1838",
+      "name": "Glen Roy Investigation (1838)",
+      "type": "ACTIVITY",
+      "aliases": [
+        "Glen Roy paper"
+      ],
+      "significance": "Investigated 'parallel roads'; concluded marine beaches (wrong — glacial lake shores); called his 'greatest blunder'",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "transmutation-notebooks-1837",
+      "name": "Transmutation Notebooks (1837–1839)",
+      "type": "ACTIVITY",
+      "aliases": [
+        "Species notebooks",
+        "Red Notebook period"
+      ],
+      "significance": "Notebooks B–E recording Darwin's species theorising; 'I think' tree diagram in Notebook B; Malthus insight Sep 1838",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "species-sketch-1842",
+      "name": "1842 Species Sketch",
+      "type": "ACTIVITY",
+      "aliases": [
+        "1842 sketch",
+        "Pencil sketch"
+      ],
+      "significance": "35-page pencil sketch of natural selection theory; first written summary; kept secret",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "species-essay-1844",
+      "name": "1844 Species Essay",
+      "type": "ACTIVITY",
+      "aliases": [
+        "1844 essay"
+      ],
+      "significance": "230-page expansion of 1842 sketch; left instructions for Emma to publish if he died; sent to Hooker",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "ternate-letter-crisis-1858",
+      "name": "Wallace's Ternate Letter (Jun 1858)",
+      "type": "ACTIVITY",
+      "aliases": [
+        "Ternate letter",
+        "Wallace crisis"
+      ],
+      "significance": "Wallace sent paper from Ternate describing natural selection; triggered publication crisis; resolved by Linnean Society reading",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "beetle-collecting",
+      "name": "Beetle Collecting",
+      "type": "ACTIVITY",
+      "aliases": [
+        "Entomology",
+        "Coleoptera collecting"
+      ],
+      "significance": "Passionate entomological pursuit at Cambridge; trained systematic observation; published specimens in Stephens' Illustrations",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "pigeon-breeding",
+      "name": "Pigeon Breeding",
+      "type": "ACTIVITY",
+      "aliases": [
+        "Fancy pigeon keeping",
+        "Pigeon fancying"
+      ],
+      "significance": "Bred fancy pigeons at Down House from 1855; demonstrated artificial selection's power; key evidence for Origin's opening chapters",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "barnacle-research-1846-1854",
+      "name": "Barnacle Research (1846–1854)",
+      "type": "ACTIVITY",
+      "aliases": [
+        "Cirripedia work",
+        "Barnacle dissection"
+      ],
+      "significance": "Eight-year systematic study of living and fossil barnacles (Cirripedia); four monographs; established taxonomic credibility",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "earthworm-experiments",
+      "name": "Earthworm Experiments",
+      "type": "ACTIVITY",
+      "aliases": [
+        "Worm observations"
+      ],
+      "significance": "Decades-long study of earthworm behaviour and soil formation; wormstone at Down House; last book (1881)",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "orchid-pollination-studies",
+      "name": "Orchid Pollination Studies",
+      "type": "ACTIVITY",
+      "aliases": [
+        "Orchid research"
+      ],
+      "significance": "Detailed study of orchid-insect co-adaptation; published 1862; first post-Origin book applying natural selection",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "climbing-plant-experiments",
+      "name": "Climbing Plant Experiments",
+      "type": "ACTIVITY",
+      "aliases": [
+        "Tendril experiments"
+      ],
+      "significance": "Systematic study of how plants climb; published 1865; observations on tendrils and twining",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "cross-fertilisation-experiments",
+      "name": "Cross-Fertilisation Experiments",
+      "type": "ACTIVITY",
+      "aliases": [
+        "Crossing experiments"
+      ],
+      "significance": "11-year programme measuring effects of selfing vs crossing in plants; published 1876; demonstrated hybrid vigour",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "expression-research",
+      "name": "Expression of Emotions Research",
+      "type": "ACTIVITY",
+      "aliases": [
+        "Emotion studies"
+      ],
+      "significance": "Cross-cultural questionnaires, photographs, infant observations; published 1872; pioneering comparative psychology",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "insectivorous-plant-experiments",
+      "name": "Insectivorous Plant Experiments",
+      "type": "ACTIVITY",
+      "aliases": [
+        "Drosera experiments",
+        "Sundew research"
+      ],
+      "significance": "Detailed physiological experiments on sundews and Venus flytraps; published 1875; chemistry of digestion in plants",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "correspondence-network",
+      "name": "Correspondence Network",
+      "type": "ACTIVITY",
+      "aliases": [
+        "Darwin's letters",
+        "Darwin's correspondence"
+      ],
+      "significance": "Over 15,000 letters to ~2,000 correspondents worldwide; core research method; 'my postal club'",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "sandwalk-daily-walks",
+      "name": "Sandwalk Daily Walks",
+      "type": "ACTIVITY",
+      "aliases": [
+        "Thinking walks"
+      ],
+      "significance": "Daily constitutionals along gravel path; counted laps with flint cairn; combined exercise with contemplation",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "infant-observation-diary",
+      "name": "Infant Observation Diary",
+      "type": "ACTIVITY",
+      "aliases": [
+        "Baby diary",
+        "Biographical sketch of an infant"
+      ],
+      "significance": "Systematic observations of son William's development from birth; published 1877; pioneering developmental psychology",
+      "confidence": "STATED",
+      "confidence_reason": "Published in Mind journal 1877"
+    },
+    {
+      "id": "natural-selection",
+      "name": "Natural Selection",
+      "type": "CONCEPT",
+      "aliases": [
+        "Selection",
+        "Survival of the fittest (Spencer's term)"
+      ],
+      "significance": "Core mechanism of evolution; differential survival and reproduction of organisms with favourable variations; Darwin's central idea",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "sexual-selection",
+      "name": "Sexual Selection",
+      "type": "CONCEPT",
+      "aliases": [
+        "Mate selection"
+      ],
+      "significance": "Selection driven by mate choice and intrasexual competition; explains ornaments, weapons, and secondary sex characters; developed in Descent",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "pangenesis",
+      "name": "Pangenesis",
+      "type": "CONCEPT",
+      "aliases": [
+        "Provisional hypothesis of pangenesis",
+        "Gemmules"
+      ],
+      "significance": "Darwin's speculative theory of heredity; gemmules shed by cells accumulate in reproductive organs; wrong but earnest attempt at genetics",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "coral-reef-subsidence-theory",
+      "name": "Coral Reef Subsidence Theory",
+      "type": "CONCEPT",
+      "aliases": [
+        "Atoll theory",
+        "Coral subsidence"
+      ],
+      "significance": "Atolls form as fringing reefs grow upward while volcanic islands subside; first major theory; confirmed by deep drilling in 20th century",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "divergence-of-character",
+      "name": "Principle of Divergence",
+      "type": "CONCEPT",
+      "aliases": [
+        "Divergence",
+        "Divergence of character"
+      ],
+      "significance": "Natural selection favours increasing specialisation and divergence from common ancestors; explains tree of life branching; Darwin's last major theoretical addition",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "gradualism-biological",
+      "name": "Gradualism",
+      "type": "CONCEPT",
+      "aliases": [
+        "Phyletic gradualism"
+      ],
+      "significance": "Evolution proceeds by accumulation of small variations, not saltation; 'natura non facit saltum'; influenced by Lyell's geological gradualism",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "common-descent",
+      "name": "Common Descent",
+      "type": "CONCEPT",
+      "aliases": [
+        "Universal common descent",
+        "Unity of type"
+      ],
+      "significance": "All life shares common ancestors; implied by tree of life; universal common ancestry",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "artificial-selection",
+      "name": "Artificial Selection",
+      "type": "CONCEPT",
+      "aliases": [
+        "Selective breeding",
+        "Domestic selection"
+      ],
+      "significance": "Human-directed breeding as analogy for natural selection; pigeons, dogs, crops; Origin's opening argument",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "struggle-for-existence",
+      "name": "Struggle for Existence",
+      "type": "CONCEPT",
+      "aliases": [
+        "Struggle for life"
+      ],
+      "significance": "Competition for resources among organisms; Malthusian principle applied to nature; drives natural selection",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "tree-of-life",
+      "name": "Tree of Life",
+      "type": "CONCEPT",
+      "aliases": [
+        "Evolutionary tree",
+        "Branching diagram"
+      ],
+      "significance": "Branching diagram of evolutionary relationships; Origin's only illustration; 'I think' sketch in Notebook B",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "descent-with-modification",
+      "name": "Descent with Modification",
+      "type": "CONCEPT",
+      "aliases": [
+        "Evolution by descent with modification"
+      ],
+      "significance": "Darwin's preferred term for evolution; organisms descend from ancestors with accumulated modifications",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "variation-under-domestication",
+      "name": "Variation under Domestication",
+      "type": "CONCEPT",
+      "aliases": [
+        "Domestic variation"
+      ],
+      "significance": "Study of how domestic organisms vary; analogy to natural variation; two-volume work (1868)",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "transmutation-of-species",
+      "name": "Transmutation of Species",
+      "type": "CONCEPT",
+      "aliases": [
+        "Species transmutation",
+        "Transformism"
+      ],
+      "significance": "Species change over time; radical idea in 1830s; Darwin's secret theory before Origin",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "blending-inheritance",
+      "name": "Blending Inheritance",
+      "type": "CONCEPT",
+      "aliases": [
+        "Blending theory"
+      ],
+      "significance": "Prevailing 19th-century view that parental traits blend in offspring; created problem for natural selection (Jenkin's critique); resolved by Mendel",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "use-and-disuse",
+      "name": "Use and Disuse",
+      "type": "CONCEPT",
+      "aliases": [
+        "Inheritance of acquired characteristics (partial)"
+      ],
+      "significance": "Lamarckian mechanism Darwin partially accepted; organs strengthened by use, weakened by disuse; inherited effects",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "emotion-expression-universality",
+      "name": "Universality of Emotional Expression",
+      "type": "CONCEPT",
+      "aliases": [
+        "Universal expressions"
+      ],
+      "significance": "Facial expressions of emotion are universal across human cultures; evidence against cultural relativism; studied cross-culturally",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "earthworm-bioturbation",
+      "name": "Earthworm Bioturbation",
+      "type": "CONCEPT",
+      "aliases": [
+        "Worm-mediated soil formation"
+      ],
+      "significance": "Earthworms gradually bury and transform landscapes through soil processing; quantified rate of burial; last book",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "insectivorous-plant-mechanisms",
+      "name": "Insectivorous Plant Mechanisms",
+      "type": "CONCEPT",
+      "aliases": [
+        "Carnivorous plant biology"
+      ],
+      "significance": "Plants that capture and digest insects; detailed physiological analysis; parallels with animal digestion",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "circumnutation",
+      "name": "Circumnutation",
+      "type": "CONCEPT",
+      "aliases": [
+        "Plant movement"
+      ],
+      "significance": "All growing plant organs trace circular or elliptical paths; unified explanation of plant movements including tropisms",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "cross-fertilisation-advantage",
+      "name": "Cross-Fertilisation Advantage",
+      "type": "CONCEPT",
+      "aliases": [
+        "Hybrid vigour",
+        "Outbreeding advantage"
+      ],
+      "significance": "Offspring of cross-fertilised plants are more vigorous than selfed plants; explains evolution of sexual reproduction mechanisms",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "sexual-dimorphism",
+      "name": "Sexual Dimorphism",
+      "type": "CONCEPT",
+      "aliases": [
+        "Sex differences"
+      ],
+      "significance": "Morphological differences between males and females of a species; explained by sexual selection",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "mate-choice",
+      "name": "Mate Choice / Female Choice",
+      "type": "CONCEPT",
+      "aliases": [
+        "Female choice",
+        "Intersexual selection"
+      ],
+      "significance": "Females select mates based on ornaments or displays; drives evolution of elaborate male traits; controversial in Darwin's time",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "protective-coloration",
+      "name": "Protective Coloration",
+      "type": "CONCEPT",
+      "aliases": [
+        "Camouflage",
+        "Cryptic coloration"
+      ],
+      "significance": "Animals coloured to match environment for camouflage; explained by natural selection",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "mimicry",
+      "name": "Mimicry",
+      "type": "CONCEPT",
+      "aliases": [
+        "Batesian mimicry",
+        "Müllerian mimicry"
+      ],
+      "significance": "Organisms resemble other species for protection; Batesian and Müllerian forms; powerful evidence for natural selection",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "geographical-distribution",
+      "name": "Geographical Distribution",
+      "type": "CONCEPT",
+      "aliases": [
+        "Biogeography"
+      ],
+      "significance": "Patterns of species distribution reflect historical migration and barriers; two chapters in Origin; biogeography as evidence",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "adaptive-radiation",
+      "name": "Adaptive Radiation",
+      "type": "CONCEPT",
+      "aliases": [
+        "Radiation",
+        "Evolutionary radiation"
+      ],
+      "significance": "Rapid diversification from common ancestor into different ecological niches; Galápagos finches as archetype",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "speciation",
+      "name": "Speciation",
+      "type": "CONCEPT",
+      "aliases": [
+        "Origin of species",
+        "Species formation"
+      ],
+      "significance": "Formation of new species; central problem of Origin; geographic isolation vs sympatric divergence",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "principle-of-antithesis",
+      "name": "Principle of Antithesis",
+      "type": "CONCEPT",
+      "aliases": [
+        "Antithesis"
+      ],
+      "significance": "Opposite emotional states produce opposite bodily movements; one of three principles in Expression of Emotions",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "serviceable-associated-habits",
+      "name": "Serviceable Associated Habits",
+      "type": "CONCEPT",
+      "aliases": [
+        "Serviceable habits"
+      ],
+      "significance": "Expressions originate as useful actions that become habitual and inherited; first principle in Expression of Emotions",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "direct-action-nervous-system",
+      "name": "Direct Action of the Nervous System",
+      "type": "CONCEPT",
+      "aliases": [
+        "Nervous system overflow"
+      ],
+      "significance": "Some expressions result directly from nervous system overflow without prior habit; third principle in Expression of Emotions",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "entangled-bank",
+      "name": "Entangled Bank",
+      "type": "CONCEPT",
+      "aliases": [
+        "Tangled bank"
+      ],
+      "significance": "Famous closing image of Origin; ecological complexity and interdependence; 'grandeur in this view of life'",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "warm-little-pond",
+      "name": "Warm Little Pond",
+      "type": "CONCEPT",
+      "aliases": [
+        "Origin of life speculation"
+      ],
+      "significance": "Darwin's speculation about origin of life in a warm pond with chemicals; letter to Hooker 1871; anticipates abiogenesis research",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "abominable-mystery",
+      "name": "Abominable Mystery",
+      "type": "CONCEPT",
+      "aliases": [
+        "Angiosperm radiation puzzle"
+      ],
+      "significance": "Darwin's phrase for the rapid diversification of flowering plants (angiosperms) in the Cretaceous; unsolved puzzle",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "vera-causa",
+      "name": "Vera Causa",
+      "type": "CONCEPT",
+      "aliases": [
+        "True cause"
+      ],
+      "significance": "Methodological principle — a true cause must be shown to exist, to be adequate, and to be responsible; Herschelian standard Darwin aimed to meet",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "uniformitarianism",
+      "name": "Uniformitarianism",
+      "type": "CONCEPT",
+      "aliases": [
+        "Actualism"
+      ],
+      "significance": "Present geological processes explain past formations; Lyell's principle; foundation of Darwin's geological and biological thinking",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "special-creation",
+      "name": "Special Creation",
+      "type": "CONCEPT",
+      "aliases": [
+        "Divine creation",
+        "Separate creation"
+      ],
+      "significance": "Doctrine that each species was individually created by God; the view Darwin's theory replaced",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "natural-theology",
+      "name": "Natural Theology (Paley)",
+      "type": "CONCEPT",
+      "aliases": [
+        "Argument from design",
+        "Watchmaker argument"
+      ],
+      "significance": "Argument from design — biological complexity proves a designer; Paley's watchmaker; Darwin initially convinced, later rejected",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "malthusian-population-pressure",
+      "name": "Malthusian Population Pressure",
+      "type": "CONCEPT",
+      "aliases": [
+        "Malthusian principle",
+        "Population principle"
+      ],
+      "significance": "Population grows geometrically, resources arithmetically; creates competition; Darwin read Malthus Sep 1838, triggering natural selection insight",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "heredity",
+      "name": "Heredity",
+      "type": "CONCEPT",
+      "aliases": [
+        "Inheritance"
+      ],
+      "significance": "Transmission of traits from parents to offspring; central unsolved problem for Darwin; pangenesis his best attempt",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "instinct",
+      "name": "Instinct",
+      "type": "CONCEPT",
+      "aliases": [
+        "Innate behaviour"
+      ],
+      "significance": "Innate behavioural patterns; Darwin argued instincts evolve by natural selection; slave-making ants, hive-building bees",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "domestication-syndrome",
+      "name": "Domestication Syndrome",
+      "type": "CONCEPT",
+      "aliases": [
+        "Domestic traits"
+      ],
+      "significance": "Suite of traits (floppy ears, spotted coats, reduced brain) appearing across domesticated species; Darwin catalogued these in Variation",
+      "confidence": "INFERRED",
+      "confidence_reason": "Darwin observed these but didn't name the syndrome"
+    },
+    {
+      "id": "ecological-competition",
+      "name": "Ecological Competition",
+      "type": "CONCEPT",
+      "aliases": [
+        "Interspecific competition",
+        "Wedge metaphor"
+      ],
+      "significance": "Species competing for the same resources; drives natural selection and divergence; wedge metaphor in Origin",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "island-biogeography",
+      "name": "Island Biogeography",
+      "type": "CONCEPT",
+      "aliases": [
+        "Oceanic island biology"
+      ],
+      "significance": "Islands as natural experiments in distribution and speciation; Galápagos, oceanic vs continental islands; key evidence for evolution",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "homology",
+      "name": "Homology",
+      "type": "CONCEPT",
+      "aliases": [
+        "Homologous structures"
+      ],
+      "significance": "Structural similarity due to common ancestry (not common function); vertebrate forelimb; evidence for descent with modification",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "vestigial-structures",
+      "name": "Vestigial Structures",
+      "type": "CONCEPT",
+      "aliases": [
+        "Rudimentary organs"
+      ],
+      "significance": "Organs reduced in function through disuse; evidence of evolutionary history; human appendix, whale pelvis",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "embryological-evidence",
+      "name": "Embryological Evidence for Evolution",
+      "type": "CONCEPT",
+      "aliases": [
+        "Recapitulation",
+        "Embryonic similarity"
+      ],
+      "significance": "Embryos of related species more similar than adults; von Baer's laws; Darwin cited as strong evidence for common descent",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "imperfection-of-geological-record",
+      "name": "Imperfection of the Geological Record",
+      "type": "CONCEPT",
+      "aliases": [
+        "Incomplete fossil record"
+      ],
+      "significance": "Fossil record incomplete; explains apparent gaps in transitional forms; dedicated chapter in Origin",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "origin-of-species",
+      "name": "On the Origin of Species (1859)",
+      "type": "PROJECT",
+      "aliases": [
+        "Origin",
+        "The Origin",
+        "On the Origin of Species by Means of Natural Selection"
+      ],
+      "significance": "Darwin's masterwork; theory of evolution by natural selection; six editions; most influential biology book ever written",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "voyage-of-the-beagle-book",
+      "name": "Journal of Researches / Voyage of the Beagle (1839)",
+      "type": "PROJECT",
+      "aliases": [
+        "Voyage of the Beagle",
+        "Journal of Researches"
+      ],
+      "significance": "Travel narrative of Beagle voyage; popular success; established Darwin's literary reputation; revised 1845",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "coral-reefs-book",
+      "name": "The Structure and Distribution of Coral Reefs (1842)",
+      "type": "PROJECT",
+      "aliases": [
+        "Coral Reefs"
+      ],
+      "significance": "First major geological work; subsidence theory of atolls; praised by Lyell",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "volcanic-islands-book",
+      "name": "Geological Observations on Volcanic Islands (1844)",
+      "type": "PROJECT",
+      "aliases": [
+        "Volcanic Islands"
+      ],
+      "significance": "Second geology book; observations from Beagle voyage; volcanic processes",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "south-america-geology",
+      "name": "Geological Observations on South America (1846)",
+      "type": "PROJECT",
+      "aliases": [
+        "South American geology"
+      ],
+      "significance": "Third geology book; completed geological trilogy from Beagle; uplift, subsidence, metamorphism",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "orchids-book",
+      "name": "On the Various Contrivances by which Orchids are Fertilised (1862)",
+      "type": "PROJECT",
+      "aliases": [
+        "Orchids book",
+        "Fertilisation of Orchids"
+      ],
+      "significance": "First post-Origin book; detailed natural selection applied to orchid-insect co-adaptation; answered critics wanting examples",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "variation-book",
+      "name": "The Variation of Animals and Plants under Domestication (1868)",
+      "type": "PROJECT",
+      "aliases": [
+        "Variation under Domestication",
+        "Variation"
+      ],
+      "significance": "Two volumes; exhaustive domestic variation evidence; introduced pangenesis hypothesis; planned as part of 'big species book'",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "descent-of-man",
+      "name": "The Descent of Man, and Selection in Relation to Sex (1871)",
+      "type": "PROJECT",
+      "aliases": [
+        "Descent of Man",
+        "Descent"
+      ],
+      "significance": "Applied evolution to humans; sexual selection theory fully developed; human origins, race, morality, language",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "expression-of-emotions-book",
+      "name": "The Expression of the Emotions in Man and Animals (1872)",
+      "type": "PROJECT",
+      "aliases": [
+        "Expression of Emotions",
+        "Expression"
+      ],
+      "significance": "Comparative study of emotional expression; photographs; pioneering work in comparative and evolutionary psychology",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "insectivorous-plants-book",
+      "name": "Insectivorous Plants (1875)",
+      "type": "PROJECT",
+      "aliases": [
+        "Insectivorous Plants"
+      ],
+      "significance": "Detailed physiological experiments on carnivorous plants; sundews, Venus flytrap, butterworts",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "cross-self-fertilisation-book",
+      "name": "The Effects of Cross and Self Fertilisation (1876)",
+      "type": "PROJECT",
+      "aliases": [
+        "Cross and Self Fertilisation"
+      ],
+      "significance": "11 years of experimental data showing cross-fertilised plants more vigorous; quantitative approach",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "different-forms-flowers",
+      "name": "The Different Forms of Flowers on Plants of the Same Species (1877)",
+      "type": "PROJECT",
+      "aliases": [
+        "Forms of Flowers"
+      ],
+      "significance": "Study of heterostyly (pin and thrum forms); explained by natural selection promoting cross-fertilisation",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "power-of-movement-plants",
+      "name": "The Power of Movement in Plants (1880)",
+      "type": "PROJECT",
+      "aliases": [
+        "Movement in Plants"
+      ],
+      "significance": "Written with Francis Darwin; circumnutation as universal plant movement; unified framework for tropisms",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "vegetable-mould-worms",
+      "name": "The Formation of Vegetable Mould through the Action of Worms (1881)",
+      "type": "PROJECT",
+      "aliases": [
+        "Worms book",
+        "Vegetable Mould"
+      ],
+      "significance": "Last published book; earthworm behaviour and geological agency; bestseller; wormstone experiments at Down",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "autobiography",
+      "name": "The Autobiography of Charles Darwin (1876/1887)",
+      "type": "PROJECT",
+      "aliases": [
+        "Darwin's Autobiography"
+      ],
+      "significance": "Written for family; published posthumously by Francis with omissions (restored 1958); candid self-assessment",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "zoology-of-beagle",
+      "name": "Zoology of the Voyage of HMS Beagle (1838–1843)",
+      "type": "PROJECT",
+      "aliases": [
+        "Beagle Zoology"
+      ],
+      "significance": "Five-part edited work; Owen on mammals, Waterhouse on mammals, Gould on birds, Bell on reptiles, Jenyns on fish; government-funded",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "cirripedia-monograph-living",
+      "name": "A Monograph on the Sub-class Cirripedia — Living (1851, 1854)",
+      "type": "PROJECT",
+      "aliases": [
+        "Living Cirripedia",
+        "Barnacle monograph"
+      ],
+      "significance": "Two volumes on living barnacles; exhaustive taxonomy; established Darwin as systematic zoologist",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "cirripedia-monograph-fossil",
+      "name": "A Monograph on the Fossil Cirripedia (1851, 1854)",
+      "type": "PROJECT",
+      "aliases": [
+        "Fossil Cirripedia"
+      ],
+      "significance": "Two volumes on fossil barnacles; Lepadidae and Balanidae; complemented living barnacle work",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "big-species-book",
+      "name": "Natural Selection (the 'Big Species Book')",
+      "type": "PROJECT",
+      "aliases": [
+        "Big Book",
+        "Natural Selection manuscript"
+      ],
+      "significance": "Planned comprehensive species work; partly written 1856–1858; abandoned when Wallace forced premature publication; material used in Variation",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "proving-natural-selection",
+      "name": "Establishing Natural Selection as Mechanism of Evolution",
+      "type": "GOAL",
+      "aliases": [
+        "Species theory"
+      ],
+      "significance": "Lifelong goal to demonstrate natural selection as the chief means of species modification; vera causa standard",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "understanding-coral-reefs",
+      "name": "Understanding Coral Reef Formation",
+      "type": "GOAL",
+      "aliases": [
+        "Coral reef theory"
+      ],
+      "significance": "Solving the puzzle of atoll formation; developed subsidence theory before seeing a coral reef",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "complete-barnacle-taxonomy",
+      "name": "Complete Barnacle Taxonomy",
+      "type": "GOAL",
+      "aliases": [
+        "Cirripedia project"
+      ],
+      "significance": "Comprehensive classification of all living and fossil cirripedes; eight years 1846–1854",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "domestic-breeding-evidence",
+      "name": "Assembling Domestic Breeding Evidence",
+      "type": "GOAL",
+      "aliases": [
+        "Breeding evidence"
+      ],
+      "significance": "Collecting exhaustive evidence from breeders to demonstrate variation and selection under domestication",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "understanding-human-evolution",
+      "name": "Understanding Human Origins",
+      "type": "GOAL",
+      "aliases": [
+        "Human descent"
+      ],
+      "significance": "Applying evolutionary theory to explain human origins, morality, race, and sexual selection; long deferred until Descent (1871)",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "understanding-emotion-expression",
+      "name": "Understanding Emotional Expression",
+      "type": "GOAL",
+      "aliases": [
+        "Expression research goal"
+      ],
+      "significance": "Explaining why humans and animals express emotions through particular movements and physiological changes",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "understanding-plant-movement",
+      "name": "Understanding Plant Movement",
+      "type": "GOAL",
+      "aliases": [
+        "Plant movement research"
+      ],
+      "significance": "Discovering unified principles governing how all plants move; circumnutation as root of all movements",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "establishing-transmutation-evidence",
+      "name": "Establishing Evidence for Transmutation",
+      "type": "GOAL",
+      "aliases": [
+        "Species mutability evidence"
+      ],
+      "significance": "Accumulating massive evidence from every branch of natural history to prove species are not immutable",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "gentlemanly-naturalist-career",
+      "name": "Career as a Naturalist",
+      "type": "GOAL",
+      "aliases": [
+        "Naturalist career"
+      ],
+      "significance": "Early ambition shaped by Henslow and Humboldt; Beagle voyage as opportunity; rejected medicine and clergy",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    },
+    {
+      "id": "country-retirement-for-health",
+      "name": "Rural Retirement for Health",
+      "type": "GOAL",
+      "aliases": [
+        "Down House retreat"
+      ],
+      "significance": "Deliberate retreat from London to Kent for health and peaceful research environment; enabled by family wealth",
+      "confidence": "STATED",
+      "confidence_reason": "Well-documented"
+    }
+  ],
+  "relationships": [
+    {
+      "source": "robert-waring-darwin",
+      "target": "charles-darwin",
+      "type": "parent-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "susannah-darwin",
+      "target": "charles-darwin",
+      "type": "parent-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "erasmus-darwin-grandfather",
+      "target": "charles-darwin",
+      "type": "influenced-by",
+      "confidence": "STATED"
+    },
+    {
+      "source": "erasmus-darwin-grandfather",
+      "target": "robert-waring-darwin",
+      "type": "parent-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "josiah-wedgwood-i",
+      "target": "susannah-darwin",
+      "type": "parent-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "josiah-wedgwood-ii",
+      "target": "charles-darwin",
+      "type": "friend-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "josiah-wedgwood-ii",
+      "target": "emma-darwin",
+      "type": "parent-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "emma-darwin",
+      "type": "married-to",
+      "confidence": "STATED"
+    },
+    {
+      "source": "erasmus-alvey-darwin",
+      "target": "charles-darwin",
+      "type": "sibling-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "caroline-darwin",
+      "target": "charles-darwin",
+      "type": "sibling-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "susan-elizabeth-darwin",
+      "target": "charles-darwin",
+      "type": "sibling-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "marianne-darwin",
+      "target": "charles-darwin",
+      "type": "sibling-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "emily-catherine-darwin",
+      "target": "charles-darwin",
+      "type": "sibling-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "william-erasmus-darwin",
+      "type": "parent-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "anne-elizabeth-darwin",
+      "type": "parent-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "mary-eleanor-darwin",
+      "type": "parent-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "henrietta-darwin",
+      "type": "parent-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "george-howard-darwin",
+      "type": "parent-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "elizabeth-darwin-daughter",
+      "type": "parent-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "francis-darwin",
+      "type": "parent-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "francis-darwin",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "leonard-darwin",
+      "type": "parent-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "horace-darwin",
+      "type": "parent-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "charles-waring-darwin",
+      "type": "parent-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "mary-howard",
+      "target": "robert-waring-darwin",
+      "type": "parent-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "elizabeth-wedgwood-allen",
+      "target": "emma-darwin",
+      "type": "parent-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "josiah-wedgwood-iii",
+      "target": "caroline-darwin",
+      "type": "married-to",
+      "confidence": "STATED"
+    },
+    {
+      "source": "hensleigh-wedgwood",
+      "target": "emma-darwin",
+      "type": "sibling-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "fanny-wedgwood",
+      "target": "emma-darwin",
+      "type": "sibling-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "william-darwin-fox",
+      "target": "charles-darwin",
+      "type": "friend-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "william-darwin-fox",
+      "target": "charles-darwin",
+      "type": "mentor-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "francis-galton",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "francis-galton",
+      "type": "influenced-by",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-langton",
+      "target": "emily-catherine-darwin",
+      "type": "married-to",
+      "confidence": "STATED"
+    },
+    {
+      "source": "richard-litchfield",
+      "target": "henrietta-darwin",
+      "type": "married-to",
+      "confidence": "STATED"
+    },
+    {
+      "source": "robert-fitzroy",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "robert-fitzroy",
+      "target": "charles-darwin",
+      "type": "friend-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "syms-covington",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "augustus-earle",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "conrad-martens",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "benjamin-bynoe",
+      "target": "charles-darwin",
+      "type": "treated-by",
+      "confidence": "STATED"
+    },
+    {
+      "source": "robert-mccormick",
+      "target": "charles-darwin",
+      "type": "rival-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "john-clements-wickham",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "bartholomew-james-sulivan",
+      "target": "charles-darwin",
+      "type": "friend-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "philip-gidley-king",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "john-lort-stokes",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "richard-matthews",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "jemmy-button",
+      "target": "charles-darwin",
+      "type": "influenced-by",
+      "confidence": "STATED"
+    },
+    {
+      "source": "york-minster",
+      "target": "charles-darwin",
+      "type": "influenced-by",
+      "confidence": "STATED"
+    },
+    {
+      "source": "fuegia-basket",
+      "target": "charles-darwin",
+      "type": "influenced-by",
+      "confidence": "STATED"
+    },
+    {
+      "source": "phillip-parker-king",
+      "target": "robert-fitzroy",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "john-stevens-henslow",
+      "target": "charles-darwin",
+      "type": "mentor-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "adam-sedgwick",
+      "target": "charles-darwin",
+      "type": "mentor-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "robert-edmond-grant",
+      "target": "charles-darwin",
+      "type": "mentor-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-lyell",
+      "target": "charles-darwin",
+      "type": "mentor-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-lyell",
+      "target": "charles-darwin",
+      "type": "friend-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-lyell",
+      "target": "charles-darwin",
+      "type": "influenced-by",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-lyell",
+      "target": "charles-darwin",
+      "type": "championed",
+      "confidence": "STATED"
+    },
+    {
+      "source": "alexander-von-humboldt",
+      "target": "charles-darwin",
+      "type": "inspired-by",
+      "confidence": "STATED"
+    },
+    {
+      "source": "joseph-dalton-hooker",
+      "target": "charles-darwin",
+      "type": "friend-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "joseph-dalton-hooker",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "joseph-dalton-hooker",
+      "target": "charles-darwin",
+      "type": "championed",
+      "confidence": "STATED"
+    },
+    {
+      "source": "thomas-henry-huxley",
+      "target": "charles-darwin",
+      "type": "championed",
+      "confidence": "STATED"
+    },
+    {
+      "source": "thomas-henry-huxley",
+      "target": "charles-darwin",
+      "type": "friend-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "alfred-russel-wallace",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "alfred-russel-wallace",
+      "target": "charles-darwin",
+      "type": "rival-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "asa-gray",
+      "target": "charles-darwin",
+      "type": "friend-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "asa-gray",
+      "target": "charles-darwin",
+      "type": "championed",
+      "confidence": "STATED"
+    },
+    {
+      "source": "richard-owen",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "richard-owen",
+      "target": "charles-darwin",
+      "type": "rival-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "john-gould",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "thomas-bell",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "george-robert-waterhouse",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "leonard-jenyns",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "leonard-jenyns",
+      "target": "charles-darwin",
+      "type": "friend-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "hewett-cottrell-watson",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "henry-walter-bates",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "henry-walter-bates",
+      "target": "charles-darwin",
+      "type": "championed",
+      "confidence": "STATED"
+    },
+    {
+      "source": "fritz-muller",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "ernst-haeckel",
+      "target": "charles-darwin",
+      "type": "championed",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "george-john-romanes",
+      "type": "mentor-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "john-lubbock",
+      "type": "mentor-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "john-lubbock",
+      "target": "charles-darwin",
+      "type": "friend-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "john-tyndall",
+      "target": "charles-darwin",
+      "type": "friend-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "herbert-spencer",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "herbert-spencer",
+      "target": "charles-darwin",
+      "type": "influenced-by",
+      "confidence": "STATED"
+    },
+    {
+      "source": "george-bentham",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "william-henry-flower",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "william-benjamin-carpenter",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "st-george-jackson-mivart",
+      "target": "charles-darwin",
+      "type": "rival-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "hugh-falconer",
+      "target": "charles-darwin",
+      "type": "friend-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "andrew-crombie-ramsay",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "william-whewell",
+      "target": "charles-darwin",
+      "type": "influenced-by",
+      "confidence": "STATED"
+    },
+    {
+      "source": "louis-agassiz",
+      "target": "charles-darwin",
+      "type": "rival-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "fleeming-jenkin",
+      "target": "charles-darwin",
+      "type": "rival-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "william-thomson-kelvin",
+      "target": "charles-darwin",
+      "type": "rival-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "samuel-wilberforce",
+      "target": "charles-darwin",
+      "type": "rival-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "baden-powell",
+      "target": "charles-darwin",
+      "type": "championed",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-kingsley",
+      "target": "charles-darwin",
+      "type": "championed",
+      "confidence": "STATED"
+    },
+    {
+      "source": "john-william-dawson",
+      "target": "charles-darwin",
+      "type": "rival-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "samuel-butler-novelist",
+      "target": "charles-darwin",
+      "type": "rival-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "august-weismann",
+      "target": "charles-darwin",
+      "type": "influenced-by",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "anton-dohrn",
+      "type": "championed",
+      "confidence": "STATED"
+    },
+    {
+      "source": "max-muller",
+      "target": "charles-darwin",
+      "type": "rival-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "chauncey-wright",
+      "target": "charles-darwin",
+      "type": "championed",
+      "confidence": "STATED"
+    },
+    {
+      "source": "john-scott",
+      "target": "charles-darwin",
+      "type": "student-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "william-tegetmeier",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "john-jenner-weir",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "alfred-newton",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "edward-forbes",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "thomas-vernon-wollaston",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "moritz-wagner",
+      "target": "charles-darwin",
+      "type": "rival-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "karl-ernst-von-baer",
+      "target": "charles-darwin",
+      "type": "influenced-by",
+      "confidence": "STATED"
+    },
+    {
+      "source": "james-dwight-dana",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "daniel-oliver",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "alphonse-de-candolle",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "thomas-woolner",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "john-murray",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "john-murray",
+      "target": "charles-darwin",
+      "type": "published",
+      "confidence": "STATED"
+    },
+    {
+      "source": "robert-chambers",
+      "target": "charles-darwin",
+      "type": "influenced-by",
+      "confidence": "STATED"
+    },
+    {
+      "source": "harriet-martineau",
+      "target": "erasmus-alvey-darwin",
+      "type": "friend-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "harriet-martineau",
+      "target": "charles-darwin",
+      "type": "influenced-by",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-babbage",
+      "target": "charles-darwin",
+      "type": "friend-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "thomas-carlyle",
+      "target": "erasmus-alvey-darwin",
+      "type": "friend-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "fanny-owen",
+      "target": "charles-darwin",
+      "type": "friend-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "james-manby-gully",
+      "target": "charles-darwin",
+      "type": "treated-by",
+      "confidence": "STATED"
+    },
+    {
+      "source": "james-manby-gully",
+      "target": "anne-elizabeth-darwin",
+      "type": "treated-by",
+      "confidence": "STATED"
+    },
+    {
+      "source": "edward-wickstead-lane",
+      "target": "charles-darwin",
+      "type": "treated-by",
+      "confidence": "STATED"
+    },
+    {
+      "source": "henry-holland",
+      "target": "charles-darwin",
+      "type": "treated-by",
+      "confidence": "STATED"
+    },
+    {
+      "source": "henry-bence-jones",
+      "target": "charles-darwin",
+      "type": "treated-by",
+      "confidence": "STATED"
+    },
+    {
+      "source": "andrew-clark",
+      "target": "charles-darwin",
+      "type": "treated-by",
+      "confidence": "STATED"
+    },
+    {
+      "source": "joseph-parslow",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "john-brodie-innes",
+      "target": "charles-darwin",
+      "type": "friend-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-whitley",
+      "target": "charles-darwin",
+      "type": "friend-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "john-price",
+      "target": "charles-darwin",
+      "type": "friend-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "frederick-hope",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "james-stephens",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-bell",
+      "target": "charles-darwin",
+      "type": "influenced-by",
+      "confidence": "STATED"
+    },
+    {
+      "source": "guillaume-duchenne",
+      "target": "charles-darwin",
+      "type": "influenced-by",
+      "confidence": "STATED"
+    },
+    {
+      "source": "guillaume-duchenne",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "oscar-rejlander",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "thomas-malthus",
+      "target": "charles-darwin",
+      "type": "influenced-by",
+      "confidence": "STATED"
+    },
+    {
+      "source": "william-paley",
+      "target": "charles-darwin",
+      "type": "influenced-by",
+      "confidence": "STATED"
+    },
+    {
+      "source": "john-herschel",
+      "target": "charles-darwin",
+      "type": "influenced-by",
+      "confidence": "STATED"
+    },
+    {
+      "source": "jean-baptiste-lamarck",
+      "target": "charles-darwin",
+      "type": "influenced-by",
+      "confidence": "STATED"
+    },
+    {
+      "source": "georges-cuvier",
+      "target": "charles-darwin",
+      "type": "influenced-by",
+      "confidence": "STATED"
+    },
+    {
+      "source": "etienne-geoffroy-saint-hilaire",
+      "target": "charles-darwin",
+      "type": "influenced-by",
+      "confidence": "STATED"
+    },
+    {
+      "source": "patrick-matthew",
+      "target": "charles-darwin",
+      "type": "influenced-by",
+      "confidence": "STATED"
+    },
+    {
+      "source": "edward-blyth",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "edward-blyth",
+      "target": "charles-darwin",
+      "type": "influenced-by",
+      "confidence": "STATED"
+    },
+    {
+      "source": "adam-smith",
+      "target": "charles-darwin",
+      "type": "influenced-by",
+      "confidence": "INFERRED"
+    },
+    {
+      "source": "juan-manuel-de-rosas",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "mary-treat",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "hermann-muller",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "george-henslow",
+      "target": "john-stevens-henslow",
+      "type": "child-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "julia-margaret-cameron",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "thomas-eyton",
+      "target": "charles-darwin",
+      "type": "friend-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "albert-way",
+      "target": "charles-darwin",
+      "type": "friend-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "george-kendall",
+      "target": "charles-darwin",
+      "type": "friend-of",
+      "confidence": "SPECULATED"
+    },
+    {
+      "source": "nicholas-lawson",
+      "target": "charles-darwin",
+      "type": "influenced-by",
+      "confidence": "STATED"
+    },
+    {
+      "source": "alexander-burns-usborne",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "INFERRED"
+    },
+    {
+      "source": "samuel-butler-headmaster",
+      "target": "charles-darwin",
+      "type": "mentor-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "john-edmonston",
+      "target": "charles-darwin",
+      "type": "mentor-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "henry-denny",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "INFERRED"
+    },
+    {
+      "source": "robert-brown",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "mary-everest-boole",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "INFERRED"
+    },
+    {
+      "source": "cuthbert-collingwood",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "INFERRED"
+    },
+    {
+      "source": "charles-wentworth-dilke",
+      "target": "charles-darwin",
+      "type": "friend-of",
+      "confidence": "SPECULATED"
+    },
+    {
+      "source": "gustav-jaeger",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "INFERRED"
+    },
+    {
+      "source": "john-obadiah-westwood",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "INFERRED"
+    },
+    {
+      "source": "william-sharp-macleay",
+      "target": "charles-darwin",
+      "type": "colleague-of",
+      "confidence": "INFERRED"
+    },
+    {
+      "source": "henry-fawcett",
+      "target": "charles-darwin",
+      "type": "championed",
+      "confidence": "INFERRED"
+    },
+    {
+      "source": "giuseppe-mazzini",
+      "target": "erasmus-alvey-darwin",
+      "type": "friend-of",
+      "confidence": "SPECULATED"
+    },
+    {
+      "source": "jenny-orangutan",
+      "target": "charles-darwin",
+      "type": "influenced-by",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "rhea-darwinii",
+      "type": "created",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "warrah-fox",
+      "type": "created",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "darwins-finches",
+      "type": "created",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "marry-not-marry-list",
+      "type": "participated-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "loss-of-religious-faith",
+      "type": "pursues",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "chronic-illness",
+      "type": "participated-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "slavery-opposition",
+      "type": "championed",
+      "confidence": "STATED"
+    },
+    {
+      "source": "robert-fitzroy",
+      "target": "slavery-opposition",
+      "type": "rival-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "the-mount-shrewsbury",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "shrewsbury-school",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "edinburgh-university",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "christs-college-cambridge",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "maer-hall",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "great-marlborough-street",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "upper-gower-street",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "down-house",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "the-sandwalk",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "down-house",
+      "target": "downe-village",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "british-museum",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "geological-society-burlington-house",
+      "type": "member-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "kew-gardens",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "malvern",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "moor-park",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "ilkley",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "hms-beagle",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "hms-beagle",
+      "target": "devonport-plymouth",
+      "type": "at",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "cape-verde-islands",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "bahia-brazil",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "rio-de-janeiro",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "montevideo",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "bahia-blanca",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "punta-alta",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "buenos-aires",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "patagonia",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "tierra-del-fuego",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "falkland-islands",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "chiloe-island",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "valparaiso",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "concepcion",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "andes-mountains",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "galapagos-islands",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "charles-island-floreana",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "chatham-island-san-cristobal",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "james-island-santiago",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "albemarle-island-isabela",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "tahiti",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "new-zealand-bay-of-islands",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "sydney-australia",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "hobart-tasmania",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "cocos-keeling-islands",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "mauritius",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "cape-town",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "st-helena",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "ascension-island",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "glen-roy-scotland",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "north-wales-geology-tour",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "westminster-abbey",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "oxford-university-museum",
+      "type": "at",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "tenerife",
+      "type": "at",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "barmouth-wales",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "zoological-gardens-london",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "pampas",
+      "type": "located-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "royal-society",
+      "type": "member-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "linnean-society",
+      "type": "member-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "geological-society",
+      "type": "member-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "zoological-society",
+      "type": "member-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "british-association",
+      "type": "member-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "plinian-society",
+      "type": "member-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "glutton-club",
+      "type": "member-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "thomas-henry-huxley",
+      "target": "x-club",
+      "type": "member-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "joseph-dalton-hooker",
+      "target": "x-club",
+      "type": "member-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "john-tyndall",
+      "target": "x-club",
+      "type": "member-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "entomological-society",
+      "type": "member-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "royal-geographical-society",
+      "type": "member-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "down-friendly-society",
+      "type": "member-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "robert-fitzroy",
+      "target": "church-missionary-society",
+      "type": "member-of",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "beagle-voyage",
+      "type": "participated-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "concepcion-earthquake-1835",
+      "type": "participated-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "galapagos-visit-1835",
+      "type": "participated-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "marriage-to-emma-1839",
+      "type": "participated-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "move-to-down-house-1842",
+      "type": "participated-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "death-of-annie-1851",
+      "type": "participated-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "linnean-society-reading-1858",
+      "type": "participated-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "alfred-russel-wallace",
+      "target": "linnean-society-reading-1858",
+      "type": "participated-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "publication-origin-1859",
+      "type": "participated-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "thomas-henry-huxley",
+      "target": "oxford-debate-1860",
+      "type": "participated-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "samuel-wilberforce",
+      "target": "oxford-debate-1860",
+      "type": "participated-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "copley-medal-1864",
+      "type": "participated-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "burial-westminster-abbey-1882",
+      "type": "participated-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "welsh-geological-tour-1831",
+      "type": "participated-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "adam-sedgwick",
+      "target": "welsh-geological-tour-1831",
+      "type": "participated-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "glen-roy-investigation-1838",
+      "type": "participated-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "transmutation-notebooks-1837",
+      "type": "participated-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "species-sketch-1842",
+      "type": "participated-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "species-essay-1844",
+      "type": "participated-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "alfred-russel-wallace",
+      "target": "ternate-letter-crisis-1858",
+      "type": "participated-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "ternate-letter-crisis-1858",
+      "type": "participated-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "beetle-collecting",
+      "type": "participated-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "pigeon-breeding",
+      "type": "participated-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "barnacle-research-1846-1854",
+      "type": "participated-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "earthworm-experiments",
+      "type": "participated-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "orchid-pollination-studies",
+      "type": "participated-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "climbing-plant-experiments",
+      "type": "participated-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "cross-fertilisation-experiments",
+      "type": "participated-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "expression-research",
+      "type": "participated-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "insectivorous-plant-experiments",
+      "type": "participated-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "correspondence-network",
+      "type": "participated-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "sandwalk-daily-walks",
+      "type": "participated-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "infant-observation-diary",
+      "type": "participated-in",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "natural-selection",
+      "type": "created",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "sexual-selection",
+      "type": "created",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "pangenesis",
+      "type": "created",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "coral-reef-subsidence-theory",
+      "type": "created",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "divergence-of-character",
+      "type": "created",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "gradualism-biological",
+      "type": "championed",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "common-descent",
+      "type": "championed",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "artificial-selection",
+      "type": "championed",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "struggle-for-existence",
+      "type": "championed",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "tree-of-life",
+      "type": "created",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "descent-with-modification",
+      "type": "created",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "variation-under-domestication",
+      "type": "created",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "transmutation-of-species",
+      "type": "championed",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "use-and-disuse",
+      "type": "championed",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "emotion-expression-universality",
+      "type": "created",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "earthworm-bioturbation",
+      "type": "created",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "insectivorous-plant-mechanisms",
+      "type": "created",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "circumnutation",
+      "type": "created",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "cross-fertilisation-advantage",
+      "type": "created",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "sexual-dimorphism",
+      "type": "championed",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "mate-choice",
+      "type": "created",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "protective-coloration",
+      "type": "championed",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "mimicry",
+      "type": "championed",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "geographical-distribution",
+      "type": "championed",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "adaptive-radiation",
+      "type": "championed",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "speciation",
+      "type": "championed",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "principle-of-antithesis",
+      "type": "created",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "serviceable-associated-habits",
+      "type": "created",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "direct-action-nervous-system",
+      "type": "created",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "entangled-bank",
+      "type": "created",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "warm-little-pond",
+      "type": "created",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "abominable-mystery",
+      "type": "created",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "vera-causa",
+      "type": "pursues",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-lyell",
+      "target": "uniformitarianism",
+      "type": "created",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "uniformitarianism",
+      "type": "championed",
+      "confidence": "STATED"
+    },
+    {
+      "source": "william-paley",
+      "target": "natural-theology",
+      "type": "created",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "natural-theology",
+      "type": "influenced-by",
+      "confidence": "STATED"
+    },
+    {
+      "source": "thomas-malthus",
+      "target": "malthusian-population-pressure",
+      "type": "created",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "malthusian-population-pressure",
+      "type": "influenced-by",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "heredity",
+      "type": "pursues",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "instinct",
+      "type": "championed",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "domestication-syndrome",
+      "type": "championed",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "ecological-competition",
+      "type": "championed",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "island-biogeography",
+      "type": "championed",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "homology",
+      "type": "championed",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "vestigial-structures",
+      "type": "championed",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "embryological-evidence",
+      "type": "championed",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "imperfection-of-geological-record",
+      "type": "championed",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "origin-of-species",
+      "type": "created",
+      "confidence": "STATED"
+    },
+    {
+      "source": "john-murray",
+      "target": "origin-of-species",
+      "type": "published",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "voyage-of-the-beagle-book",
+      "type": "created",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "coral-reefs-book",
+      "type": "created",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "volcanic-islands-book",
+      "type": "created",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "south-america-geology",
+      "type": "created",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "orchids-book",
+      "type": "created",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "variation-book",
+      "type": "created",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "descent-of-man",
+      "type": "created",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "expression-of-emotions-book",
+      "type": "created",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "insectivorous-plants-book",
+      "type": "created",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "cross-self-fertilisation-book",
+      "type": "created",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "different-forms-flowers",
+      "type": "created",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "power-of-movement-plants",
+      "type": "created",
+      "confidence": "STATED"
+    },
+    {
+      "source": "francis-darwin",
+      "target": "power-of-movement-plants",
+      "type": "contributed-to",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "vegetable-mould-worms",
+      "type": "created",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "autobiography",
+      "type": "created",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "zoology-of-beagle",
+      "type": "created",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "cirripedia-monograph-living",
+      "type": "created",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "cirripedia-monograph-fossil",
+      "type": "created",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "big-species-book",
+      "type": "created",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "proving-natural-selection",
+      "type": "pursues",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "understanding-coral-reefs",
+      "type": "pursues",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "complete-barnacle-taxonomy",
+      "type": "pursues",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "domestic-breeding-evidence",
+      "type": "pursues",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "understanding-human-evolution",
+      "type": "pursues",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "understanding-emotion-expression",
+      "type": "pursues",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "understanding-plant-movement",
+      "type": "pursues",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "establishing-transmutation-evidence",
+      "type": "pursues",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "gentlemanly-naturalist-career",
+      "type": "pursues",
+      "confidence": "STATED"
+    },
+    {
+      "source": "charles-darwin",
+      "target": "country-retirement-for-health",
+      "type": "pursues",
+      "confidence": "STATED"
+    }
+  ],
+  "omissions": [
+    {
+      "name": "Gregor Mendel",
+      "reason": "No documented awareness by Darwin during his lifetime; Mendel's 1866 paper was not read by Darwin despite being in his library — but causal influence on Darwin's psychological processes is nil",
+      "confidence_if_included": "SPECULATED",
+      "worth_verifying": true
+    },
+    {
+      "name": "Karl Marx",
+      "reason": "Marx sent Darwin a copy of Das Kapital; Darwin acknowledged but did not read it; no intellectual influence; a social myth that Marx wanted to dedicate Das Kapital to Darwin",
+      "confidence_if_included": "SPECULATED",
+      "worth_verifying": true
+    },
+    {
+      "name": "HMS Beagle crew (unnamed ratings)",
+      "reason": "The ship carried ~70 crew; most had no documented individual interaction with Darwin beyond routine shipboard life",
+      "confidence_if_included": "SPECULATED",
+      "worth_verifying": false
+    },
+    {
+      "name": "Modern Darwin scholars (Janet Browne, Adrian Desmond, James Moore)",
+      "reason": "Posthumous — no causal connection to Darwin's psychological processes during his lifetime",
+      "confidence_if_included": "SPECULATED",
+      "worth_verifying": false
+    },
+    {
+      "name": "Queen Victoria",
+      "reason": "No documented personal interaction; Darwin's work was discussed at court but no direct psychological impact on Darwin",
+      "confidence_if_included": "SPECULATED",
+      "worth_verifying": true
+    },
+    {
+      "name": "Florence Nightingale",
+      "reason": "Contemporary but no documented interaction or influence on Darwin's thinking",
+      "confidence_if_included": "SPECULATED",
+      "worth_verifying": false
+    },
+    {
+      "name": "Michael Faraday",
+      "reason": "Contemporary scientist; likely crossed paths at Royal Institution but no documented intellectual exchange with Darwin",
+      "confidence_if_included": "SPECULATED",
+      "worth_verifying": true
+    },
+    {
+      "name": "Darwin's servants (beyond Parslow)",
+      "reason": "Numerous domestic staff at Down House; individually undocumented influence on Darwin's inner life",
+      "confidence_if_included": "SPECULATED",
+      "worth_verifying": false
+    },
+    {
+      "name": "Specific Galápagos tortoise specimens",
+      "reason": "Darwin famously failed to label which island each tortoise came from; individual specimens are not separately identifiable entities with distinct significance",
+      "confidence_if_included": "SPECULATED",
+      "worth_verifying": false
+    },
+    {
+      "name": "Jenny the orangutan (Zoological Gardens)",
+      "reason": "Listed as a PLACE (Zoological Gardens) and an ACTIVITY entry references the visit; the individual animal is borderline — including would be valid but chose to fold into the zoo visit",
+      "confidence_if_included": "INFERRED",
+      "worth_verifying": true
+    },
+    {
+      "name": "Darwin's dogs (various pet dogs at Down House)",
+      "reason": "Darwin loved his dogs and observed their behaviour for Expression; individually they were psychologically significant but fall below the entity granularity threshold",
+      "confidence_if_included": "INFERRED",
+      "worth_verifying": true
+    },
+    {
+      "name": "Specific fossils (Megatherium, Toxodon, Macrauchenia, Mylodon, Glyptodon)",
+      "reason": "Individual fossil taxa were scientifically significant but are better represented as part of the Beagle voyage activities than as separate entities; Richard Owen described them",
+      "confidence_if_included": "INFERRED",
+      "worth_verifying": true
+    },
+    {
+      "name": "Specific pigeon breeds (Fantail, Pouter, Tumbler, etc.)",
+      "reason": "Darwin bred many varieties and described them in Variation; individual breeds are evidence rather than entities with separate psychological significance",
+      "confidence_if_included": "INFERRED",
+      "worth_verifying": false
+    }
+  ]
+}

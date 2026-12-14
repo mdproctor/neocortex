@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 320" font-family="system-ui, -apple-system, sans-serif" font-size="12">
+  <style>
+    .header { font-size: 13; font-weight: 600; fill: #333; }
+    .cell { font-size: 11; fill: #555; }
+    .works { fill: #2a6; font-weight: 600; }
+    .fails { fill: #c44; font-weight: 600; }
+    .partial { fill: #b80; font-weight: 500; }
+    .rowlabel { font-size: 11; fill: #333; font-weight: 500; }
+  </style>
+
+  <text x="390" y="22" text-anchor="middle" font-size="14" font-weight="600" fill="#333">What the Literature Says Works (and Doesn't)</text>
+
+  <!-- Column headers -->
+  <line x1="20" y1="35" x2="760" y2="35" stroke="#ddd" stroke-width="1"/>
+  <text x="130" y="52" text-anchor="middle" class="header">Technique</text>
+  <text x="310" y="52" text-anchor="middle" class="header">Evidence</text>
+  <text x="520" y="52" text-anchor="middle" class="header">Addresses</text>
+  <text x="700" y="52" text-anchor="middle" class="header">Verdict</text>
+  <line x1="20" y1="60" x2="760" y2="60" stroke="#ddd" stroke-width="1"/>
+
+  <!-- Row 1 -->
+  <text x="30" y="82" class="rowlabel">Dimension splitting</text>
+  <text x="230" y="82" class="cell">Recall 70%→95% (arxiv 2607)</text>
+  <text x="440" y="82" class="cell">Attention diffusion, skipping</text>
+  <text x="670" y="82" class="works">✓ Validated</text>
+  <line x1="20" y1="92" x2="760" y2="92" stroke="#f0f0f0" stroke-width="1"/>
+
+  <!-- Row 2 -->
+  <text x="30" y="114" class="rowlabel">Multi-pass iterative</text>
+  <text x="230" y="114" class="cell">+51.7% entities (CEUR-WS)</text>
+  <text x="440" y="114" class="cell">Context decay, satisficing</text>
+  <text x="670" y="114" class="works">✓ Validated</text>
+  <line x1="20" y1="124" x2="760" y2="124" stroke="#f0f0f0" stroke-width="1"/>
+
+  <!-- Row 3 -->
+  <text x="30" y="146" class="rowlabel">Multi-run union</text>
+  <text x="230" y="146" class="cell">Self-consistency (TACL 2024)</text>
+  <text x="440" y="146" class="cell">Stochastic skipping</text>
+  <text x="670" y="146" class="works">✓ Validated</text>
+  <line x1="20" y1="156" x2="760" y2="156" stroke="#f0f0f0" stroke-width="1"/>
+
+  <!-- Row 4 -->
+  <text x="30" y="178" class="rowlabel">Structured templates</text>
+  <text x="230" y="178" class="cell">Cued recall (PMC 2016)</text>
+  <text x="440" y="178" class="cell">Satisficing, skipping</text>
+  <text x="670" y="178" class="partial">~ Plausible</text>
+  <line x1="20" y1="188" x2="760" y2="188" stroke="#f0f0f0" stroke-width="1"/>
+
+  <!-- Row 5 -->
+  <text x="30" y="210" class="rowlabel">"What did you miss?"</text>
+  <text x="230" y="210" class="cell">Kamoi et al. TACL 2024</text>
+  <text x="440" y="210" class="cell">Intended: shortcutting</text>
+  <text x="670" y="210" class="fails">✗ Doesn't work</text>
+  <line x1="20" y1="220" x2="760" y2="220" stroke="#f0f0f0" stroke-width="1"/>
+
+  <!-- Row 6 -->
+  <text x="30" y="242" class="rowlabel">Template accumulation</text>
+  <text x="230" y="242" class="cell">Subagent challenge</text>
+  <text x="440" y="242" class="cell">Intended: cross-subject learning</text>
+  <text x="670" y="242" class="fails">✗ Noise ratchet</text>
+  <line x1="20" y1="252" x2="760" y2="252" stroke="#f0f0f0" stroke-width="1"/>
+
+  <!-- Row 7 -->
+  <text x="30" y="274" class="rowlabel">Entities-first ordering</text>
+  <text x="230" y="274" class="cell">Subagent challenge</text>
+  <text x="440" y="274" class="cell">Intended: stable vocabulary</text>
+  <text x="670" y="274" class="partial">~ Not proven</text>
+  <line x1="20" y1="284" x2="760" y2="284" stroke="#ddd" stroke-width="1"/>
+
+  <text x="390" y="308" text-anchor="middle" font-size="10" fill="#999">Sources: arxiv 2607.28662, CEUR-WS Vol-4293, Kamoi et al. TACL 2024, Hunt et al. PMC 2016</text>
+</svg>
