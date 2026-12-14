@@ -20,7 +20,10 @@ import io.casehub.neocortex.mindmap.intelligence.consolidation.InceptionConsolid
 import java.time.Clock;
 import java.time.Duration;
 import java.util.ArrayDeque;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.logging.Logger;
 
@@ -79,11 +82,19 @@ public class GenerationPipeline {
                 var annotated = PassageEntityAnnotator.annotate(
                         passage, trie, mindMap, tenantId, window);
 
-                var parsed = extractor.parse(annotated, tenantId);
-                if (parsed != null) {
-                    var result = extractor.apply(parsed, tenantId);
+                var structure = extractor.parseStructure(annotated, tenantId);
+                if (structure != null) {
+                    var result = extractor.apply(structure, tenantId);
                     entities += result.entities().size();
                     edges += result.relationships().size();
+
+                    List<String> entityNames = structure.entities().stream()
+                                                        .map(io.casehub.neocortex.mindmap.intelligence.ParsedEntity::name)
+                                                        .toList();
+                    var enrichment = extractor.parseEnrichment(passage.text(), entityNames, tenantId);
+                    if (enrichment != null) {
+                        applyEnrichment(enrichment, tenantId);
+                    }
                 }
 
                 var memoryInput = MemoryInput.of(
@@ -96,6 +107,13 @@ public class GenerationPipeline {
                 gen.item(i + 1, i + 1, 0,
                          passage.text().substring(0, Math.min(60, passage.text().length())));
             }
+        }
+
+        var allEntitiesByType = collectEntitiesByType(tenantId);
+        var synthesis         = extractor.parseSynthesis(allEntitiesByType, config.subjectName(), tenantId);
+        if (synthesis != null) {
+            var synthResult = extractor.apply(synthesis, tenantId);
+            edges += synthResult.relationships().size();
         }
 
         boolean personalityDerived = derivePersonality(tenantId);
@@ -115,13 +133,18 @@ public class GenerationPipeline {
                 SubgraphTypes.PERSON, SubgraphTypes.GOAL,
                 SubgraphTypes.CONCEPT, SubgraphTypes.PROJECT,
                 SubgraphTypes.ORGANISATION, SubgraphTypes.PLACE,
-                SubgraphTypes.ACTIVITY)) {
+                SubgraphTypes.ACTIVITY, SubgraphTypes.COGNITIVE)) {
             try {
                 mindMap.createSubgraph(new SubgraphInput(type, type, null), tenantId);
             } catch (Exception e) {
                 // subgraph may already exist
             }
         }
+        var vocabBuilder = io.casehub.neocortex.mindmap.MindMapVocabulary.builder();
+        for (String kind : List.of("belief", "intention", "prediction", "judgment", "fear", "desire")) {
+            vocabBuilder.edgeType("holds-" + kind);
+        }
+        mindMap.registerVocabulary(vocabBuilder.build());
     }
 
     private boolean derivePersonality(String tenantId) {
@@ -134,6 +157,68 @@ public class GenerationPipeline {
             }
         }
         return false;
+    }
+
+
+    private void applyEnrichment(io.casehub.neocortex.mindmap.intelligence.EnrichmentResult enrichment,
+                                 String tenantId) {
+        for (var e : enrichment.enrichments()) {
+            var node = mindMap.resolveNode(e.entityName(), null, tenantId);
+            if (node == null) continue;
+            Map<String, String> props = new HashMap<>(e.properties());
+            mindMap.updateNode(node.id(),
+                    new io.casehub.neocortex.mindmap.NodeUpdate(
+                            null, null, null, null, null, null, null, null,
+                            e.pleasure(), e.arousal(), e.dominance(), props, null),
+                    tenantId);
+        }
+
+        for (var ce : enrichment.cognitiveEntities()) {
+            String sgId = mindMap.listSubgraphs(tenantId).stream()
+                    .filter(sg -> sg.type().equals(SubgraphTypes.COGNITIVE))
+                    .findFirst()
+                    .map(io.casehub.neocortex.mindmap.MindMapSubgraph::id)
+                    .orElse(null);
+            if (sgId == null) continue;
+
+            String kind = ce.type() != null ? ce.type().toLowerCase() : "general";
+            Map<String, String> props = new HashMap<>(ce.properties() != null ? ce.properties() : Map.of());
+            props.put("cognitiveKind", kind);
+            props.remove("holder");
+
+            String nodeId = mindMap.addNode(
+                    new io.casehub.neocortex.mindmap.NodeInput(
+                            ce.name(), sgId, null, "llm-extraction",
+                            null, null, null, null, null, null, null, props, null, null),
+                    tenantId);
+
+            String holderName = ce.properties() != null ? ce.properties().get("holder") : null;
+            if (holderName != null) {
+                var holderNode = mindMap.resolveNode(holderName, null, tenantId);
+                if (holderNode != null) {
+                    String edgeType = "holds-" + kind;
+                    mindMap.addEdge(new io.casehub.neocortex.mindmap.EdgeInput(
+                                    holderNode.id(), nodeId, edgeType,
+                                    null, "llm-extraction", null, null, null, null, null, Map.of(), null),
+                            tenantId);
+                }
+            }
+        }
+    }
+
+
+    private Map<String, List<String>> collectEntitiesByType(String tenantId) {
+        Map<String, List<String>> result = new LinkedHashMap<>();
+        for (var sg : mindMap.listSubgraphs(tenantId)) {
+            var nodes = mindMap.search(io.casehub.neocortex.mindmap.MindMapQuery.of(tenantId, 1000)
+                                                                                .withSubgraphId(sg.id()));
+            if (!nodes.isEmpty()) {
+                result.put(sg.type(), nodes.stream()
+                                           .map(io.casehub.neocortex.mindmap.MindMapNode::name)
+                                           .toList());
+            }
+        }
+        return result;
     }
 
     private int runGestation(String tenantId) {
