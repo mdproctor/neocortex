@@ -118,6 +118,33 @@ public class MindMapExtractor {
                                                     fears, desires) as separate cognitive_entities linked to their holder
                                                     - Flag contradictions when extracted facts conflict with existing graph data
                                                     - Respond with valid JSON only""";
+    private static final String SYNTHESIS_PROMPT  = """
+                                                    You are a knowledge graph synthesis agent. Below is a list of entities \
+                                                    extracted from a biographical text, grouped by type, along with passage \
+                                                    excerpts where each entity was mentioned. Identify RELATIONSHIPS between \
+                                                    entities that appeared in different passages and were not connected during \
+                                                    per-passage extraction.
+                                                    
+                                                    Focus on:
+                                                    - Mentor/student, collaborator, rival, friend relationships
+                                                    - Influence chains (person influenced-by concept, concept derived-from project)
+                                                    - Temporal connections (events that enabled or blocked other events)
+                                                    - Organisational affiliations
+                                                    
+                                                    Respond with a JSON object:
+                                                    {
+                                                      "entities": [],
+                                                      "relationships": [
+                                                        {"source": "entity name", "target": "entity name", "type": "relationship-type", \
+                                                    "confidence": "INFERRED"}
+                                                      ],
+                                                      "mentions": []
+                                                    }
+                                                    
+                                                    Only include relationships supported by the passage text provided. Do not \
+                                                    add relationships from general knowledge.""";
+
+    private static final int MAX_SYNTHESIS_ENTITIES = 500;
 
 
     private static final String SYSTEM_PROMPT = """
@@ -352,6 +379,38 @@ public class MindMapExtractor {
         String llmResponse = invokeLlm(ENRICHMENT_PROMPT, sb.toString());
         if (llmResponse == null) {return null;}
         return EnrichmentJsonParser.parse(llmResponse);
+    }
+
+    public ParsedExtraction parseSynthesis(Map<String, List<String>> entitiesByType,
+                                           String subjectName, String tenantId) {
+        if (entitiesByType.isEmpty()) {return null;}
+        if (agentProviderInstance.isUnsatisfied()) {return null;}
+
+        var sb = new StringBuilder();
+        sb.append("Subject: ").append(subjectName).append("\n\n");
+        sb.append("Entities extracted from the biographical text:\n");
+        int count = 0;
+        for (var entry : entitiesByType.entrySet()) {
+            sb.append("\n## ").append(entry.getKey().toUpperCase()).append("\n");
+            for (String name : entry.getValue()) {
+                if (count >= MAX_SYNTHESIS_ENTITIES) {break;}
+                sb.append("- ").append(name).append("\n");
+                count++;
+            }
+            if (count >= MAX_SYNTHESIS_ENTITIES) {break;}
+        }
+
+        List<EdgeTypeDefinition> edgeTypes = store.registeredEdgeTypes();
+        if (!edgeTypes.isEmpty()) {
+            sb.append("\nRegistered relationship types (prefer these):\n");
+            for (EdgeTypeDefinition def : edgeTypes) {
+                sb.append("- ").append(def.canonical()).append("\n");
+            }
+        }
+
+        String llmResponse = invokeLlm(SYNTHESIS_PROMPT, sb.toString());
+        if (llmResponse == null) {return null;}
+        return ExtractionJsonParser.parse(llmResponse);
     }
 
 
