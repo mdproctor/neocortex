@@ -1,8 +1,8 @@
 package io.casehub.neocortex.mindmap.intelligence;
 
 import io.casehub.neocortex.mindmap.AnnotatedPassage;
-import io.casehub.neocortex.mindmap.ResolvedEntity;
 import io.casehub.neocortex.mindmap.NodeInput;
+import io.casehub.neocortex.mindmap.ResolvedEntity;
 import io.casehub.neocortex.mindmap.SubgraphInput;
 import io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore;
 import org.junit.jupiter.api.BeforeEach;
@@ -81,6 +81,33 @@ class MindMapExtractorAnnotatedTest {
         assertThat(result).isNotNull();
         assertThat(provider.lastUserPrompt).contains("KNOWN ENTITIES");
         assertThat(provider.lastUserPrompt).contains("Charles Darwin");
+    }
+
+
+    @Test
+    void parseSynthesisReturnsInferredRelationships() {
+        String mockResponse = """
+                              {"entities": [],
+                               "relationships": [{"source": "Darwin", "target": "Henslow", "type": "mentor", "confidence": "INFERRED"}],
+                               "mentions": []}
+                              """;
+        var extractor = createExtractor(mockResponse);
+
+        var entitiesByType = java.util.Map.of(
+                "person", java.util.List.of("Darwin", "Henslow", "Hooker"),
+                "concept", java.util.List.of("Natural Selection"));
+        var result = extractor.parseSynthesis(entitiesByType, "Charles Darwin", TENANT);
+
+        assertThat(result).isNotNull();
+        assertThat(result.relationships()).hasSize(1);
+        assertThat(result.relationships().get(0).type()).isEqualTo("mentor");
+        assertThat(result.entities()).isEmpty();
+    }
+
+    @Test
+    void parseSynthesisReturnsNullForEmptyInput() {
+        var extractor = createExtractor("{}");
+        assertThat(extractor.parseSynthesis(java.util.Map.of(), "Darwin", TENANT)).isNull();
     }
 
     private MindMapExtractor createExtractor(String cannedResponse) {
