@@ -329,7 +329,7 @@ public class MindMapExtractor {
                                                   .map(ResolvedEntity::entityName).toList();
         Map<String, List<MindMapEdge>> context =
                 retrieveContext(store, enrichedText, tenantId, recentEntityNames);
-        String userPrompt  = buildUserPrompt(store, enrichedText, context, recentEntityNames, tenantId);
+        String userPrompt = buildUserPrompt(store, enrichedText, context, recentEntityNames, tenantId);
         String llmResponse = invokeLlm(STRUCTURE_PROMPT, userPrompt);
         if (llmResponse == null) {return null;}
         return ExtractionJsonParser.parse(llmResponse);

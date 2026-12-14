@@ -54,7 +54,7 @@ class DarwinGenerationTest {
         assumeTrue(extractor != null, "AgentProvider not available — skipping generation test");
 
         var config = new GenerationConfig(TENANT, "darwin",
-                "Charles Darwin", "darwin");
+                "Charles Darwin", "darwin", 0, true, false);
         var pipeline = new GenerationPipeline(
                 mindMap, memory, caps, classifier, extractor, registry, config, null);
 

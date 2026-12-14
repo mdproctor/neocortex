@@ -1,5 +1,7 @@
 {
   "subject": "darwin",
+  "pipeline": "engram-import",
+  "promptVersion": "n/a",
   "timestamp": "2026-12-13T23:39:10.581852Z",
   "pre_gestation": {
     "nodes": 788, "edges": 1012, "memories": 438, "subgraphs": 10, "goals": 248,

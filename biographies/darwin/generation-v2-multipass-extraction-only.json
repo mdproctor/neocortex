@@ -1,0 +1,23 @@
+{
+  "subject": "darwin",
+  "promptVersion": "v2-multipass",
+  "pipeline": "generation",
+  "phase": "extraction-only",
+  "gestationEnabled": false,
+  "generatedAt": "2026-12-14T04:51:00Z",
+  "passagesProcessed": 26,
+  "preGestation": {
+    "nodes": 191,
+    "edges": 258,
+    "memories": 26,
+    "orphanRatio": 0.120,
+    "orphanCount": 23,
+    "entitiesExtracted": 137,
+    "entityReferenceCoverage": 0.0,
+    "contradictions": 0,
+    "lowConfidenceNodes": 0,
+    "nodesBySubgraph": {},
+    "edgesByType": {}
+  },
+  "notes": "First run of v2-multipass extraction (Pass 1 structure + Pass 2 enrichment + Pass 3 synthesis). No gestation. Orphan ratio 12% vs 51.6% from engram pathway pre-gestation. Test duration: 57 minutes (3413s) for 26 passages."
+}
