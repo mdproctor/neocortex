@@ -85,6 +85,39 @@ public class MindMapExtractor {
                                                    - Use recently mentioned entities to resolve pronouns
                                                    - Report every mention (including pronouns and definite descriptions)
                                                    - Respond with valid JSON only""";
+    private static final String ENRICHMENT_PROMPT = """
+                                                    You are a knowledge graph enrichment agent. Given a text passage and a list \
+                                                    of entities already extracted from it, extract PROPERTIES, AFFECT, and \
+                                                    COGNITIVE CONTENT for each entity.
+                                                    
+                                                    Respond with a JSON object:
+                                                    {
+                                                      "enrichments": [
+                                                        {"entity": "canonical name", \
+                                                    "properties": {"key": "value"}, \
+                                                    "pad": {"pleasure": ..., "arousal": ..., "dominance": ...}, \
+                                                    "cognitiveKind": "belief|intention|prediction|judgment|fear|desire|null"}
+                                                      ],
+                                                      "contradictions": [
+                                                        {"entity": "name", "property": "...", "existing": "old", "extracted": "new", \
+                                                    "explanation": "why they conflict"}
+                                                      ],
+                                                      "cognitive_entities": [
+                                                        {"name": "...", "type": "BELIEF|INTENTION|PREDICTION|JUDGMENT|FEAR|DESIRE", \
+                                                    "properties": {"key": "value"}, \
+                                                    "confidence": "STATED|INFERRED|SPECULATED", \
+                                                    "holder": "entity name that holds this belief/intention/etc"}
+                                                      ]
+                                                    }
+                                                    
+                                                    Rules:
+                                                    - For each entity, extract all observable properties from the text
+                                                    - Include PAD (pleasure, arousal, dominance in [-1, 1]) only when the text \
+                                                    conveys how the subject feels about the entity. Omit for neutral mentions.
+                                                    - Extract cognitive content (beliefs, intentions, predictions, judgments, \
+                                                    fears, desires) as separate cognitive_entities linked to their holder
+                                                    - Flag contradictions when extracted facts conflict with existing graph data
+                                                    - Respond with valid JSON only""";
 
 
     private static final String SYSTEM_PROMPT = """
@@ -281,6 +314,44 @@ public class MindMapExtractor {
         String llmResponse = invokeLlm(STRUCTURE_PROMPT, userPrompt);
         if (llmResponse == null) {return null;}
         return ExtractionJsonParser.parse(llmResponse);
+    }
+
+    public EnrichmentResult parseEnrichment(String passageText, List<String> entityNames,
+                                            String tenantId) {
+        if (passageText == null || passageText.isBlank()) {return null;}
+        if (agentProviderInstance.isUnsatisfied()) {return null;}
+
+        var sb = new StringBuilder();
+        sb.append("Text passage:\n").append(passageText).append("\n\n");
+        sb.append("Entities extracted from this passage:\n");
+        for (String name : entityNames) {
+            sb.append("- ").append(name);
+            MindMapNode node = store.resolveNode(name, null, tenantId);
+            if (node != null && !node.properties().isEmpty()) {
+                sb.append(" (current properties: ");
+                node.properties().forEach((k, v) -> sb.append(k).append("=").append(v).append(", "));
+                sb.setLength(sb.length() - 2);
+                sb.append(")");
+            }
+            sb.append("\n");
+        }
+
+        if (typeRegistry != null) {
+            Map<String, Map<String, SchemaField>> schemas = new LinkedHashMap<>();
+            for (String name : entityNames) {
+                MindMapNode node = store.resolveNode(name, null, tenantId);
+                if (node != null && node.subgraphType() != null) {
+                    String type = node.property("cognitiveKind").orElse(node.subgraphType());
+                    schemas.computeIfAbsent(type, t -> typeRegistry.schemaFor(t, tenantId));
+                }
+            }
+            String hint = buildSchemaHint(schemas);
+            if (!hint.isEmpty()) {sb.append('\n').append(hint);}
+        }
+
+        String llmResponse = invokeLlm(ENRICHMENT_PROMPT, sb.toString());
+        if (llmResponse == null) {return null;}
+        return EnrichmentJsonParser.parse(llmResponse);
     }
 
 

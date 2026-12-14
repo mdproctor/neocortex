@@ -44,7 +44,7 @@ final class ExtractionJsonParser {
         return trimmed;
     }
 
-    private static String extractFirstJsonObject(String text) {
+    static String extractFirstJsonObject(String text) {
         int start = text.indexOf('{');
         if (start < 0) return null;
         int depth = 0;
