@@ -173,13 +173,13 @@ public class GenerationPipeline {
                     tenantId);
         }
 
+        String cogSgId = mindMap.listSubgraphs(tenantId).stream()
+                .filter(sg -> sg.type().equals(SubgraphTypes.COGNITIVE))
+                .findFirst()
+                .map(io.casehub.neocortex.mindmap.MindMapSubgraph::id)
+                .orElse(null);
         for (var ce : enrichment.cognitiveEntities()) {
-            String sgId = mindMap.listSubgraphs(tenantId).stream()
-                    .filter(sg -> sg.type().equals(SubgraphTypes.COGNITIVE))
-                    .findFirst()
-                    .map(io.casehub.neocortex.mindmap.MindMapSubgraph::id)
-                    .orElse(null);
-            if (sgId == null) continue;
+            if (cogSgId == null) continue;
 
             String kind = ce.type() != null ? ce.type().toLowerCase() : "general";
             Map<String, String> props = new HashMap<>(ce.properties() != null ? ce.properties() : Map.of());
@@ -188,7 +188,7 @@ public class GenerationPipeline {
 
             String nodeId = mindMap.addNode(
                     new io.casehub.neocortex.mindmap.NodeInput(
-                            ce.name(), sgId, null, "llm-extraction",
+                            ce.name(), cogSgId, null, "llm-extraction",
                             null, null, null, null, null, null, null, props, null, null),
                     tenantId);
 
@@ -210,7 +210,7 @@ public class GenerationPipeline {
     private Map<String, List<String>> collectEntitiesByType(String tenantId) {
         Map<String, List<String>> result = new LinkedHashMap<>();
         for (var sg : mindMap.listSubgraphs(tenantId)) {
-            var nodes = mindMap.search(io.casehub.neocortex.mindmap.MindMapQuery.of(tenantId, 1000)
+            var nodes = mindMap.search(io.casehub.neocortex.mindmap.MindMapQuery.of(tenantId, 10000)
                                                                                 .withSubgraphId(sg.id()));
             if (!nodes.isEmpty()) {
                 result.put(sg.type(), nodes.stream()

@@ -32,4 +32,6 @@ biographies/scripts/.venv/
 biographies/scripts/__pycache__/
 biographies/tests/__pycache__/
 biographies/*/connectome-*.json
+biographies/*/generation-latest.json
+biographies/*/variance-envelope.json
 

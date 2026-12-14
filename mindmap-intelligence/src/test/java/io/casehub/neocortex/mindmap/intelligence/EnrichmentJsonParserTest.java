@@ -39,6 +39,7 @@ class EnrichmentJsonParserTest {
         assertThat(result.cognitiveEntities().get(0).name()).isEqualTo("Evolution by natural selection");
         assertThat(result.cognitiveEntities().get(0).type()).isEqualTo("BELIEF");
         assertThat(result.cognitiveEntities().get(0).properties()).containsEntry("domain", "biology");
+        assertThat(result.cognitiveEntities().get(0).properties()).containsEntry("holder", "Darwin");
     }
 
     @Test
