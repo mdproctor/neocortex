@@ -1,0 +1,1275 @@
+@bioml
+  version: 0.4
+  subject: charles-darwin
+  subject-name: Charles Robert Darwin
+  sources: Autobiography (1876), Voyage of the Beagle (1839), Beagle Diary, Darwin Correspondence Project, Keynes ed. Beagle Record (1979), Browne Janet Darwin Voyaging (1995), Desmond & Moore Darwin (1991)
+
+@period beagle-south-america (1832-02 to 1835-10)
+  title: South American Voyage aboard HMS Beagle
+  description: The transformative years during which Darwin traversed the
+    eastern and western coasts of South America, crossed the Andes, visited
+    the Falklands and Galápagos, and accumulated the observations that would
+    dismantle his natural-theological worldview. He arrived a Cambridge
+    graduate steeped in Paley; he departed a field geologist whose private
+    notebooks already teemed with questions about the fixity of species.
+
+  @event bahia-first-tropical-landfall
+    when: 1832-02-29
+    where: bahia-brazil
+    source: Beagle Diary, Autobiography
+    confidence: documented
+    relates: beagle-voyage, alexander-von-humboldt
+    description: Darwin's first encounter with a tropical forest near
+      Salvador, Bahia. He had spent years fantasising about Humboldt's
+      descriptions of tropical vegetation. The reality exceeded the
+      fantasy — an overwhelming sensory saturation that he described as
+      a chaos of delight. The emotional intensity fixed a pattern: direct
+      observation would always outstrip secondhand description.
+    @participant charles-darwin
+      role: naturalist
+      psych
+        felt: ecstatic wonder, vindication of the voyage decision,
+          sensory overwhelm bordering on disorientation
+        pattern: literary expectation → lived experience → expectation
+          exceeded → deepened commitment to field observation
+        mechanism: months of seasickness and self-doubt about the voyage
+          → first landfall delivers transcendent aesthetic experience →
+          retroactive justification of every cost paid to be here
+        behavioral: wandered for hours collecting, unable to prioritise,
+          trying to absorb everything simultaneously
+        trigger: the density of tropical vegetation, the chorus of insects,
+          the heat — matching and exceeding Humboldt's prose
+      computed
+        appraisal
+          novelty=extreme
+          goal-congruence=high
+          coping-potential=moderate
+        emotion
+          awe(0.95)
+          joy(0.90)
+          anxiety(0.20)
+
+  @event slavery-confrontation-with-fitzroy
+    when: 1832-03
+    where: bahia-brazil
+    source: Autobiography, Darwin Correspondence
+    confidence: documented
+    relates: slavery-opposition, robert-fitzroy
+    description: Darwin and FitzRoy had their most explosive argument over
+      slavery. FitzRoy cited a slave-owner who had asked his slaves whether
+      they wished to be free, and they had said no. Darwin asked whether a
+      slave's answer to their master could be trusted. FitzRoy, enraged,
+      told Darwin he could no longer share his cabin. They reconciled within
+      hours — FitzRoy sent an officer to apologise — but the incident
+      exposed an irreconcilable moral chasm that would shadow their
+      relationship for decades.
+    @participant charles-darwin
+      role: antagonist in moral argument
+      psych
+        felt: visceral moral disgust at slavery, contempt for the logical
+          fallacy, fear of having destroyed the voyage's social arrangement,
+          residual anger even after reconciliation
+        pattern: moral conviction → blunt confrontation → social rupture →
+          anxious retreat → reconciliation on FitzRoy's terms → suppressed
+          resentment
+        mechanism: Wedgwood-Darwin abolitionist upbringing (josiah-wedgwood-i
+          medallion, family identity) → encounter with slavery's reality
+          in Brazil → FitzRoy's defence triggers eruption of inherited
+          moral framework → Darwin cannot stay silent despite power asymmetry
+        behavioral: spoke his objection directly, then withdrew to the gun
+          room, dined with officers until FitzRoy sent apology
+        contrast: publicly conciliatory and grateful for reconciliation,
+          privately never forgave the moral position
+        trigger: FitzRoy's credulity about slave testimony to their own
+          master — a logical absurdity compounding moral horror
+      computed
+        appraisal
+          novelty=low
+          goal-congruence=low
+          coping-potential=low
+        emotion
+          anger(0.85)
+          disgust(0.90)
+          fear(0.60)
+    @participant robert-fitzroy
+      role: antagonist in moral argument
+      psych
+        felt: offended authority, class-based certainty, genuine hurt at
+          being contradicted by a social inferior aboard his own ship,
+          rapid remorse
+        pattern: Tory paternalism challenged → volcanic anger → immediate
+          regret → generous apology → no actual change in conviction
+        mechanism: FitzRoy's aristocratic certainty + captain's absolute
+          authority aboard ship → perceived insolence from a gentleman
+          guest → explosion → but loneliness of command makes Darwin's
+          companionship indispensable → capitulation on form, not substance
+        trigger: Darwin's sarcastic rejoinder about slave testimony
+    grounds: charles-darwin(abolitionist-family-identity),
+      robert-fitzroy(Tory-paternalism)
+
+  @event punta-alta-fossil-discovery
+    when: 1832-09 to 1832-10
+    where: punta-alta
+    source: Beagle Diary, letters to Henslow
+    confidence: documented
+    relates: establishing-transmutation-evidence, john-stevens-henslow
+    description: At the cliffs of Punta Alta near Bahía Blanca, Darwin
+      excavated a trove of gigantic mammalian fossils — Megatherium,
+      Toxodon, Glyptodon — embedded in strata alongside modern shells.
+      The juxtaposition was electrifying: extinct giants entombed with
+      still-living species implied continuity rather than catastrophic
+      replacement. He shipped crates to Henslow in Cambridge, sensing
+      that these finds alone could establish his scientific reputation.
+    @participant charles-darwin
+      role: discoverer, excavator
+      psych
+        felt: thrilled disbelief at the size and preservation of the fossils,
+          growing excitement as pattern emerged (extinct forms resembling
+          living South American fauna), ambition crystallising around the
+          idea that these finds were genuinely important
+        pattern: accidental discovery → systematic excavation → pattern
+          recognition (extinct giants resemble living armadillos, sloths) →
+          conceptual unease with catastrophism → ambition sharpening
+        mechanism: Lyellian gradualism as interpretive lens → fossils in
+          modern-shell strata violate Cuvierian catastrophe → Darwin's
+          mind reaches for continuity between extinct and living forms →
+          this thought is proto-transmutation but not yet named as such
+        behavioral: spent days in intense physical labour extracting bones,
+          wrote excited detailed letters to Henslow, carefully packed and
+          labelled specimens
+        trigger: the sight of a Megatherium jaw protruding from a cliff
+          face containing shells still found on adjacent beaches
+      computed
+        appraisal
+          novelty=extreme
+          goal-congruence=very-high
+          coping-potential=high
+        emotion
+          excitement(0.95)
+          curiosity(0.90)
+          ambition(0.75)
+    grounds: charles-darwin(pattern-seeking), charles-lyell(uniformitarian-lens)
+
+  @event tierra-del-fuego-first-encounter
+    when: 1832-12-17
+    where: tierra-del-fuego
+    source: Beagle Diary, Voyage of the Beagle
+    confidence: documented
+    relates: beagle-voyage, jemmy-button, york-minster, fuegia-basket
+    description: Darwin's first sight of Fuegians in their native state —
+      a party of Yaghan people on the shore, nearly naked in freezing
+      conditions, painted, shouting. The encounter produced in Darwin a
+      complex, contradictory reaction: horror at the apparent gap between
+      these people and Europeans, fascination with their survival skills,
+      and a deepening puzzle about human nature. The contrast with the
+      three Anglicised Fuegians aboard the Beagle — Jemmy Button, York
+      Minster, Fuegia Basket — forced the question of whether the
+      difference was innate or produced by circumstance.
+    @participant charles-darwin
+      role: observer
+      psych
+        felt: shock, revulsion at first glance, then intellectual
+          fascination, then uncomfortable self-awareness about his own
+          revulsion, pity, philosophical vertigo about human unity
+        pattern: visceral shock → attempt at objective description →
+          comparison with shipboard Fuegians → recognition that
+          environment and education explain the gap → but emotional
+          residue of initial horror persists alongside intellectual
+          correction
+        mechanism: Paleyite natural theology posits human dignity from
+          creation → actual encounter with radically different human
+          adaptation → cognitive dissonance between doctrine of human
+          unity and felt sense of alienness → resolution attempted
+          through environmental explanation (Jemmy proves plasticity)
+          but never fully achieved emotionally
+        behavioral: wrote detailed physical descriptions, drew
+          comparisons with animals (later regretted), sought interaction,
+          attempted gift exchange
+        contrast: the same man who would argue passionately for human
+          unity against polygenists recorded visceral shock at human
+          difference — the tension was generative, not hypocritical
+        trigger: the sight of humans surviving near-naked in conditions
+          that European sailors found barely tolerable fully clothed
+      computed
+        appraisal
+          novelty=extreme
+          goal-congruence=ambiguous
+          coping-potential=moderate
+        emotion
+          shock(0.90)
+          fascination(0.80)
+          discomfort(0.70)
+          pity(0.65)
+    @participant jemmy-button
+      role: cultural intermediary, living proof of human plasticity
+      psych
+        felt: anxiety and shame at approaching his homeland in European
+          clothes, excitement at return, divided loyalty between English
+          manners and Yaghan identity
+        pattern: performed Englishness with increasing strain as homeland
+          approached → embarrassment at his people's appearance in
+          European eyes → but recognition and belonging when contact made
+        mechanism: three years of English socialisation created a double
+          consciousness — genuinely attached to English habits and
+          companions, but approaching a reunion that would expose the
+          artificiality of the transformation
+    grounds: charles-darwin(Paleyite-human-unity-doctrine),
+      jemmy-button(cultural-plasticity-evidence)
+
+  @event jemmy-button-mission-failure
+    when: 1833-02 to 1834-03
+    where: tierra-del-fuego
+    source: Beagle Diary, Voyage of the Beagle
+    confidence: documented
+    relates: richard-matthews, jemmy-button, york-minster, fuegia-basket,
+      church-missionary-society
+    description: The missionary settlement established for Richard Matthews
+      and the returned Fuegians collapsed within days. The Yaghan people
+      stripped the settlement. Matthews had to be evacuated. When the Beagle
+      returned a year later, Jemmy Button had reverted to Yaghan life —
+      thin, long-haired, nearly naked — but greeted the crew warmly and
+      declined to return to England. York Minster had stolen Jemmy's
+      possessions and departed with Fuegia Basket. The episode demolished
+      any simple civilising narrative and confronted Darwin with the
+      power of environment over education.
+    @participant charles-darwin
+      role: observer, morally engaged witness
+      psych
+        felt: deep sadness at Jemmy's condition, admiration for his
+          dignity in choosing to stay, intellectual excitement at the
+          implications for human nature, guilt about the entire
+          missionary enterprise
+        pattern: humanitarian hope for civilising mission → confrontation
+          with its failure → sadness → but then reframing: Jemmy's
+          choice reveals agency, not degradation → the failure of the
+          mission becomes evidence for the power of social environment
+          over individual will
+        mechanism: belief in progress through education → evidence that
+          environment overwhelms education → forces re-evaluation of
+          what civilisation means → seeds of thinking about human nature
+          as shaped by conditions rather than fixed at creation
+        behavioral: wrote his most emotionally engaged diary passages,
+          could not watch Jemmy's canoe recede without being moved to
+          near-tears
+        trigger: Jemmy's appearance — gaunt, naked, yet smiling and
+          speaking English — crystallised the gap between expectation
+          and reality
+      computed
+        appraisal
+          novelty=high
+          goal-congruence=low
+          coping-potential=moderate
+        emotion
+          sadness(0.85)
+          admiration(0.60)
+          guilt(0.50)
+          intellectual-excitement(0.70)
+    @participant jemmy-button
+      role: subject of failed experiment, agent of own return
+      psych
+        felt: relief at being home despite material loss, genuine affection
+          for English friends, no sense of personal failure — the English
+          framed his return to Yaghan life as regression, but Jemmy
+          experienced it as homecoming
+        pattern: performed gratitude and warmth toward Beagle crew →
+          but firmly refused to leave → the refusal itself was the most
+          English thing about him: an exercise of individual choice
+        mechanism: acculturation strong enough to maintain emotional
+          bonds with English friends → but kinship ties and environmental
+          adaptation stronger → York Minster's betrayal accelerated the
+          return but did not cause it
+    @participant robert-fitzroy
+      role: architect of the mission, witness to its failure
+      psych
+        felt: bitter disappointment, personal humiliation, refusal to
+          abandon the civilising project's theological justification,
+          suppressed recognition that the enterprise was misconceived
+        pattern: invested enormous personal capital (financial, emotional,
+          reputational) in the Fuegian mission → its failure threatened
+          his sense of providential purpose → responded with redoubled
+          religious conviction rather than re-evaluation
+        mechanism: FitzRoy's identity bound to the mission's success →
+          failure = existential threat → defended by doubling down on
+          faith rather than accepting empirical verdict
+    grounds: charles-darwin(environmental-shaping-of-character),
+      jemmy-button(agency-within-constraint)
+
+  @event falkland-islands-warrah
+    when: 1833-03
+    where: falkland-islands
+    source: Beagle Diary, Voyage of the Beagle
+    confidence: documented
+    relates: warrah-fox, island-biogeography, geographical-distribution
+    description: Darwin encountered the warrah, the Falkland Islands wolf-fox,
+      noting its extraordinary tameness — approaching humans without fear.
+      He predicted its imminent extinction. The animal's island isolation
+      and lack of predator-avoidance behaviour posed questions about
+      geographical distribution and the relationship between isolation
+      and adaptation that would resurface powerfully in the Galápagos.
+    @participant charles-darwin
+      role: observer, predictor of extinction
+      psych
+        felt: scientific fascination tinged with melancholy at the animal's
+          doomed tameness, early stirring of biogeographical thinking
+        pattern: observed island endemic → noted behavioural difference
+          from mainland relatives → predicted extinction from human
+          contact → stored the observation as a puzzle about how isolation
+          shapes species
+        mechanism: encounter with an animal perfectly adapted to an
+          environment that no longer exists (pre-human Falklands) →
+          recognition that fitness is relative to circumstance, not
+          absolute → this thought prefigures natural selection but
+          remains geological/distributional rather than mechanistic
+        behavioral: collected specimens, recorded detailed behavioural
+          notes, explicitly predicted extinction in writing
+        trigger: the warrah walked up to Darwin without fear — an animal
+          that had never learned to flee humans
+      computed
+        appraisal
+          novelty=high
+          goal-congruence=high
+          coping-potential=high
+        emotion
+          curiosity(0.85)
+          melancholy(0.50)
+          scientific-satisfaction(0.70)
+    grounds: charles-darwin(biogeographical-pattern-recognition)
+
+  @event pampas-ride-rosas-encounter
+    when: 1833-08 to 1833-09
+    where: pampas
+    source: Beagle Diary, Voyage of the Beagle
+    confidence: documented
+    relates: juan-manuel-de-rosas, buenos-aires, bahia-blanca
+    description: Darwin undertook an overland ride across the Argentine
+      pampas from Patagones to Buenos Aires, encountering gaucho culture,
+      indigenous warfare, and the military campaign of General Rosas. He
+      obtained a passport from Rosas himself, was impressed by the
+      general's charisma and horsemanship while disturbed by the
+      genocidal nature of his campaign against indigenous peoples.
+      The ride gave Darwin unparalleled access to the geological and
+      palaeontological richness of the pampas.
+    @participant charles-darwin
+      role: traveller, geological observer, political witness
+      psych
+        felt: exhilaration at physical adventure, admiration for gaucho
+          skills and hospitality, moral discomfort at Rosas's campaign,
+          geological excitement at the pampas formations
+        pattern: embraced physical hardship and gaucho life with surprising
+          relish → collected fossils opportunistically → observed political
+          violence with the detachment of a foreign gentleman → the
+          detachment itself became a source of later discomfort
+        mechanism: class identity as English gentleman provided safe
+          passage through a war zone → but also created moral distance
+          from indigenous suffering that Darwin recognised but could not
+          resolve in the moment → the experience fed both his geological
+          ambitions and his growing sense of human societies as subject
+          to natural forces
+        behavioral: rode with gauchos, slept rough, ate their food,
+          adapted to frontier conditions with physical enthusiasm that
+          surprised himself, collected vertebrate fossils throughout
+        trigger: the vast flat expanse of the pampas, visibly composed
+          of the bones of extinct giants
+      computed
+        appraisal
+          novelty=high
+          goal-congruence=high
+          coping-potential=high
+        emotion
+          exhilaration(0.80)
+          curiosity(0.85)
+          moral-unease(0.55)
+
+  @event rhea-darwinii-discovery
+    when: 1834-01
+    where: patagonia
+    source: Beagle Diary, Voyage of the Beagle, letters to Henslow
+    confidence: documented
+    relates: rhea-darwinii, geographical-distribution,
+      establishing-transmutation-evidence
+    description: Darwin had been told by gauchos of a smaller, rarer rhea
+      inhabiting southern Patagonia. At a meal, he recognised too late
+      that the bird being eaten was the very species he had been seeking.
+      He rescued the head, neck, legs, and large feathers from the cooking
+      pot and sent them to John Gould in London. The discovery of two
+      closely related rhea species replacing each other geographically
+      became one of the key pieces of evidence for his later thinking
+      about speciation. The near-miss added a comic, self-deprecating
+      element to what was scientifically a critical observation.
+    @participant charles-darwin
+      role: discoverer, accidental near-destroyer of the evidence
+      psych
+        felt: flash of horrified recognition mid-meal, frantic salvage
+          excitement, self-mockery at having nearly eaten the evidence,
+          deep satisfaction when the rescued remains proved sufficient
+          for description
+        pattern: heard reports of variant species → searched actively →
+          failed to recognise it at the dinner table → moment of
+          recognition triggered urgent salvage → pattern of related
+          species replacing each other geographically now supported by
+          two independent cases (rheas + fossils-vs-living)
+        mechanism: accumulating cases of geographical replacement
+          (fossil armadillos/living armadillos, large rhea/small rhea)
+          → each new case strengthens a pattern that has no good
+          explanation under special creation → the pattern becomes a
+          question Darwin carries forward
+        behavioral: rescued bones from the dinner remains, carefully
+          preserved and labelled them, wrote to Henslow about the
+          significance
+        trigger: mid-bite recognition that the meat on his plate was
+          the specimen he had been hunting for weeks
+      computed
+        appraisal
+          novelty=high
+          goal-congruence=very-high
+          coping-potential=moderate
+        emotion
+          shock(0.70)
+          amusement(0.60)
+          excitement(0.90)
+          relief(0.75)
+    grounds: charles-darwin(geographical-replacement-pattern)
+
+  @event concepcion-earthquake-1835-event
+    when: 1835-02-20
+    where: concepcion
+    source: Beagle Diary, Voyage of the Beagle
+    confidence: documented
+    relates: concepcion-earthquake-1835, charles-lyell,
+      uniformitarianism, coral-reef-subsidence-theory
+    description: Darwin experienced the great Concepción earthquake
+      ashore at Valdivia, then saw its devastating aftermath at
+      Concepción — the city reduced to rubble, the coastline
+      measurably raised by several feet, mussel beds now above the
+      tideline. The earthquake was a Lyellian epiphany made flesh:
+      he could see, in a single event, the geological forces that
+      over millions of years built mountain ranges and reshaped
+      continents. The raised coastline was not theoretical — he
+      measured it. This experience cemented his commitment to
+      gradualism and provided the experiential foundation for his
+      coral reef subsidence theory.
+    @participant charles-darwin
+      role: witness, geological interpreter
+      psych
+        felt: terror during the earthquake itself, then intellectual
+          exhilaration at the raised coastline, awe at the scale of
+          geological force, compassion for the human victims
+          immediately subordinated to scientific excitement
+        pattern: direct experience of catastrophic event → but
+          interpreted through gradualist lens (this single event,
+          repeated over millennia, explains the Andes) → the
+          emotional sequence was terror → wonder → theoretical
+          integration → and the theoretical integration itself
+          produced a kind of elation
+        mechanism: Lyell's Principles provided the interpretive
+          framework → the earthquake provided the lived confirmation
+          → the gap between reading about uplift and measuring
+          raised mussel beds with your own hands collapsed → Darwin
+          became a Lyellian not by argument but by experience
+        behavioral: measured the raised shoreline precisely, examined
+          ruins with geological rather than humanitarian priority,
+          wrote detailed notes connecting this event to Andean
+          formation
+        contrast: the scientist in Darwin was thrilled by exactly
+          the event that the humanitarian in him deplored — he noted
+          this tension but did not resolve it
+        trigger: the sight of mussel beds three feet above the new
+          waterline — irrefutable physical evidence of uplift
+      computed
+        appraisal
+          novelty=extreme
+          goal-congruence=very-high
+          coping-potential=high
+        emotion
+          awe(0.95)
+          excitement(0.90)
+          fear(0.60)
+          compassion(0.45)
+    grounds: charles-darwin(Lyellian-commitment),
+      charles-lyell(gradualist-framework)
+
+  @event andes-crossing
+    when: 1835-03 to 1835-04
+    where: andes-mountains
+    source: Beagle Diary, Voyage of the Beagle
+    confidence: documented
+    relates: uniformitarianism, charles-lyell, south-america-geology
+    description: Darwin crossed the Andes from Santiago to Mendoza and
+      back by a different pass, finding marine fossils at over 12,000
+      feet — petrified trees, fossil shells, evidence that the entire
+      cordillera had been raised from the ocean floor. Combined with the
+      earthquake evidence, this gave him a visceral, physical
+      understanding of deep time that textbooks could not convey. He
+      was already thinking about the Andes as a system — uplift here,
+      subsidence there — that would lead directly to his coral reef
+      theory.
+    @participant charles-darwin
+      role: geological explorer
+      psych
+        felt: physical exhilaration from altitude and exertion, profound
+          intellectual satisfaction at finding marine fossils at summit
+          elevations, a sense of personal achievement in enduring
+          gruelling conditions, growing confidence in his own geological
+          judgment
+        pattern: physical ordeal → discovery at altitude → theoretical
+          synthesis → growing sense that he could do original geology,
+          not merely confirm Lyell → the confidence shift was crucial:
+          from disciple to independent thinker
+        mechanism: accumulation of geological evidence across two years →
+          Andes fossils complete a continental picture → Darwin begins
+          to generalise beyond Lyell's specific claims to his own
+          theoretical framework (uplift-subsidence reciprocity) →
+          this is the first time Darwin thinks beyond his mentors
+        behavioral: collected meticulously despite altitude sickness,
+          sketched geological sections, wrote theoretical letters to
+          Henslow that showed independent reasoning
+        trigger: fossil shells at 12,000 feet — the ocean floor
+          raised to the sky
+      computed
+        appraisal
+          novelty=high
+          goal-congruence=very-high
+          coping-potential=high
+        emotion
+          wonder(0.90)
+          intellectual-pride(0.80)
+          physical-elation(0.75)
+    grounds: charles-darwin(emerging-independence-from-Lyell)
+
+  @event galapagos-arrival-and-exploration
+    when: 1835-09-15 to 1835-10-20
+    where: galapagos-islands
+    source: Beagle Diary, Voyage of the Beagle, Ornithological Notes
+    confidence: documented
+    relates: galapagos-visit-1835, darwins-finches,
+      geographical-distribution, island-biogeography,
+      adaptive-radiation, nicholas-lawson
+    description: Five weeks across four islands — Chatham (San Cristóbal),
+      Charles (Floreana), Albemarle (Isabela), and James (Santiago). Darwin
+      initially focused on geology (volcanic formations) rather than
+      biology. The critical biological observations accumulated gradually:
+      Vice-Governor Lawson's claim that he could identify which island a
+      tortoise came from by its shell; the mockingbirds differing by island;
+      the finches (whose significance Darwin did not fully grasp until Gould
+      examined them in London). Darwin's collecting was imperfect — he did
+      not consistently label specimens by island — a failure he later
+      called a great oversight and which reflected the fact that his
+      theoretical framework had not yet caught up with his observations.
+    @participant charles-darwin
+      role: naturalist, collector, geological observer
+      psych
+        felt: initial underwhelm at the bleak volcanic landscape, growing
+          fascination as biological patterns emerged, irritation at the
+          heat and difficult terrain, dawning unease as island-by-island
+          variation threatened species fixity, retrospective frustration
+          at his own incomplete labelling
+        pattern: arrived expecting geological interest → biological
+          observations accumulated as background noise → Lawson's
+          tortoise remark acted as a cognitive trigger → suddenly the
+          mockingbird variation by island acquired meaning → but the
+          full theoretical significance lagged behind the raw observations
+          by months or years
+        mechanism: existing framework (special creation + Lyellian
+          geology) → observations that fit neither → the mind registers
+          anomaly but cannot yet articulate why → it is stored as a
+          question, not an answer → the question will detonate in London
+          when Gould's identifications force the issue
+        behavioral: collected intensively on James Island (longest stay),
+          failed to label finch specimens by island, carefully separated
+          mockingbird specimens by island after Lawson's remark, wrote
+          detailed geological notes
+        contrast: the Galápagos are retrospectively Darwin's most
+          important stop, but in real time he gave more emotional and
+          intellectual energy to the earthquake and Andes crossing — the
+          islands' significance was largely retrospective
+        trigger: Nicholas Lawson's remark about tortoise identification
+          by island — a casual observation that reframed everything
+      computed
+        appraisal
+          novelty=extreme
+          goal-congruence=ambiguous
+          coping-potential=uncertain
+        emotion
+          curiosity(0.85)
+          unease(0.65)
+          frustration(0.40)
+          dawning-excitement(0.70)
+    @participant nicholas-lawson
+      role: informant, inadvertent catalyst
+      psych
+        felt: casual local knowledge, no sense of saying anything
+          theoretically significant, mild pleasure at impressing
+          the visiting naturalist
+        pattern: local expertise offered as social currency → received
+          by Darwin as a conceptual depth charge → the asymmetry between
+          Lawson's casual remark and its eventual significance is one
+          of the great accidents of intellectual history
+    grounds: charles-darwin(labelling-failure-reveals-framework-lag),
+      nicholas-lawson(local-knowledge-as-catalyst)
+
+  @event galapagos-mockingbird-insight
+    when: 1835-09 to 1835-10
+    where: galapagos-islands
+    source: Ornithological Notes, Beagle Diary
+    confidence: documented
+    relates: darwins-finches, speciation, adaptive-radiation,
+      establishing-transmutation-evidence
+    description: Darwin noticed that mockingbirds differed between
+      islands — Chatham, Charles, and Albemarle each had a distinct
+      form. Unlike the finches, he carefully labelled mockingbird
+      specimens by island. In his Ornithological Notes he wrote the
+      pregnant observation that such facts "would undermine the
+      stability of species." This was the closest Darwin came on the
+      voyage itself to articulating the transmutation idea, though he
+      quickly retreated from the implication, hedging with qualifiers.
+      The mockingbirds, not the finches, were the actual trigger.
+    @participant charles-darwin
+      role: observer approaching the edge of a paradigm shift
+      psych
+        felt: intellectual vertigo — the sensation of approaching a
+          conclusion that his entire education told him was heretical,
+          excitement at the pattern's clarity mixed with reluctance to
+          follow it to its logical end
+        pattern: island-by-island comparison → unmistakable difference →
+          theoretical implication written down → immediate hedging →
+          the idea stored as a dangerous question rather than an
+          announced conclusion
+        mechanism: pattern recognition (three islands, three distinct
+          mockingbirds) → implication is clear (species are not fixed) →
+          but the social and theological cost of stating this is
+          enormous → Darwin's response is to record the observation
+          precisely and bracket the conclusion → this bracketing
+          strategy (accumulate evidence, defer commitment) will define
+          his method for the next twenty years
+        behavioral: labelled specimens meticulously by island, wrote
+          the "undermine stability" note, then qualified it, did not
+          share the thought with FitzRoy or other officers
+        trigger: holding three mockingbird skins side by side, each
+          from a different island, each unmistakably distinct yet
+          unmistakably related
+      computed
+        appraisal
+          novelty=extreme
+          goal-congruence=threatening
+          coping-potential=uncertain
+        emotion
+          intellectual-excitement(0.90)
+          dread(0.55)
+          caution(0.75)
+    grounds: charles-darwin(hedge-and-accumulate-strategy)
+
+  @event seasickness-chronic-struggle
+    when: 1832-01 to 1835-10
+    where: hms-beagle
+    source: Beagle Diary, letters to family
+    confidence: documented
+    relates: beagle-voyage, chronic-illness
+    description: Darwin suffered severe seasickness throughout the entire
+      voyage. It was not the romantic discomfort of adventure stories but
+      a debilitating, recurrent misery that confined him to his hammock
+      for days at a stretch during ocean passages. This physical suffering
+      drove his preference for overland excursions — the pampas ride, the
+      Andes crossing — which in turn produced his most important
+      geological observations. The seasickness may also have been an
+      early manifestation of the chronic illness that would dominate
+      his later life.
+    @participant charles-darwin
+      role: sufferer
+      psych
+        felt: wretched physical misery, self-pity during bad passages,
+          dread of each new ocean crossing, determination to endure
+          because the alternative (abandoning the voyage) was
+          psychologically impossible after the fight to join it
+        pattern: ocean passage → days of immobilising nausea → desperate
+          longing for land → landfall → immediate recovery and manic
+          collecting energy → the cycle repeated for three years
+        mechanism: physical suffering → compensatory overland ambition →
+          the most important observations came during overland journeys
+          chosen partly to escape the sea → suffering inadvertently
+          shaped the voyage's scientific yield
+        behavioral: retreated to hammock during passages, read Lyell
+          and Milton when able, poured energy into overland expeditions
+          that grew longer and more ambitious as the voyage progressed
+        trigger: any significant ocean swell
+      computed
+        appraisal
+          novelty=low
+          goal-congruence=very-low
+          coping-potential=low
+        emotion
+          misery(0.90)
+          determination(0.70)
+          dread(0.65)
+
+  @event letters-to-henslow-scientific-identity
+    when: 1832-05 to 1835-10
+    where: hms-beagle
+    source: Darwin Correspondence Project
+    confidence: documented
+    relates: john-stevens-henslow, correspondence-network,
+      gentlemanly-naturalist-career
+    description: Throughout the South American voyage, Darwin maintained
+      a correspondence with Henslow that functioned as far more than
+      reporting: it was the vehicle through which Darwin constructed
+      his identity as a scientist. Each letter was an audition,
+      demonstrating that the young man who had scrambled aboard as
+      FitzRoy's gentleman companion was becoming a serious naturalist.
+      Henslow, without Darwin's knowledge, read extracts to the
+      Cambridge Philosophical Society — Darwin was becoming famous
+      in absentia.
+    @participant charles-darwin
+      role: correspondent, emerging scientist
+      psych
+        felt: desperate eagerness for Henslow's approval, anxiety
+          about whether his specimens and observations were truly
+          valuable, growing confidence as Henslow's replies became
+          more enthusiastic, loneliness channelled into scientific
+          communication
+        pattern: collect and observe → write to Henslow with carefully
+          structured accounts → wait months for reply → reply confirms
+          value of work → confidence grows → ambition expands
+        mechanism: absent mentor's approval substitutes for
+          father's approval → each encouraging letter from Henslow
+          reinforces Darwin's identity shift from aimless young
+          gentleman to purposeful naturalist → the correspondence
+          itself becomes the scaffold on which scientific identity
+          is built
+        behavioral: wrote lengthy, detailed letters that read as
+          proto-papers, carefully organised specimens for shipment
+          to Cambridge, increasingly adopted the voice of a
+          professional scientist rather than an enthusiastic amateur
+        trigger: receipt of Henslow's replies — sometimes months
+          delayed — each one recalibrating his sense of his own
+          worth
+      computed
+        appraisal
+          novelty=moderate
+          goal-congruence=very-high
+          coping-potential=high
+        emotion
+          hope(0.80)
+          anxiety(0.60)
+          pride(0.75)
+          gratitude(0.85)
+    @participant john-stevens-henslow
+      role: mentor, publicist, validator
+      psych
+        felt: growing excitement at Darwin's development, pride in
+          his protégé, genuine scientific interest in the specimens,
+          satisfaction at having recommended Darwin for the voyage
+        pattern: received letters → recognised their quality →
+          shared them publicly → confirmed Darwin's trajectory from
+          student to colleague
+        mechanism: Henslow's act of reading Darwin's letters to the
+          Cambridge Philosophical Society transformed private
+          correspondence into public scientific communication — he was
+          creating Darwin's reputation before Darwin knew it existed
+    grounds: charles-darwin(identity-construction-through-correspondence),
+      john-stevens-henslow(mentor-as-publicist)
+
+  @event covington-becomes-assistant
+    when: 1833-05
+    where: hms-beagle
+    source: Beagle Diary, Darwin Correspondence
+    confidence: documented
+    relates: syms-covington, beagle-voyage
+    description: Darwin took on Syms Covington, a young fiddler and
+      odd-job man from the Beagle's crew, as his personal servant and
+      specimen collector. Covington proved invaluable — a skilled
+      taxidermist and careful packer who enabled Darwin to multiply
+      his collecting capacity. The relationship was professional rather
+      than warm; Darwin rarely mentioned Covington by name, referring
+      to him as "my servant." Yet Covington's labour was essential to
+      the voyage's scientific yield.
+    @participant charles-darwin
+      role: employer, beneficiary of labour
+      psych
+        felt: practical relief at having competent help, class-based
+          distance that prevented personal warmth, grudging dependence
+          on Covington's skills
+        pattern: recognised need for help → hired from available crew →
+          maintained strict class boundary → relied on Covington
+          increasingly → never fully acknowledged the dependence
+        mechanism: Victorian class assumptions + Darwin's own social
+          position as gentleman naturalist → Covington was invisible
+          as a person, indispensable as a function → this erasure
+          mirrors broader patterns in how Darwin related to the
+          labour that enabled his science
+        behavioral: trained Covington in specimen preparation, directed
+          his collecting, paid him from personal funds, rarely named
+          him in correspondence or diary
+      computed
+        appraisal
+          novelty=low
+          goal-congruence=high
+          coping-potential=high
+        emotion
+          satisfaction(0.60)
+          indifference(0.50)
+    @participant syms-covington
+      role: servant, essential collector
+      psych
+        felt: opportunity for advancement beyond ordinary naval service,
+          pride in developing scientific skills, acceptance of class
+          hierarchy as natural, possible resentment at lack of
+          recognition
+        pattern: seized opportunity → developed genuine competence →
+          remained invisible in Darwin's narrative → continued working
+          for Darwin after the voyage until emigrating to Australia
+    grounds: charles-darwin(class-blindness-to-enabling-labour)
+
+@goal geological-reputation
+  content: "Establish myself as a serious geologist through South
+    American fieldwork, particularly fossil vertebrates and
+    volcanic/sedimentary geology"
+  holder: charles-darwin
+  confidence: stated
+  description: Darwin's primary conscious ambition during the South
+    American voyage was geological. He saw himself as Lyell's disciple
+    and potential successor. The fossils at Punta Alta, the earthquake
+    at Concepción, and the Andes crossing were all pursued with this
+    goal foremost. Biology was secondary — collecting for Henslow,
+    natural history as a gentleman's pursuit. The transmutation
+    question emerged as a byproduct, not a goal.
+
+@goal prove-lyellian-geology
+  content: "Demonstrate that Lyell's uniformitarian principles
+    explain South American geological formations"
+  holder: charles-darwin
+  confidence: stated
+  description: Darwin read Lyell's Principles aboard the Beagle and
+    adopted it as his interpretive framework. Every geological
+    observation was tested against Lyellian predictions — and in
+    South America, they held. The earthquake, the raised beaches,
+    the Andes fossils all confirmed gradual uplift. This success
+    gave Darwin the confidence to extend gradualist thinking from
+    geology to biology.
+
+@goal collect-comprehensively
+  content: "Amass a collection of specimens — geological, zoological,
+    botanical — large and significant enough to establish scientific
+    credentials upon return"
+  holder: charles-darwin
+  confidence: stated
+  description: Darwin shipped crate after crate to Henslow throughout
+    the voyage. The scale of collecting was strategic: a large,
+    well-documented collection would force the scientific community to
+    take him seriously. It was also compulsive — Darwin's collecting
+    instinct, evident since childhood beetle-hunting, found its fullest
+    expression in South America's biological and geological riches.
+
+@goal understand-species-distribution
+  content: "Make sense of the patterns of geographical distribution —
+    why do related species replace each other across space?"
+  holder: charles-darwin
+  confidence: inferred
+  description: This goal crystallised gradually rather than being
+    stated from the outset. The fossil-living resemblance at Punta
+    Alta, the two rhea species, the Falkland warrah, and the
+    Galápagos mockingbirds all fed the same puzzle. By the end of
+    the South American period, Darwin had accumulated enough anomalies
+    to transform a vague unease into a specific research question —
+    though he would not articulate it as transmutation until London.
+
+@goal earn-father-approval
+  content: "Prove to Robert Darwin that the voyage was not a waste
+    of time and that I am capable of serious professional work"
+  holder: charles-darwin
+  confidence: inferred
+  description: Robert Darwin had initially opposed the voyage,
+    calling it a "wild scheme" and predicting it would be another
+    chapter in Charles's history of abandoned pursuits. The shadow
+    of this disapproval followed Darwin across the Atlantic. His
+    meticulous collecting, his careful correspondence with Henslow,
+    and his determination to endure physical hardship were all partly
+    motivated by the need to prove his father wrong — or rather, to
+    make his father proud.
+
+@goal survive-and-return
+  content: "Endure the physical hardships of the voyage and return
+    home safely to family"
+  holder: charles-darwin
+  confidence: stated
+  description: Darwin's letters home reveal persistent homesickness,
+    longing for English comfort, and anxiety about the voyage's
+    duration (originally two years, eventually nearly five). The
+    physical toll — seasickness, fevers, insect bites, altitude
+    sickness — was genuine. The desire to return was in constant
+    tension with the desire to see more, collect more, discover more.
+
+@goal develop-coral-reef-theory
+  content: "Explain the formation of coral atolls through a theory
+    of oceanic subsidence complementary to continental uplift"
+  holder: charles-darwin
+  confidence: stated
+  description: Darwin conceived his coral reef subsidence theory
+    while still on the west coast of South America, before seeing
+    a single atoll. The theory was a direct consequence of his Andes
+    observations: if continents rise, ocean floors must sink, and
+    coral growth tracks the subsidence. The elegance of the theory —
+    connecting uplift he had measured to subsidence he predicted —
+    gave Darwin enormous confidence in his capacity for original
+    theoretical work.
+
+@belief lyellian-gradualism-confirmed
+  content: "The geological formations of South America confirm that
+    present causes, acting over immense time, explain the earth's
+    features without recourse to catastrophic intervention"
+  holder: charles-darwin
+  confidence: stated
+  source: Beagle Diary, letters to Henslow, Voyage of the Beagle
+  description: Darwin arrived as a Lyellian student and departed as
+    a Lyellian convert. The earthquake, the raised beaches, the
+    marine fossils at altitude — every major geological observation
+    confirmed gradual, ongoing, measurable processes. This conviction
+    would transfer directly to biology: if the earth changes gradually,
+    why not its inhabitants?
+
+@belief slavery-is-moral-abomination
+  content: "Slavery is an unqualified evil; no argument from utility,
+    paternalism, or racial hierarchy can justify the ownership of
+    human beings"
+  holder: charles-darwin
+  confidence: stated
+  source: Beagle Diary, Autobiography, letters
+  description: Darwin's encounters with slavery in Brazil — the screams
+    from houses in Bahia, a slave woman who threw herself from a cliff
+    rather than be recaptured, the casual violence of daily plantation
+    life — transformed inherited abolitionism into visceral personal
+    conviction. This was not abstract principle but witnessed horror.
+    It shaped his later insistence on human unity and his hostility
+    to polygenist theories of separate creation.
+
+@belief species-fixity-under-pressure
+  content: "Species were each separately created for their conditions
+    of life — but the evidence is accumulating in ways that make this
+    increasingly difficult to maintain"
+  holder: charles-darwin
+  confidence: inferred
+  source: Ornithological Notes, Beagle Diary
+  description: Darwin did not abandon special creation during the
+    voyage. He arrived with Paley's natural theology as his framework
+    and departed with that framework intact but under severe strain.
+    The mockingbird note — "would undermine the stability of species" —
+    shows the pressure, but the qualifying language shows the belief
+    still holding. The collapse would come in London, not at sea.
+
+@belief environment-shapes-human-nature
+  content: "The differences between human groups are primarily the
+    result of environment and education, not innate capacity"
+  holder: charles-darwin
+  confidence: inferred
+  source: Voyage of the Beagle, Beagle Diary
+  description: Jemmy Button's transformation and reversion provided
+    Darwin with a natural experiment in human plasticity. If a Yaghan
+    man could become an English gentleman and then revert, the
+    difference was environmental, not essential. This conviction
+    would underpin Darwin's later monogenism and his opposition to
+    theories of permanent racial hierarchy.
+
+@belief physical-courage-is-achievable
+  content: "I am capable of physical endurance, hardship, and
+    frontier survival that I did not know I possessed"
+  holder: charles-darwin
+  confidence: inferred
+  source: Beagle Diary, Autobiography
+  description: The pampas ride, the Andes crossing, the tropical
+    forest expeditions — Darwin discovered in himself a physical
+    toughness that his comfortable upbringing had never tested. This
+    self-discovery was psychologically important: it validated the
+    voyage decision and gave him confidence that extended beyond
+    science into personal identity. The later invalid of Down House
+    had once crossed the Andes on muleback.
+
+@fear specimens-are-worthless
+  content: "My collections and observations may prove valueless to
+    real scientists — I may be deluding myself about their importance"
+  holder: charles-darwin
+  confidence: inferred
+  description: Between Henslow's letters, Darwin had no way to
+    assess the reception of his specimens. The fear that he was
+    collecting the wrong things, labelling them inadequately, or
+    missing what was truly important haunted the interludes between
+    confirmatory letters. This anxiety drove his increasingly
+    meticulous collecting and his elaborate correspondence — both
+    were partly prophylactic against the fear of irrelevance.
+
+@fear fitzroy-mental-instability
+  content: "FitzRoy's volatile temperament and family history of
+    suicide make him a genuinely dangerous companion — the voyage
+    could end in disaster"
+  holder: charles-darwin
+  confidence: inferred
+  description: Darwin was aware that FitzRoy had been selected
+    partly because his uncle, Castlereagh, had killed himself,
+    and the Admiralty feared FitzRoy might do the same under the
+    isolation of command. FitzRoy's violent mood swings — the
+    slavery argument was only the most dramatic — kept Darwin in
+    a state of chronic social vigilance. Managing FitzRoy's moods
+    became part of the work of the voyage.
+
+@fear never-returning-home
+  content: "The voyage may kill me through disease, shipwreck, or
+    accident — I may never see my family or England again"
+  holder: charles-darwin
+  confidence: stated
+  description: Darwin's letters home contain explicit expressions
+    of homesickness and anxiety about survival. Tropical fevers,
+    dangerous terrain, political instability (the Argentine civil
+    war), and the routine hazards of 1830s navigation were real
+    threats. The cheerful tone of his published Voyage masks the
+    private anxiety of a young man far from home in genuinely
+    dangerous conditions.
+
+@fear transmutation-heresy
+  content: "The direction my observations are pointing — toward the
+    mutability of species — is dangerous, heretical, and potentially
+    career-destroying if stated publicly"
+  holder: charles-darwin
+  confidence: inferred
+  description: Darwin's hedging in the mockingbird note, his failure
+    to discuss transmutation with FitzRoy, and his careful framing of
+    distributional observations all suggest awareness that his
+    thoughts were approaching forbidden territory. Lamarckism was
+    associated with materialism, atheism, and political radicalism
+    in 1830s Britain. Grant at Edinburgh had been a Lamarckian and
+    was professionally marginalised. Darwin had seen what happened
+    to those who openly challenged species fixity.
+
+@fear father-disappointment
+  content: "My father will see the voyage as another false start —
+    another chapter in a history of wasted opportunities"
+  holder: charles-darwin
+  confidence: inferred
+  description: Robert Darwin's initial objection to the voyage —
+    "If you can find any man of common sense who advises you to go,
+    I will give my consent" — echoed across the Atlantic. Darwin's
+    need to demonstrate professional seriousness was partly driven by
+    this fear. The eventual scientific success silenced it, but during
+    the voyage itself, without confirmation, the fear was active.
+
+@reflection geographical-replacement-pattern
+  content: "Related species replace each other across space — fossil
+    armadillos resemble living armadillos in the same region, two rhea
+    species divide Patagonia, mockingbirds differ by island. This
+    pattern demands explanation, and special creation offers none that
+    is not ad hoc."
+  holder: charles-darwin
+  description: This was Darwin's most consequential observation of the
+    entire voyage, though he did not fully articulate it until after
+    returning to England. The pattern was clear by the Galápagos: in
+    region after region, closely related species occupied adjacent
+    territories or succeeded each other in time. No theory of
+    independent creation could explain why the Creator would place
+    similar-but-distinct species in adjacent habitats. The pattern
+    pointed toward common ancestry, geographic divergence, and the
+    transmutation of species — but Darwin would not follow it to that
+    conclusion for another two years.
+
+@reflection observation-outpaces-theory
+  content: "My observations in the Galápagos outran my theoretical
+    framework — I failed to label finch specimens by island because
+    I did not yet understand why island-by-island variation mattered.
+    The lesson: collect everything, label everything, because you
+    cannot know in advance which observations will prove decisive."
+  holder: charles-darwin
+  description: Darwin's labelling failure in the Galápagos was a
+    methodological lesson he never forgot. It taught him that
+    theoretical frameworks are always provisional and that the
+    safest strategy is comprehensive, unbiased collection. This
+    lesson shaped his later method — the obsessive accumulation of
+    facts before committing to theory, the twenty-year delay before
+    publishing on species.
+
+@reflection lyell-extended
+  content: "If Lyell is right that the earth changes gradually through
+    presently operating causes, the same logic should apply to its
+    inhabitants. Geological gradualism implies biological gradualism.
+    The separation between geology and natural history is artificial."
+  holder: charles-darwin
+  description: This reflection, which Darwin approached but did not
+    fully state during the voyage, was the bridge between his
+    geological work and his biological revolution. The Concepción
+    earthquake showed him geological change in real time; the Andes
+    fossils showed him its cumulative result. If the earth itself
+    is mutable, why should its species be fixed?
+
+@reflection suffering-shapes-discovery
+  content: "My seasickness drove me to overland expeditions; the
+    overland expeditions produced my best geological work. The worst
+    physical experiences of the voyage led directly to its most
+    important intellectual outcomes."
+  holder: charles-darwin
+  description: Darwin never stated this reflection explicitly, but
+    the pattern is unmistakable. His most significant observations —
+    the pampas fossils, the earthquake, the Andes crossing — all
+    came during overland journeys undertaken partly to escape the
+    misery of sea passages. Contingency and compensation: the voyage's
+    scientific yield was shaped by the naturalist's weak stomach.
+
+@reflection human-plasticity
+  content: "Jemmy Button proves that the gap between a Fuegian and
+    an Englishman is a matter of circumstance, not nature. Education
+    and environment can bridge it in one direction; removal of those
+    conditions reverses it. Human nature is not fixed but shaped."
+  holder: charles-darwin
+  description: The Jemmy Button episode was Darwin's most emotionally
+    charged encounter with the question of human nature. It did not
+    lead him immediately to evolutionary conclusions about humans —
+    that would wait for the Descent of Man. But it planted the
+    conviction that human differences are environmental, not
+    essential, which would become the foundation of his later
+    monogenism.
+
+@relationship charles-darwin
+  target: robert-fitzroy
+  type: captain-companion, intellectual antagonist, volatile intimate
+  psych
+    felt: gratitude for the opportunity, genuine affection, chronic
+      anxiety about FitzRoy's moods, intellectual respect mixed with
+      frustration at his rigidity, fear of his explosions
+    pattern: periods of warm intellectual companionship → sudden
+      eruptions over moral or political disagreements → anxious
+      reconciliations → resumption of warmth → growing awareness
+      that the fundamental worldviews are incompatible
+    mechanism: FitzRoy needed a gentleman companion to prevent the
+      isolation-depression-suicide trajectory → Darwin needed a
+      berth on the Beagle → mutual dependence created intimacy →
+      but intimacy exposed irreconcilable differences (slavery,
+      geology, temperament) → the relationship survived the voyage
+      through mutual need but carried wounds that would reopen
+      over Origin
+    trigger: political or theological topics, any challenge to
+      FitzRoy's authority or judgment, weather-related stress that
+      amplified FitzRoy's mood instability
+  description: The Darwin-FitzRoy relationship was the most
+    psychologically complex of Darwin's life to this point. FitzRoy
+    was brilliant, generous, emotionally volatile, and theologically
+    rigid. Darwin was intellectually curious, socially cautious,
+    morally passionate, and increasingly heterodox. They shared a
+    cabin, dined together daily, and depended on each other for
+    intellectual companionship in conditions of extreme isolation.
+    The slavery argument revealed that their moral universes did not
+    overlap. The geological discussions revealed that Darwin was
+    outgrowing FitzRoy's creationist framework. Yet the relationship
+    held — Darwin managed FitzRoy's moods with the same careful
+    diplomacy he would later use to manage scientific controversies.
+
+@relationship charles-darwin
+  target: john-stevens-henslow
+  type: mentor-protégé, epistolary intellectual partnership
+  psych
+    felt: deep gratitude, filial devotion, need for validation,
+      growing parity that neither fully acknowledged during the voyage
+    pattern: student writes to mentor → mentor validates → student's
+      confidence grows → the relationship asymmetry gradually reduces
+      as Darwin's field experience exceeds Henslow's → but the
+      emotional dynamic (seeking approval) persists beyond the
+      intellectual parity
+    mechanism: Darwin's father-wound (never quite good enough) →
+      Henslow fills the approving-father role → each encouraging
+      letter from Henslow heals the wound temporarily → Darwin's
+      scientific ambition is partly powered by this need →
+      Henslow's public readings of Darwin's letters create a
+      reputation that Darwin learns about only on return
+    trigger: receipt of Henslow's letters, any moment of self-doubt
+      about the value of his collecting
+  description: Henslow was the most important relationship of
+    Darwin's formative years, and during the voyage it functioned
+    almost entirely through letters. The correspondence was Darwin's
+    lifeline — not just intellectually but emotionally. Henslow's
+    approval substituted for his father's, his scientific guidance
+    gave Darwin's collecting purpose and direction, and his quiet
+    act of reading Darwin's letters publicly created the reputation
+    that awaited Darwin on return. The relationship would eventually
+    cool over transmutation — Henslow could never follow Darwin
+    there — but during the voyage it was the single most sustaining
+    human connection Darwin maintained.
+
+@relationship charles-darwin
+  target: charles-lyell
+  type: intellectual mentor (via text), framework provider
+  psych
+    felt: intellectual hero-worship, excitement at confirming Lyell's
+      predictions, growing sense that he could extend Lyell's
+      framework beyond geology, desire to meet and impress the man
+      whose book had reshaped his mind
+    pattern: read Principles of Geology → applied it to every
+      formation encountered → confirmations strengthened commitment →
+      anomalies (biological patterns) stored separately → by the
+      Andes, Darwin was generalising beyond Lyell rather than merely
+      confirming him
+    mechanism: Lyell's text provided the interpretive framework that
+      made Darwin's geological observations coherent → the framework
+      worked so well for geology that Darwin began extending it to
+      biology → Lyell himself would resist this extension, but Darwin
+      did not yet know that
+    trigger: any geological formation — each one was tested against
+      Lyellian predictions
+  description: Darwin never met Lyell during the voyage, but Lyell
+    was the most powerful intellectual presence in his daily life.
+    The Principles of Geology, received in successive volumes during
+    the voyage, was Darwin's constant companion — read during
+    seasick passages, applied at every landfall. The relationship
+    was asymmetric: Lyell shaped Darwin's thinking profoundly while
+    knowing nothing of Darwin's existence until Henslow's reports
+    reached London. When they finally met after the voyage, it was
+    as near-equals — the disciple had become a colleague. But during
+    the South American years, Lyell was a textual god: omnipresent,
+    unquestionable, and ultimately transcended.
+
+@relationship charles-darwin
+  target: jemmy-button
+  type: fascinated observer, morally implicated witness
+  psych
+    felt: genuine affection, pity, intellectual fascination, guilt
+      at complicity in the missionary experiment, admiration for
+      Jemmy's dignity in choosing his own life
+    pattern: initial amusement at Jemmy's Anglicised mannerisms →
+      growing personal warmth → shock at his reversion → sadness →
+      but then respect for his choice → the emotional trajectory
+      mirrors Darwin's own movement from cultural chauvinism toward
+      environmental explanationism
+    mechanism: Jemmy was simultaneously a person Darwin liked and a
+      natural experiment Darwin observed → the dual framing created
+      a tension between empathy and scientific detachment → Darwin
+      resolved it by granting Jemmy agency (his choice to stay was
+      respected, not pathologised) → this resolution prefigured
+      Darwin's later capacity to treat human diversity with both
+      scientific interest and moral respect
+    trigger: the final sight of Jemmy's canoe receding — Darwin
+      could not watch without being moved
+  description: Jemmy Button was the human being who most challenged
+    Darwin's assumptions during the voyage. As an Anglicised Fuegian,
+    Jemmy embodied the possibility of radical environmental shaping
+    of human nature. As a reverted Fuegian, he embodied its limits —
+    or rather, the equal power of the original environment to reclaim
+    its own. Darwin's emotional response — sadness, respect, guilt —
+    was more complex than his published account suggests. He never
+    saw Jemmy again, but Jemmy's story became one of the foundational
+    anecdotes of his thinking about human nature.
+
+@relationship charles-darwin
+  target: syms-covington
+  type: employer-servant, unacknowledged dependence
+  psych
+    felt: practical satisfaction, class-appropriate emotional distance,
+      no recorded warmth or personal interest
+    pattern: hired for utility → trained in specimen work → relied
+      upon increasingly → never acknowledged the dependence → the
+      erasure was unreflective rather than deliberate
+    mechanism: Victorian class structure made Covington invisible as
+      a person while essential as a function → Darwin's science
+      depended on labour he could not see → this was not cruelty
+      but the ordinary blindness of privilege
+    trigger: none recorded — the absence of emotional triggers is
+      itself the data
+  description: Covington is the shadow figure of the Beagle voyage —
+    present every day, essential to the scientific output, almost
+    entirely absent from Darwin's emotional and intellectual life.
+    He prepared specimens, packed crates, shot birds, skinned mammals.
+    Without him Darwin could not have collected at the scale he did.
+    Yet Darwin referred to him only as "my servant" and recorded
+    no personal interaction. The relationship reveals the class
+    structure that enabled Victorian science: gentlemen theorised;
+    servants laboured; the labour was invisible.

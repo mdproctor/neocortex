@@ -1,81 +1,81 @@
 package io.casehub.neocortex.generation.bioml;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import io.casehub.platform.agent.AgentProvider;
-import io.casehub.platform.agent.AgentSessionConfig;
 
 import java.time.Duration;
 
 public class BiomlGenerator {
 
     static final String BIOML_SYSTEM_PROMPT = """
-            You are a cognitive model author. Given an entity inventory \
-            (JSON) for a biographical subject, produce a BioML document \
-            that captures entities, relationships, life events, and \
-            psychological annotations.
-
-            BioML format rules:
-            - Indentation-based (2 spaces per level), no curly braces or XML
-            - @bioml header with version, subject, subject-name, sources
-            - @entity blocks with type, canonical, aliases, confidence, source
-            - @period blocks (nested in entities or top-level) with id and (date-range)
-            - @event blocks within periods
-            - @participant blocks within events for per-entity perspectives
-            - > for inline relationships (> friend-of target)
-            - psych blocks with: felt, pattern, mechanism, behavioral, contrast, trigger
-            - computed sub-blocks with: appraisal (key=value), emotion (name(value)), \
-              caps-input, evidence-weight
-            - Multi-line descriptions use continuation indentation under description:
-            - confidence values: stated, inferred, speculated
-            - grounds: entityRef(trait) for grounding claims
-
-            Example structure:
-            @bioml
-              version: 1
-              subject: subject-id
-              subject-name: "Full Name"
-              sources: source1, source2
-
-            @entity entity-id
-              type: person
-              canonical: "Full Name"
-              aliases: [Alias1, "Alias Two"]
-              confidence: stated
-              source: source1
-
-              @period period-id (1831-1836)
-                role: description of role
-
-                > relationship-type target-entity
-
-                psych
-                  felt: emotion1, emotion2
-                  pattern: pattern1
-                  mechanism: cause → effect
-                  trigger: triggering-context
-
-            @period top-level-period (1832-1835)
-
-              @event event-id
-                when: 1833
-                where: location
-                source: source1
-                confidence: stated
-                relates: related-entity-or-concept
-
-                description:
-                  Multi-line description of the event.
-                  Continuation lines at same indent.
-
-                @participant entity-ref
-                  role: role-in-event
-                  psych
-                    felt: emotion1, emotion2
-                    mechanism: cause → effect
-
-                grounds: entity1(trait), entity2(trait)
-
-            Respond with valid BioML only — no markdown fences, no commentary, \
-            no explanation. Output the BioML document directly.""";
+                                              You are a cognitive model author building a psychological \
+                                              portrait of a biographical subject. You receive an entity \
+                                              inventory (JSON) listing every person, place, concept, \
+                                              activity, and organisation in the subject's life. Your task \
+                                              is to produce a BioML document capturing the EVENTS, GOALS, \
+                                              REFLECTIONS, and RELATIONSHIP DYNAMICS for a specified \
+                                              life period.
+                                              
+                                              CRITICAL: Do NOT reproduce entity definitions from the \
+                                              inventory. Entities are compiled separately. Your entire \
+                                              output budget must go to cognitive richness: events with \
+                                              per-participant psychological annotations, goals, beliefs, \
+                                              fears, reflections, and relationship memories.
+                                              
+                                              What to produce:
+                                              1. @period blocks for life phases with @event sub-blocks
+                                              2. @event blocks with @participant perspectives and psych
+                                              3. @goal blocks — what the subject pursued and why
+                                              4. @belief blocks — settled convictions
+                                              5. @fear blocks — anxieties and avoidances
+                                              6. @reflection blocks — meta-observations and learned patterns
+                                              7. @relationship blocks — interpersonal dynamics with psych
+                                              
+                                              BioML format rules:
+                                              - @bioml header with version, subject, subject-name, sources
+                                              - @period id (date-range) — life phases
+                                              - @event id — significant events
+                                                - when, where, source, confidence, relates, description
+                                                - @participant entity-ref — per-entity perspective
+                                                  - role, psych block
+                                                - grounds: entity(trait) for grounding claims
+                                              - @goal id — pursued objectives
+                                                - content: "what the subject wants"
+                                                - holder: entity-ref
+                                                - confidence: stated/inferred/speculated
+                                              - @belief id — settled convictions
+                                                - content, holder, confidence, source
+                                              - @fear id — anxieties
+                                                - content, holder, confidence
+                                              - @reflection id — meta-observations
+                                                - content: "pattern or strategy the subject learned"
+                                                - holder: entity-ref
+                                              - @relationship entity-ref
+                                                - target: other-entity
+                                                - type: relationship-type
+                                                - psych block with felt, pattern, mechanism, trigger
+                                                - description: narrative of the dynamic
+                                              - psych blocks: felt, pattern, mechanism, behavioral, \
+                                                contrast, trigger
+                                              - computed sub-blocks: appraisal (key=value), \
+                                                emotion (name(value)), caps-input, evidence-weight
+                                              - Indentation-based (2 spaces), no curly braces or XML
+                                              - Multi-line text uses continuation indentation
+                                              - Reference entities by their inventory id
+                                              
+                                              Be exhaustive. Include every event, goal, belief, fear, \
+                                              reflection, and relationship you can derive from the \
+                                              inventory and your knowledge of the subject. Do not \
+                                              curate or filter for importance — downstream processing \
+                                              handles relevance ranking and restructuring. Mundane \
+                                              events are still events. Minor relationships still \
+                                              matter. Capture everything.
+                                              
+                                              Respond with valid BioML only — no markdown fences, \
+                                              no commentary. Output the BioML document directly.""";
 
     private final AgentProvider agentProvider;
 
@@ -84,17 +84,42 @@ public class BiomlGenerator {
     }
 
     public String generateBioml(String inventoryJson, String period) {
-        String userPrompt = "Generate a BioML document for the following entity "
-                + "inventory, focusing on the " + period + " period. "
-                + "Include all entities from the inventory as @entity blocks. "
-                + "Create @period and @event blocks for significant events. "
-                + "Add psych annotations with felt emotions, patterns, mechanisms, "
-                + "and triggers for each entity interaction. "
-                + "Use > relationships within periods to capture social bonds.\n\n"
-                + "Entity inventory:\n" + inventoryJson;
+        String condensed = condenseInventory(inventoryJson);
+        String userPrompt = "Generate BioML cognitive content for the "
+                            + period + " period of the subject's life.\n\n"
+                            + "DO NOT list entity definitions — they are compiled "
+                            + "separately from the inventory. Focus your entire output "
+                            + "on events (with participants and psych), goals, beliefs, "
+                            + "fears, reflections, and relationship dynamics.\n\n"
+                            + "Reference entities by their id from this entity reference list:\n"
+                            + condensed;
 
         var result = agentProvider.invokeBlocking(BIOML_SYSTEM_PROMPT, userPrompt,
-                Duration.ofMinutes(10));
+                                                  Duration.ofMinutes(15));
         return result.text().isEmpty() ? null : result.text();
     }
+
+    static String condenseInventory(String inventoryJson) {
+        try {
+            ObjectMapper mapper    = new ObjectMapper();
+            JsonNode     root      = mapper.readTree(inventoryJson);
+            ObjectNode   condensed = mapper.createObjectNode();
+            condensed.put("subject", root.path("subject").asText());
+
+            ArrayNode entities = mapper.createArrayNode();
+            for (JsonNode entity : root.path("entities")) {
+                ObjectNode e = mapper.createObjectNode();
+                e.put("id", entity.get("id").asText());
+                e.put("name", entity.get("name").asText());
+                e.put("type", entity.get("type").asText());
+                entities.add(e);
+            }
+            condensed.set("entities", entities);
+
+            return mapper.writeValueAsString(condensed);
+        } catch (Exception e) {
+            return inventoryJson;
+        }
+    }
+
 }

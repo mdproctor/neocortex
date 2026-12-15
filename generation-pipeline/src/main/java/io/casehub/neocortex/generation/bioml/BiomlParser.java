@@ -73,7 +73,7 @@ public class BiomlParser {
             } else if (line.content.startsWith("@period ")) {
                 ctx.next();
                 periods.add(parsePeriod(ctx, line));
-            } else if (line.content.startsWith("@belief ") || line.content.startsWith("@goal ") || line.content.startsWith("@fear ")) {
+            } else if (line.content.startsWith("@belief ") || line.content.startsWith("@goal ") || line.content.startsWith("@fear ") || line.content.startsWith("@reflection ") || line.content.startsWith("@relationship ")) {
                 ctx.next();
                 cognitiveEntries.add(parseCognitive(ctx, line));
             } else if (line.content.startsWith("@personality ")) {
@@ -101,7 +101,7 @@ public class BiomlParser {
             String key = keyOf(line.content);
             String value = valueOf(line.content);
             switch (key) {
-                case "version" -> version = Integer.parseInt(value);
+                case "version" -> { try { version = (int) Double.parseDouble(value); } catch (NumberFormatException ignored) {} }
                 case "subject" -> subject = value;
                 case "subject-name" -> subjectName = unquote(value);
                 case "sources" -> sources = parseCommaSeparated(value);
@@ -294,8 +294,8 @@ public class BiomlParser {
 
         while (ctx.hasMore() && ctx.peek().indent > parentIndent) {
             Line line = ctx.next();
-            String key = keyOf(line.content);
-            String value = valueOf(line.content);
+            String key = computedKeyOf(line.content);
+            String value = computedValueOf(line.content, key);
             switch (key) {
                 case "appraisal" -> appraisal = parseKeyValuePairs(value);
                 case "emotion" -> emotions = parseEmotionPairs(value);
@@ -400,6 +400,34 @@ public class BiomlParser {
         return content.substring(colon + 1).trim();
     }
 
+    private static final List<String> COMPUTED_KEYS = List.of(
+            "appraisal", "emotion", "caps-input", "evidence-weight");
+
+    private static String computedKeyOf(String content) {
+        int colon = content.indexOf(':');
+        if (colon > 0) {
+            String key = content.substring(0, colon).trim();
+            if (COMPUTED_KEYS.contains(key)) return key;
+        }
+        for (String key : COMPUTED_KEYS) {
+            if (content.startsWith(key + " ") || content.startsWith(key + "=")) {
+                return key;
+            }
+        }
+        return keyOf(content);
+    }
+
+    private static String computedValueOf(String content, String key) {
+        int colon = content.indexOf(':');
+        if (colon > 0 && content.substring(0, colon).trim().equals(key)) {
+            return content.substring(colon + 1).trim();
+        }
+        if (content.startsWith(key + " ")) {
+            return content.substring(key.length()).trim();
+        }
+        return valueOf(content);
+    }
+
     private static String unquote(String value) {
         if (value.startsWith("\"") && value.endsWith("\"")) {
             return value.substring(1, value.length() - 1);
@@ -430,7 +458,9 @@ public class BiomlParser {
         var result = new LinkedHashMap<String, Double>();
         var matcher = Pattern.compile("(\\S+?)=(\\S+)").matcher(value);
         while (matcher.find()) {
-            result.put(matcher.group(1), Double.parseDouble(matcher.group(2)));
+            try {
+                result.put(matcher.group(1), Double.parseDouble(matcher.group(2)));
+            } catch (NumberFormatException ignored) {}
         }
         return result;
     }
@@ -439,7 +469,9 @@ public class BiomlParser {
         var result = new LinkedHashMap<String, Double>();
         var matcher = Pattern.compile("(\\S+?)\\((\\S+?)\\)").matcher(value);
         while (matcher.find()) {
-            result.put(matcher.group(1), Double.parseDouble(matcher.group(2)));
+            try {
+                result.put(matcher.group(1), Double.parseDouble(matcher.group(2)));
+            } catch (NumberFormatException ignored) {}
         }
         return result;
     }

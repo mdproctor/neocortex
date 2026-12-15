@@ -108,6 +108,40 @@ class BiomlParserTest {
         assertTrue(event.description().contains("Apologised within hours"));
     }
 
+    @Test
+    void parsesComputedWithoutColons() {
+        String bioml = """
+                @bioml
+                  version: 1
+                  subject: test
+                  subject-name: "Test"
+                  sources: test-source
+                
+                @entity test-entity
+                  type: person
+                  canonical: "Test Entity"
+                  confidence: stated
+                  source: test-source
+                
+                  @period test-period (1800-1900)
+                    psych
+                      felt: awe, excitement
+                      computed
+                        appraisal valence=0.8 control=0.5
+                        emotion awe(0.9) excitement(0.7)
+                        caps-input openness=high
+                        evidence-weight high
+                """;
+        BiomlDocument doc = BiomlParser.parse(bioml);
+        var entity = doc.entities().getFirst();
+        var psych = entity.periods().getFirst().psychBlocks().getFirst();
+        assertNotNull(psych.computed());
+        assertEquals(0.8, psych.computed().appraisal().get("valence"));
+        assertEquals(0.9, psych.computed().emotions().get("awe"));
+        assertTrue(psych.computed().capsInputs().contains("openness=high"));
+        assertEquals("high", psych.computed().evidenceWeight());
+    }
+
     private String loadFixture(String name) throws Exception {
         return Files.readString(Path.of("src/test/resources/bioml/" + name));
     }

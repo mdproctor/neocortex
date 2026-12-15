@@ -1,0 +1,3292 @@
+@bioml
+  version: 1
+  subject: charles-darwin
+  subject-name: "Charles Robert Darwin"
+  sources: autobiography, voyage-of-the-beagle, darwin-correspondence, beagle-diary
+
+@entity charles-darwin
+  type: person
+  canonical: "Charles Robert Darwin"
+  aliases: [Darwin, "C. Darwin", "Charles Darwin"]
+  confidence: stated
+  source: autobiography
+
+@entity robert-waring-darwin
+  type: person
+  canonical: "Robert Waring Darwin"
+  aliases: ["Dr Darwin", "Robert Darwin"]
+  confidence: stated
+  source: autobiography
+
+@entity susannah-darwin
+  type: person
+  canonical: "Susannah Darwin"
+  aliases: ["Susannah Wedgwood"]
+  confidence: stated
+  source: autobiography
+
+@entity erasmus-darwin-grandfather
+  type: person
+  canonical: "Erasmus Darwin"
+  aliases: ["Dr Erasmus Darwin"]
+  confidence: stated
+  source: autobiography
+
+@entity josiah-wedgwood-i
+  type: person
+  canonical: "Josiah Wedgwood I"
+  aliases: ["Josiah Wedgwood"]
+  confidence: stated
+  source: autobiography
+
+@entity josiah-wedgwood-ii
+  type: person
+  canonical: "Josiah Wedgwood II"
+  aliases: ["Uncle Jos"]
+  confidence: stated
+  source: autobiography
+
+@entity emma-darwin
+  type: person
+  canonical: "Emma Darwin"
+  aliases: ["Emma Wedgwood", "Emmy"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity erasmus-alvey-darwin
+  type: person
+  canonical: "Erasmus Alvey Darwin"
+  aliases: [Eras, "Erasmus Darwin (brother)"]
+  confidence: stated
+  source: autobiography
+
+@entity caroline-darwin
+  type: person
+  canonical: "Caroline Sarah Darwin"
+  aliases: ["Caroline Wedgwood"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity susan-elizabeth-darwin
+  type: person
+  canonical: "Susan Elizabeth Darwin"
+  aliases: ["Susan Darwin"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity marianne-darwin
+  type: person
+  canonical: "Marianne Darwin"
+  aliases: ["Marianne Parker"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity emily-catherine-darwin
+  type: person
+  canonical: "Emily Catherine Darwin"
+  aliases: ["Catherine Darwin", "Catherine Langton"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity william-erasmus-darwin
+  type: person
+  canonical: "William Erasmus Darwin"
+  aliases: [Willy, "William Darwin"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity anne-elizabeth-darwin
+  type: person
+  canonical: "Anne Elizabeth Darwin"
+  aliases: ["Annie Darwin", "Annie"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity mary-eleanor-darwin
+  type: person
+  canonical: "Mary Eleanor Darwin"
+  aliases: ["Mary Darwin"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity henrietta-darwin
+  type: person
+  canonical: "Henrietta Emma Darwin"
+  aliases: [Etty, "Henrietta Litchfield"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity george-howard-darwin
+  type: person
+  canonical: "George Howard Darwin"
+  aliases: ["George Darwin"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity elizabeth-darwin-daughter
+  type: person
+  canonical: "Elizabeth Darwin"
+  aliases: [Bessy]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity francis-darwin
+  type: person
+  canonical: "Francis Darwin"
+  aliases: ["Frank Darwin"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity leonard-darwin
+  type: person
+  canonical: "Leonard Darwin"
+  aliases: [Leonard]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity horace-darwin
+  type: person
+  canonical: "Horace Darwin"
+  aliases: [Horace]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity charles-waring-darwin
+  type: person
+  canonical: "Charles Waring Darwin"
+  aliases: ["Baby Darwin"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity mary-howard
+  type: person
+  canonical: "Mary Howard"
+  aliases: []
+  confidence: stated
+  source: autobiography
+
+@entity elizabeth-wedgwood-allen
+  type: person
+  canonical: "Elizabeth Wedgwood"
+  aliases: ["Elizabeth Allen"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity josiah-wedgwood-iii
+  type: person
+  canonical: "Josiah Wedgwood III"
+  aliases: ["Jos III"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity hensleigh-wedgwood
+  type: person
+  canonical: "Hensleigh Wedgwood"
+  aliases: [Hensleigh]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity fanny-wedgwood
+  type: person
+  canonical: "Frances Wedgwood"
+  aliases: ["Fanny Wedgwood", "Fanny Hensleigh"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity sarah-elizabeth-wedgwood
+  type: person
+  canonical: "Sarah Elizabeth Wedgwood"
+  aliases: ["Elizabeth Wedgwood", "Aunt Sarah"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity william-darwin-fox
+  type: person
+  canonical: "William Darwin Fox"
+  aliases: [Fox, "W.D. Fox"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity francis-galton
+  type: person
+  canonical: "Francis Galton"
+  aliases: [Galton]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity charles-langton
+  type: person
+  canonical: "Charles Langton"
+  aliases: []
+  confidence: inferred
+  source: darwin-correspondence
+
+@entity richard-litchfield
+  type: person
+  canonical: "Richard Buckley Litchfield"
+  aliases: []
+  confidence: stated
+  source: darwin-correspondence
+
+@entity robert-fitzroy
+  type: person
+  canonical: "Robert FitzRoy"
+  aliases: ["Captain FitzRoy", FitzRoy]
+  confidence: stated
+  source: beagle-diary
+
+  @period beagle-south-america (1832-1835)
+    role: Captain of HMS Beagle; commander, surveyor, and cabin companion to Darwin
+
+    > colleague-of charles-darwin
+    > friend-of charles-darwin
+    > rival-of slavery-opposition
+
+    psych
+      felt: authority, paternalism, religious-certainty, irritability
+      pattern: volatile-temperament
+      mechanism: aristocratic breeding + naval authority + literalist faith → rigid worldview that clashed with Darwin's emerging liberalism
+      behavioral: alternating warmth and autocratic fury; shared meals and books but erupted over slavery
+      trigger: any challenge to Biblical literalism or naval hierarchy
+      contrast: deep personal generosity alongside explosive temper
+      computed
+        appraisal valence=-0.2 certainty=0.7 control=0.8
+        emotion anger(0.5) pride(0.6) anxiety(0.4)
+
+@entity syms-covington
+  type: person
+  canonical: "Syms Covington"
+  aliases: [Covington]
+  confidence: stated
+  source: beagle-diary
+
+  @period beagle-south-america (1832-1835)
+    role: Fiddler boy turned servant and specimen collector for Darwin
+
+    > colleague-of charles-darwin
+
+    psych
+      felt: diligence, deference, quiet-competence
+      pattern: loyal-service
+      mechanism: assigned as Darwin's servant → became indispensable field collector and taxidermist
+      trigger: Darwin's growing specimen load exceeded one man's capacity
+
+@entity augustus-earle
+  type: person
+  canonical: "Augustus Earle"
+  aliases: [Earle]
+  confidence: stated
+  source: beagle-diary
+
+  @period beagle-south-america (1832-1833)
+    role: Ship's artist on first leg of voyage; left at Montevideo due to illness
+
+    > colleague-of charles-darwin
+
+    psych
+      felt: frustration, disappointment
+      pattern: curtailed-ambition
+      mechanism: chronic illness → inability to continue → replaced by Martens
+
+@entity conrad-martens
+  type: person
+  canonical: "Conrad Martens"
+  aliases: [Martens]
+  confidence: stated
+  source: beagle-diary
+
+  @period beagle-south-america (1833-1834)
+    role: Ship's artist; joined at Montevideo; painted Tierra del Fuego and Patagonian landscapes
+
+    > colleague-of charles-darwin
+
+    psych
+      felt: artistic-enthusiasm, shared-wonder
+      pattern: aesthetic-companionship
+      mechanism: shared appreciation of sublime landscapes → mutual enjoyment of shore excursions
+
+@entity benjamin-bynoe
+  type: person
+  canonical: "Benjamin Bynoe"
+  aliases: [Bynoe]
+  confidence: stated
+  source: beagle-diary
+
+  @period beagle-south-america (1832-1835)
+    role: Assistant surgeon; treated Darwin during bouts of illness; fellow collector
+
+    > treated-by charles-darwin
+    > colleague-of charles-darwin
+
+    psych
+      felt: professional-concern, collegiality
+      pattern: medical-caretaker
+      mechanism: Darwin's recurring seasickness and fevers → Bynoe's repeated medical attention
+
+@entity robert-mccormick
+  type: person
+  canonical: "Robert McCormick"
+  aliases: [McCormick]
+  confidence: stated
+  source: beagle-diary
+
+  @period beagle-south-america (1832)
+    role: Ship's surgeon; left at Rio de Janeiro in professional resentment
+
+    > rival-of charles-darwin
+
+    psych
+      felt: resentment, professional-jealousy, indignation
+      pattern: territorial-rivalry
+      mechanism: expected to serve as official naturalist → Darwin's gentleman-status and captain's favour usurped the role → humiliating departure
+      trigger: FitzRoy's preferential treatment of Darwin as cabin companion and de facto naturalist
+      contrast: McCormick held the official post yet was sidelined by social class
+
+@entity john-clements-wickham
+  type: person
+  canonical: "John Clements Wickham"
+  aliases: [Wickham]
+  confidence: stated
+  source: beagle-diary
+
+@entity bartholomew-james-sulivan
+  type: person
+  canonical: "Bartholomew James Sulivan"
+  aliases: [Sulivan, "B.J. Sulivan"]
+  confidence: stated
+  source: beagle-diary
+
+  @period beagle-south-america (1832-1835)
+    role: Lieutenant; became lifelong friend; shared shore excursions
+
+    > friend-of charles-darwin
+
+    psych
+      felt: mutual-respect, camaraderie
+      pattern: naval-fellowship
+      mechanism: shared hardships of voyage + intellectual curiosity → enduring personal bond
+
+@entity philip-gidley-king
+  type: person
+  canonical: "Philip Gidley King"
+  aliases: [King]
+  confidence: stated
+  source: beagle-diary
+
+@entity john-lort-stokes
+  type: person
+  canonical: "John Lort Stokes"
+  aliases: [Stokes]
+  confidence: stated
+  source: beagle-diary
+
+  @period beagle-south-america (1832-1835)
+    role: Mate and surveyor; shared poop cabin with Darwin
+
+    > colleague-of charles-darwin
+
+    psych
+      felt: easy-familiarity, patience
+      pattern: cabin-companionship
+      mechanism: forced physical proximity in cramped quarters → mutual accommodation and friendship
+
+@entity richard-matthews
+  type: person
+  canonical: "Richard Matthews"
+  aliases: [Matthews]
+  confidence: stated
+  source: beagle-diary
+
+  @period beagle-south-america (1832-1833)
+    role: Missionary accompanying Fuegians home; mission collapsed within days
+
+    > colleague-of charles-darwin
+
+    psych
+      felt: naive-optimism, then shock, then defeat
+      pattern: idealism-shattered
+      mechanism: Christian zeal about civilising Fuegians → confronted with reality of indigenous life → mission stripped bare within days
+      trigger: Fuegians' immediate reversion upon return; possessions stolen
+
+@entity jemmy-button
+  type: person
+  canonical: "Jemmy Button"
+  aliases: [Orundellico]
+  confidence: stated
+  source: voyage-of-the-beagle
+
+  @period beagle-south-america (1832-1834)
+    role: Fuegian returned to Tierra del Fuego; most affecting of the three for Darwin
+
+    > influenced-by charles-darwin
+
+    psych
+      felt: displacement, loss, adaptation, dignity
+      pattern: cultural-reversion
+      mechanism: anglicised in England → returned to homeland → reverted to indigenous life → challenged European assumptions about civilisation
+      trigger: contrast between English-dressed Jemmy and later near-naked Jemmy on return visit
+      contrast: Darwin's affection for Jemmy clashed with horror at apparent regression
+
+@entity york-minster
+  type: person
+  canonical: "York Minster"
+  aliases: ["El'leparu"]
+  confidence: stated
+  source: voyage-of-the-beagle
+
+  @period beagle-south-america (1832-1833)
+    role: Fuegian returned on Beagle; reportedly robbed Jemmy Button
+
+    > influenced-by charles-darwin
+
+    psych
+      felt: cunning, self-interest
+      pattern: pragmatic-survivalism
+      mechanism: English veneer thin → reverted to dominance strategies → robbed Jemmy of possessions
+
+@entity fuegia-basket
+  type: person
+  canonical: "Fuegia Basket"
+  aliases: [Yokcushlu]
+  confidence: stated
+  source: voyage-of-the-beagle
+
+  @period beagle-south-america (1832-1833)
+    role: Young Fuegian woman returned on Beagle; married York Minster
+
+    > influenced-by charles-darwin
+
+    psych
+      felt: adaptability, compliance
+      pattern: cultural-pliancy
+      mechanism: youngest of three → most adaptable to English customs → reverted most easily
+
+@entity phillip-parker-king
+  type: person
+  canonical: "Phillip Parker King"
+  aliases: ["Captain King"]
+  confidence: stated
+  source: beagle-diary
+
+@entity john-stevens-henslow
+  type: person
+  canonical: "John Stevens Henslow"
+  aliases: [Henslow, "Professor Henslow"]
+  confidence: stated
+  source: darwin-correspondence
+
+  @period beagle-south-america (1832-1835)
+    role: Distant mentor; received Darwin's specimens and letters; maintained his scientific reputation in England
+
+    > mentor-of charles-darwin
+
+    psych
+      felt: pride-in-protégé, scientific-excitement
+      pattern: mentorship-at-distance
+      mechanism: Darwin's specimen shipments + vivid letters → Henslow read excerpts to Cambridge Philosophical Society → built Darwin's reputation before his return
+      trigger: each arriving crate of specimens and geological notes
+
+@entity adam-sedgwick
+  type: person
+  canonical: "Adam Sedgwick"
+  aliases: [Sedgwick, "Professor Sedgwick"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity robert-edmond-grant
+  type: person
+  canonical: "Robert Edmond Grant"
+  aliases: [Grant, "Dr Grant"]
+  confidence: stated
+  source: autobiography
+
+@entity charles-lyell
+  type: person
+  canonical: "Charles Lyell"
+  aliases: [Lyell, "Sir Charles Lyell"]
+  confidence: stated
+  source: darwin-correspondence
+
+  @period beagle-south-america (1832-1835)
+    role: Intellectual companion via text; Principles of Geology volumes received during voyage; shaped Darwin's geological vision
+
+    > mentor-of charles-darwin
+    > influenced-by charles-darwin
+
+    psych
+      felt: intellectual-authority, generosity
+      pattern: textual-mentorship
+      mechanism: Darwin read Principles vol. 1 from departure → applied uniformitarian thinking to every landscape → Lyell became the lens through which Darwin saw geology
+      trigger: each new geological formation Darwin encountered was interpreted through Lyellian principles
+
+@entity alexander-von-humboldt
+  type: person
+  canonical: "Alexander von Humboldt"
+  aliases: [Humboldt, "Baron von Humboldt"]
+  confidence: stated
+  source: autobiography
+
+  @period beagle-south-america (1832-1835)
+    role: Inspirational model; his Personal Narrative was Darwin's constant companion text
+
+    > inspired-by charles-darwin
+
+    psych
+      felt: reverence, emulation
+      pattern: literary-companionship
+      mechanism: Humboldt's tropical descriptions → Darwin measured his own tropical experiences against Humboldt's prose → both validated and intensified his wonder
+      trigger: first landfall in tropical forest at Bahia directly compared to Humboldt's descriptions
+
+@entity joseph-dalton-hooker
+  type: person
+  canonical: "Joseph Dalton Hooker"
+  aliases: [Hooker, "J.D. Hooker"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity thomas-henry-huxley
+  type: person
+  canonical: "Thomas Henry Huxley"
+  aliases: [Huxley, "T.H. Huxley", "Darwin's Bulldog"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity alfred-russel-wallace
+  type: person
+  canonical: "Alfred Russel Wallace"
+  aliases: [Wallace, "A.R. Wallace"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity asa-gray
+  type: person
+  canonical: "Asa Gray"
+  aliases: [Gray, "Professor Gray"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity richard-owen
+  type: person
+  canonical: "Richard Owen"
+  aliases: [Owen, "Professor Owen"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity john-gould
+  type: person
+  canonical: "John Gould"
+  aliases: [Gould]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity thomas-bell
+  type: person
+  canonical: "Thomas Bell"
+  aliases: [Bell]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity george-robert-waterhouse
+  type: person
+  canonical: "George Robert Waterhouse"
+  aliases: [Waterhouse]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity leonard-jenyns
+  type: person
+  canonical: "Leonard Jenyns"
+  aliases: [Jenyns, "Leonard Blomefield"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity hewett-cottrell-watson
+  type: person
+  canonical: "Hewett Cottrell Watson"
+  aliases: [Watson, "H.C. Watson"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity henry-walter-bates
+  type: person
+  canonical: "Henry Walter Bates"
+  aliases: [Bates, "H.W. Bates"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity fritz-muller
+  type: person
+  canonical: "Fritz Müller"
+  aliases: [Müller, "Friedrich Müller", "Fritz Mueller"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity ernst-haeckel
+  type: person
+  canonical: "Ernst Haeckel"
+  aliases: [Haeckel]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity george-john-romanes
+  type: person
+  canonical: "George John Romanes"
+  aliases: [Romanes]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity john-lubbock
+  type: person
+  canonical: "John Lubbock"
+  aliases: [Lubbock, "Lord Avebury", "Sir John Lubbock"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity john-tyndall
+  type: person
+  canonical: "John Tyndall"
+  aliases: [Tyndall]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity herbert-spencer
+  type: person
+  canonical: "Herbert Spencer"
+  aliases: [Spencer]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity george-bentham
+  type: person
+  canonical: "George Bentham"
+  aliases: [Bentham]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity william-henry-flower
+  type: person
+  canonical: "William Henry Flower"
+  aliases: [Flower]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity william-benjamin-carpenter
+  type: person
+  canonical: "William Benjamin Carpenter"
+  aliases: [Carpenter]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity st-george-jackson-mivart
+  type: person
+  canonical: "St George Jackson Mivart"
+  aliases: [Mivart]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity hugh-falconer
+  type: person
+  canonical: "Hugh Falconer"
+  aliases: [Falconer]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity andrew-crombie-ramsay
+  type: person
+  canonical: "Andrew Crombie Ramsay"
+  aliases: [Ramsay]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity william-whewell
+  type: person
+  canonical: "William Whewell"
+  aliases: [Whewell]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity louis-agassiz
+  type: person
+  canonical: "Louis Agassiz"
+  aliases: [Agassiz]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity fleeming-jenkin
+  type: person
+  canonical: "Fleeming Jenkin"
+  aliases: [Jenkin]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity william-thomson-kelvin
+  type: person
+  canonical: "William Thomson, Lord Kelvin"
+  aliases: ["Lord Kelvin", Thomson]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity samuel-wilberforce
+  type: person
+  canonical: "Samuel Wilberforce"
+  aliases: ["Soapy Sam", "Bishop Wilberforce"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity baden-powell
+  type: person
+  canonical: "Baden Powell"
+  aliases: ["Rev. Baden Powell"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity charles-kingsley
+  type: person
+  canonical: "Charles Kingsley"
+  aliases: [Kingsley]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity john-william-dawson
+  type: person
+  canonical: "John William Dawson"
+  aliases: [Dawson]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity samuel-butler-novelist
+  type: person
+  canonical: "Samuel Butler"
+  aliases: [Butler]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity august-weismann
+  type: person
+  canonical: "August Weismann"
+  aliases: [Weismann]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity anton-dohrn
+  type: person
+  canonical: "Anton Dohrn"
+  aliases: [Dohrn]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity max-muller
+  type: person
+  canonical: "Friedrich Max Müller"
+  aliases: ["Max Müller", "Max Mueller"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity chauncey-wright
+  type: person
+  canonical: "Chauncey Wright"
+  aliases: [Wright]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity john-scott
+  type: person
+  canonical: "John Scott"
+  aliases: [Scott]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity william-tegetmeier
+  type: person
+  canonical: "William Bernhard Tegetmeier"
+  aliases: [Tegetmeier]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity john-jenner-weir
+  type: person
+  canonical: "John Jenner Weir"
+  aliases: [Weir, "J.J. Weir"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity alfred-newton
+  type: person
+  canonical: "Alfred Newton"
+  aliases: [Newton]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity edward-forbes
+  type: person
+  canonical: "Edward Forbes"
+  aliases: [Forbes]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity thomas-vernon-wollaston
+  type: person
+  canonical: "Thomas Vernon Wollaston"
+  aliases: [Wollaston]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity moritz-wagner
+  type: person
+  canonical: "Moritz Wagner"
+  aliases: [Wagner]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity karl-ernst-von-baer
+  type: person
+  canonical: "Karl Ernst von Baer"
+  aliases: ["von Baer", Baer]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity james-dwight-dana
+  type: person
+  canonical: "James Dwight Dana"
+  aliases: [Dana]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity daniel-oliver
+  type: person
+  canonical: "Daniel Oliver"
+  aliases: [Oliver]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity alphonse-de-candolle
+  type: person
+  canonical: "Alphonse de Candolle"
+  aliases: ["de Candolle"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity thomas-woolner
+  type: person
+  canonical: "Thomas Woolner"
+  aliases: [Woolner]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity john-murray
+  type: person
+  canonical: "John Murray III"
+  aliases: [Murray, "John Murray"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity robert-chambers
+  type: person
+  canonical: "Robert Chambers"
+  aliases: [Chambers]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity harriet-martineau
+  type: person
+  canonical: "Harriet Martineau"
+  aliases: [Martineau]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity charles-babbage
+  type: person
+  canonical: "Charles Babbage"
+  aliases: [Babbage]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity thomas-carlyle
+  type: person
+  canonical: "Thomas Carlyle"
+  aliases: [Carlyle]
+  confidence: stated
+  source: autobiography
+
+@entity fanny-owen
+  type: person
+  canonical: "Fanny Owen"
+  aliases: ["Fanny Mostyn Owen", "Fanny Biddulph"]
+  confidence: stated
+  source: darwin-correspondence
+
+  @period beagle-south-america (1832-1833)
+    role: Lost romantic interest; married Robert Biddulph while Darwin was at sea
+
+    > friend-of charles-darwin
+
+    psych
+      felt: betrayal, loss, wistfulness
+      pattern: romantic-displacement
+      mechanism: flirtatious pre-voyage attachment → long separation at sea → news of her marriage arrived by letter → forced emotional reorientation
+      trigger: receipt of letter announcing Fanny's marriage while Darwin was in South America
+      contrast: Darwin's earlier playful courtship letters vs abrupt emotional severance
+
+@entity james-manby-gully
+  type: person
+  canonical: "James Manby Gully"
+  aliases: ["Dr Gully"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity edward-wickstead-lane
+  type: person
+  canonical: "Edward Wickstead Lane"
+  aliases: ["Dr Lane"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity henry-holland
+  type: person
+  canonical: "Sir Henry Holland"
+  aliases: ["Dr Holland", Holland]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity henry-bence-jones
+  type: person
+  canonical: "Henry Bence Jones"
+  aliases: ["Bence Jones"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity andrew-clark
+  type: person
+  canonical: "Andrew Clark"
+  aliases: ["Dr Clark", "Sir Andrew Clark"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity joseph-parslow
+  type: person
+  canonical: "Joseph Parslow"
+  aliases: [Parslow]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity john-brodie-innes
+  type: person
+  canonical: "John Brodie Innes"
+  aliases: [Innes, "Rev. Innes"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity charles-whitley
+  type: person
+  canonical: "Charles Thomas Whitley"
+  aliases: [Whitley]
+  confidence: inferred
+  source: autobiography
+
+@entity john-price
+  type: person
+  canonical: "John Price"
+  aliases: [Price]
+  confidence: inferred
+  source: darwin-correspondence
+
+@entity frederick-hope
+  type: person
+  canonical: "Frederick William Hope"
+  aliases: [Hope]
+  confidence: inferred
+  source: darwin-correspondence
+
+@entity james-stephens
+  type: person
+  canonical: "James Francis Stephens"
+  aliases: [Stephens]
+  confidence: inferred
+  source: darwin-correspondence
+
+@entity charles-bell
+  type: person
+  canonical: "Sir Charles Bell"
+  aliases: [Bell, "Sir Charles Bell"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity guillaume-duchenne
+  type: person
+  canonical: "Guillaume-Benjamin-Amand Duchenne de Boulogne"
+  aliases: [Duchenne, "Duchenne de Boulogne"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity oscar-rejlander
+  type: person
+  canonical: "Oscar Gustave Rejlander"
+  aliases: [Rejlander]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity thomas-malthus
+  type: person
+  canonical: "Thomas Robert Malthus"
+  aliases: [Malthus, "Rev. Malthus"]
+  confidence: stated
+  source: autobiography
+
+@entity william-paley
+  type: person
+  canonical: "William Paley"
+  aliases: [Paley, "Archdeacon Paley"]
+  confidence: stated
+  source: autobiography
+
+@entity john-herschel
+  type: person
+  canonical: "John Herschel"
+  aliases: [Herschel, "Sir John Herschel"]
+  confidence: stated
+  source: autobiography
+
+@entity jean-baptiste-lamarck
+  type: person
+  canonical: "Jean-Baptiste Lamarck"
+  aliases: [Lamarck]
+  confidence: stated
+  source: autobiography
+
+@entity georges-cuvier
+  type: person
+  canonical: "Georges Cuvier"
+  aliases: [Cuvier, "Baron Cuvier"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity etienne-geoffroy-saint-hilaire
+  type: person
+  canonical: "Étienne Geoffroy Saint-Hilaire"
+  aliases: [Geoffroy, "Geoffroy Saint-Hilaire"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity patrick-matthew
+  type: person
+  canonical: "Patrick Matthew"
+  aliases: [Matthew]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity edward-blyth
+  type: person
+  canonical: "Edward Blyth"
+  aliases: [Blyth]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity adam-smith
+  type: person
+  canonical: "Adam Smith"
+  aliases: [Smith]
+  confidence: inferred
+  source: darwin-correspondence
+
+@entity juan-manuel-de-rosas
+  type: person
+  canonical: "Juan Manuel de Rosas"
+  aliases: ["General Rosas", "de Rosas"]
+  confidence: stated
+  source: voyage-of-the-beagle
+
+  @period beagle-south-america (1833)
+    role: Argentine governor; Darwin travelled with his soldiers across the pampas
+
+    > colleague-of charles-darwin
+
+    psych
+      felt: admiration-mixed-with-unease, fascination
+      pattern: authoritarian-magnetism
+      mechanism: Rosas's military effectiveness and personal charisma → Darwin initially impressed by strength and order → later moral discomfort at campaign of indigenous extermination
+      trigger: witnessing Rosas's soldiers and the consequences of the guerra contra los indios
+      contrast: initial admiration for Rosas's command vs growing awareness of brutality
+
+@entity mary-treat
+  type: person
+  canonical: "Mary Treat"
+  aliases: ["Mrs Treat"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity hermann-muller
+  type: person
+  canonical: "Hermann Müller"
+  aliases: ["H. Müller"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity george-henslow
+  type: person
+  canonical: "George Henslow"
+  aliases: ["G. Henslow"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity julia-margaret-cameron
+  type: person
+  canonical: "Julia Margaret Cameron"
+  aliases: ["Mrs Cameron"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity thomas-eyton
+  type: person
+  canonical: "Thomas Campbell Eyton"
+  aliases: [Eyton]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity albert-way
+  type: person
+  canonical: "Albert Way"
+  aliases: [Way]
+  confidence: inferred
+  source: autobiography
+
+@entity george-kendall
+  type: person
+  canonical: "George Henry Kendall"
+  aliases: [Kendall]
+  confidence: speculated
+  source: autobiography
+
+@entity nicholas-lawson
+  type: person
+  canonical: "Nicholas Lawson"
+  aliases: [Lawson]
+  confidence: stated
+  source: voyage-of-the-beagle
+
+  @period beagle-south-america (1835)
+    role: Vice-governor of Galápagos; told Darwin that tortoise shells differed by island
+
+    > influenced-by charles-darwin
+
+    psych
+      felt: local-pride, nonchalance
+      pattern: casual-revelation
+      mechanism: offhand remark about tortoise shell variation → planted a seed Darwin only fully grasped after returning to England
+      trigger: Darwin's visit to Charles Island; Lawson's conversational aside
+
+@entity alexander-burns-usborne
+  type: person
+  canonical: "Alexander Burns Usborne"
+  aliases: [Usborne]
+  confidence: inferred
+  source: beagle-diary
+
+@entity samuel-butler-headmaster
+  type: person
+  canonical: "Samuel Butler (headmaster)"
+  aliases: ["Dr Butler"]
+  confidence: stated
+  source: autobiography
+
+@entity john-edmonston
+  type: person
+  canonical: "John Edmonston"
+  aliases: [Edmonston]
+  confidence: stated
+  source: autobiography
+
+@entity henry-denny
+  type: person
+  canonical: "Henry Denny"
+  aliases: [Denny]
+  confidence: inferred
+  source: darwin-correspondence
+
+@entity robert-brown
+  type: person
+  canonical: "Robert Brown"
+  aliases: [Brown, "R. Brown"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity mary-everest-boole
+  type: person
+  canonical: "Mary Everest Boole"
+  aliases: ["Mrs Boole"]
+  confidence: inferred
+  source: darwin-correspondence
+
+@entity cuthbert-collingwood
+  type: person
+  canonical: "Cuthbert Collingwood"
+  aliases: [Collingwood]
+  confidence: inferred
+  source: darwin-correspondence
+
+@entity charles-wentworth-dilke
+  type: person
+  canonical: "Sir Charles Wentworth Dilke"
+  aliases: [Dilke]
+  confidence: speculated
+  source: darwin-correspondence
+
+@entity gustav-jaeger
+  type: person
+  canonical: "Gustav Jäger"
+  aliases: [Jaeger, Jäger]
+  confidence: inferred
+  source: darwin-correspondence
+
+@entity john-obadiah-westwood
+  type: person
+  canonical: "John Obadiah Westwood"
+  aliases: [Westwood]
+  confidence: inferred
+  source: darwin-correspondence
+
+@entity william-sharp-macleay
+  type: person
+  canonical: "William Sharp Macleay"
+  aliases: [Macleay]
+  confidence: inferred
+  source: darwin-correspondence
+
+@entity henry-fawcett
+  type: person
+  canonical: "Henry Fawcett"
+  aliases: [Fawcett]
+  confidence: inferred
+  source: darwin-correspondence
+
+@entity giuseppe-mazzini
+  type: person
+  canonical: "Giuseppe Mazzini"
+  aliases: [Mazzini]
+  confidence: speculated
+  source: darwin-correspondence
+
+@entity jenny-orangutan
+  type: person
+  canonical: "Jenny (Orangutan)"
+  aliases: ["Jenny the orangutan"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity rhea-darwinii
+  type: concept
+  canonical: "Darwin's Rhea"
+  aliases: ["Rhea darwinii", "Rhea pennata", "Lesser Rhea", Petise]
+  confidence: stated
+  source: voyage-of-the-beagle
+
+@entity warrah-fox
+  type: concept
+  canonical: "Warrah (Falkland Islands Fox)"
+  aliases: ["Falkland Islands Wolf", "Dusicyon australis"]
+  confidence: stated
+  source: voyage-of-the-beagle
+
+@entity darwins-finches
+  type: concept
+  canonical: "Darwin's Finches"
+  aliases: ["Galápagos finches", Geospizinae]
+  confidence: stated
+  source: voyage-of-the-beagle
+
+@entity marry-not-marry-list
+  type: activity
+  canonical: "Marry/Not Marry List"
+  aliases: ["Marriage pros and cons"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity loss-of-religious-faith
+  type: concept
+  canonical: "Loss of Religious Faith"
+  aliases: ["Darwin's agnosticism", "Religious doubt"]
+  confidence: stated
+  source: autobiography
+
+@entity chronic-illness
+  type: activity
+  canonical: "Darwin's Chronic Illness"
+  aliases: ["Darwin's illness", "Darwin's health problems"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity slavery-opposition
+  type: concept
+  canonical: "Opposition to Slavery"
+  aliases: [Abolitionism, "Anti-slavery"]
+  confidence: stated
+  source: voyage-of-the-beagle
+
+@entity the-mount-shrewsbury
+  type: place
+  canonical: "The Mount, Shrewsbury"
+  aliases: ["The Mount"]
+  confidence: stated
+  source: autobiography
+
+@entity shrewsbury-school
+  type: place
+  canonical: "Shrewsbury School"
+  aliases: [Shrewsbury]
+  confidence: stated
+  source: autobiography
+
+@entity edinburgh-university
+  type: place
+  canonical: "University of Edinburgh"
+  aliases: [Edinburgh]
+  confidence: stated
+  source: autobiography
+
+@entity christs-college-cambridge
+  type: place
+  canonical: "Christ's College, Cambridge"
+  aliases: [Cambridge, "Christ's College"]
+  confidence: stated
+  source: autobiography
+
+@entity maer-hall
+  type: place
+  canonical: "Maer Hall, Staffordshire"
+  aliases: [Maer]
+  confidence: stated
+  source: autobiography
+
+@entity great-marlborough-street
+  type: place
+  canonical: "36 Great Marlborough Street, London"
+  aliases: ["Marlborough Street"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity upper-gower-street
+  type: place
+  canonical: "12 Upper Gower Street, London"
+  aliases: ["Macaw Cottage", "Gower Street"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity down-house
+  type: place
+  canonical: "Down House, Downe, Kent"
+  aliases: ["Down House", Down, Downe]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity the-sandwalk
+  type: place
+  canonical: "The Sandwalk"
+  aliases: ["Sand Walk", "Sand-walk"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity downe-village
+  type: place
+  canonical: "Downe, Kent"
+  aliases: [Downe]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity british-museum
+  type: place
+  canonical: "British Museum"
+  aliases: [BM]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity geological-society-burlington-house
+  type: place
+  canonical: "Geological Society, Burlington House"
+  aliases: ["Geological Society"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity kew-gardens
+  type: place
+  canonical: "Royal Botanic Gardens, Kew"
+  aliases: [Kew, "Kew Gardens"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity malvern
+  type: place
+  canonical: "Malvern, Worcestershire"
+  aliases: ["Great Malvern"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity moor-park
+  type: place
+  canonical: "Moor Park, Farnham"
+  aliases: ["Moor Park"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity ilkley
+  type: place
+  canonical: "Ilkley, Yorkshire"
+  aliases: ["Ilkley Wells"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity hms-beagle
+  type: place
+  canonical: "HMS Beagle"
+  aliases: ["The Beagle", Beagle]
+  confidence: stated
+  source: beagle-diary
+
+@entity devonport-plymouth
+  type: place
+  canonical: "Devonport, Plymouth"
+  aliases: [Plymouth, Devonport]
+  confidence: stated
+  source: beagle-diary
+
+@entity cape-verde-islands
+  type: place
+  canonical: "Cape Verde Islands"
+  aliases: ["São Tiago", "St Jago", "Cape de Verd"]
+  confidence: stated
+  source: beagle-diary
+
+@entity bahia-brazil
+  type: place
+  canonical: "Bahia (Salvador), Brazil"
+  aliases: [Salvador, Bahia, "San Salvador"]
+  confidence: stated
+  source: beagle-diary
+
+@entity rio-de-janeiro
+  type: place
+  canonical: "Rio de Janeiro"
+  aliases: [Rio]
+  confidence: stated
+  source: beagle-diary
+
+@entity montevideo
+  type: place
+  canonical: "Montevideo, Uruguay"
+  aliases: ["Monte Video"]
+  confidence: stated
+  source: beagle-diary
+
+@entity bahia-blanca
+  type: place
+  canonical: "Bahía Blanca, Argentina"
+  aliases: ["Bahia Blanca"]
+  confidence: stated
+  source: beagle-diary
+
+@entity punta-alta
+  type: place
+  canonical: "Punta Alta"
+  aliases: ["Punta Alta fossil beds"]
+  confidence: stated
+  source: beagle-diary
+
+@entity buenos-aires
+  type: place
+  canonical: "Buenos Aires"
+  aliases: [BA]
+  confidence: stated
+  source: beagle-diary
+
+@entity patagonia
+  type: place
+  canonical: "Patagonia"
+  aliases: ["Patagonian steppe"]
+  confidence: stated
+  source: beagle-diary
+
+@entity tierra-del-fuego
+  type: place
+  canonical: "Tierra del Fuego"
+  aliases: [Fireland]
+  confidence: stated
+  source: beagle-diary
+
+@entity falkland-islands
+  type: place
+  canonical: "Falkland Islands"
+  aliases: ["East Falkland", Malvinas]
+  confidence: stated
+  source: beagle-diary
+
+@entity chiloe-island
+  type: place
+  canonical: "Chiloé Island, Chile"
+  aliases: [Chiloé]
+  confidence: stated
+  source: beagle-diary
+
+@entity valparaiso
+  type: place
+  canonical: "Valparaíso, Chile"
+  aliases: [Valparaíso]
+  confidence: stated
+  source: beagle-diary
+
+@entity concepcion
+  type: place
+  canonical: "Concepción, Chile"
+  aliases: [Concepción]
+  confidence: stated
+  source: beagle-diary
+
+@entity andes-mountains
+  type: place
+  canonical: "Andes Mountains"
+  aliases: ["The Andes", Cordillera]
+  confidence: stated
+  source: beagle-diary
+
+@entity galapagos-islands
+  type: place
+  canonical: "Galápagos Islands"
+  aliases: [Galápagos, Galapagos]
+  confidence: stated
+  source: beagle-diary
+
+@entity charles-island-floreana
+  type: place
+  canonical: "Charles Island (Floreana)"
+  aliases: [Floreana]
+  confidence: stated
+  source: beagle-diary
+
+@entity chatham-island-san-cristobal
+  type: place
+  canonical: "Chatham Island (San Cristóbal)"
+  aliases: ["San Cristóbal"]
+  confidence: stated
+  source: beagle-diary
+
+@entity james-island-santiago
+  type: place
+  canonical: "James Island (Santiago)"
+  aliases: [Santiago]
+  confidence: stated
+  source: beagle-diary
+
+@entity albemarle-island-isabela
+  type: place
+  canonical: "Albemarle Island (Isabela)"
+  aliases: [Isabela]
+  confidence: stated
+  source: beagle-diary
+
+@entity tahiti
+  type: place
+  canonical: "Tahiti"
+  aliases: [Otaheite]
+  confidence: stated
+  source: beagle-diary
+
+@entity new-zealand-bay-of-islands
+  type: place
+  canonical: "Bay of Islands, New Zealand"
+  aliases: ["New Zealand", "Bay of Islands"]
+  confidence: stated
+  source: beagle-diary
+
+@entity sydney-australia
+  type: place
+  canonical: "Sydney, Australia"
+  aliases: [Sydney]
+  confidence: stated
+  source: beagle-diary
+
+@entity hobart-tasmania
+  type: place
+  canonical: "Hobart, Tasmania"
+  aliases: ["Hobart Town", "Van Diemen's Land"]
+  confidence: stated
+  source: beagle-diary
+
+@entity cocos-keeling-islands
+  type: place
+  canonical: "Cocos (Keeling) Islands"
+  aliases: ["Keeling Islands"]
+  confidence: stated
+  source: beagle-diary
+
+@entity mauritius
+  type: place
+  canonical: "Mauritius"
+  aliases: ["Isle de France"]
+  confidence: stated
+  source: beagle-diary
+
+@entity cape-town
+  type: place
+  canonical: "Cape Town, South Africa"
+  aliases: ["Cape of Good Hope"]
+  confidence: stated
+  source: beagle-diary
+
+@entity st-helena
+  type: place
+  canonical: "St Helena"
+  aliases: ["Saint Helena"]
+  confidence: stated
+  source: beagle-diary
+
+@entity ascension-island
+  type: place
+  canonical: "Ascension Island"
+  aliases: [Ascension]
+  confidence: stated
+  source: beagle-diary
+
+@entity glen-roy-scotland
+  type: place
+  canonical: "Glen Roy, Scotland"
+  aliases: ["Glen Roy", "Parallel Roads"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity north-wales-geology-tour
+  type: place
+  canonical: "North Wales"
+  aliases: [Snowdonia, "Welsh tour"]
+  confidence: stated
+  source: autobiography
+
+@entity westminster-abbey
+  type: place
+  canonical: "Westminster Abbey"
+  aliases: ["The Abbey"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity oxford-university-museum
+  type: place
+  canonical: "Oxford University Museum"
+  aliases: ["Oxford Museum"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity tenerife
+  type: place
+  canonical: "Tenerife, Canary Islands"
+  aliases: ["Canary Islands", Teneriffe]
+  confidence: stated
+  source: autobiography
+
+@entity barmouth-wales
+  type: place
+  canonical: "Barmouth, Wales"
+  aliases: [Barmouth]
+  confidence: stated
+  source: autobiography
+
+@entity zoological-gardens-london
+  type: place
+  canonical: "Zoological Gardens, London"
+  aliases: ["London Zoo", "Regent's Park Zoo"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity pampas
+  type: place
+  canonical: "Pampas, Argentina"
+  aliases: ["Argentine pampas"]
+  confidence: stated
+  source: voyage-of-the-beagle
+
+@entity royal-society
+  type: organisation
+  canonical: "Royal Society of London"
+  aliases: ["Royal Society", FRS]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity linnean-society
+  type: organisation
+  canonical: "Linnean Society of London"
+  aliases: ["Linnean Society"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity geological-society
+  type: organisation
+  canonical: "Geological Society of London"
+  aliases: ["Geological Society", "Geol. Soc."]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity zoological-society
+  type: organisation
+  canonical: "Zoological Society of London"
+  aliases: ["Zoological Society", ZSL]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity british-association
+  type: organisation
+  canonical: "British Association for the Advancement of Science"
+  aliases: [BAAS, "British Association"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity plinian-society
+  type: organisation
+  canonical: "Plinian Society"
+  aliases: ["Plinian Natural History Society"]
+  confidence: stated
+  source: autobiography
+
+@entity glutton-club
+  type: organisation
+  canonical: "Glutton Club"
+  aliases: ["The Glutton Club", "Gourmet Club"]
+  confidence: stated
+  source: autobiography
+
+@entity x-club
+  type: organisation
+  canonical: "X Club"
+  aliases: ["The X Club"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity entomological-society
+  type: organisation
+  canonical: "Entomological Society of London"
+  aliases: ["Entomological Society"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity royal-geographical-society
+  type: organisation
+  canonical: "Royal Geographical Society"
+  aliases: [RGS]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity down-friendly-society
+  type: organisation
+  canonical: "Down Friendly Club"
+  aliases: ["Downe Friendly Society", "Down Friendly Society"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity church-missionary-society
+  type: organisation
+  canonical: "Church Missionary Society"
+  aliases: [CMS]
+  confidence: stated
+  source: beagle-diary
+
+@entity beagle-voyage
+  type: activity
+  canonical: "Voyage of HMS Beagle (1831–1836)"
+  aliases: ["Beagle voyage", "Second voyage of the Beagle"]
+  confidence: stated
+  source: beagle-diary
+
+@entity concepcion-earthquake-1835
+  type: activity
+  canonical: "Concepción Earthquake (1835)"
+  aliases: ["Chile earthquake 1835"]
+  confidence: stated
+  source: beagle-diary
+
+@entity galapagos-visit-1835
+  type: activity
+  canonical: "Galápagos Visit (Sep–Oct 1835)"
+  aliases: ["Galápagos expedition"]
+  confidence: stated
+  source: beagle-diary
+
+@entity marriage-to-emma-1839
+  type: activity
+  canonical: "Marriage to Emma Wedgwood (Jan 1839)"
+  aliases: ["Darwin's marriage"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity move-to-down-house-1842
+  type: activity
+  canonical: "Move to Down House (Sep 1842)"
+  aliases: ["Down House move"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity death-of-annie-1851
+  type: activity
+  canonical: "Death of Annie Darwin (Apr 1851)"
+  aliases: ["Annie's death"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity linnean-society-reading-1858
+  type: activity
+  canonical: "Linnean Society Joint Reading (Jul 1858)"
+  aliases: ["Darwin-Wallace reading", "Linnean Society 1858"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity publication-origin-1859
+  type: activity
+  canonical: "Publication of On the Origin of Species (Nov 1859)"
+  aliases: ["Origin publication"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity oxford-debate-1860
+  type: activity
+  canonical: "Oxford Evolution Debate (Jun 1860)"
+  aliases: ["Huxley-Wilberforce debate", "Oxford 1860"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity copley-medal-1864
+  type: activity
+  canonical: "Copley Medal Award (1864)"
+  aliases: ["Copley Medal"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity burial-westminster-abbey-1882
+  type: activity
+  canonical: "Burial at Westminster Abbey (Apr 1882)"
+  aliases: ["Darwin's funeral", "Darwin's burial"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity welsh-geological-tour-1831
+  type: activity
+  canonical: "Welsh Geological Tour with Sedgwick (1831)"
+  aliases: ["Sedgwick tour"]
+  confidence: stated
+  source: autobiography
+
+@entity glen-roy-investigation-1838
+  type: activity
+  canonical: "Glen Roy Investigation (1838)"
+  aliases: ["Glen Roy paper"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity transmutation-notebooks-1837
+  type: activity
+  canonical: "Transmutation Notebooks (1837–1839)"
+  aliases: ["Species notebooks", "Red Notebook period"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity species-sketch-1842
+  type: activity
+  canonical: "1842 Species Sketch"
+  aliases: ["1842 sketch", "Pencil sketch"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity species-essay-1844
+  type: activity
+  canonical: "1844 Species Essay"
+  aliases: ["1844 essay"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity ternate-letter-crisis-1858
+  type: activity
+  canonical: "Wallace's Ternate Letter (Jun 1858)"
+  aliases: ["Ternate letter", "Wallace crisis"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity beetle-collecting
+  type: activity
+  canonical: "Beetle Collecting"
+  aliases: [Entomology, "Coleoptera collecting"]
+  confidence: stated
+  source: autobiography
+
+@entity pigeon-breeding
+  type: activity
+  canonical: "Pigeon Breeding"
+  aliases: ["Fancy pigeon keeping", "Pigeon fancying"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity barnacle-research-1846-1854
+  type: activity
+  canonical: "Barnacle Research (1846–1854)"
+  aliases: ["Cirripedia work", "Barnacle dissection"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity earthworm-experiments
+  type: activity
+  canonical: "Earthworm Experiments"
+  aliases: ["Worm observations"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity orchid-pollination-studies
+  type: activity
+  canonical: "Orchid Pollination Studies"
+  aliases: ["Orchid research"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity climbing-plant-experiments
+  type: activity
+  canonical: "Climbing Plant Experiments"
+  aliases: ["Tendril experiments"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity cross-fertilisation-experiments
+  type: activity
+  canonical: "Cross-Fertilisation Experiments"
+  aliases: ["Crossing experiments"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity expression-research
+  type: activity
+  canonical: "Expression of Emotions Research"
+  aliases: ["Emotion studies"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity insectivorous-plant-experiments
+  type: activity
+  canonical: "Insectivorous Plant Experiments"
+  aliases: ["Drosera experiments", "Sundew research"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity correspondence-network
+  type: activity
+  canonical: "Correspondence Network"
+  aliases: ["Darwin's letters", "Darwin's correspondence"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity sandwalk-daily-walks
+  type: activity
+  canonical: "Sandwalk Daily Walks"
+  aliases: ["Thinking walks"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity infant-observation-diary
+  type: activity
+  canonical: "Infant Observation Diary"
+  aliases: ["Baby diary", "Biographical sketch of an infant"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity natural-selection
+  type: concept
+  canonical: "Natural Selection"
+  aliases: [Selection, "Survival of the fittest (Spencer's term)"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity sexual-selection
+  type: concept
+  canonical: "Sexual Selection"
+  aliases: ["Mate selection"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity pangenesis
+  type: concept
+  canonical: "Pangenesis"
+  aliases: ["Provisional hypothesis of pangenesis", Gemmules]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity coral-reef-subsidence-theory
+  type: concept
+  canonical: "Coral Reef Subsidence Theory"
+  aliases: ["Atoll theory", "Coral subsidence"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity divergence-of-character
+  type: concept
+  canonical: "Principle of Divergence"
+  aliases: [Divergence, "Divergence of character"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity gradualism-biological
+  type: concept
+  canonical: "Gradualism"
+  aliases: ["Phyletic gradualism"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity common-descent
+  type: concept
+  canonical: "Common Descent"
+  aliases: ["Universal common descent", "Unity of type"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity artificial-selection
+  type: concept
+  canonical: "Artificial Selection"
+  aliases: ["Selective breeding", "Domestic selection"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity struggle-for-existence
+  type: concept
+  canonical: "Struggle for Existence"
+  aliases: ["Struggle for life"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity tree-of-life
+  type: concept
+  canonical: "Tree of Life"
+  aliases: ["Evolutionary tree", "Branching diagram"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity descent-with-modification
+  type: concept
+  canonical: "Descent with Modification"
+  aliases: ["Evolution by descent with modification"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity variation-under-domestication
+  type: concept
+  canonical: "Variation under Domestication"
+  aliases: ["Domestic variation"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity transmutation-of-species
+  type: concept
+  canonical: "Transmutation of Species"
+  aliases: ["Species transmutation", Transformism]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity blending-inheritance
+  type: concept
+  canonical: "Blending Inheritance"
+  aliases: ["Blending theory"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity use-and-disuse
+  type: concept
+  canonical: "Use and Disuse"
+  aliases: ["Inheritance of acquired characteristics (partial)"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity emotion-expression-universality
+  type: concept
+  canonical: "Universality of Emotional Expression"
+  aliases: ["Universal expressions"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity earthworm-bioturbation
+  type: concept
+  canonical: "Earthworm Bioturbation"
+  aliases: ["Worm-mediated soil formation"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity insectivorous-plant-mechanisms
+  type: concept
+  canonical: "Insectivorous Plant Mechanisms"
+  aliases: ["Carnivorous plant biology"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity circumnutation
+  type: concept
+  canonical: "Circumnutation"
+  aliases: ["Plant movement"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity cross-fertilisation-advantage
+  type: concept
+  canonical: "Cross-Fertilisation Advantage"
+  aliases: ["Hybrid vigour", "Outbreeding advantage"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity sexual-dimorphism
+  type: concept
+  canonical: "Sexual Dimorphism"
+  aliases: ["Sex differences"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity mate-choice
+  type: concept
+  canonical: "Mate Choice / Female Choice"
+  aliases: ["Female choice", "Intersexual selection"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity protective-coloration
+  type: concept
+  canonical: "Protective Coloration"
+  aliases: [Camouflage, "Cryptic coloration"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity mimicry
+  type: concept
+  canonical: "Mimicry"
+  aliases: ["Batesian mimicry", "Müllerian mimicry"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity geographical-distribution
+  type: concept
+  canonical: "Geographical Distribution"
+  aliases: [Biogeography]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity adaptive-radiation
+  type: concept
+  canonical: "Adaptive Radiation"
+  aliases: [Radiation, "Evolutionary radiation"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity speciation
+  type: concept
+  canonical: "Speciation"
+  aliases: ["Origin of species", "Species formation"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity principle-of-antithesis
+  type: concept
+  canonical: "Principle of Antithesis"
+  aliases: [Antithesis]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity serviceable-associated-habits
+  type: concept
+  canonical: "Serviceable Associated Habits"
+  aliases: ["Serviceable habits"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity direct-action-nervous-system
+  type: concept
+  canonical: "Direct Action of the Nervous System"
+  aliases: ["Nervous system overflow"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity entangled-bank
+  type: concept
+  canonical: "Entangled Bank"
+  aliases: ["Tangled bank"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity warm-little-pond
+  type: concept
+  canonical: "Warm Little Pond"
+  aliases: ["Origin of life speculation"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity abominable-mystery
+  type: concept
+  canonical: "Abominable Mystery"
+  aliases: ["Angiosperm radiation puzzle"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity vera-causa
+  type: concept
+  canonical: "Vera Causa"
+  aliases: ["True cause"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity uniformitarianism
+  type: concept
+  canonical: "Uniformitarianism"
+  aliases: [Actualism]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity special-creation
+  type: concept
+  canonical: "Special Creation"
+  aliases: ["Divine creation", "Separate creation"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity natural-theology
+  type: concept
+  canonical: "Natural Theology (Paley)"
+  aliases: ["Argument from design", "Watchmaker argument"]
+  confidence: stated
+  source: autobiography
+
+@entity malthusian-population-pressure
+  type: concept
+  canonical: "Malthusian Population Pressure"
+  aliases: ["Malthusian principle", "Population principle"]
+  confidence: stated
+  source: autobiography
+
+@entity heredity
+  type: concept
+  canonical: "Heredity"
+  aliases: [Inheritance]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity instinct
+  type: concept
+  canonical: "Instinct"
+  aliases: ["Innate behaviour"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity domestication-syndrome
+  type: concept
+  canonical: "Domestication Syndrome"
+  aliases: ["Domestic traits"]
+  confidence: inferred
+  source: darwin-correspondence
+
+@entity ecological-competition
+  type: concept
+  canonical: "Ecological Competition"
+  aliases: ["Interspecific competition", "Wedge metaphor"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity island-biogeography
+  type: concept
+  canonical: "Island Biogeography"
+  aliases: ["Oceanic island biology"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity homology
+  type: concept
+  canonical: "Homology"
+  aliases: ["Homologous structures"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity vestigial-structures
+  type: concept
+  canonical: "Vestigial Structures"
+  aliases: ["Rudimentary organs"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity embryological-evidence
+  type: concept
+  canonical: "Embryological Evidence for Evolution"
+  aliases: [Recapitulation, "Embryonic similarity"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity imperfection-of-geological-record
+  type: concept
+  canonical: "Imperfection of the Geological Record"
+  aliases: ["Incomplete fossil record"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity origin-of-species
+  type: project
+  canonical: "On the Origin of Species (1859)"
+  aliases: [Origin, "The Origin", "On the Origin of Species by Means of Natural Selection"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity voyage-of-the-beagle-book
+  type: project
+  canonical: "Journal of Researches / Voyage of the Beagle (1839)"
+  aliases: ["Voyage of the Beagle", "Journal of Researches"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity coral-reefs-book
+  type: project
+  canonical: "The Structure and Distribution of Coral Reefs (1842)"
+  aliases: ["Coral Reefs"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity volcanic-islands-book
+  type: project
+  canonical: "Geological Observations on Volcanic Islands (1844)"
+  aliases: ["Volcanic Islands"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity south-america-geology
+  type: project
+  canonical: "Geological Observations on South America (1846)"
+  aliases: ["South American geology"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity orchids-book
+  type: project
+  canonical: "On the Various Contrivances by which Orchids are Fertilised (1862)"
+  aliases: ["Orchids book", "Fertilisation of Orchids"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity variation-book
+  type: project
+  canonical: "The Variation of Animals and Plants under Domestication (1868)"
+  aliases: ["Variation under Domestication", Variation]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity descent-of-man
+  type: project
+  canonical: "The Descent of Man, and Selection in Relation to Sex (1871)"
+  aliases: ["Descent of Man", Descent]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity expression-of-emotions-book
+  type: project
+  canonical: "The Expression of the Emotions in Man and Animals (1872)"
+  aliases: ["Expression of Emotions", Expression]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity insectivorous-plants-book
+  type: project
+  canonical: "Insectivorous Plants (1875)"
+  aliases: ["Insectivorous Plants"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity cross-self-fertilisation-book
+  type: project
+  canonical: "The Effects of Cross and Self Fertilisation (1876)"
+  aliases: ["Cross and Self Fertilisation"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity different-forms-flowers
+  type: project
+  canonical: "The Different Forms of Flowers on Plants of the Same Species (1877)"
+  aliases: ["Forms of Flowers"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity power-of-movement-plants
+  type: project
+  canonical: "The Power of Movement in Plants (1880)"
+  aliases: ["Movement in Plants"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity vegetable-mould-worms
+  type: project
+  canonical: "The Formation of Vegetable Mould through the Action of Worms (1881)"
+  aliases: ["Worms book", "Vegetable Mould"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity autobiography
+  type: project
+  canonical: "The Autobiography of Charles Darwin (1876/1887)"
+  aliases: ["Darwin's Autobiography"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity zoology-of-beagle
+  type: project
+  canonical: "Zoology of the Voyage of HMS Beagle (1838–1843)"
+  aliases: ["Beagle Zoology"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity cirripedia-monograph-living
+  type: project
+  canonical: "A Monograph on the Sub-class Cirripedia — Living (1851, 1854)"
+  aliases: ["Living Cirripedia", "Barnacle monograph"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity cirripedia-monograph-fossil
+  type: project
+  canonical: "A Monograph on the Fossil Cirripedia (1851, 1854)"
+  aliases: ["Fossil Cirripedia"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity big-species-book
+  type: project
+  canonical: "Natural Selection (the 'Big Species Book')"
+  aliases: ["Big Book", "Natural Selection manuscript"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity proving-natural-selection
+  type: goal
+  canonical: "Establishing Natural Selection as Mechanism of Evolution"
+  aliases: ["Species theory"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity understanding-coral-reefs
+  type: goal
+  canonical: "Understanding Coral Reef Formation"
+  aliases: ["Coral reef theory"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity complete-barnacle-taxonomy
+  type: goal
+  canonical: "Complete Barnacle Taxonomy"
+  aliases: ["Cirripedia project"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity domestic-breeding-evidence
+  type: goal
+  canonical: "Assembling Domestic Breeding Evidence"
+  aliases: ["Breeding evidence"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity understanding-human-evolution
+  type: goal
+  canonical: "Understanding Human Origins"
+  aliases: ["Human descent"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity understanding-emotion-expression
+  type: goal
+  canonical: "Understanding Emotional Expression"
+  aliases: ["Expression research goal"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity understanding-plant-movement
+  type: goal
+  canonical: "Understanding Plant Movement"
+  aliases: ["Plant movement research"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity establishing-transmutation-evidence
+  type: goal
+  canonical: "Establishing Evidence for Transmutation"
+  aliases: ["Species mutability evidence"]
+  confidence: stated
+  source: darwin-correspondence
+
+@entity gentlemanly-naturalist-career
+  type: goal
+  canonical: "Career as a Naturalist"
+  aliases: ["Naturalist career"]
+  confidence: stated
+  source: autobiography
+
+@entity country-retirement-for-health
+  type: goal
+  canonical: "Rural Retirement for Health"
+  aliases: ["Down House retreat"]
+  confidence: stated
+  source: darwin-correspondence
+
+@period beagle-south-america (1832-1835)
+
+  @event arrival-bahia
+    when: 1832-02-29
+    where: bahia-brazil
+    source: beagle-diary
+    confidence: stated
+    relates: slavery-opposition
+
+    description:
+      First landfall in South America. Darwin experienced
+      ecstatic rapture at tropical forest, writing that his
+      mind was a chaos of delight. He explicitly compared the
+      reality to Humboldt's descriptions and found them
+      validated. Simultaneously witnessed the horrors of
+      Brazilian slavery, triggering a furious quarrel with
+      FitzRoy who defended the institution.
+
+    @participant charles-darwin
+      role: naturalist experiencing first tropical landfall
+      psych
+        felt: ecstasy, wonder, moral-outrage, homesickness
+        pattern: sublime-encounter
+        mechanism: Humboldt's prose + Paley's natural theology → primed for tropical wonder → reality exceeded even heightened expectations → overwhelming sensory-intellectual fusion
+        trigger: stepping into Brazilian tropical forest for the first time
+        contrast: rapture at nature vs revulsion at human slavery witnessed in the same days
+        computed
+          appraisal valence=0.9 novelty=1.0 certainty=0.5 control=0.3
+          emotion awe(0.95) joy(0.9) disgust(0.8) anger(0.7)
+          caps-input openness=high agreeableness=high
+          evidence-weight high
+
+    @participant robert-fitzroy
+      role: captain defending slaveholders' perspective
+      psych
+        felt: righteous-certainty, irritation
+        mechanism: aristocratic worldview + paternalist reading of slavery → dismissed Darwin's objections → erupted in anger
+        trigger: Darwin challenged a slaveholder's claim that slaves were content
+
+    grounds: charles-darwin(moral-sensitivity), robert-fitzroy(volatile-temperament)
+
+  @event slavery-quarrel-with-fitzroy
+    when: 1832-03
+    where: bahia-brazil
+    source: beagle-diary
+    confidence: stated
+    relates: slavery-opposition
+
+    description:
+      FitzRoy described a slaveholder who summoned his slaves
+      to ask if they wished to be free, and they said no.
+      Darwin asked whether the answer of slaves in the
+      presence of their master could be trusted. FitzRoy
+      exploded in fury and banished Darwin from his table.
+      Officers rallied to Darwin; FitzRoy later apologised.
+      The incident revealed irreconcilable moral frameworks
+      between the two men bound together by the voyage.
+
+    @participant charles-darwin
+      role: challenger of slavery's moral legitimacy
+      psych
+        felt: moral-conviction, fear-of-consequences, relief
+        pattern: principled-confrontation
+        mechanism: Wedgwood abolitionist heritage + direct witness of cruelty → compelled to challenge → risked entire voyage position → vindicated when FitzRoy backed down
+        trigger: FitzRoy's naive acceptance of slaveholder testimony
+        contrast: Darwin's physical dependence on FitzRoy vs moral independence from him
+
+    @participant robert-fitzroy
+      role: captain who erupted then retreated
+      psych
+        felt: fury, embarrassment, contrition
+        pattern: explosive-then-remorseful
+        mechanism: perceived challenge to authority → disproportionate rage → social isolation from officers → forced reconciliation
+        trigger: Darwin's quietly devastating logical point about coerced testimony
+
+    grounds: charles-darwin(abolitionist-heritage), robert-fitzroy(volatile-temperament)
+
+  @event mccormick-departure
+    when: 1832-04
+    where: rio-de-janeiro
+    source: beagle-diary
+    confidence: stated
+    relates: beagle-voyage
+
+    description:
+      Ship's surgeon Robert McCormick left the Beagle at Rio
+      de Janeiro, officially invalided home but in reality
+      driven out by professional humiliation. Darwin's status
+      as gentleman naturalist and FitzRoy's cabin companion
+      had usurped the collecting role McCormick expected as
+      ship's surgeon. McCormick's departure removed the only
+      rival claim to naturalist authority aboard.
+
+    @participant robert-mccormick
+      role: displaced surgeon-naturalist departing in resentment
+      psych
+        felt: humiliation, bitterness, professional-injury
+        mechanism: expected naturalist role by naval convention → class system placed Darwin above him → collecting priority given to Darwin → no recourse but departure
+        trigger: accumulating slights over four months; specimens taken by Darwin not him
+
+    @participant charles-darwin
+      role: beneficiary of class privilege; relieved
+      psych
+        felt: relief, mild-guilt, liberation
+        mechanism: awareness that his gentleman status displaced McCormick → uncomfortable recognition of privilege → offset by liberated access to full collecting authority
+        contrast: Darwin's discomfort with the unfairness vs practical relief at sole naturalist status
+
+    grounds: robert-mccormick(professional-pride), charles-darwin(class-privilege)
+
+  @event rio-de-janeiro-collecting
+    when: 1832-04 to 1832-07
+    where: rio-de-janeiro
+    source: beagle-diary
+    confidence: stated
+    relates: beagle-voyage
+
+    description:
+      Extended stay at Rio. Darwin rented a cottage at
+      Botofogo Bay and made daily excursions into Tijuca
+      forest. Collected insects, birds, and marine
+      invertebrates in astonishing tropical profusion. Wrote
+      rapturous letters to Henslow describing specimens.
+      Also witnessed a slave woman throwing herself from a
+      cliff rather than be recaptured.
+
+    @participant charles-darwin
+      role: collector and observer in tropical profusion
+      psych
+        felt: scientific-intoxication, moral-anguish, loneliness
+        pattern: dual-consciousness
+        mechanism: overwhelming biodiversity → collector's euphoria → punctuated by slavery's violence → inability to reconcile beauty of nature with cruelty of human systems
+        trigger: each day's collecting haul; each encounter with enslaved people
+        computed
+          appraisal valence=0.4 novelty=0.9 certainty=0.4 control=0.3
+          emotion curiosity(0.95) disgust(0.7) sadness(0.6)
+
+    grounds: charles-darwin(moral-sensitivity), charles-darwin(collector-passion)
+
+  @event punta-alta-fossil-discovery
+    when: 1832-09 to 1832-10
+    where: punta-alta
+    source: beagle-diary
+    confidence: stated
+    relates: uniformitarianism
+
+    description:
+      At Punta Alta near Bahía Blanca, Darwin excavated
+      gigantic fossil bones from a gravel cliff: giant ground
+      sloth, glyptodon armour, toxodon, and megatherium
+      fragments. These extinct South American mammals
+      resembled living species on the same continent — an
+      observation that would later become powerful evidence
+      for transmutation through the law of succession of
+      types. Darwin was electrified by the finds.
+
+    @participant charles-darwin
+      role: fossil excavator experiencing intellectual breakthrough
+      psych
+        felt: exhilaration, awe, puzzlement, ambition
+        pattern: empirical-revelation
+        mechanism: Lyellian geological framework + discovery of giant extinct mammals resembling living South American forms → nascent question about species replacement → not yet transmutation but the seed of the idea
+        trigger: extracting enormous bones from sedimentary cliff face
+        contrast: thrilling discovery vs inability to explain what it meant within existing theoretical framework
+        computed
+          appraisal valence=0.9 novelty=1.0 certainty=0.3 control=0.5
+          emotion excitement(0.95) curiosity(0.9) wonder(0.85)
+          caps-input openness=high conscientiousness=high
+          evidence-weight high
+
+    grounds: charles-darwin(geological-training), charles-lyell(uniformitarian-framework)
+
+  @event tierra-del-fuego-first-contact
+    when: 1832-12 to 1833-02
+    where: tierra-del-fuego
+    source: beagle-diary
+    confidence: stated
+    relates: understanding-human-evolution
+
+    description:
+      First extended encounter with indigenous Fuegians.
+      Darwin was shocked by the apparent gap between the
+      Anglicised Fuegians aboard ship and their wild
+      compatriots ashore. He described the Fuegians as the
+      most miserable creatures he had ever seen, yet was
+      simultaneously struck by their intelligence and
+      adaptability. The encounter destabilised his assumptions
+      about civilisation and human nature. The missionary
+      Matthews was landed with Jemmy Button, York Minster,
+      and Fuegia Basket, but his mission collapsed within
+      days as the Fuegians stripped the settlement.
+
+    @participant charles-darwin
+      role: observer profoundly disturbed by human variation
+      psych
+        felt: shock, compassion, intellectual-vertigo, cultural-dissonance
+        pattern: worldview-fracture
+        mechanism: English upbringing assumed civilisation as natural state → confronted with humans living in conditions he found incomprehensible → forced to question whether the gap was innate or circumstantial → early seed of thinking about human descent
+        trigger: face-to-face encounter with naked Fuegians in winter sleet
+        contrast: horror at their condition alongside recognition of their full humanity and intelligence
+        computed
+          appraisal valence=-0.3 novelty=1.0 certainty=0.2 control=0.1
+          emotion shock(0.9) compassion(0.7) fear(0.5) curiosity(0.8)
+          caps-input openness=high agreeableness=high neuroticism=moderate
+          evidence-weight high
+
+    @participant jemmy-button
+      role: Anglicised Fuegian returning to homeland
+      psych
+        felt: anxiety, displacement, torn-loyalty
+        mechanism: three years of English life → genuine attachment to English customs and companions → returned to a world that no longer felt like home → yet blood ties reasserted themselves
+        trigger: sight of homeland and kin after years of absence
+
+    @participant richard-matthews
+      role: missionary whose faith was tested by reality
+      psych
+        felt: naive-confidence, then terror, then defeat
+        mechanism: missionary zeal assumed cultural superiority would prevail → Fuegians took everything → abandoned within days → faith in civilising mission shattered
+
+    grounds: charles-darwin(cultural-assumptions), jemmy-button(cultural-displacement)
+
+  @event pampas-ride-with-gauchos
+    when: 1833-08 to 1833-10
+    where: pampas
+    source: beagle-diary
+    confidence: stated
+    relates: juan-manuel-de-rosas
+
+    description:
+      Darwin rode overland across the Argentine pampas with
+      gaucho companions and under the protection of General
+      Rosas's soldiers during the Conquest of the Desert
+      campaign. He collected fossils, observed the rhea that
+      would bear his name, and experienced the vast grasslands
+      that shaped his later thinking about geographical
+      distribution. He admired the gauchos' skills while
+      growing uneasy at the military campaign against
+      indigenous peoples.
+
+    @participant charles-darwin
+      role: naturalist-adventurer on horseback
+      psych
+        felt: physical-freedom, masculine-exhilaration, moral-ambivalence, scientific-alertness
+        pattern: frontier-immersion
+        mechanism: escape from ship confinement → riding across vast landscapes → gaucho culture's freedom and competence → intoxicating contrast to English gentility → complicated by witnessing indigenous extermination
+        trigger: open pampas after months of shipboard confinement
+        contrast: boyish adventure alongside awareness of genocide
+        computed
+          appraisal valence=0.6 novelty=0.8 certainty=0.4 control=0.6
+          emotion exhilaration(0.8) curiosity(0.7) moral-unease(0.5)
+
+    @participant juan-manuel-de-rosas
+      role: authoritarian governor whose soldiers provided Darwin's escort
+      psych
+        felt: political-confidence, ruthlessness
+        mechanism: military strongman consolidating power → war against indigenous peoples served territorial ambition → Darwin was a useful English contact
+
+    grounds: charles-darwin(adventurous-spirit), juan-manuel-de-rosas(military-authority)
+
+  @event rhea-discovery-patagonia
+    when: 1834-01
+    where: patagonia
+    source: voyage-of-the-beagle
+    confidence: stated
+    relates: rhea-darwinii
+
+    description:
+      Darwin had been told of a smaller second species of
+      rhea by gauchos. When a specimen was shot and partly
+      eaten before Darwin recognised it at dinner, he
+      salvaged the remains — head, neck, legs, and large
+      feathers — and sent them to Gould in London, who
+      described it as Rhea darwinii. The two rhea species
+      occupied overlapping but distinct ranges in Patagonia,
+      an observation of geographic replacement that later
+      supported transmutation thinking.
+
+    @participant charles-darwin
+      role: naturalist who nearly ate his own discovery
+      psych
+        felt: sudden-recognition, self-reproach, excitement, amusement
+        pattern: accidental-discovery
+        mechanism: had been searching for the second rhea → it was served for dinner → moment of horrified recognition → scrambled to save remains → humiliation at the near-miss became a celebrated anecdote
+        trigger: mid-meal realisation that the bird on his plate was the specimen he had been seeking
+        computed
+          appraisal valence=0.6 novelty=0.9 certainty=0.7 control=0.2
+          emotion surprise(0.95) amusement(0.6) excitement(0.8) chagrin(0.5)
+
+    grounds: charles-darwin(pattern-recognition), rhea-darwinii(geographic-replacement)
+
+  @event falkland-islands-warrah
+    when: 1833-03
+    where: falkland-islands
+    source: voyage-of-the-beagle
+    confidence: stated
+    relates: warrah-fox
+
+    description:
+      Darwin collected specimens of the Falkland Islands
+      wolf (warrah), noting its extraordinary tameness. He
+      predicted it would soon be extinct due to this very
+      fearlessness — a prediction fulfilled by 1876. The
+      animal's isolation and lack of fear of humans
+      illustrated principles of island biogeography that
+      would later inform his species thinking.
+
+    @participant charles-darwin
+      role: collector and prophet of extinction
+      psych
+        felt: scientific-interest, foreboding, sadness
+        pattern: prophetic-observation
+        mechanism: observed extreme tameness → recognised vulnerability → predicted extinction → early encounter with island endemism as a pattern
+        trigger: warrah approaching humans without fear, easily killed
+        computed
+          appraisal valence=-0.1 novelty=0.7 certainty=0.6 control=0.1
+          emotion melancholy(0.5) curiosity(0.7) foreboding(0.6)
+
+    grounds: charles-darwin(ecological-intuition), warrah-fox(island-tameness)
+
+  @event return-to-fuegians
+    when: 1834-03
+    where: tierra-del-fuego
+    source: voyage-of-the-beagle
+    confidence: stated
+    relates: understanding-human-evolution
+
+    description:
+      On a return visit to Tierra del Fuego, Darwin
+      encountered Jemmy Button again. Jemmy had reverted
+      to indigenous life — thin, nearly naked, hair matted.
+      Yet he was cheerful, spoke some English, and had a wife.
+      York Minster had reportedly robbed Jemmy and
+      disappeared. The scene profoundly moved Darwin and
+      deepened his questions about the nature of civilisation
+      and what separated human populations.
+
+    @participant charles-darwin
+      role: observer confronting the impermanence of civilisation
+      psych
+        felt: grief, philosophical-vertigo, compassion, admiration
+        pattern: civilisation-questioned
+        mechanism: remembered the well-dressed English-speaking Jemmy → confronted with his reversion → forced to ask whether English civilisation was inherently superior or merely circumstantial → Jemmy's evident contentment challenged assumptions
+        trigger: seeing Jemmy naked and thin yet apparently happy
+        contrast: deep sadness at the transformation vs respect for Jemmy's autonomous choice
+        computed
+          appraisal valence=-0.3 novelty=0.6 certainty=0.2 control=0.0
+          emotion sadness(0.8) compassion(0.7) philosophical-wonder(0.6)
+          caps-input openness=high agreeableness=high
+          evidence-weight high
+
+    @participant jemmy-button
+      role: re-indigenised Fuegian greeting old companions
+      psych
+        felt: warmth, dignity, divided-loyalty
+        mechanism: chose his people over English life → maintained affection for shipmates → showed no shame at reversion → asserted agency
+        trigger: sight of the Beagle returning to his waters
+
+    grounds: charles-darwin(humanitarian-instinct), jemmy-button(cultural-resilience)
+
+  @event valparaiso-illness
+    when: 1834-09 to 1834-10
+    where: valparaiso
+    source: beagle-diary
+    confidence: stated
+    relates: chronic-illness
+
+    description:
+      Darwin fell seriously ill at Valparaíso, confined to
+      bed for weeks. The nature of the illness is debated —
+      possibly an early bout of what would become his chronic
+      condition, or perhaps a parasitic infection from a
+      Benchuca bug bite. He was nursed by an old schoolfellow,
+      Richard Corfield. The illness was severe enough that
+      Darwin considered abandoning the voyage.
+
+    @participant charles-darwin
+      role: patient confronting physical limits
+      psych
+        felt: vulnerability, frustration, doubt, homesickness
+        pattern: illness-as-crisis
+        mechanism: months of physical exertion → body collapsed → forced dependency → contemplation of abandoning the voyage → recovered but pattern of illness established
+        trigger: cumulative physical strain of overland travel and collecting
+        contrast: extraordinary physical resilience of previous months vs sudden incapacity
+        computed
+          appraisal valence=-0.7 novelty=0.3 certainty=0.3 control=0.1
+          emotion anxiety(0.8) frustration(0.7) homesickness(0.6) despair(0.4)
+
+    grounds: charles-darwin(physical-vulnerability), chronic-illness(onset-pattern)
+
+  @event concepcion-earthquake
+    when: 1835-02-20
+    where: concepcion
+    source: beagle-diary
+    confidence: stated
+    relates: uniformitarianism
+
+    description:
+      Darwin experienced the devastating Concepción
+      earthquake while ashore at Valdivia, then surveyed the
+      aftermath at Concepción. He found the coastline raised
+      by several feet, mussel beds now above the high tide
+      line. The observation provided dramatic confirmation of
+      Lyell's uniformitarian geology — the same forces that
+      shaped mountains in deep time were visibly at work in a
+      single event. Darwin was intellectually electrified even
+      as he was shaken by the destruction.
+
+    @participant charles-darwin
+      role: geological observer witnessing Lyellian theory confirmed
+      psych
+        felt: terror, intellectual-triumph, compassion, awe
+        pattern: theory-validated-by-catastrophe
+        mechanism: Lyell's Principles predicted gradual uplift → earthquake raised coast before Darwin's eyes → theory and reality fused → simultaneously horrified by human suffering in ruined city
+        trigger: standing on newly raised coastline with marine shells at his feet
+        contrast: intellectual exhilaration at geological proof vs empathy for earthquake victims
+        computed
+          appraisal valence=0.5 novelty=0.9 certainty=0.8 control=0.1
+          emotion awe(0.9) excitement(0.8) fear(0.6) compassion(0.5)
+          caps-input openness=high conscientiousness=high
+          evidence-weight high
+
+    grounds: charles-lyell(uniformitarianism), charles-darwin(geological-training)
+
+  @event andes-crossing
+    when: 1835-03 to 1835-04
+    where: andes-mountains
+    source: beagle-diary
+    confidence: stated
+    relates: uniformitarianism
+
+    description:
+      Darwin made multiple crossings of the Andes on
+      muleback, finding marine fossils at over 12,000 feet.
+      Petrified trees stood where forests once grew at sea
+      level. He experienced the full grandeur of geological
+      deep time made tangible — ocean floors lifted to
+      mountaintops. These were the peak physical and
+      intellectual experiences of the entire voyage.
+
+    @participant charles-darwin
+      role: geologist at the summit of his field experience
+      psych
+        felt: sublime-wonder, physical-triumph, intellectual-certainty, solitude
+        pattern: peak-experience
+        mechanism: months of Lyellian observation → culminated in finding ocean fossils atop mountains → geological time became viscerally real → felt himself standing at the intersection of deep time and present moment
+        trigger: holding marine shells at 12,000 feet above sea level
+        contrast: physical exhaustion and altitude sickness vs transcendent intellectual joy
+        computed
+          appraisal valence=0.95 novelty=0.9 certainty=0.8 control=0.5
+          emotion sublime-awe(0.95) triumph(0.8) solitude(0.5)
+          caps-input openness=high extraversion=moderate
+          evidence-weight high
+
+    grounds: charles-darwin(geological-vision), uniformitarianism(deep-time)
+
+  @event galapagos-arrival
+    when: 1835-09-15
+    where: chatham-island-san-cristobal
+    source: beagle-diary
+    confidence: stated
+    relates: island-biogeography
+
+    description:
+      The Beagle arrived at the Galápagos archipelago.
+      Darwin's first impression was of a desolate volcanic
+      landscape — black lava, stunted vegetation, oppressive
+      heat. He described it as resembling the cultivated
+      parts of the infernal regions. Yet the tameness of the
+      animals and the peculiar endemic species would over five
+      weeks plant the seeds of his species thinking.
+
+    @participant charles-darwin
+      role: naturalist arriving at the crucible of his theory
+      psych
+        felt: disappointment, curiosity, discomfort, gradual-fascination
+        pattern: unpromising-beginning
+        mechanism: expected lush tropical island → found stark volcanic wasteland → initial aesthetic disappointment → gradually noticed the strangeness of the fauna → tameness and endemism began accumulating as data
+        trigger: first view of black lava fields and leafless scrub
+        contrast: ugly landscape vs extraordinary biological significance that Darwin did not yet fully grasp
+        computed
+          appraisal valence=0.0 novelty=0.7 certainty=0.3 control=0.4
+          emotion disappointment(0.5) curiosity(0.6) discomfort(0.4)
+
+    grounds: charles-darwin(aesthetic-expectations), galapagos-islands(volcanic-desolation)
+
+  @event lawson-tortoise-revelation
+    when: 1835-09
+    where: charles-island-floreana
+    source: voyage-of-the-beagle
+    confidence: stated
+    relates: darwins-finches
+
+    description:
+      Vice-governor Nicholas Lawson told Darwin that he could
+      identify which island a giant tortoise came from by the
+      shape of its shell. Darwin recorded the remark but did
+      not immediately grasp its significance. He had not been
+      consistently labelling his finch specimens by island
+      either. Only later, after Gould's identification of the
+      finches as distinct species, did Lawson's casual remark
+      become a pivotal datum in the transmutation argument.
+
+    @participant charles-darwin
+      role: naturalist hearing a clue he almost missed
+      psych
+        felt: polite-interest, partial-comprehension, later-regret
+        pattern: delayed-recognition
+        mechanism: Lawson's offhand comment about tortoise variation → Darwin recorded but did not act on it → failed to label specimens by island → only recognised significance retrospectively → became a cautionary tale about the gap between observation and theory
+        trigger: Lawson's casual remark during a social visit
+        contrast: the simplicity of the observation vs the enormity of its theoretical implications
+        computed
+          appraisal valence=0.3 novelty=0.5 certainty=0.3 control=0.5
+          emotion mild-interest(0.5) later-regret(0.7)
+          evidence-weight high
+
+    @participant nicholas-lawson
+      role: local official making an offhand observation of enormous consequence
+      psych
+        felt: local-knowledge-pride, nonchalance
+        mechanism: years of observing tortoises → pattern was obvious to residents → no sense that the observation had theoretical import
+
+    grounds: nicholas-lawson(local-knowledge), charles-darwin(incomplete-labelling)
+
+  @event james-island-collecting
+    when: 1835-10
+    where: james-island-santiago
+    source: beagle-diary
+    confidence: stated
+    relates: darwins-finches
+
+    description:
+      Nine-day camp on James Island (Santiago) — Darwin's
+      most intensive Galápagos collecting. He gathered finches,
+      mockingbirds, land iguanas, marine iguanas, insects, and
+      plants. The mockingbirds from different islands were
+      visibly distinct, and Darwin did label these by island.
+      This collection would become the empirical foundation
+      for Gould's later identification of the finches as
+      separate species.
+
+    @participant charles-darwin
+      role: intensive collector assembling the evidence he did not yet understand
+      psych
+        felt: methodical-focus, growing-unease, excitement
+        pattern: data-before-theory
+        mechanism: accumulating specimens that did not fit the special creation framework → mockingbird variation across islands was hard to ignore → intuitive sense that something important was happening → but lacked the theoretical frame to articulate it
+        trigger: comparing mockingbirds from different islands and finding consistent differences
+        computed
+          appraisal valence=0.6 novelty=0.8 certainty=0.3 control=0.5
+          emotion curiosity(0.9) unease(0.5) anticipation(0.7)
+          caps-input openness=high conscientiousness=high
+          evidence-weight high
+
+    grounds: charles-darwin(systematic-collecting), darwins-finches(adaptive-radiation)
+
+  @event family-correspondence-during-voyage
+    when: 1832 to 1835
+    where: hms-beagle
+    source: darwin-correspondence
+    confidence: stated
+    relates: correspondence-network
+
+    description:
+      Throughout the South American years Darwin maintained
+      an extensive correspondence with his family at The
+      Mount. His sisters — particularly Caroline, Susan, and
+      Catherine — wrote regularly, forwarding news, books,
+      and encouragement. His father sent money. Letters took
+      months to arrive and cross, creating an asynchronous
+      emotional landscape in which Darwin could be elated by
+      tropical collecting while reading of mundane Shropshire
+      life, or homesick while his family read of his
+      adventures weeks after the fact.
+
+    @participant charles-darwin
+      role: distant son and brother sustaining family bonds by letter
+      psych
+        felt: homesickness, gratitude, loneliness, determination
+        pattern: epistolary-attachment
+        mechanism: physical separation from family → letters became lifeline → each mail packet was emotionally intense → oscillation between adventure and longing for home
+        trigger: arrival of mail packets at ports of call
+        computed
+          appraisal valence=0.3 novelty=0.2 certainty=0.4 control=0.2
+          emotion longing(0.7) gratitude(0.6) homesickness(0.6) love(0.8)
+
+    @participant caroline-darwin
+      role: eldest sister serving as surrogate mother by post
+      psych
+        felt: maternal-worry, pride, longing
+        mechanism: had partly raised Charles after their mother's death → maintained caretaking role through letters → alternated between pride in his adventures and anxiety for his safety
+
+    @participant susan-elizabeth-darwin
+      role: family correspondent and household manager
+      psych
+        felt: sisterly-affection, dutiful-care
+        mechanism: managed The Mount in father's orbit → sent practical updates and emotional support
+
+    @participant emily-catherine-darwin
+      role: youngest sister and regular correspondent
+      psych
+        felt: admiration, longing, vicarious-excitement
+        mechanism: closest in age to Charles → lived voyage vicariously through his letters
+
+    @participant robert-waring-darwin
+      role: distant father providing financial support
+      psych
+        felt: paternal-anxiety, grudging-pride, financial-generosity
+        pattern: practical-love
+        mechanism: initial opposition to voyage → converted by results → expressed care through money rather than emotional words → worried but increasingly proud
+        contrast: earlier dismissal of Charles as idle sportsman vs dawning recognition of his son's gifts
+
+    grounds: charles-darwin(family-attachment), caroline-darwin(maternal-substitute)
+
+  @event henslow-correspondence
+    when: 1832 to 1835
+    where: hms-beagle
+    source: darwin-correspondence
+    confidence: stated
+    relates: john-stevens-henslow
+
+    description:
+      Darwin sent regular specimen shipments and long letters
+      to Henslow in Cambridge. Henslow read extracts to the
+      Cambridge Philosophical Society and arranged for some to
+      be printed. Without Darwin's knowledge, his reputation
+      was being built in England while he collected in South
+      America. Henslow's replies provided scientific guidance,
+      encouragement, and the assurance that Darwin's work was
+      valued by the community he most respected.
+
+    @participant charles-darwin
+      role: protégé building a scientific reputation he did not yet know he had
+      psych
+        felt: gratitude, need-for-validation, intellectual-companionship, anxiety
+        pattern: mentorship-sustained-by-faith
+        mechanism: sent specimens and observations into the void of oceanic delay → each reply from Henslow validated months of work → Henslow's approval was the standard Darwin measured himself against
+        trigger: each letter from Henslow confirming the value of his collections
+        computed
+          appraisal valence=0.7 novelty=0.3 certainty=0.5 control=0.4
+          emotion gratitude(0.8) pride(0.6) anxiety(0.4)
+
+    @participant john-stevens-henslow
+      role: mentor promoting his protégé's reputation in absentia
+      psych
+        felt: scientific-excitement, pedagogical-pride
+        mechanism: recognised quality of Darwin's observations → publicised them → shaped how the scientific community would receive Darwin on his return
+
+    grounds: john-stevens-henslow(mentorship), charles-darwin(need-for-approval)
+
+  @event lyell-intellectual-companion
+    when: 1832 to 1835
+    where: hms-beagle
+    source: beagle-diary
+    confidence: stated
+    relates: uniformitarianism
+
+    description:
+      Darwin received the successive volumes of Lyell's
+      Principles of Geology during the voyage. Volume 1 was
+      a gift from FitzRoy at departure; volumes 2 and 3
+      arrived at ports of call. Lyell became Darwin's most
+      important intellectual companion despite never being
+      physically present. Every geological observation Darwin
+      made was filtered through the Lyellian lens of
+      uniformitarianism and deep time.
+
+    @participant charles-darwin
+      role: student of Lyell's textual presence
+      psych
+        felt: intellectual-devotion, interpretive-confidence, gratitude
+        pattern: textual-apprenticeship
+        mechanism: Lyell's framework gave Darwin a way to read landscapes → each new geological formation confirmed the method → by the Andes crossing Darwin was a fully Lyellian geologist → the method would later transfer from geology to biology
+        trigger: each new geological formation interpreted through Lyellian principles
+        contrast: Lyell's anti-transmutation stance vs the transmutation implications Darwin would eventually draw from Lyellian methods
+        computed
+          appraisal valence=0.8 novelty=0.5 certainty=0.7 control=0.6
+          emotion intellectual-devotion(0.9) confidence(0.7)
+
+    grounds: charles-lyell(uniformitarianism), charles-darwin(geological-training)
+
+  @event fanny-owen-loss
+    when: 1833
+    where: hms-beagle
+    source: darwin-correspondence
+    confidence: stated
+    relates: fanny-owen
+
+    description:
+      Darwin received news that Fanny Owen, with whom he had
+      conducted a flirtatious pre-voyage attachment, had
+      married Robert Biddulph. The letter arrived at a South
+      American port, delivering personal loss amid the
+      excitement of exploration. Though not a formal
+      engagement, the loss stung and contributed to Darwin's
+      emotional maturation during the voyage years.
+
+    @participant charles-darwin
+      role: rejected suitor receiving news at sea
+      psych
+        felt: loss, wistfulness, wounded-pride, philosophical-resignation
+        pattern: romantic-closure-at-distance
+        mechanism: pre-voyage flirtation left unresolved → long separation made closure impossible → news of marriage arrived as fait accompli → forced to absorb the loss privately aboard ship
+        trigger: letter from home reporting Fanny's marriage
+        computed
+          appraisal valence=-0.5 novelty=0.4 certainty=0.9 control=0.0
+          emotion sadness(0.6) wounded-pride(0.5) resignation(0.4)
+
+    grounds: fanny-owen(romantic-interest), charles-darwin(emotional-vulnerability)
+
+  @event coral-reef-theory-formation
+    when: 1834 to 1835
+    where: hms-beagle
+    source: beagle-diary
+    confidence: stated
+    relates: coral-reef-subsidence-theory
+
+    description:
+      During the South American years Darwin began
+      formulating his coral reef subsidence theory — the idea
+      that atolls form as fringing reefs grow upward while
+      volcanic islands slowly subside. Remarkably, he
+      developed the theory before observing a coral atoll,
+      working from Lyellian principles and published accounts.
+      This would become his first major original theoretical
+      contribution.
+
+    @participant charles-darwin
+      role: theorist working ahead of his own observations
+      psych
+        felt: intellectual-daring, theoretical-pleasure, anticipation
+        pattern: theory-before-evidence
+        mechanism: Lyellian subsidence framework + published accounts of reef morphology → deduced atoll formation from first principles → eagerly anticipated testing the theory when the Beagle reached coral seas
+        trigger: reading accounts of coral reef morphology while applying Lyellian geology
+        computed
+          appraisal valence=0.8 novelty=0.8 certainty=0.5 control=0.6
+          emotion intellectual-pleasure(0.8) anticipation(0.7) pride(0.5)
+
+    grounds: charles-darwin(theoretical-boldness), charles-lyell(uniformitarianism)
+
+  @event darwin-identity-transformation
+    when: 1832 to 1835
+    where: hms-beagle
+    source: autobiography
+    confidence: inferred
+    relates: gentlemanly-naturalist-career
+
+    description:
+      Over the South American years Darwin underwent a
+      profound identity transformation. He departed England
+      as an aimless Cambridge graduate whose father called
+      him idle and whose only distinction was beetle
+      collecting. By the time the Beagle left South American
+      waters, he was a seasoned field geologist, a systematic
+      collector, and a nascent theorist whose reputation was
+      already growing in England through Henslow's advocacy.
+      The voyage was not merely a scientific education but a
+      psychological individuation.
+
+    @participant charles-darwin
+      role: young man becoming a scientist
+      psych
+        felt: growing-confidence, purpose, belonging, intellectual-identity
+        pattern: individuation-through-vocation
+        mechanism: escaped father's domination and Cambridge's idle socialising → physical hardship and intellectual challenge forged new identity → each discovery reinforced sense of calling → letters from Henslow confirmed external validation → by 1835 Darwin knew what he was
+        trigger: cumulative effect of three years of independent fieldwork
+        contrast: the uncertain boy who boarded at Plymouth vs the assured naturalist who left South American waters
+        computed
+          appraisal valence=0.8 novelty=0.5 certainty=0.7 control=0.7
+          emotion confidence(0.8) purpose(0.9) gratitude(0.6) independence(0.7)
+          caps-input openness=high conscientiousness=high neuroticism=decreasing
+          evidence-weight high
+
+    grounds: charles-darwin(late-blooming), john-stevens-henslow(mentorship), robert-waring-darwin(paternal-pressure)
