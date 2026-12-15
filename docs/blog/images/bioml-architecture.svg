@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#3b82f6"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="400" y="30" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e293b">BioML Architecture</text>
+
+  <!-- Old pipeline (top, greyed) -->
+  <text x="400" y="65" text-anchor="middle" font-size="12" fill="#94a3b8" font-style="italic">Old pipeline (two lossy steps)</text>
+  <rect x="40" y="80" width="140" height="40" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="110" y="105" text-anchor="middle" font-size="12" fill="#94a3b8">Inventory</text>
+  <line x1="180" y1="100" x2="230" y2="100" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="240" y="80" width="140" height="40" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="310" y="105" text-anchor="middle" font-size="12" fill="#94a3b8">Prose Biography</text>
+  <line x1="380" y1="100" x2="430" y2="100" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="410" y="90" font-size="9" fill="#ef4444">lossy</text>
+  <rect x="440" y="80" width="140" height="40" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="510" y="105" text-anchor="middle" font-size="12" fill="#94a3b8">Extraction</text>
+  <line x1="580" y1="100" x2="630" y2="100" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="610" y="90" font-size="9" fill="#ef4444">lossy</text>
+  <rect x="640" y="80" width="120" height="40" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="700" y="105" text-anchor="middle" font-size="12" fill="#94a3b8">Connectome</text>
+
+  <!-- Divider -->
+  <line x1="40" y1="140" x2="760" y2="140" stroke="#e2e8f0" stroke-dasharray="4"/>
+
+  <!-- New pipeline (bottom) -->
+  <text x="400" y="170" text-anchor="middle" font-size="12" fill="#1e293b" font-weight="600">BioML pipeline (deterministic compilation)</text>
+
+  <!-- BioML Core box -->
+  <rect x="40" y="190" width="300" height="140" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+  <text x="190" y="212" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e40af">BioML (source of truth)</text>
+  <text x="60" y="235" font-size="11" fill="#475569">@entity — who they are</text>
+  <text x="60" y="253" font-size="11" fill="#475569">@event — what happened</text>
+  <text x="60" y="271" font-size="11" fill="#475569">psych — human-readable + computed</text>
+  <text x="60" y="289" font-size="11" fill="#475569">@period — temporal hierarchy</text>
+  <text x="60" y="307" font-size="11" fill="#475569">provenance + evidence weight</text>
+
+  <!-- Compile arrow -->
+  <line x1="340" y1="260" x2="430" y2="260" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="385" y="250" text-anchor="middle" font-size="10" fill="#3b82f6" font-weight="600">compile</text>
+
+  <!-- Connectome box -->
+  <rect x="440" y="210" width="200" height="100" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
+  <text x="540" y="235" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">Connectome</text>
+  <text x="540" y="255" text-anchor="middle" font-size="11" fill="#475569">MindMap nodes + edges</text>
+  <text x="540" y="273" text-anchor="middle" font-size="11" fill="#475569">Experience memories</text>
+  <text x="540" y="291" text-anchor="middle" font-size="11" fill="#475569">CAPS state (computed)</text>
+
+  <!-- Ephemeral label -->
+  <text x="540" y="325" text-anchor="middle" font-size="10" fill="#94a3b8" font-style="italic">ephemeral — compiled from BioML</text>
+
+  <!-- Enrich arrow (back) -->
+  <path d="M 440 310 Q 390 370 340 310" fill="none" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="4" marker-end="url(#arrow)"/>
+  <text x="390" y="360" text-anchor="middle" font-size="10" fill="#8b5cf6">selective enrichment</text>
+
+  <!-- Prose supplement box -->
+  <rect x="40" y="360" width="300" height="60" rx="8" fill="#fefce8" stroke="#eab308" stroke-width="1.5"/>
+  <text x="190" y="383" text-anchor="middle" font-size="12" font-weight="600" fill="#854d0e">Prose Supplements (linked)</text>
+  <text x="190" y="403" text-anchor="middle" font-size="11" fill="#475569">Factual narratives, loaded on demand</text>
+
+  <!-- Link arrow from BioML to supplements -->
+  <line x1="190" y1="330" x2="190" y2="355" stroke="#eab308" stroke-width="1.5" stroke-dasharray="3" marker-end="url(#arrow)"/>
+  <text x="210" y="348" font-size="9" fill="#eab308">expand:</text>
+
+  <!-- AgentSnapshot box -->
+  <rect x="660" y="210" width="100" height="100" rx="8" fill="#faf5ff" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="3"/>
+  <text x="710" y="250" text-anchor="middle" font-size="11" fill="#7c3aed">Agent</text>
+  <text x="710" y="268" text-anchor="middle" font-size="11" fill="#7c3aed">Snapshot</text>
+  <text x="710" y="295" text-anchor="middle" font-size="9" fill="#a78bfa" font-style="italic">optional</text>
+
+  <!-- Arrow from connectome to snapshot -->
+  <line x1="640" y1="260" x2="655" y2="260" stroke="#a78bfa" stroke-width="1" stroke-dasharray="3" marker-end="url(#arrow)"/>
+</svg>
