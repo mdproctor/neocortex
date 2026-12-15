@@ -1,0 +1,276 @@
+package io.casehub.neocortex.generation.bioml;
+
+import io.casehub.neocortex.cognitive.Confidence;
+import io.casehub.neocortex.memory.CaseMemoryStore;
+import io.casehub.neocortex.memory.MemoryDomain;
+import io.casehub.neocortex.memory.MemoryInput;
+import io.casehub.neocortex.memory.Subject;
+import io.casehub.neocortex.mindmap.EdgeInput;
+import io.casehub.neocortex.mindmap.MindMapStore;
+import io.casehub.neocortex.mindmap.NodeInput;
+import io.casehub.neocortex.mindmap.SubgraphInput;
+import io.casehub.neocortex.mindmap.NodeUpdate;
+import io.casehub.neocortex.mindmap.SubgraphTypes;
+
+import java.time.Instant;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+public class BiomlCompiler {
+
+    private static final MemoryDomain EXPERIENCE = new MemoryDomain("experience");
+
+    public record CompileResult(
+        int nodes, int edges, int memories,
+        Map<String, String> entityNodeIds
+    ) {}
+
+    public static CompileResult compile(
+            BiomlDocument doc,
+            MindMapStore mindMap,
+            CaseMemoryStore memory,
+            String tenantId) {
+
+        var ctx = new CompileContext(doc, mindMap, memory, tenantId);
+
+        for (var entity : doc.entities()) {
+            compileEntity(entity, ctx);
+        }
+
+        for (var period : doc.periods()) {
+            compilePeriod(period, ctx);
+        }
+
+        for (var cognitive : doc.cognitiveEntries()) {
+            compileCognitive(cognitive, ctx);
+        }
+
+        return new CompileResult(ctx.nodeCount, ctx.edgeCount, ctx.memoryCount,
+                Map.copyOf(ctx.entityNodeIds));
+    }
+
+    private static void compileEntity(BiomlBlock.Entity entity, CompileContext ctx) {
+        String subgraphType = mapEntityTypeToSubgraph(entity.type());
+        String subgraphId = ctx.getOrCreateSubgraph(subgraphType, entity.type());
+
+        var nodeInput = NodeInput.of(entity.canonical(), subgraphId)
+                .withConfidence(mapConfidence(entity.confidence()));
+
+        if (!entity.aliases().isEmpty()) {
+            nodeInput = nodeInput.withProperty("aliases", String.join(", ", entity.aliases()));
+        }
+
+        String nodeId = ctx.mindMap.addNode(nodeInput, ctx.tenantId);
+        ctx.entityNodeIds.put(entity.id(), nodeId);
+        ctx.nodeCount++;
+
+        for (String alias : entity.aliases()) {
+            ctx.mindMap.addAlias(nodeId, alias, ctx.tenantId);
+        }
+
+        for (var period : entity.periods()) {
+            compilePeriodRelationships(period, nodeId, ctx);
+            compilePeriodPsych(period, nodeId, ctx);
+            for (var event : period.events()) {
+                compileEvent(event, ctx);
+            }
+        }
+
+        for (var rel : entity.relationships()) {
+            compileRelationship(rel, nodeId, ctx);
+        }
+    }
+
+    private static void compilePeriod(BiomlBlock.Period period, CompileContext ctx) {
+        for (var event : period.events()) {
+            compileEvent(event, ctx);
+        }
+        for (var subPeriod : period.subPeriods()) {
+            compilePeriod(subPeriod, ctx);
+        }
+    }
+
+    private static void compilePeriodRelationships(BiomlBlock.Period period,
+            String sourceNodeId, CompileContext ctx) {
+        for (var rel : period.relationships()) {
+            compileRelationship(rel, sourceNodeId, ctx);
+        }
+        for (var subPeriod : period.subPeriods()) {
+            compilePeriodRelationships(subPeriod, sourceNodeId, ctx);
+        }
+    }
+
+    private static void compilePeriodPsych(BiomlBlock.Period period,
+            String nodeId, CompileContext ctx) {
+        for (var psych : period.psychBlocks()) {
+            if (psych.computed() != null) {
+                applyComputedToNode(psych.computed(), nodeId, ctx);
+            }
+        }
+    }
+
+    private static void compileEvent(BiomlBlock.Event event, CompileContext ctx) {
+        String subjectId = ctx.doc.header().subject();
+
+        for (var participant : event.participants()) {
+            var sb = new StringBuilder();
+            sb.append(event.description());
+
+            for (var psych : participant.psychBlocks()) {
+                if (!psych.felt().isEmpty()) {
+                    sb.append(" Felt: ").append(String.join(", ", psych.felt())).append(".");
+                }
+                if (!psych.mechanisms().isEmpty()) {
+                    sb.append(" Mechanism: ").append(String.join(", ", psych.mechanisms())).append(".");
+                }
+            }
+
+            var subject = Subject.of("entity", participant.entityRef());
+            var input = MemoryInput.of(subject, EXPERIENCE, ctx.tenantId, sb.toString())
+                    .withConfidence(mapConfidence(event.confidence()))
+                    .withAttribute("event-id", event.id())
+                    .withAttribute("when", event.when())
+                    .withAttribute("role", participant.role());
+
+            if (event.where() != null && !event.where().isEmpty()) {
+                input = input.withAttribute("where", event.where());
+            }
+            if (event.source() != null && !event.source().isEmpty()) {
+                input = input.withAttribute("source", event.source());
+            }
+
+            var computed = participant.psychBlocks().stream()
+                    .map(BiomlBlock.Psych::computed)
+                    .filter(c -> c != null)
+                    .findFirst()
+                    .orElse(null);
+
+            if (computed != null && !computed.appraisal().isEmpty()) {
+                Double p = computed.appraisal().get("conduciveness");
+                Double a = computed.appraisal().get("control");
+                Double d = computed.appraisal().get("norm-compat");
+                input = input.withPad(p, a, d);
+            }
+
+            ctx.memory.store(input);
+            ctx.memoryCount++;
+        }
+
+        if (event.participants().isEmpty()) {
+            var subject = Subject.of("entity", subjectId);
+            var input = MemoryInput.of(subject, EXPERIENCE, ctx.tenantId, event.description())
+                    .withConfidence(mapConfidence(event.confidence()))
+                    .withAttribute("event-id", event.id())
+                    .withAttribute("when", event.when());
+            ctx.memory.store(input);
+            ctx.memoryCount++;
+        }
+    }
+
+    private static void compileRelationship(BiomlBlock.Relationship rel,
+            String sourceNodeId, CompileContext ctx) {
+        String targetNodeId = resolveEntityNode(rel.target(), ctx);
+        var edgeInput = EdgeInput.of(sourceNodeId, targetNodeId, rel.type());
+        ctx.mindMap.addEdge(edgeInput, ctx.tenantId);
+        ctx.edgeCount++;
+    }
+
+    private static void compileCognitive(BiomlBlock.Cognitive cognitive, CompileContext ctx) {
+        String subgraphId = ctx.getOrCreateSubgraph(SubgraphTypes.COGNITIVE, "cognitive");
+        var nodeInput = NodeInput.of(cognitive.id(), subgraphId)
+                .withConfidence(mapConfidence(cognitive.confidence()))
+                .withProperty("kind", cognitive.kind())
+                .withProperty("content", cognitive.content());
+
+        String nodeId = ctx.mindMap.addNode(nodeInput, ctx.tenantId);
+        ctx.nodeCount++;
+
+        if (cognitive.holder() != null && !cognitive.holder().isEmpty()) {
+            String holderNodeId = resolveEntityNode(cognitive.holder(), ctx);
+            var edge = EdgeInput.of(holderNodeId, nodeId, "holds-" + cognitive.kind());
+            ctx.mindMap.addEdge(edge, ctx.tenantId);
+            ctx.edgeCount++;
+        }
+    }
+
+    private static String resolveEntityNode(String entityRef, CompileContext ctx) {
+        String existing = ctx.entityNodeIds.get(entityRef);
+        if (existing != null) return existing;
+
+        var resolved = ctx.mindMap.resolveNode(entityRef, null, ctx.tenantId);
+        if (resolved != null) {
+            ctx.entityNodeIds.put(entityRef, resolved.id());
+            return resolved.id();
+        }
+
+        String subgraphId = ctx.getOrCreateSubgraph(SubgraphTypes.PERSON, "person");
+        var nodeInput = NodeInput.of(entityRef, subgraphId);
+        String nodeId = ctx.mindMap.addNode(nodeInput, ctx.tenantId);
+        ctx.entityNodeIds.put(entityRef, nodeId);
+        ctx.nodeCount++;
+        return nodeId;
+    }
+
+    private static void applyComputedToNode(BiomlBlock.Computed computed,
+            String nodeId, CompileContext ctx) {
+        Double p = computed.appraisal().get("conduciveness");
+        Double a = computed.appraisal().get("control");
+        Double d = computed.appraisal().get("norm-compat");
+        if (p != null || a != null || d != null) {
+            ctx.mindMap.updateNode(nodeId,
+                    NodeUpdate.empty().withPad(p, a, d), ctx.tenantId);
+        }
+    }
+
+    private static Confidence mapConfidence(String confidenceStr) {
+        if (confidenceStr == null || confidenceStr.isEmpty()) {
+            return Confidence.unknown(0.5);
+        }
+        var now = Instant.now();
+        return switch (confidenceStr) {
+            case "stated" -> Confidence.stated(1.0, now);
+            case "inferred" -> Confidence.inferred(0.7, now);
+            case "speculated" -> Confidence.speculated(0.4, now);
+            default -> Confidence.unknown(0.5);
+        };
+    }
+
+    private static String mapEntityTypeToSubgraph(String entityType) {
+        if (entityType == null || entityType.isEmpty()) return SubgraphTypes.GENERAL;
+        return switch (entityType) {
+            case "person" -> SubgraphTypes.PERSON;
+            case "place" -> SubgraphTypes.PLACE;
+            case "organisation" -> SubgraphTypes.ORGANISATION;
+            case "concept" -> SubgraphTypes.CONCEPT;
+            case "activity" -> SubgraphTypes.ACTIVITY;
+            default -> SubgraphTypes.GENERAL;
+        };
+    }
+
+    private static class CompileContext {
+        final BiomlDocument doc;
+        final MindMapStore mindMap;
+        final CaseMemoryStore memory;
+        final String tenantId;
+        final Map<String, String> entityNodeIds = new LinkedHashMap<>();
+        final Map<String, String> subgraphIds = new LinkedHashMap<>();
+        int nodeCount;
+        int edgeCount;
+        int memoryCount;
+
+        CompileContext(BiomlDocument doc, MindMapStore mindMap,
+                CaseMemoryStore memory, String tenantId) {
+            this.doc = doc;
+            this.mindMap = mindMap;
+            this.memory = memory;
+            this.tenantId = tenantId;
+        }
+
+        String getOrCreateSubgraph(String type, String name) {
+            return subgraphIds.computeIfAbsent(type, t -> {
+                var input = new SubgraphInput(name, t, null);
+                return mindMap.createSubgraph(input, tenantId);
+            });
+        }
+    }
+}

@@ -1,0 +1,62 @@
+@bioml
+  version: 1
+  subject: charles-darwin
+  subject-name: "Charles Robert Darwin"
+  sources: darwin-autobiography, beagle-diary
+
+@entity sulivan
+  type: person
+  canonical: "Bartholomew James Sulivan"
+  aliases: [Sulivan, "B.J. Sulivan"]
+  confidence: stated
+  source: beagle-diary
+
+  @period beagle-voyage (1831-1836)
+    role: second lieutenant, HMS Beagle
+
+    > friend-of darwin
+    > colleague-of darwin
+
+    psych
+      felt: respected, relaxed, safe
+      pattern: secure-attachment, low-threat-bond
+      mechanism: practical-competence → mutual-respect
+      behavioral: candid, unguarded
+      trigger: shared-physical-work
+
+      computed
+        appraisal: conduciveness=0.7 control=0.6 norm-compat=0.8
+        emotion: admiration(0.6) liking(0.7)
+        caps-input: low-threat, social-reward
+        evidence-weight: declared
+
+@period beagle-south-america (1832-1835)
+
+  @event slavery-argument
+    when: 1833
+    where: bahia
+    source: darwin-autobiography
+    confidence: stated
+    relates: wedgwood-abolitionism
+    expand: slavery-argument.supplement.md
+
+    description:
+      Darwin challenged FitzRoy's defence of slavery.
+      FitzRoy banished him from the captain's table.
+      Apologised within hours.
+
+    @participant darwin
+      role: challenger
+      psych
+        felt: outraged, morally-certain
+        mechanism: moral-conviction → rare-confrontation
+        pattern: conflict-avoidance-override
+        trigger: witnessing-human-cruelty
+
+    @participant fitzroy
+      role: defender
+      psych
+        felt: challenged, explosive, contrite
+        mechanism: authority-questioned → volcanic-anger
+
+    grounds: darwin(conflict-avoidant), fitzroy(volatile)
