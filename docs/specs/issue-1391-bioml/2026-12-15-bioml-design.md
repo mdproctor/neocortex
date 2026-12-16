@@ -105,7 +105,22 @@ Multi-line text values use continuation indentation:
   subject: charles-darwin
   subject-name: "Charles Robert Darwin"
   created: 2026-12-15
+  layer: 0
   sources: darwin-autobiography, darwin-correspondence, beagle-diary
+```
+
+### Pipeline status
+
+A metadata block that records pipeline progress. Excluded from block-id uniqueness, layer/supersession, and compilation. Used by D4 tier detectability to determine the restoration tier of the document.
+
+```
+@pipeline-status
+  seed: complete
+  seed-restructure: complete
+  cycle-1: complete
+  cycle-2: complete
+  cycle-3: pending
+  cycle-4: not-started
 ```
 
 ### Entity blocks
@@ -231,6 +246,31 @@ Inline relationships use `>` within entity or participant blocks:
 
 The optional `{ }` carries relationship metadata. Relationships compile to MindMap edges.
 
+### Supersession and anchoring
+
+Blocks carry optional supersession fields for layered anchored consolidation (D11):
+
+- `superseded-by: <block-id>` — on the original block, marks it as replaced by the named canonical block
+- `replaces: [<block-id>, ...]` — on the canonical block, lists the blocks it replaced
+
+**Block-id format:** `type:name` (e.g., `event:slavery-argument`). Within-type uniqueness is enforced at parse time.
+
+Compilation skips superseded blocks — only canonical blocks (those without a `superseded-by:` field) compile to connectome nodes. This maps to `MindMapStore.supersede()` semantics.
+
+```
+@event slavery-argument-v1
+  superseded-by: event:slavery-argument
+  when: 1833
+  ...
+
+@event slavery-argument
+  replaces: [event:slavery-argument-v1, event:slavery-argument-v2]
+  when: 1833
+  ...
+```
+
+The Seed Restructure phase (D13) is the exclusive writer of supersession anchors for layer 0 content. Later cycles use annotation enrichment (adding sub-blocks) rather than content supersession.
+
 ### Psychological annotations (psych blocks)
 
 Psych blocks appear on entities (standing patterns), participants (event-specific responses), and periods (phase-of-life patterns). They use the layered vocabulary:
@@ -261,7 +301,7 @@ Psych blocks appear on entities (standing patterns), participants (event-specifi
         evidence-weight: declared
 ```
 
-The human-readable layer stays as documentation. The computed overlay is what the pipeline reads. When no computed overlay exists, the compiler interprets the human-readable layer (one-time LLM mapping) and creates the overlay.
+The human-readable layer stays as documentation. The computed overlay is what the pipeline reads. The computed overlay is primarily produced by **Cycle 3** annotation (D16), which reads prose in context and writes overlays with full psychological vocabulary. When no computed overlay exists AND no Cycle 3 pass has run (e.g., hand-authored or externally imported BioML), the compiler invokes the LLM once to map human-readable annotations to pipeline vocabulary — this is a **legacy fallback**, not the normal path.
 
 ### Cognitive entries
 
@@ -286,6 +326,43 @@ Beliefs, goals, fears, intentions, and predictions are top-level blocks linked t
 ```
 
 Cognitive entries compile to nodes in the COGNITIVE subgraph with `cognitiveKind` property and `holds-X` edges to the holder.
+
+### Theme blocks
+
+`@theme` is a first-class top-level block type. Themes are cross-cutting narrative patterns discovered in cycles 1-2 (D15) — they are NOT generated in the seed. The seed generates episodes; gestation discovers what connects them.
+
+**Fields:**
+- `type:` — `wound`, `drive`, `tension`, `muse`
+- `description:` — prose description of the cross-cutting pattern
+- `manifests-in:` — list of event block-ids where this theme appears
+- `relates:` — links to other themes or events
+- `evidence-weight:` — declared / partially-computed / fully-computed
+
+`@wound`, `@tension`, `@drive`, `@muse` are convenience aliases for `@theme type: <type>`.
+
+Theme blocks can receive `psych` sub-blocks in Cycle 3 annotation. Theme-level psych annotations describe the psychological mechanism of the cross-cutting pattern (e.g., how conflict-avoidance operates as a coping strategy), rather than a specific event response.
+
+```
+@theme conflict-avoidance
+  type: wound
+  description:
+    Darwin's systematic avoidance of interpersonal conflict,
+    rooted in the slavery argument with FitzRoy and reinforced
+    by every subsequent controversy.
+  manifests-in: [event:slavery-argument, event:publication-delay, event:wallace-crisis]
+  relates: [theme:intellectual-courage]
+  evidence-weight: partially-computed
+
+  psych
+    pattern: confrontation-trigger → withdrawal → proxy-communication
+    mechanism: early-trauma-reinforcement → generalised-avoidance
+
+    computed
+      caps-input: [high-threat, social-conflict]
+      emotion: {anxiety: 0.7, guilt: 0.3}
+```
+
+Theme blocks compile to recurring-thought scoring patterns in the cognitive subgraph.
 
 ### Prose supplements
 
@@ -325,34 +402,43 @@ The BioML compiler is a Java class that reads a BioML document and produces conn
 | `>` relationships | MindMap edges |
 | `psych computed` | PAD values, cognitive nodes, CAPS input state |
 | `@belief`, `@goal`, `@fear` | Cognitive subgraph nodes with `holds-X` edges |
+| `@theme` | Recurring-thought scoring patterns in cognitive subgraph |
 | `confidence` + `evidence-weight` | Confidence origin and value on nodes |
+| `@pipeline-status` | Not compiled — metadata only |
+| `superseded-by:` blocks | Skipped — only canonical blocks compile |
 
-Compilation is deterministic from the computed overlay. When no computed overlay exists, the compiler invokes the LLM once to map human-readable annotations to pipeline vocabulary, then writes the overlay back to the BioML file.
+Compilation is deterministic from the computed overlay. The computed overlay is produced by Cycle 3 annotation; the compiler reads it without LLM invocation. For BioML without a Cycle 3 pass (hand-authored or externally imported), the compiler invokes the LLM once as a legacy fallback to map human-readable annotations to pipeline vocabulary.
 
 ## Generation Strategy
 
-BioML and prose supplements are generated independently from the same inventory, then cross-validated:
+### Seed generation (D10, D13, D14)
 
-1. Generate BioML from inventory (entities, events, psych annotations, relationships)
-2. Generate prose supplements from inventory (per-event factual narratives)
-3. Cross-validate the pair:
-   - BioML claims without prose grounding → hallucination flags
-   - Prose events without BioML entries → coverage gaps
-   - Contradictions between BioML and prose → resolution flags
-4. Import loop: compile → gestate → discover gaps → enrich → recompile → converge
+The seed produces the initial BioML (layer 0) from the upstream inventory:
+
+1. **Scope identification** — LLM identifies overlapping thematic scopes from inventory (D13). Bounded: max 12 scopes, overlap budget ≤ 3× timeline span, at least half must be period-bounded.
+2. **Per-scope generation** — LLM writes exhaustive labelled prose (D14) per scope: `@event`, `@period`, `@entity` blocks with prose bodies, no `felt:`, `mechanism:`, or `computed` fields at seed time. Each scope is an independent LLM call with the full inventory as context.
+3. **Schema validation (D17)** — mechanical strip of unknown fields, deviations cataloged for schema evolution. Known deviations handled by fix scripts.
+4. **Seed Restructure phase (D13)** — mechanical duplicate pre-filter (timeline + entity overlap) → LLM merge review for genuine candidates → clean layer 0 with supersession anchors.
+5. **Prose supplement generation (D9)** — one prose supplement per canonical event, post-merge. Generated from the same inventory sources as BioML events, anchored to canonical event IDs.
+
+Cross-validation between BioML and prose supplements detects hallucination (BioML claims without prose grounding), coverage gaps (prose events without BioML entries), and contradictions.
+
+### Cycle pipeline (D12, D15, D16)
+
+After the seed, iterative cycles add layers at increasing abstraction:
+
+1. **Compile** — BioML → initial connectome (deterministic)
+2. **Cycles 1-2 (discovery loop)** — theme discovery from the compiled connectome graph (D15), not from raw BioML text. Produces `@theme`, `@wound`, `@tension`, `@drive`, `@muse` blocks. Converges when zero new theme-class blocks are added in the most recent iteration, or max 4 iterations reached.
+3. **Cycle 3 (annotation)** — two ordered passes: event-level then theme-level. Adds `computed` overlays to existing blocks (annotation enrichment per D11 — no supersession). Produces a single BioML layer. The `@pipeline-status` header updates to `cycle-3: complete`.
+4. **Cycle 4 (computation)** — CAPS settling on the compiled connectome. No BioML writes during the import loop. Produces connectome runtime state only (CAPS weights, PAD baseline, trust graph).
+
+Targeted fixes: Cycle 3 may flag content gaps (interpretive gaps → targeted cycle 1-2 addition) or dangling references (validate against inventory → generate or flag hallucination). Each flag produces at most one LLM call and one new block.
 
 The inventory remains a separate upstream input — it is the entity completeness checklist. BioML is what the LLM knows about those entities. The import loop fills in what the initial generation missed.
 
-## Spike Plan
+## Spike Status
 
-1. Define the BioML parser (Java, reads indentation-based DSL)
-2. Generate BioML for the 32 Beagle SA people from the Darwin inventory
-3. Write the compiler (BioML → MindMap nodes/edges/memories)
-4. Generate prose supplements for key events
-5. Cross-validate BioML against prose
-6. Compare: BioML-compiled connectome vs prose-extracted connectome vs guided-prose-extracted connectome
-7. Measure: entity coverage, relationship accuracy, psychological primitive richness, hallucination rate
-8. Measure round-trip fidelity: compile BioML → connectome → enrich BioML → recompile → measure divergence
+The BioML spike (December 2026) validated the format with Darwin's Beagle SA period. See `DarwinBiomlSpikeTest` for the end-to-end proof of concept. The spike used the full structured DSL; the production format uses lightweight prose seed (D14) with annotation in later cycles.
 
 ## References
 
@@ -367,4 +453,5 @@ The inventory remains a separate upstream input — it is the entity completenes
 - `docs/guides/contributor-guide.md` §Knowledge Model Internals — MindMap node hierarchy
 - `docs/guides/consumer-guide.md` §What a host must call — cognitive pipeline inputs
 - `cognition/src/main/resources/cognitive-pipeline-defaults.properties` — pipeline configuration
-- Decisions: `specs/issue-1388-entity-first-generation/decisions.md` (D1–D9)
+- Decisions: `specs/issue-1388-entity-first-generation/decisions.md` (D1–D17)
+- casehubio/neocortex#1392 — BioML unified model (design evolution, outstanding work)

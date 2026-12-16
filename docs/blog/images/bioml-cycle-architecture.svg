@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#3b82f6"/>
+    </marker>
+  </defs>
+
+  <style>
+    .title { font-size: 16px; font-weight: 700; fill: #1e293b; }
+    .box-label { font-size: 13px; font-weight: 600; fill: #fff; }
+    .box-detail { font-size: 11px; fill: #f1f5f9; }
+    .annotation { font-size: 11px; fill: #64748b; font-style: italic; }
+    .layer-label { font-size: 10px; fill: #94a3b8; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+  </style>
+
+  <!-- Title -->
+  <text x="400" y="30" text-anchor="middle" class="title">BioML Cycle Architecture — Progressive Resolution</text>
+
+  <!-- Seed -->
+  <rect x="40" y="60" width="160" height="80" rx="8" fill="#059669"/>
+  <text x="120" y="88" text-anchor="middle" class="box-label">SEED</text>
+  <text x="120" y="105" text-anchor="middle" class="box-detail">Labelled prose</text>
+  <text x="120" y="120" text-anchor="middle" class="box-detail">Entity-tagged events</text>
+  <text x="120" y="150" text-anchor="middle" class="annotation">What happened</text>
+
+  <!-- Arrow seed → cycle 1-2 -->
+  <line x1="200" y1="100" x2="250" y2="100" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Cycle 1-2 -->
+  <rect x="260" y="60" width="160" height="80" rx="8" fill="#7c3aed"/>
+  <text x="340" y="88" text-anchor="middle" class="box-label">CYCLES 1–2</text>
+  <text x="340" y="105" text-anchor="middle" class="box-detail">Theme discovery</text>
+  <text x="340" y="120" text-anchor="middle" class="box-detail">Wounds, muses, drives</text>
+  <text x="340" y="150" text-anchor="middle" class="annotation">What it means</text>
+  <!-- Loop arrow -->
+  <path d="M 380 60 Q 380 40 340 40 Q 300 40 300 60" stroke="#7c3aed" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <text x="340" y="35" text-anchor="middle" class="annotation">loop until settled</text>
+
+  <!-- Arrow cycle 1-2 → cycle 3 -->
+  <line x1="420" y1="100" x2="470" y2="100" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Cycle 3 -->
+  <rect x="480" y="60" width="160" height="80" rx="8" fill="#dc2626"/>
+  <text x="560" y="88" text-anchor="middle" class="box-label">CYCLE 3</text>
+  <text x="560" y="105" text-anchor="middle" class="box-detail">Psych annotations</text>
+  <text x="560" y="120" text-anchor="middle" class="box-detail">Mechanism, appraisal</text>
+  <text x="560" y="150" text-anchor="middle" class="annotation">How it works</text>
+
+  <!-- Arrow cycle 3 → cycle 4 -->
+  <line x1="640" y1="100" x2="690" y2="100" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Cycle 4 -->
+  <rect x="700" y="60" width="80" height="80" rx="8" fill="#0369a1"/>
+  <text x="740" y="88" text-anchor="middle" class="box-label">CYCLE 4</text>
+  <text x="740" y="105" text-anchor="middle" class="box-detail">CAPS</text>
+  <text x="740" y="120" text-anchor="middle" class="box-detail">Connectome</text>
+  <text x="740" y="150" text-anchor="middle" class="annotation">Running mind</text>
+
+  <!-- Resolution layers -->
+  <text x="40" y="210" class="layer-label">RESOLUTION LAYERS</text>
+
+  <rect x="40" y="225" width="720" height="40" rx="4" fill="#f0fdf4" stroke="#059669" stroke-width="1"/>
+  <text x="50" y="250" font-size="12" fill="#059669" font-weight="600">Layer 0 — Full prose detail</text>
+  <text x="400" y="250" font-size="11" fill="#64748b">Events, relationships, goals, beliefs (seed output)</text>
+
+  <rect x="40" y="275" width="720" height="40" rx="4" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1"/>
+  <text x="50" y="300" font-size="12" fill="#7c3aed" font-weight="600">Layer 1–N — Themes and patterns</text>
+  <text x="400" y="300" font-size="11" fill="#64748b">Cross-cutting narrative discovered from events (cycles 1-2)</text>
+
+  <rect x="40" y="325" width="720" height="40" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="1"/>
+  <text x="50" y="350" font-size="12" fill="#dc2626" font-weight="600">Layer N+1 — Structural annotations</text>
+  <text x="400" y="350" font-size="11" fill="#64748b">Psych metadata: felt, mechanism, trigger, appraisal (cycle 3)</text>
+
+  <rect x="40" y="375" width="720" height="40" rx="4" fill="#eff6ff" stroke="#0369a1" stroke-width="1"/>
+  <text x="50" y="400" font-size="12" fill="#0369a1" font-weight="600">Connectome — Computed runtime</text>
+  <text x="400" y="400" font-size="11" fill="#64748b">CAPS weights, drive intensities, personality facets (cycle 4)</text>
+
+  <!-- Anchoring arrows -->
+  <text x="40" y="445" class="layer-label">ANCHORING — each layer traces back to its source</text>
+  <line x1="400" y1="415" x2="400" y2="460" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="400" y1="460" x2="130" y2="460" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <text x="270" y="475" text-anchor="middle" font-size="11" fill="#3b82f6">Trace any CAPS weight → annotation → theme → event → prose</text>
+
+  <!-- Principle -->
+  <rect x="40" y="490" width="720" height="25" rx="4" fill="#fafafa" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="400" y="508" text-anchor="middle" font-size="12" fill="#475569" font-weight="600">Content is permanent. Understanding is layered. Nothing is deleted — consolidation reduces visibility, not existence.</text>
+</svg>

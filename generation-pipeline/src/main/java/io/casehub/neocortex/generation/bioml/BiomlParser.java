@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -354,7 +355,7 @@ public class BiomlParser {
             } else if (key.startsWith("attachment-")) {
                 attachment.put(key.substring("attachment-".length()), value);
             } else if (key.startsWith("facet-")) {
-                facets.put(key.substring("facet-".length()), Integer.parseInt(value));
+                try { facets.put(key.substring("facet-".length()), (int) Double.parseDouble(value)); } catch (NumberFormatException ignored) {}
             }
         }
         return new BiomlBlock.Personality(entityRef, disposition, attachment, facets);
@@ -381,11 +382,19 @@ public class BiomlParser {
         return sb.toString();
     }
 
+    private static final Set<String> KNOWN_KEYS = Set.of(
+            "version", "subject", "subject-name", "sources", "source",
+            "type", "canonical", "aliases", "confidence", "role",
+            "when", "where", "relates", "expand", "grounds", "description",
+            "content", "holder", "evidence-weight", "target", "kind",
+            "felt", "pattern", "mechanism", "behavioral", "contrast", "trigger",
+            "active", "recognised", "touches", "spans");
+
     private static boolean isKeyValue(String content) {
         int colon = content.indexOf(':');
         if (colon <= 0) return false;
         String key = content.substring(0, colon).trim();
-        return !key.contains(" ") && !key.isEmpty();
+        return KNOWN_KEYS.contains(key);
     }
 
     private static String keyOf(String content) {

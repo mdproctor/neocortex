@@ -2,61 +2,66 @@
 
 ## Last Session
 
-Designed BioML (#1391) — a structured cognitive model format that replaces the lossy prose intermediate in the generation pipeline. Pure brainstorming and design; no code changes.
+Adversarial review of BioML design decisions D10-D16. Four dimensions (coherence, structure, robustness, cross-cutting), 51 findings, all resolved. The design held — no decision overturned. But real gaps were found and fixed: convergence criteria, theme format, supersession syntax, pipeline status tracking, cycle ownership. Then D17 emerged from a discussion about format stability: schema enforcement via mechanical strip, deviation catalog, and cross-subject schema evolution.
 
-### Key architectural decisions (D1–D9)
+### What was done
 
-**BioML is the portable representation of a mind.** Not an intermediate format in the pipeline — the persistent source of truth for a character. The connectome (MindMap nodes/edges/memories) is its ephemeral compiled form, rebuilt from BioML when needed.
+1. **Adversarial review** of D10-D16 — 4 dimensions, 3 rounds each + 2-round cross-cutting
+2. **D10-D16 updated** with all review findings — convergence criteria, `@theme` block type, `superseded-by:`/`replaces:` syntax, `@pipeline-status` block, Cycle 3 overlay ownership, Seed Restructure phase named, scope bounds, implausibility criteria, CAPS oscillation handling
+3. **D17 captured** — schema enforcement: let the LLM write freely, mechanical strip of unknown fields, deviation catalog accumulates across subjects, fix scripts handle known patterns, novel deviations reviewed in fresh context for schema evolution
+4. **BioML format spec updated** (`docs/specs/issue-1391-bioml/2026-12-15-bioml-design.md`) — theme blocks, supersession syntax, pipeline status, D14 prose seed generation strategy, compilation table updated
+5. **10 implementation issues filed** (#1394-#1403) under epic #1392, queued in dependency order
+6. **Blog entry** — "The Schema Learns" (`docs/blog/2026-12-17-mdp01-the-schema-learns.md`)
 
-**BioML and connectome are separate documents with different lifecycles.** BioML is the life record (complete, never forgets). The connectome is the current mind (deliberately lossy — merges, forgetting, decay). This emerged from adversarial challenge: BioML wants completeness, the cognitive model wants forgetting. They can't be isomorphic.
+### Issues filed this session
 
-**Selective enrichment feedback.** When the agent lives, significant events and useful computed data stream back to BioML: CAPS attractors, trust values, graduated experience propositions, evidence weight. Not a full connectome dump. Each enrichment cycle makes BioML a better seed for recompilation.
+- **#1394** — BiomlBlock: add layer and supersession fields (S/Low)
+- **#1395** — Parser: add thematic block types (S/Med)
+- **#1396** — Parser: depth-aware parseMultiLine termination (XS/Low)
+- **#1397** — Parser: structural validation and truncation detection (XS/Low)
+- **#1398** — Compiler: supersession filtering (S/Low)
+- **#1399** — Compiler: fix phantom entity creation (XS/Low)
+- **#1400** — Generator: null return → retry + exception (XS/Low)
+- **#1401** — BiomlSchemaValidator: mechanical strip + deviation catalog (M/Med)
+- **#1402** — BioML-level duplicate detection component (M/High)
+- **#1403** — Seed Restructure phase implementation (L/High)
 
-**Evidence weight continuum.** Declared (heuristic from confidence + source count) → partially computed (after import loop gestation) → fully computed (from lived experience with real CAPS precision). Path dependence preserved on recompile.
+## Immediate Next Steps
 
-**Connectome snapshot is optional.** BioML with calibrated annotations is sufficient for behavioral restoration. CAPS weights are reproducible from BioML annotations because biographical seeding already initializes CAPS from declarative descriptions. The snapshot exists for exact numerical replay (science) but isn't needed for normal use.
+The queue has 10 implementation issues in dependency order. Start with #1394 (BiomlBlock fields) — it's the foundation everything else builds on. The implementation order:
 
-**Layered psychological vocabulary.** Human-readable annotations (felt, pattern, mechanism — what the LLM generates) plus a computed overlay (SEC dimensions, OCC emotions, CAPS input nodes — what the pipeline reads). No lossy interpretation step.
+**Phase 1 — Data model:** #1394 (BiomlBlock layer + supersession fields)
+**Phase 2 — Parser:** #1395 (thematic blocks), #1396 (depth-aware termination), #1397 (structural validation)
+**Phase 3 — Compiler:** #1398 (supersession filtering), #1399 (phantom entity fix)
+**Phase 4 — Generator:** #1400 (null return handling)
+**Phase 5 — New components:** #1401 (BiomlSchemaValidator), #1402 (duplicate detection), #1403 (Seed Restructure)
 
-**Events as top-level multi-entity blocks.** The slavery argument involves Darwin AND FitzRoy — described once with per-participant perspectives, not duplicated under each entity.
-
-**Multi-resolution memory hierarchy.** Core BioML is structured and always loaded. Linked prose supplements provide depth on demand. Maps directly to Psyche's consolidation hierarchy.
-
-**Paired generation with cross-validation.** BioML and prose supplements generated independently from the same inventory. Cross-validation catches hallucinations in both directions.
-
-### Format
-
-Custom indentation-based DSL. `@` block markers, indentation scoping, `>` for inline relationships, `psych` blocks with human-readable + `computed` overlay. See the spec for the full format.
-
-### Artifacts produced
-
-- **Spec:** `docs/specs/issue-1391-bioml/2026-12-15-bioml-design.md`
-- **Decisions:** `wsp specs/issue-1388-entity-first-generation/decisions.md` (D1–D9)
-- **Plan:** `wsp plans/2026-12-15-bioml-spike.md`
-- **Diary:** `docs/blog/2026-12-15-mdp01-why-prose-is-the-wrong-intermediate.md`
-
-## Immediate Next Step
-
-**Execute the BioML spike plan** (3 batches, 4 tasks):
-
-1. **Batch 1 — Foundation:** BioML data model (Java records) + parser (indentation-based DSL → records)
-2. **Batch 2 — Compiler:** BioML compiler (records → MindMap nodes/edges + experience memories)
-3. **Batch 3 — Spike:** Generate BioML from Darwin inventory, compile, compare against prose-extracted baseline
-
-Plan is at `wsp plans/2026-12-15-bioml-spike.md` with complete test code and step-by-step instructions.
+After the implementation issues: spike v2 (lightweight prose seed generator against Darwin), then Franklin commissioning (#1365).
 
 ## Queue State
 
-Active: #1365 (Franklin commissioning) — deferred while BioML (#1391) is designed and spiked. The pipeline architecture BioML changes is prerequisite to Franklin commissioning.
+Active: #1365 (Franklin commissioning) — blocked on pipeline implementation issues #1394-#1403.
 
-Waiting: #1380, #1381, #1382, #1383.
+Queued after #1365: #1394-#1403 (BioML implementation, in dependency order), then #1380, #1381, #1382, #1383.
 
 ## Context the next session needs
 
-- `docs/specs/issue-1391-bioml/2026-12-15-bioml-design.md` — the full spec
-- `wsp plans/2026-12-15-bioml-spike.md` — the implementation plan (read this first)
-- `wsp specs/issue-1388-entity-first-generation/decisions.md` — design decisions D1–D9
-- `biographies/darwin/inventory-entity-focused.json` — 330-entity inventory (input to BioML generation)
-- `biographies/darwin/quality-baseline.json` — engram quality baseline (comparison target)
-- `generation-pipeline/src/main/java/io/casehub/neocortex/generation/GenerationPipeline.java` — existing pipeline (what BioML replaces)
-- casehubio/neocortex#1391 — BioML issue
+- `wsp specs/issue-1388-entity-first-generation/decisions.md` — D1-D17 design decisions (READ FIRST — updated this session with review findings)
+- `docs/specs/issue-1391-bioml/2026-12-15-bioml-design.md` — BioML format spec (updated this session)
+- `docs/blog/2026-12-17-mdp01-the-schema-learns.md` — diary entry on review and D17
+- `/tmp/review-synthesis.md` — consolidated review findings (may not persist across sessions — the decisions.md has the applied changes)
+- Review workspaces at `~/reviews/casehub-slots/bioml-d10-d16-*/tracker.md` — detailed finding rationales
+- casehubio/neocortex#1392 — epic with implementation checklist
+- Existing BioML code in `generation-pipeline/src/main/java/io/casehub/neocortex/generation/bioml/` — spike code that needs updating per the new design
+
+### Key design principles to preserve
+
+- **Exhaustive generation** — never constrain LLM output; capture everything, rank downstream
+- **Lightweight prose seed** — LLM writes rich prose within navigational scaffolding, not structured fields
+- **Themes emerge from events** — gestation cycles discover cross-cutting patterns from the compiled connectome graph, not raw BioML text
+- **Nothing is deleted** — consolidation is zoom levels, not deletion; supersede, don't remove
+- **Schema learns from deviations** — the LLM writes freely; unknown fields are stripped mechanically and cataloged; cross-subject deviation patterns are schema evolution signals
+- **Mechanical detection, LLM merge** — duplicates found by timeline/entity overlap, resolved by LLM judgment
+- **Convergence is mechanical** — zero new theme-class blocks in the most recent iteration, bounded at 4 max
+- **Cycle 3 owns the computed overlay** — not the compiler; compiler fallback is for legacy/external BioML only
+- **Sequential phases** — no concurrent BioML writes within or across cycles
