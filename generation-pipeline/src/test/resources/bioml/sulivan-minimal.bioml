@@ -4,6 +4,12 @@
   subject-name: "Charles Robert Darwin"
   sources: darwin-autobiography, beagle-diary
 
+@entity darwin
+  type: person
+  canonical: "Charles Robert Darwin"
+  confidence: stated
+  source: darwin-autobiography
+
 @entity sulivan
   type: person
   canonical: "Bartholomew James Sulivan"

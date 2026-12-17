@@ -94,9 +94,34 @@ public class BiomlGenerator {
                             + "Reference entities by their id from this entity reference list:\n"
                             + condensed;
 
-        var result = agentProvider.invokeBlocking(BIOML_SYSTEM_PROMPT, userPrompt,
-                                                  Duration.ofMinutes(15));
-        return result.text().isEmpty() ? null : result.text();
+        String  lastResponse  = null;
+        boolean lastTruncated = false;
+
+        for (int attempt = 1; attempt <= 3; attempt++) {
+            var result = agentProvider.invokeBlocking(BIOML_SYSTEM_PROMPT, userPrompt,
+                                                      Duration.ofMinutes(15));
+            String text = result.text();
+
+            if (text == null || text.isEmpty()) {
+                lastResponse  = text;
+                lastTruncated = false;
+                continue;
+            }
+
+            var validation = BiomlParser.validate(text);
+            if (!validation.valid()) {
+                lastResponse  = text;
+                lastTruncated = true;
+                continue;
+            }
+
+            return text;
+        }
+
+        throw new BiomlGenerationException(
+                lastTruncated ? "BioML generation produced truncated output after 3 attempts"
+                              : "BioML generation produced empty output after 3 attempts",
+                lastResponse, lastTruncated, 3);
     }
 
     static String condenseInventory(String inventoryJson) {

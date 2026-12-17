@@ -1,11 +1,12 @@
 package io.casehub.neocortex.generation.bioml;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class BiomlParser {
@@ -14,6 +15,48 @@ public class BiomlParser {
         var ctx = new ParseContext(tokenise(input));
         return parseDocument(ctx);
     }
+
+    public record ValidationResult(boolean valid, List<UnclosedBlock> unclosedBlocks, Integer truncatedAtLine) {
+        static final ValidationResult VALID = new ValidationResult(true, List.of(), null);
+    }
+
+    public record UnclosedBlock(String type, String name, int lineNumber) {}
+
+    public static ValidationResult validate(String input) {
+        if (input == null || input.isBlank()) {return ValidationResult.VALID;}
+        if (input.endsWith("\n")) {return ValidationResult.VALID;}
+
+        var lines = tokenise(input);
+        if (lines.isEmpty()) {return ValidationResult.VALID;}
+
+        var stack   = new ArrayList<UnclosedBlock>();
+        var indents = new ArrayList<Integer>();
+
+        for (var line : lines) {
+            while (!indents.isEmpty() && indents.getLast() >= line.indent) {
+                indents.removeLast();
+                stack.removeLast();
+            }
+            if (line.content.startsWith("@") && !line.content.startsWith("@bioml")) {
+                String[] parts = line.content.split("\\s+", 2);
+                String   type  = parts[0].substring(1);
+                String   name  = parts.length > 1 ? parts[1].split("\\s+")[0].split("\\(")[0].trim() : "";
+                stack.add(new UnclosedBlock(type, name, line.lineNumber));
+                indents.add(line.indent);
+            }
+        }
+
+        var unclosed = new ArrayList<UnclosedBlock>();
+        for (int i = 0; i < stack.size(); i++) {
+            if (indents.get(i) > 0) {
+                unclosed.add(stack.get(i));
+            }
+        }
+
+        if (unclosed.isEmpty()) {return ValidationResult.VALID;}
+        return new ValidationResult(false, unclosed, unclosed.getFirst().lineNumber());
+    }
+
 
     record Line(int indent, String content, int lineNumber) {}
 
@@ -57,11 +100,13 @@ public class BiomlParser {
     }
 
     private static BiomlDocument parseDocument(ParseContext ctx) {
-        BiomlDocument.Header header = null;
-        var entities = new ArrayList<BiomlBlock.Entity>();
-        var periods = new ArrayList<BiomlBlock.Period>();
-        var cognitiveEntries = new ArrayList<BiomlBlock.Cognitive>();
-        BiomlBlock.Personality personality = null;
+        BiomlDocument.Header   header           = null;
+        var                    entities         = new ArrayList<BiomlBlock.Entity>();
+        var                    periods          = new ArrayList<BiomlBlock.Period>();
+        var                    cognitiveEntries = new ArrayList<BiomlBlock.Cognitive>();
+        var                    themes           = new ArrayList<BiomlBlock.Theme>();
+        BiomlBlock.Personality personality      = null;
+        var                    seenBlockIds     = new HashMap<String, Set<String>>();
 
         while (ctx.hasMore()) {
             Line line = ctx.peek();
@@ -69,17 +114,39 @@ public class BiomlParser {
                 ctx.next();
                 header = parseHeader(ctx, line.indent);
             } else if (line.content.startsWith("@entity ")) {
+                String id = extractBlockId(line.content, "@entity ");
+                checkDuplicateBlockId(seenBlockIds, "entity", id, line.lineNumber);
                 ctx.next();
                 entities.add(parseEntity(ctx, line));
             } else if (line.content.startsWith("@period ")) {
+                String idAndDate   = line.content.substring("@period ".length()).trim();
+                var    dateMatcher = Pattern.compile("(.+?)\\s+\\((.+?)\\)").matcher(idAndDate);
+                String id          = dateMatcher.matches() ? dateMatcher.group(1).trim() : idAndDate;
+                checkDuplicateBlockId(seenBlockIds, "period", id, line.lineNumber);
                 ctx.next();
                 periods.add(parsePeriod(ctx, line));
             } else if (line.content.startsWith("@belief ") || line.content.startsWith("@goal ") || line.content.startsWith("@fear ") || line.content.startsWith("@reflection ") || line.content.startsWith("@relationship ")) {
+                String[] parts = line.content.split("\\s+", 2);
+                String   type  = parts[0].substring(1);
+                String   id    = parts.length > 1 ? parts[1] : "";
+                checkDuplicateBlockId(seenBlockIds, type, id, line.lineNumber);
                 ctx.next();
                 cognitiveEntries.add(parseCognitive(ctx, line));
+            } else if (line.content.startsWith("@theme ") || line.content.startsWith("@wound ") || line.content.startsWith("@tension ") || line.content.startsWith("@drive ") || line.content.startsWith("@muse ")) {
+                String[] parts = line.content.split("\\s+", 2);
+                String   kind  = parts[0].substring(1);
+                String   id    = parts.length > 1 ? parts[1] : "";
+                checkDuplicateBlockId(seenBlockIds, kind, id, line.lineNumber);
+                ctx.next();
+                themes.add(parseTheme(ctx, line));
             } else if (line.content.startsWith("@personality ")) {
                 ctx.next();
                 personality = parsePersonality(ctx, line);
+            } else if (line.content.startsWith("@")) {
+                String marker = line.content.split("\\s+", 2)[0];
+                java.util.logging.Logger.getLogger("BiomlParser").warning("Unknown BioML marker '" + marker + "' at line " + line.lineNumber + ", skipping");
+                ctx.next();
+                skipBlock(ctx, line.indent);
             } else {
                 ctx.next();
             }
@@ -88,39 +155,56 @@ public class BiomlParser {
         if (header == null) {
             throw new BiomlParseException("Missing @bioml header");
         }
-        return new BiomlDocument(header, entities, periods, cognitiveEntries, personality);
+        return new BiomlDocument(header, entities, periods, cognitiveEntries, themes, personality);
     }
 
+    private static void checkDuplicateBlockId(Map<String, Set<String>> seenBlockIds, String type, String name, int lineNumber) {
+        seenBlockIds.computeIfAbsent(type, k -> new HashSet<>());
+        if (!seenBlockIds.get(type).add(name)) {
+            throw new BiomlParseException("Duplicate block-id " + type + ":" + name + " at line " + lineNumber);
+        }
+    }
+
+
     private static BiomlDocument.Header parseHeader(ParseContext ctx, int parentIndent) {
-        int version = 1;
-        String subject = "";
-        String subjectName = "";
-        List<String> sources = List.of();
+        int          version     = 1;
+        String       subject     = "";
+        String       subjectName = "";
+        List<String> sources     = List.of();
+        Integer      layer       = null;
 
         while (ctx.hasMore() && ctx.peek().indent > parentIndent) {
-            Line line = ctx.next();
-            String key = keyOf(line.content);
+            Line   line  = ctx.next();
+            String key   = keyOf(line.content);
             String value = valueOf(line.content);
             switch (key) {
-                case "version" -> { try { version = (int) Double.parseDouble(value); } catch (NumberFormatException ignored) {} }
+                case "version" -> {
+                    try {version = (int) Double.parseDouble(value);} catch (NumberFormatException ignored) {}
+                }
                 case "subject" -> subject = value;
                 case "subject-name" -> subjectName = unquote(value);
                 case "sources" -> sources = parseCommaSeparated(value);
+                case "layer" -> {
+                    try {layer = (int) Double.parseDouble(value);} catch (NumberFormatException ignored) {}
+                }
             }
         }
-        return new BiomlDocument.Header(version, subject, subjectName, sources);
+        return new BiomlDocument.Header(version, subject, subjectName, sources, layer);
     }
 
     private static BiomlBlock.Entity parseEntity(ParseContext ctx, Line blockLine) {
-        String id = extractBlockId(blockLine.content, "@entity ");
-        String type = "";
-        String canonical = "";
-        List<String> aliases = List.of();
-        String confidence = "";
-        List<String> sources = List.of();
-        var periods = new ArrayList<BiomlBlock.Period>();
-        var relationships = new ArrayList<BiomlBlock.Relationship>();
-        var psychBlocks = new ArrayList<BiomlBlock.Psych>();
+        String       id            = extractBlockId(blockLine.content, "@entity ");
+        String       type          = "";
+        String       canonical     = "";
+        List<String> aliases       = List.of();
+        String       confidence    = "";
+        List<String> sources       = List.of();
+        var          periods       = new ArrayList<BiomlBlock.Period>();
+        var          relationships = new ArrayList<BiomlBlock.Relationship>();
+        var          psychBlocks   = new ArrayList<BiomlBlock.Psych>();
+        Integer      layer         = null;
+        String       supersededBy  = null;
+        List<String> replaces      = List.of();
 
         while (ctx.hasMore() && ctx.peek().indent > blockLine.indent) {
             Line line = ctx.peek();
@@ -135,7 +219,7 @@ public class BiomlParser {
                 psychBlocks.add(parsePsych(ctx, line.indent));
             } else {
                 ctx.next();
-                String key = keyOf(line.content);
+                String key   = keyOf(line.content);
                 String value = valueOf(line.content);
                 switch (key) {
                     case "type" -> type = value;
@@ -144,30 +228,39 @@ public class BiomlParser {
                     case "confidence" -> confidence = value;
                     case "source" -> sources = parseCommaSeparated(value);
                     case "sources" -> sources = parseCommaSeparated(value);
+                    case "layer" -> {
+                        try {layer = (int) Double.parseDouble(value);} catch (NumberFormatException ignored) {}
+                    }
+                    case "superseded-by" -> supersededBy = value;
+                    case "replaces" -> replaces = parseCommaSeparated(value);
                 }
             }
         }
         return new BiomlBlock.Entity(id, type, canonical, aliases, confidence, sources,
-                periods, relationships, psychBlocks);
+                                     periods, relationships, psychBlocks,
+                                     new BiomlBlock.BlockMeta(layer, supersededBy, replaces));
     }
 
     private static BiomlBlock.Period parsePeriod(ParseContext ctx, Line blockLine) {
-        String idAndDate = blockLine.content.substring("@period ".length()).trim();
+        String idAndDate   = blockLine.content.substring("@period ".length()).trim();
         String id;
-        String dateRange = "";
-        var dateMatcher = Pattern.compile("(.+?)\\s+\\((.+?)\\)").matcher(idAndDate);
+        String dateRange   = "";
+        var    dateMatcher = Pattern.compile("(.+?)\\s+\\((.+?)\\)").matcher(idAndDate);
         if (dateMatcher.matches()) {
-            id = dateMatcher.group(1).trim();
+            id        = dateMatcher.group(1).trim();
             dateRange = dateMatcher.group(2).trim();
         } else {
             id = idAndDate;
         }
 
-        String description = "";
-        var subPeriods = new ArrayList<BiomlBlock.Period>();
-        var events = new ArrayList<BiomlBlock.Event>();
-        var relationships = new ArrayList<BiomlBlock.Relationship>();
-        var psychBlocks = new ArrayList<BiomlBlock.Psych>();
+        String       description   = "";
+        var          subPeriods    = new ArrayList<BiomlBlock.Period>();
+        var          events        = new ArrayList<BiomlBlock.Event>();
+        var          relationships = new ArrayList<BiomlBlock.Relationship>();
+        var          psychBlocks   = new ArrayList<BiomlBlock.Psych>();
+        Integer      layer         = null;
+        String       supersededBy  = null;
+        List<String> replaces      = List.of();
 
         while (ctx.hasMore() && ctx.peek().indent > blockLine.indent) {
             Line line = ctx.peek();
@@ -185,28 +278,37 @@ public class BiomlParser {
                 psychBlocks.add(parsePsych(ctx, line.indent));
             } else {
                 ctx.next();
-                String key = keyOf(line.content);
+                String key   = keyOf(line.content);
                 String value = valueOf(line.content);
-                if (key.equals("role") || key.equals("description")) {
-                    description = value;
+                switch (key) {
+                    case "role", "description" -> description = value;
+                    case "layer" -> {
+                        try {layer = (int) Double.parseDouble(value);} catch (NumberFormatException ignored) {}
+                    }
+                    case "superseded-by" -> supersededBy = value;
+                    case "replaces" -> replaces = parseCommaSeparated(value);
                 }
             }
         }
         return new BiomlBlock.Period(id, dateRange, description, subPeriods, events,
-                relationships, psychBlocks);
+                                     relationships, psychBlocks,
+                                     new BiomlBlock.BlockMeta(layer, supersededBy, replaces));
     }
 
     private static BiomlBlock.Event parseEvent(ParseContext ctx, Line blockLine) {
-        String id = extractBlockId(blockLine.content, "@event ");
-        String when = "";
-        String where = "";
-        String source = "";
-        String confidence = "";
-        String description = "";
-        List<String> relates = List.of();
-        var participants = new ArrayList<BiomlBlock.Participant>();
-        List<String> grounds = List.of();
-        String expand = null;
+        String       id           = extractBlockId(blockLine.content, "@event ");
+        String       when         = "";
+        String       where        = "";
+        String       source       = "";
+        String       confidence   = "";
+        String       description  = "";
+        List<String> relates      = List.of();
+        var          participants = new ArrayList<BiomlBlock.Participant>();
+        List<String> grounds      = List.of();
+        String       expand       = null;
+        Integer      layer        = null;
+        String       supersededBy = null;
+        List<String> replaces     = List.of();
 
         while (ctx.hasMore() && ctx.peek().indent > blockLine.indent) {
             Line line = ctx.peek();
@@ -215,7 +317,7 @@ public class BiomlParser {
                 participants.add(parseParticipant(ctx, line));
             } else {
                 ctx.next();
-                String key = keyOf(line.content);
+                String key   = keyOf(line.content);
                 String value = valueOf(line.content);
                 switch (key) {
                     case "when" -> when = value;
@@ -226,11 +328,17 @@ public class BiomlParser {
                     case "expand" -> expand = value;
                     case "grounds" -> grounds = parseCommaSeparated(value);
                     case "description" -> description = parseMultiLine(ctx, line, value);
+                    case "layer" -> {
+                        try {layer = (int) Double.parseDouble(value);} catch (NumberFormatException ignored) {}
+                    }
+                    case "superseded-by" -> supersededBy = value;
+                    case "replaces" -> replaces = parseCommaSeparated(value);
                 }
             }
         }
         return new BiomlBlock.Event(id, when, where, source, confidence, description,
-                relates, participants, grounds, expand);
+                                    relates, participants, grounds, expand,
+                                    new BiomlBlock.BlockMeta(layer, supersededBy, replaces));
     }
 
     private static BiomlBlock.Participant parseParticipant(ParseContext ctx, Line blockLine) {
@@ -308,15 +416,18 @@ public class BiomlParser {
     }
 
     private static BiomlBlock.Cognitive parseCognitive(ParseContext ctx, Line blockLine) {
-        String[] parts = blockLine.content.split("\\s+", 2);
-        String kind = parts[0].substring(1);
-        String id = parts.length > 1 ? parts[1] : "";
-        String content = "";
-        String holder = "";
-        String confidence = "";
-        String evidenceWeight = "";
-        List<String> sources = List.of();
-        var periods = new ArrayList<BiomlBlock.Period>();
+        String[]     parts          = blockLine.content.split("\\s+", 2);
+        String       kind           = parts[0].substring(1);
+        String       id             = parts.length > 1 ? parts[1] : "";
+        String       content        = "";
+        String       holder         = "";
+        String       confidence     = "";
+        String       evidenceWeight = "";
+        List<String> sources        = List.of();
+        var          periods        = new ArrayList<BiomlBlock.Period>();
+        Integer      layer          = null;
+        String       supersededBy   = null;
+        List<String> replaces       = List.of();
 
         while (ctx.hasMore() && ctx.peek().indent > blockLine.indent) {
             Line line = ctx.peek();
@@ -325,7 +436,7 @@ public class BiomlParser {
                 periods.add(parsePeriod(ctx, line));
             } else {
                 ctx.next();
-                String key = keyOf(line.content);
+                String key   = keyOf(line.content);
                 String value = valueOf(line.content);
                 switch (key) {
                     case "content" -> content = unquote(value);
@@ -333,33 +444,102 @@ public class BiomlParser {
                     case "confidence" -> confidence = value;
                     case "evidence-weight" -> evidenceWeight = value;
                     case "source", "sources" -> sources = parseCommaSeparated(value);
+                    case "layer" -> {
+                        try {layer = (int) Double.parseDouble(value);} catch (NumberFormatException ignored) {}
+                    }
+                    case "superseded-by" -> supersededBy = value;
+                    case "replaces" -> replaces = parseCommaSeparated(value);
                 }
             }
         }
         return new BiomlBlock.Cognitive(kind, id, content, holder, confidence,
-                evidenceWeight, sources, periods);
+                                        evidenceWeight, sources, periods,
+                                        new BiomlBlock.BlockMeta(layer, supersededBy, replaces));
     }
 
     private static BiomlBlock.Personality parsePersonality(ParseContext ctx, Line blockLine) {
-        String entityRef = extractBlockId(blockLine.content, "@personality ");
-        Map<String, String> disposition = new LinkedHashMap<>();
-        Map<String, String> attachment = new LinkedHashMap<>();
-        Map<String, Integer> facets = new LinkedHashMap<>();
+        String               entityRef    = extractBlockId(blockLine.content, "@personality ");
+        Map<String, String>  disposition  = new LinkedHashMap<>();
+        Map<String, String>  attachment   = new LinkedHashMap<>();
+        Map<String, Integer> facets       = new LinkedHashMap<>();
+        Integer              layer        = null;
+        String               supersededBy = null;
+        List<String>         replaces     = List.of();
 
         while (ctx.hasMore() && ctx.peek().indent > blockLine.indent) {
-            Line line = ctx.next();
-            String key = keyOf(line.content);
+            Line   line  = ctx.next();
+            String key   = keyOf(line.content);
             String value = valueOf(line.content);
             if (key.startsWith("disposition-")) {
                 disposition.put(key.substring("disposition-".length()), value);
             } else if (key.startsWith("attachment-")) {
                 attachment.put(key.substring("attachment-".length()), value);
             } else if (key.startsWith("facet-")) {
-                try { facets.put(key.substring("facet-".length()), (int) Double.parseDouble(value)); } catch (NumberFormatException ignored) {}
+                try {
+                    facets.put(key.substring("facet-".length()), (int) Double.parseDouble(value));
+                } catch (NumberFormatException ignored) {}
+            } else {
+                switch (key) {
+                    case "layer" -> {
+                        try {layer = (int) Double.parseDouble(value);} catch (NumberFormatException ignored) {}
+                    }
+                    case "superseded-by" -> supersededBy = value;
+                    case "replaces" -> replaces = parseCommaSeparated(value);
+                }
             }
         }
-        return new BiomlBlock.Personality(entityRef, disposition, attachment, facets);
+        return new BiomlBlock.Personality(entityRef, disposition, attachment, facets,
+                                          new BiomlBlock.BlockMeta(layer, supersededBy, replaces));
     }
+
+    private static BiomlBlock.Theme parseTheme(ParseContext ctx, Line blockLine) {
+        String[]     parts          = blockLine.content.split("\\s+", 2);
+        String       kind           = parts[0].substring(1);
+        String       id             = parts.length > 1 ? parts[1] : "";
+        String       themeType      = kind.equals("theme") ? "" : kind;
+        String       description    = "";
+        List<String> manifestsIn    = List.of();
+        List<String> relates        = List.of();
+        String       evidenceWeight = "";
+        var          psychBlocks    = new ArrayList<BiomlBlock.Psych>();
+        Integer      layer          = null;
+        String       supersededBy   = null;
+        List<String> replaces       = List.of();
+
+        while (ctx.hasMore() && ctx.peek().indent > blockLine.indent) {
+            Line line = ctx.peek();
+            if (line.content.equals("psych")) {
+                ctx.next();
+                psychBlocks.add(parsePsych(ctx, line.indent));
+            } else {
+                ctx.next();
+                String key   = keyOf(line.content);
+                String value = valueOf(line.content);
+                switch (key) {
+                    case "type" -> themeType = value;
+                    case "description" -> description = value;
+                    case "manifests-in" -> manifestsIn = parseCommaSeparated(value);
+                    case "relates" -> relates = parseCommaSeparated(value);
+                    case "evidence-weight" -> evidenceWeight = value;
+                    case "layer" -> {
+                        try {layer = (int) Double.parseDouble(value);} catch (NumberFormatException ignored) {}
+                    }
+                    case "superseded-by" -> supersededBy = value;
+                    case "replaces" -> replaces = parseCommaSeparated(value);
+                }
+            }
+        }
+        return new BiomlBlock.Theme(kind, id, themeType, description, manifestsIn, relates,
+                                    evidenceWeight, psychBlocks,
+                                    new BiomlBlock.BlockMeta(layer, supersededBy, replaces));
+    }
+
+    private static void skipBlock(ParseContext ctx, int parentIndent) {
+        while (ctx.hasMore() && ctx.peek().indent > parentIndent) {
+            ctx.next();
+        }
+    }
+
 
     private static BiomlBlock.Relationship parseRelationship(String content) {
         String rest = content.substring(2).trim();
@@ -373,28 +553,13 @@ public class BiomlParser {
         if (!firstValue.isEmpty()) {
             return firstValue;
         }
-        var sb = new StringBuilder();
+        var sb            = new StringBuilder();
         int contentIndent = descLine.indent + 2;
-        while (ctx.hasMore() && ctx.peek().indent >= contentIndent && !ctx.peek().content.startsWith("@") && !isKeyValue(ctx.peek().content)) {
-            if (!sb.isEmpty()) sb.append("\n");
+        while (ctx.hasMore() && ctx.peek().indent >= contentIndent && !ctx.peek().content.startsWith("@")) {
+            if (!sb.isEmpty()) {sb.append("\n");}
             sb.append(ctx.next().content);
         }
         return sb.toString();
-    }
-
-    private static final Set<String> KNOWN_KEYS = Set.of(
-            "version", "subject", "subject-name", "sources", "source",
-            "type", "canonical", "aliases", "confidence", "role",
-            "when", "where", "relates", "expand", "grounds", "description",
-            "content", "holder", "evidence-weight", "target", "kind",
-            "felt", "pattern", "mechanism", "behavioral", "contrast", "trigger",
-            "active", "recognised", "touches", "spans");
-
-    private static boolean isKeyValue(String content) {
-        int colon = content.indexOf(':');
-        if (colon <= 0) return false;
-        String key = content.substring(0, colon).trim();
-        return KNOWN_KEYS.contains(key);
     }
 
     private static String keyOf(String content) {

@@ -8,8 +8,8 @@ import io.casehub.neocortex.memory.Subject;
 import io.casehub.neocortex.mindmap.EdgeInput;
 import io.casehub.neocortex.mindmap.MindMapStore;
 import io.casehub.neocortex.mindmap.NodeInput;
-import io.casehub.neocortex.mindmap.SubgraphInput;
 import io.casehub.neocortex.mindmap.NodeUpdate;
+import io.casehub.neocortex.mindmap.SubgraphInput;
 import io.casehub.neocortex.mindmap.SubgraphTypes;
 
 import java.time.Instant;
@@ -30,31 +30,33 @@ public class BiomlCompiler {
             MindMapStore mindMap,
             CaseMemoryStore memory,
             String tenantId) {
-
         var ctx = new CompileContext(doc, mindMap, memory, tenantId);
 
         for (var entity : doc.entities()) {
+            if (entity.meta().supersededBy() != null) {continue;}
             compileEntity(entity, ctx);
         }
 
         for (var period : doc.periods()) {
+            if (period.meta().supersededBy() != null) {continue;}
             compilePeriod(period, ctx);
         }
 
         for (var cognitive : doc.cognitiveEntries()) {
+            if (cognitive.meta().supersededBy() != null) {continue;}
             compileCognitive(cognitive, ctx);
         }
 
         return new CompileResult(ctx.nodeCount, ctx.edgeCount, ctx.memoryCount,
-                Map.copyOf(ctx.entityNodeIds));
+                                 Map.copyOf(ctx.entityNodeIds));
     }
 
     private static void compileEntity(BiomlBlock.Entity entity, CompileContext ctx) {
         String subgraphType = mapEntityTypeToSubgraph(entity.type());
-        String subgraphId = ctx.getOrCreateSubgraph(subgraphType, entity.type());
+        String subgraphId   = ctx.getOrCreateSubgraph(subgraphType, entity.type());
 
         var nodeInput = NodeInput.of(entity.canonical(), subgraphId)
-                .withConfidence(mapConfidence(entity.confidence()));
+                                 .withConfidence(mapConfidence(entity.confidence()));
 
         if (!entity.aliases().isEmpty()) {
             nodeInput = nodeInput.withProperty("aliases", String.join(", ", entity.aliases()));
@@ -69,9 +71,11 @@ public class BiomlCompiler {
         }
 
         for (var period : entity.periods()) {
+            if (period.meta().supersededBy() != null) {continue;}
             compilePeriodRelationships(period, nodeId, ctx);
             compilePeriodPsych(period, nodeId, ctx);
             for (var event : period.events()) {
+                if (event.meta().supersededBy() != null) {continue;}
                 compileEvent(event, ctx);
             }
         }
@@ -83,9 +87,11 @@ public class BiomlCompiler {
 
     private static void compilePeriod(BiomlBlock.Period period, CompileContext ctx) {
         for (var event : period.events()) {
+            if (event.meta().supersededBy() != null) {continue;}
             compileEvent(event, ctx);
         }
         for (var subPeriod : period.subPeriods()) {
+            if (subPeriod.meta().supersededBy() != null) {continue;}
             compilePeriod(subPeriod, ctx);
         }
     }
@@ -168,8 +174,9 @@ public class BiomlCompiler {
     }
 
     private static void compileRelationship(BiomlBlock.Relationship rel,
-            String sourceNodeId, CompileContext ctx) {
+                                            String sourceNodeId, CompileContext ctx) {
         String targetNodeId = resolveEntityNode(rel.target(), ctx);
+        if (targetNodeId == null) {return;}
         var edgeInput = EdgeInput.of(sourceNodeId, targetNodeId, rel.type());
         ctx.mindMap.addEdge(edgeInput, ctx.tenantId);
         ctx.edgeCount++;
@@ -178,24 +185,26 @@ public class BiomlCompiler {
     private static void compileCognitive(BiomlBlock.Cognitive cognitive, CompileContext ctx) {
         String subgraphId = ctx.getOrCreateSubgraph(SubgraphTypes.COGNITIVE, "cognitive");
         var nodeInput = NodeInput.of(cognitive.id(), subgraphId)
-                .withConfidence(mapConfidence(cognitive.confidence()))
-                .withProperty("kind", cognitive.kind())
-                .withProperty("content", cognitive.content());
+                                 .withConfidence(mapConfidence(cognitive.confidence()))
+                                 .withProperty("kind", cognitive.kind())
+                                 .withProperty("content", cognitive.content());
 
         String nodeId = ctx.mindMap.addNode(nodeInput, ctx.tenantId);
         ctx.nodeCount++;
 
         if (cognitive.holder() != null && !cognitive.holder().isEmpty()) {
             String holderNodeId = resolveEntityNode(cognitive.holder(), ctx);
-            var edge = EdgeInput.of(holderNodeId, nodeId, "holds-" + cognitive.kind());
-            ctx.mindMap.addEdge(edge, ctx.tenantId);
-            ctx.edgeCount++;
+            if (holderNodeId != null) {
+                var edge = EdgeInput.of(holderNodeId, nodeId, "holds-" + cognitive.kind());
+                ctx.mindMap.addEdge(edge, ctx.tenantId);
+                ctx.edgeCount++;
+            }
         }
     }
 
     private static String resolveEntityNode(String entityRef, CompileContext ctx) {
         String existing = ctx.entityNodeIds.get(entityRef);
-        if (existing != null) return existing;
+        if (existing != null) {return existing;}
 
         var resolved = ctx.mindMap.resolveNode(entityRef, null, ctx.tenantId);
         if (resolved != null) {
@@ -203,12 +212,9 @@ public class BiomlCompiler {
             return resolved.id();
         }
 
-        String subgraphId = ctx.getOrCreateSubgraph(SubgraphTypes.PERSON, "person");
-        var nodeInput = NodeInput.of(entityRef, subgraphId);
-        String nodeId = ctx.mindMap.addNode(nodeInput, ctx.tenantId);
-        ctx.entityNodeIds.put(entityRef, nodeId);
-        ctx.nodeCount++;
-        return nodeId;
+        java.util.logging.Logger.getLogger("BiomlCompiler").warning(
+                "Unresolved entity reference '" + entityRef + "' — skipping");
+        return null;
     }
 
     private static void applyComputedToNode(BiomlBlock.Computed computed,

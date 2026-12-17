@@ -69,3 +69,4 @@
 | [2026-12-15-mdp01-why-prose-is-the-wrong-intermediate.md](2026-12-15-mdp01-why-prose-is-the-wrong-intermediate.md) | 2026-12-15 | BioML design — structured cognitive model format replaces prose intermediate in generation pipeline |
 | [2026-12-16-mdp01-let-the-llm-write.md](2026-12-16-mdp01-let-the-llm-write.md) | 2026-12-16 | BioML spike challenged from first principles — lightweight prose seed with emergent themes via cycle architecture grounded in narrative psychology |
 | [2026-12-17-mdp01-the-schema-learns.md](2026-12-17-mdp01-the-schema-learns.md) | 2026-12-17 | Adversarial review of BioML D10-D16 held; D17 schema enforcement — let the LLM invent fields, strip mechanically, evolve the schema from cross-subject deviation patterns |
+| [2026-12-17-mdp02-wiring-the-plumbing.md](2026-12-17-mdp02-wiring-the-plumbing.md) | 2026-12-17 | Data model foundation: BlockMeta supersession, theme blocks, parser fixes, compiler filtering |

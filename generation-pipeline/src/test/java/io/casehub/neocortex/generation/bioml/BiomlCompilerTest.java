@@ -13,7 +13,11 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Set;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class BiomlCompilerTest {
 
@@ -94,5 +98,92 @@ class BiomlCompilerTest {
 
     private String loadFixture(String name) throws Exception {
         return Files.readString(Path.of("src/test/resources/bioml/" + name));
+    }
+
+    @Test
+    void skipsSupersededEntity() throws Exception {
+        String bioml = """
+                       @bioml
+                         version: 1
+                         subject: test
+                         subject-name: "Test"
+                         sources: test-source
+                       
+                       @entity darwin
+                         type: person
+                         canonical: "Charles Darwin (original)"
+                         confidence: stated
+                         layer: 0
+                         superseded-by: entity:darwin-consolidated
+                       
+                       @entity darwin-consolidated
+                         type: person
+                         canonical: "Charles Darwin (consolidated)"
+                         confidence: stated
+                         layer: 1
+                         replaces: entity:darwin
+                       """;
+        var doc    = BiomlParser.parse(bioml);
+        var result = BiomlCompiler.compile(doc, mindMap, memory, TENANT);
+
+        assertEquals(1, result.nodes());
+        var node = mindMap.resolveNode("Charles Darwin (consolidated)", null, TENANT);
+        assertNotNull(node, "Canonical entity should compile");
+        var originalNode = mindMap.resolveNode("Charles Darwin (original)", null, TENANT);
+        assertNull(originalNode, "Superseded entity should not compile");
+    }
+
+    @Test
+    void skipsSupersededEventMemories() throws Exception {
+        String bioml = """
+                       @bioml
+                         version: 1
+                         subject: test-subject
+                         subject-name: "Test"
+                         sources: test-source
+                       
+                       @period p1 (1800-1900)
+                         @event original-event
+                           when: 1833
+                           confidence: stated
+                           description: Original description
+                           superseded-by: event:consolidated-event
+                       
+                         @event consolidated-event
+                           when: 1833
+                           confidence: stated
+                           description: Consolidated description
+                           replaces: event:original-event
+                       """;
+        var doc    = BiomlParser.parse(bioml);
+        var result = BiomlCompiler.compile(doc, mindMap, memory, TENANT);
+
+        assertEquals(1, result.memories(), "Only canonical event should produce memory");
+    }
+
+    @Test
+    void unresolvedEntityRefDoesNotCreatePhantomNode() throws Exception {
+        String bioml = """
+                       @bioml
+                         version: 1
+                         subject: test-subject
+                         subject-name: "Test"
+                         sources: test-source
+                       
+                       @entity darwin
+                         type: person
+                         canonical: "Charles Darwin"
+                         confidence: stated
+                       
+                       @belief natural-selection
+                         content: "Species evolve through natural selection"
+                         holder: darwen
+                         confidence: stated
+                       """;
+        var doc    = BiomlParser.parse(bioml);
+        var result = BiomlCompiler.compile(doc, mindMap, memory, TENANT);
+
+        assertEquals(2, result.nodes(), "Entity + cognitive node — no phantom for 'darwen'");
+        assertFalse(result.entityNodeIds().containsKey("darwen"), "Typo reference should not create an entity");
     }
 }
