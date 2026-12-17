@@ -238,6 +238,115 @@ class BiomlDuplicateDetectorTest {
         assertFalse(allCandidates.isEmpty());
     }
 
+    @Test
+    void deduplicateWithMergeAllReviewerProducesMergeResults() {
+        var entity1 = entity("darwin", "Charles Darwin", List.of());
+        var entity2 = entity("charles-darwin", "Charles Darwin", List.of());
+        var doc = new BiomlDocument(
+                new BiomlDocument.Header(1, "test", "Test", List.of(), null),
+                List.of(entity1, entity2), List.of(), List.of(), List.of(), null);
+
+        LlmMergeReviewer mergeAll = (a, b) -> {
+            String id = switch (a) {
+                case BiomlBlock.Entity e -> e.id();
+                case BiomlBlock.Event e -> e.id();
+                case BiomlBlock.Cognitive c -> c.id();
+                case BiomlBlock.Theme t -> t.id();
+                default -> "";
+            };
+            return new LlmMergeReviewer.MergeDecision.Merge(id);
+        };
+
+        var result = BiomlDuplicateDetector.deduplicate(doc, mergeAll);
+
+        assertEquals(1, result.merges().size());
+        assertTrue(result.keptPairs().isEmpty());
+    }
+
+    @Test
+    void deduplicateWithKeepAllReviewerProducesNoMerges() {
+        var entity1 = entity("darwin", "Charles Darwin", List.of());
+        var entity2 = entity("charles-darwin", "Charles Darwin", List.of());
+        var doc = new BiomlDocument(
+                new BiomlDocument.Header(1, "test", "Test", List.of(), null),
+                List.of(entity1, entity2), List.of(), List.of(), List.of(), null);
+
+        LlmMergeReviewer keepAll = (a, b) -> new LlmMergeReviewer.MergeDecision.KeepBoth();
+
+        var result = BiomlDuplicateDetector.deduplicate(doc, keepAll);
+
+        assertTrue(result.merges().isEmpty());
+        assertEquals(1, result.keptPairs().size());
+    }
+
+    @Test
+    void deduplicateDocumentAppliesSupersessionAnchors() {
+        var entity1 = entity("darwin", "Charles Darwin", List.of());
+        var entity2 = entity("charles-darwin", "Charles Darwin", List.of());
+        var doc = new BiomlDocument(
+                new BiomlDocument.Header(1, "test", "Test", List.of(), null),
+                List.of(entity1, entity2), List.of(), List.of(), List.of(), null);
+
+        LlmMergeReviewer mergeAll = (a, b) -> {
+            String id = switch (a) {
+                case BiomlBlock.Entity e -> e.id();
+                default -> "";
+            };
+            return new LlmMergeReviewer.MergeDecision.Merge(id);
+        };
+
+        var result = BiomlDuplicateDetector.deduplicateDocument(doc, mergeAll);
+
+        assertEquals(List.of("entity:charles-darwin"), result.entities().get(0).meta().replaces());
+        assertEquals("entity:darwin", result.entities().get(1).meta().supersededBy());
+    }
+
+    @Test
+    void checkEventDuplicateFindsMatch() {
+        var existing = event("slavery-argument", "1833", List.of("darwin", "fitzroy"));
+        var newEvent = event("slavery-dispute", "1833", List.of("darwin", "fitzroy"));
+
+        LlmMergeReviewer mergeAll = (a, b) -> {
+            String id = switch (a) {
+                case BiomlBlock.Event e -> e.id();
+                default -> "";
+            };
+            return new LlmMergeReviewer.MergeDecision.Merge(id);
+        };
+
+        var result = BiomlDuplicateDetector.checkEventDuplicate(
+                newEvent, List.of(existing), mergeAll);
+
+        assertTrue(result.isPresent());
+    }
+
+    @Test
+    void checkEventDuplicateReturnsEmptyWhenNoMatch() {
+        var existing = event("beagle-departure", "1831", List.of("darwin"));
+        var newEvent = event("slavery-argument", "1833", List.of("darwin", "fitzroy"));
+
+        LlmMergeReviewer mergeAll = (a, b) -> new LlmMergeReviewer.MergeDecision.Merge("");
+
+        var result = BiomlDuplicateDetector.checkEventDuplicate(
+                newEvent, List.of(existing), mergeAll);
+
+        assertTrue(result.isEmpty());
+    }
+
+    @Test
+    void checkEventDuplicateSkipsSupersededEvents() {
+        var superseded = eventWithMeta("slavery-argument", "1833", List.of("darwin", "fitzroy"),
+                new BiomlBlock.BlockMeta(0, "event:slavery-canonical", List.of()));
+        var newEvent = event("slavery-dispute", "1833", List.of("darwin", "fitzroy"));
+
+        LlmMergeReviewer mergeAll = (a, b) -> new LlmMergeReviewer.MergeDecision.Merge("");
+
+        var result = BiomlDuplicateDetector.checkEventDuplicate(
+                newEvent, List.of(superseded), mergeAll);
+
+        assertTrue(result.isEmpty());
+    }
+
     // --- helpers ---
 
     private static BiomlBlock.Event event(String id, String when, List<String> participantRefs) {

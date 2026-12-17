@@ -97,6 +97,59 @@ public class BiomlDuplicateDetector {
         return all;
     }
 
+    public record DeduplicationResult(
+            List<BiomlMerger.MergeResult<?>> merges,
+            List<CandidatePair<?>> keptPairs
+    ) {}
+
+    public static DeduplicationResult deduplicate(BiomlDocument doc, LlmMergeReviewer reviewer) {
+        var candidates = findAllCandidates(doc);
+        var merges     = new ArrayList<BiomlMerger.MergeResult<?>>();
+        var keptPairs  = new ArrayList<CandidatePair<?>>();
+
+        for (var pair : candidates) {
+            var decision = reviewer.review((BiomlBlock) pair.a(), (BiomlBlock) pair.b());
+            switch (decision) {
+                case LlmMergeReviewer.MergeDecision.Merge m -> merges.add(mergePair(pair, m.canonicalId()));
+                case LlmMergeReviewer.MergeDecision.KeepBoth ignored -> keptPairs.add(pair);
+            }
+        }
+        return new DeduplicationResult(List.copyOf(merges), List.copyOf(keptPairs));
+    }
+
+    public static BiomlDocument deduplicateDocument(BiomlDocument doc, LlmMergeReviewer reviewer) {
+        var result = deduplicate(doc, reviewer);
+        return BiomlMerger.applyMerges(doc, result.merges());
+    }
+
+    public static java.util.Optional<BiomlMerger.MergeResult<BiomlBlock.Event>> checkEventDuplicate(
+            BiomlBlock.Event newEvent, List<BiomlBlock.Event> existing, LlmMergeReviewer reviewer) {
+        for (var existingEvent : existing) {
+            if (existingEvent.meta().supersededBy() != null) {continue;}
+            double score = scoreEventPair(newEvent, existingEvent);
+            if (score > 0) {
+                var decision = reviewer.review(newEvent, existingEvent);
+                if (decision instanceof LlmMergeReviewer.MergeDecision.Merge m) {
+                    return java.util.Optional.of(BiomlMerger.mergeEvents(newEvent, existingEvent, m.canonicalId()));
+                }
+            }
+        }
+        return java.util.Optional.empty();
+    }
+
+    @SuppressWarnings("unchecked")
+    private static BiomlMerger.MergeResult<?> mergePair(CandidatePair<?> pair, String canonicalId) {
+        var a = pair.a();
+        return switch (a) {
+            case BiomlBlock.Event ea -> BiomlMerger.mergeEvents(ea, (BiomlBlock.Event) pair.b(), canonicalId);
+            case BiomlBlock.Entity ea -> BiomlMerger.mergeEntities(ea, (BiomlBlock.Entity) pair.b(), canonicalId);
+            case BiomlBlock.Cognitive ca -> BiomlMerger.mergeCognitives(ca, (BiomlBlock.Cognitive) pair.b(), canonicalId);
+            case BiomlBlock.Theme ta -> BiomlMerger.mergeThemes(ta, (BiomlBlock.Theme) pair.b(), canonicalId);
+            default -> throw new IllegalArgumentException("Cannot merge " + a.getClass().getSimpleName());
+        };
+    }
+
+
     private static void collectEvents(List<BiomlBlock.Period> periods, List<BiomlBlock.Event> events) {
         for (var period : periods) {
             events.addAll(period.events());
