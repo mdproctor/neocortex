@@ -71,3 +71,4 @@
 | [2026-12-17-mdp01-the-schema-learns.md](2026-12-17-mdp01-the-schema-learns.md) | 2026-12-17 | Adversarial review of BioML D10-D16 held; D17 schema enforcement — let the LLM invent fields, strip mechanically, evolve the schema from cross-subject deviation patterns |
 | [2026-12-17-mdp02-wiring-the-plumbing.md](2026-12-17-mdp02-wiring-the-plumbing.md) | 2026-12-17 | Data model foundation: BlockMeta supersession, theme blocks, parser fixes, compiler filtering |
 | [2026-12-17-mdp03-strip-what-you-dont-know.md](2026-12-17-mdp03-strip-what-you-dont-know.md) | 2026-12-17 | BiomlSchemaValidator — line-by-line state machine strips unknown metadata keys, fix scripts transform known deviations, catalog accumulates cross-subject patterns for schema evolution |
+| [2026-12-17-mdp04-same-event-different-scope.md](2026-12-17-mdp04-same-event-different-scope.md) | 2026-12-17 | BioML duplicate detection: mechanical pre-filter + LLM merge reviewer SPI + D11 supersession anchors |
