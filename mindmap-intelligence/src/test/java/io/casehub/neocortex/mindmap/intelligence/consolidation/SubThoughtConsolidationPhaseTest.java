@@ -2,6 +2,7 @@ package io.casehub.neocortex.mindmap.intelligence.consolidation;
 
 import io.casehub.neocortex.memory.MemoryInput;
 import io.casehub.neocortex.memory.Subject;
+import io.casehub.neocortex.memory.experience.ExperienceAttributeKeys;
 import io.casehub.neocortex.memory.experience.ExperienceEvents;
 import io.casehub.neocortex.memory.experience.SubThoughtAttributeKeys;
 import io.casehub.neocortex.memory.experience.SubThoughtTypes;
@@ -11,7 +12,6 @@ import io.casehub.neocortex.mindmap.MindMapQuery;
 import io.casehub.neocortex.mindmap.SubThoughtRef;
 import io.casehub.neocortex.mindmap.SubgraphTypes;
 import io.casehub.neocortex.mindmap.TranscriptRef;
-import io.casehub.neocortex.memory.experience.ExperienceAttributeKeys;
 import io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore;
 import io.casehub.platform.api.identity.CurrentPrincipal;
 import org.junit.jupiter.api.BeforeEach;
@@ -343,6 +343,32 @@ class SubThoughtConsolidationPhaseTest {
                 MindMapQuery.of(TENANT, 100).withTraits(Set.of(ConsolidationTraits.GRADUATED_SUB_THOUGHT)));
         assertThat(nodes).hasSize(1);
         assertThat(TranscriptRef.entryPath(nodes.getFirst())).isPresent();
+    }
+
+
+    @Test
+    void reRunProducesZeroDelta() {
+        for (int i = 0; i < 3; i++) {
+            storeMemoryWithSubThought(SubThoughtTypes.CAUSAL_INFERENCE,
+                                      "Inference " + i, "Sarah");
+        }
+
+        phase.beginTick();
+        var firstOutcome = phase.runWithOutcome(TENANT, List.of());
+        assertThat(firstOutcome.nodesAdded()).as("first run graduates").isGreaterThan(0);
+
+        int nodeCount = mindMapStore.search(
+                MindMapQuery.of(TENANT, 100).withTraits(Set.of(ConsolidationTraits.GRADUATED_SUB_THOUGHT))).size();
+
+        var freshPhase = new SubThoughtConsolidationPhase(memoryStore, mindMapStore, 3);
+        freshPhase.beginTick();
+        var secondOutcome = freshPhase.runWithOutcome(TENANT, List.of());
+
+        int nodeCountAfter = mindMapStore.search(
+                MindMapQuery.of(TENANT, 100).withTraits(Set.of(ConsolidationTraits.GRADUATED_SUB_THOUGHT))).size();
+
+        assertThat(secondOutcome.nodesAdded()).as("second run adds no new nodes").isZero();
+        assertThat(nodeCountAfter).as("node count unchanged").isEqualTo(nodeCount);
     }
 
     @Test
