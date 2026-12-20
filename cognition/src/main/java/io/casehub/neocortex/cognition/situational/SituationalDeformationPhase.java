@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.Map;
 
 @ApplicationScoped
-@Priority(46)
+@Priority(320)
 public class SituationalDeformationPhase implements ConsolidationPhase {
 
     private static final double EPSILON_PUBLISH = 0.005;

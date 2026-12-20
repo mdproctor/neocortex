@@ -27,7 +27,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 @ApplicationScoped
-@Priority(17)
+@Priority(70)
 public class DissonanceDetectionPhase implements ConsolidationPhase, DissonanceActivationSource {
 
     private volatile java.time.Clock clock = java.time.Clock.systemUTC();

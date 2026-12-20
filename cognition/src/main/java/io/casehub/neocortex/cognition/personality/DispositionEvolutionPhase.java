@@ -37,7 +37,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 @ApplicationScoped
-@Priority(50)
+@Priority(350)
 public class DispositionEvolutionPhase implements ConsolidationPhase {
 
     private static final Logger                        LOG                = Logger.getLogger(DispositionEvolutionPhase.class.getName());

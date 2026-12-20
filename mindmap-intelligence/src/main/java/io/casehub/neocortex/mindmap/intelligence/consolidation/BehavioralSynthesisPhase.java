@@ -43,7 +43,7 @@ import java.util.logging.Logger;
 import java.util.stream.Collectors;
 
 @ApplicationScoped
-@Priority(19)
+@Priority(100)
 public class BehavioralSynthesisPhase implements ConsolidationPhase,
         io.casehub.neocortex.cognitive.world.Snapshottable<BehavioralSynthesisPhase.Saved> {
 

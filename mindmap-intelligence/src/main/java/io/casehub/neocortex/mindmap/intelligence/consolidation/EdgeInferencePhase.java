@@ -41,7 +41,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 @ApplicationScoped
 @IfBuildProperty(name = "casehub.mindmap.consolidation.edge-inference.enabled",
                  stringValue = "true", enableIfMissing = false)
-@Priority(22)
+@Priority(130)
 public class EdgeInferencePhase implements ConsolidationPhase {
 
     private static final Logger LOG = Logger.getLogger(EdgeInferencePhase.class.getName());

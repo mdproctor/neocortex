@@ -35,11 +35,11 @@ import java.util.logging.Logger;
  * Loewenstein gap proximity). Crystallises to MindMap COGNITIVE subgraph nodes
  * with the {@value ConsolidationTraits#CURIOSITY_DESCRIPTION_GENERATED} trait.
  * <p>
- * Runs at {@code @Priority(29)} — after SearchBudgetDescriptionGenerationPhase (28),
- * before CommunitySummaryPhase (30).
+ * Runs at {@code @Priority(240)} — after SearchBudgetDescriptionGenerationPhase (230),
+ * before CommunitySummaryPhase (250).
  */
 @ApplicationScoped
-@Priority(29)
+@Priority(240)
 public class CuriosityDescriptionGenerationPhase implements ConsolidationPhase {
 
     private static final Logger LOG = Logger.getLogger(

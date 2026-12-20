@@ -33,7 +33,7 @@ import java.util.logging.Logger;
 import java.util.stream.Collectors;
 
 @ApplicationScoped
-@Priority(28)
+@Priority(220)
 public class ContradictionResolutionPhase implements ConsolidationPhase {
 
     private static final Logger LOG = Logger.getLogger(

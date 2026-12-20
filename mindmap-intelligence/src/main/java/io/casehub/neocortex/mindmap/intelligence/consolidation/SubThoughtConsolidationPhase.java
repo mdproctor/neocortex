@@ -36,7 +36,7 @@ import java.util.Set;
 import java.util.logging.Logger;
 
 @ApplicationScoped
-@Priority(16)
+@Priority(60)
 public class SubThoughtConsolidationPhase implements ConsolidationPhase {
 
     private static final Logger LOG = Logger.getLogger(SubThoughtConsolidationPhase.class.getName());

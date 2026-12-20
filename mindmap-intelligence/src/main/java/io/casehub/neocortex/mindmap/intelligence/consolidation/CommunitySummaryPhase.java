@@ -27,7 +27,7 @@ import java.util.logging.Logger;
 import java.util.stream.Collectors;
 
 @ApplicationScoped
-@Priority(30)
+@Priority(250)
 public class CommunitySummaryPhase implements ConsolidationPhase {
 
     private static final Logger LOG = Logger.getLogger(

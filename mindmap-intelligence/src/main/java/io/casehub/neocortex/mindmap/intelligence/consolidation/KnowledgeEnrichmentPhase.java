@@ -14,6 +14,11 @@ import io.casehub.neocortex.mindmap.intelligence.ParsedExtraction;
 import io.casehub.neocortex.mindmap.intelligence.ParsedRelationship;
 import io.casehub.neocortex.mindmap.intelligence.TypeRegistry;
 import io.casehub.platform.agent.session.SessionPipeline;
+import jakarta.annotation.Priority;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.inject.Instance;
+import jakarta.inject.Inject;
+import org.eclipse.microprofile.config.inject.ConfigProperty;
 
 import java.util.List;
 import java.util.Map;
@@ -22,6 +27,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
 
+@ApplicationScoped
+@Priority(200)
 public class KnowledgeEnrichmentPhase implements ConsolidationPhase {
 
     private static final Logger LOG = Logger.getLogger(
@@ -36,6 +43,19 @@ public class KnowledgeEnrichmentPhase implements ConsolidationPhase {
     private SessionPipeline sessionPipeline;
     private volatile io.casehub.neocortex.cognition.progress.ProgressScope progressScope;
 
+    @Inject
+    KnowledgeEnrichmentPhase(
+            MindMapStore store,
+            InformationGapDetector gapDetector,
+            TypeRegistry typeRegistry,
+            Instance<MindMapExtractor> extractor,
+            @ConfigProperty(name = "casehub.mindmap.consolidation.knowledge-enrichment.gap-threshold",
+                            defaultValue = "0.3") double gapIntensityThreshold,
+            @ConfigProperty(name = "casehub.mindmap.consolidation.knowledge-enrichment.max-per-pass",
+                            defaultValue = "20") int maxPerPass) {
+        this(store, extractor.isResolvable() ? extractor.get() : null,
+             gapDetector, typeRegistry, gapIntensityThreshold, maxPerPass);
+    }
 
     public KnowledgeEnrichmentPhase(
             MindMapStore store,

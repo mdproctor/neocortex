@@ -31,14 +31,14 @@ import java.util.logging.Logger;
  * cognitive search disposition. Crystallises to MindMap COGNITIVE subgraph
  * nodes with the {@value #GENERATED_TRAIT} trait.
  * <p>
- * Runs at {@code @Priority(28)} — after DriveDescriptionGenerationPhase (22)
- * and PrioritySignatureDerivationPhase (27), before CommunitySummaryPhase (30).
+ * Runs at {@code @Priority(230)} — after ContradictionResolutionPhase (220),
+ * before CuriosityDescriptionGenerationPhase (240).
  * <p>
  * Rendering style grounded in Anthropic "Functional Emotions" (2026):
  * cognitive state descriptions causally influence LLM behavior.
  */
 @ApplicationScoped
-@Priority(28)
+@Priority(230)
 public class SearchBudgetDescriptionGenerationPhase implements ConsolidationPhase {
 
     private static final Logger LOG = Logger.getLogger(

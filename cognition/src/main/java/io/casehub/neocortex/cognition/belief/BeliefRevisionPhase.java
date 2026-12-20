@@ -32,7 +32,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 @ApplicationScoped
-@Priority(14)
+@Priority(40)
 public class BeliefRevisionPhase implements ConsolidationPhase {
 
     private volatile java.time.Clock clock = java.time.Clock.systemUTC();

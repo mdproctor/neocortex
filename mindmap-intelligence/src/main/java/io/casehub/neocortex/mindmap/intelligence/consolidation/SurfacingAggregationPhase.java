@@ -20,7 +20,7 @@ import java.util.Map;
 import java.util.logging.Logger;
 
 @ApplicationScoped
-@Priority(12)
+@Priority(30)
 public class SurfacingAggregationPhase implements ConsolidationPhase {
 
     private static final Logger LOG = Logger.getLogger(SurfacingAggregationPhase.class.getName());

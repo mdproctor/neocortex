@@ -29,7 +29,7 @@ import java.util.List;
 import java.util.logging.Logger;
 
 @ApplicationScoped
-@Priority(20)
+@Priority(110)
 public class RelationalSchemaEvolutionPhase implements ConsolidationPhase {
 
     private static final Logger LOG = Logger.getLogger(RelationalSchemaEvolutionPhase.class.getName());

@@ -17,10 +17,10 @@ import static org.junit.jupiter.api.Assertions.*;
 class SearchBudgetDescriptionGenerationPhaseTest {
 
     @Test
-    void priority_is_28() {
+    void priority_is_230() {
         var annotation = SearchBudgetDescriptionGenerationPhase.class.getAnnotation(Priority.class);
         assertNotNull(annotation);
-        assertEquals(28, annotation.value());
+        assertEquals(230, annotation.value());
     }
 
     private static InMemoryMindMapStore newStore() {

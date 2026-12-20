@@ -31,7 +31,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.logging.Logger;
 
 @ApplicationScoped
-@Priority(37)
+@Priority(270)
 public class GoalAffectPhase implements ConsolidationPhase {
 
     private static final Logger LOG = Logger.getLogger(GoalAffectPhase.class.getName());

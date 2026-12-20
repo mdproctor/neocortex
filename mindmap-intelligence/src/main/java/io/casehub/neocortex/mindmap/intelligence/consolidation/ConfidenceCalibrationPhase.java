@@ -15,7 +15,7 @@ import java.util.Map;
 import java.util.logging.Logger;
 
 @jakarta.enterprise.context.ApplicationScoped
-@jakarta.annotation.Priority(44)
+@jakarta.annotation.Priority(300)
 public class ConfidenceCalibrationPhase implements ConsolidationPhase {
 
     private static final Logger LOG = Logger.getLogger(

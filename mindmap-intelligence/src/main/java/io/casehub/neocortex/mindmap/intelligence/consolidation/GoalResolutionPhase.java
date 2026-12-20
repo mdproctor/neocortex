@@ -30,7 +30,7 @@ import java.util.Set;
 import java.util.logging.Logger;
 
 @ApplicationScoped
-@Priority(35)
+@Priority(260)
 public class GoalResolutionPhase implements ConsolidationPhase {
 
     private static final Logger LOG = Logger.getLogger(GoalResolutionPhase.class.getName());

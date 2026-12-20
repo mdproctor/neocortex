@@ -24,7 +24,7 @@ import java.util.Map;
 import java.util.logging.Logger;
 
 @ApplicationScoped
-@Priority(18)
+@Priority(90)
 public class RelationshipStagePhase implements ConsolidationPhase {
 
     private volatile java.time.Clock clock = java.time.Clock.systemUTC();

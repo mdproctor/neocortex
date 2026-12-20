@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Set;
 
 @ApplicationScoped
-@Priority(40)
+@Priority(290)
 public class CuriosityRefreshPhase implements ConsolidationPhase {
 
     private final CuriositySignalGenerator generator;

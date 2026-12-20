@@ -31,7 +31,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 @ApplicationScoped
-@Priority(48)
+@Priority(330)
 @IfBuildProperty(name = "casehub.cognition.hygiene-adaptation.enabled",
                  stringValue = "true", enableIfMissing = false)
 public class HygieneAdaptationPhase implements ConsolidationPhase {

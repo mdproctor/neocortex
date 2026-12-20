@@ -24,7 +24,7 @@ import java.util.logging.Logger;
 import java.util.stream.Collectors;
 
 @ApplicationScoped
-@Priority(24)
+@Priority(160)
 public class MergeDetectionPhase implements ConsolidationPhase {
 
     private static final Logger LOG = Logger.getLogger(

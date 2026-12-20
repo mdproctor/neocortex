@@ -16,7 +16,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 @jakarta.enterprise.context.ApplicationScoped
-@jakarta.annotation.Priority(49)
+@jakarta.annotation.Priority(340)
 public class ConcernApplicationPhase implements ConsolidationPhase {
 
     private static final Logger LOG = Logger.getLogger(

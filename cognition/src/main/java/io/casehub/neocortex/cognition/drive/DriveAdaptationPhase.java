@@ -19,7 +19,7 @@ import java.util.Set;
 import java.util.logging.Logger;
 
 @jakarta.enterprise.context.ApplicationScoped
-@Priority(17)
+@Priority(80)
 public class DriveAdaptationPhase implements ConsolidationPhase {
 
     private volatile java.time.Clock clock = java.time.Clock.systemUTC();

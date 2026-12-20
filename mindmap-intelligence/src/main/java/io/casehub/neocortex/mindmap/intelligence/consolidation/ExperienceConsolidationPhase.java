@@ -41,7 +41,7 @@ import java.util.stream.Collectors;
 
 // Models sleep-dependent memory consolidation — Walker (2017), Stickgold & Walker (2013)
 @ApplicationScoped
-@Priority(15)
+@Priority(50)
 public class ExperienceConsolidationPhase implements ConsolidationPhase {
 
     private static final Logger LOG = Logger.getLogger(

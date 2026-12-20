@@ -963,7 +963,7 @@ Flushes write-behind `storageStrength` counters from `RetrievalAccessTracker` to
 
 For each accessed node: reads existing `storageStrength` property (default 0), adds the increment, writes back with `lastAccessed` timestamp.
 
-#### ExperienceConsolidationPhase (Priority 15)
+#### ExperienceConsolidationPhase (Priority 50)
 
 Graduates experience memories into typed nodes in the COGNITIVE subgraph.
 
@@ -975,7 +975,7 @@ Graduates experience memories into typed nodes in the COGNITIVE subgraph.
 
 **Naming:** graduated nodes are named by a short proposition (at most 80 characters) with the full text kept as a property. `llm-naming=true` names them with the optional `ConsolidationSummariser` instead (one model call per memory).
 
-#### BehavioralSynthesisPhase (Priority 19)
+#### BehavioralSynthesisPhase (Priority 100)
 
 Bridges graduated experience nodes from the COGNITIVE subgraph to crystallised behavioral attractors in the BEHAVIORAL subgraph via CAPS settling.
 
@@ -991,7 +991,7 @@ Bridges graduated experience nodes from the COGNITIVE subgraph to crystallised b
 
 **Graceful degradation:** When `CapsEngine`, `SituationClassifier`, or `CbrRecordStore` are not on the classpath, the phase is a no-op.
 
-#### MergeDetectionPhase (Priority 20)
+#### MergeDetectionPhase (Priority 160)
 
 Two-layer similarity scoring for automatic node deduplication per subgraph. Uses prefix bucketing (first 3 chars of lowercase name) to reduce O(n²) pairwise comparison, and bulk pre-loads all neighbor sets upfront to amortize SQL queries.
 
@@ -1005,7 +1005,7 @@ Two-layer similarity scoring for automatic node deduplication per subgraph. Uses
 
 Nodes with `Summary` trait excluded. `maxPerPass = 10`.
 
-#### CommunitySummaryPhase (Priority 30)
+#### CommunitySummaryPhase (Priority 250)
 
 K-core clustering + summary generation with hash-based invalidation.
 
@@ -1019,7 +1019,7 @@ K-core clustering + summary generation with hash-based invalidation.
 
 `maxPerPass = 5`. `AgentProvider` injected for future LLM-based title generation.
 
-#### GoalResolutionPhase (Priority 35)
+#### GoalResolutionPhase (Priority 260)
 
 Progressive resolution of the cognitive goal graph. Runs 5 steps in order:
 
@@ -1031,7 +1031,7 @@ Progressive resolution of the cognitive goal graph. Runs 5 steps in order:
 
 Always processes the GOAL subgraph regardless of `subgraphPriority`.
 
-#### GoalAffectPhase (Priority 37)
+#### GoalAffectPhase (Priority 270)
 
 Computes anticipated affect (PAD dimensions) on goal nodes. Two paths:
 
@@ -1063,7 +1063,7 @@ Delegates scoring to `ActionAppraisal` SPI. The default bean is `NoOpActionAppra
 
 **Goal relevance:** matched against active nodes of the tenant's first GOAL subgraph that the acting agent may see: its own (`agent-id`) or marked `visibility=public`. Another agent's goal, or a goal with no owner, is skipped.
 
-#### GoalPrioritizationPhase (Priority 38)
+#### GoalPrioritizationPhase (Priority 280)
 
 Two steps execute in order: **Prioritize** then **Decay**.
 
@@ -1085,11 +1085,11 @@ Where `affective_valence = (pleasure + dominance + 2) / 4` (neutral PAD → 0.5)
 
 Static utility used by both GoalAffectPhase and GoalPrioritizationPhase. When `target-date` property is present, computes `1.0 - (remaining_time / horizon_budget)` clamped to [0, 1]. Horizon budget mapped from the `horizon` property: immediate=4h, short=1d, medium=7d (default), long=30d, aspirational=365d. When `target-date` is absent, falls back to the static `urgency` property value. Parses both ISO-8601 date (`2026-12-31`) and datetime (`2026-12-31T23:59:59Z`) formats.
 
-#### CuriosityRefreshPhase (Priority 40)
+#### CuriosityRefreshPhase (Priority 290)
 
 Computes one signal set per profiled agent with `CuriositySignalGenerator.computeSignals(tenantId, agentId, emptySet)`, ranked by that agent's derived curiosity category weights and temporal-focus subgraph weights and addressed to that agent. Each agent's signals are computed over the nodes that agent may see (its own and the public ones), so a question never names another agent's node. Without cognitive profiles it falls back to signals about public nodes only, addressed to `AttentionSignal.PUBLIC`. The full signal generation pipeline (structural, quality, temporal, centrality, proximity + category weights + affect dampening + topical distance dampening) runs inside the generator — see [CuriositySignalGenerator](#curiositysignalgenerator) above.
 
-#### GoalRecognitionPhase (Priority 45)
+#### GoalRecognitionPhase (Priority 310)
 
 Scans recent experience memories for goal-like content. Queries `CaseMemoryStore.scan()` for domain="experience", invokes `CognitiveGoalRecognizer` SPI with combined text. Creates goal nodes in GOAL subgraph, deduplicates by name against existing goals. With mindmap-intelligence present the recognizer is `LlmCognitiveGoalRecognizer` (one model call over the batch; opt out with the build property `casehub.mindmap.goals.llm.enabled=false`). Without a session pipeline, or with the mindmap no-op, nothing is recognised.
 

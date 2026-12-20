@@ -30,7 +30,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
 
 @ApplicationScoped
-@Priority(25)
+@Priority(170)
 public class RecurringThoughtPhase implements ConsolidationPhase {
 
     private final CaseMemoryStore memoryStore;

@@ -24,7 +24,7 @@ import java.util.Set;
 import java.util.logging.Logger;
 
 @ApplicationScoped
-@Priority(38)
+@Priority(280)
 public class GoalPrioritizationPhase implements ConsolidationPhase {
 
     private static final Logger      LOG                   = Logger.getLogger(GoalPrioritizationPhase.class.getName());
