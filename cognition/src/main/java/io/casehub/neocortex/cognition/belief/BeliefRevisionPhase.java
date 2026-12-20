@@ -66,6 +66,7 @@ public class BeliefRevisionPhase implements ConsolidationPhase {
     private final CognitiveDefaultsRegistry registry;
     private volatile SessionPipeline sessionPipeline;
     private volatile boolean signalWriterWarningLogged;
+    private volatile io.casehub.neocortex.cognition.progress.ProgressScope progressScope;
 
     @Inject
     public BeliefRevisionPhase(MindMapStore mindMapStore,
@@ -98,6 +99,11 @@ public class BeliefRevisionPhase implements ConsolidationPhase {
     @Override
     public void setSessionPipeline(SessionPipeline pipeline) {
         this.sessionPipeline = pipeline;
+    }
+
+    @Override
+    public void setProgressScope(io.casehub.neocortex.cognition.progress.ProgressScope scope) {
+        this.progressScope = scope;
     }
 
     @Override
@@ -162,45 +168,60 @@ public class BeliefRevisionPhase implements ConsolidationPhase {
 
         if (allBeliefs.isEmpty() && allSchemas.isEmpty()) {return;}
 
+        var scope = progressScope != null ? progressScope
+                : io.casehub.neocortex.cognition.progress.ProgressScope.NOOP;
+
         var agentIds = new LinkedHashSet<String>();
         agentIds.addAll(allBeliefs.keySet());
         agentIds.addAll(allSchemas.keySet());
 
-        for (var agentId : agentIds) {
-            var     beliefs     = allBeliefs.getOrDefault(agentId, List.of());
-            var     schemas     = allSchemas.getOrDefault(agentId, List.of());
-            var     evidence    = allEvidence.getOrDefault(agentId, List.of());
-            var     cursorInfo  = cursorNodes.get(agentId);
-            Instant agentCursor = cursorInfo != null ? cursorInfo.lastProcessedAt : null;
-            var     newEvidence = filterNewEvidence(evidence, agentCursor);
-            if (newEvidence.isEmpty()) {continue;}
+        try (var revise = scope.beginSubStage("revise", "Revising beliefs per agent", agentIds.size())) {
+            int processed = 0;
+            for (var agentId : agentIds) {
+                var     beliefs     = allBeliefs.getOrDefault(agentId, List.of());
+                var     schemas     = allSchemas.getOrDefault(agentId, List.of());
+                var     evidence    = allEvidence.getOrDefault(agentId, List.of());
+                var     cursorInfo  = cursorNodes.get(agentId);
+                Instant agentCursor = cursorInfo != null ? cursorInfo.lastProcessedAt : null;
+                var     newEvidence = filterNewEvidence(evidence, agentCursor);
+                if (newEvidence.isEmpty()) {
+                    processed++;
+                    revise.item(processed, processed, 0, "skipped " + agentId + " — no new evidence");
+                    continue;
+                }
 
-            try {
-                if (!beliefs.isEmpty()) {
-                    processAgent(agentId, beliefs, newEvidence, tenantId);
-                }
-                if (!schemas.isEmpty()) {
-                    processAgentSchemas(agentId, schemas, newEvidence, tenantId);
-                }
-                Instant latestTimestamp = agentCursor;
-                for (var ev : newEvidence) {
-                    Instant t = evidenceTime(ev, ev.createdAt());
-                    if (t != null && (latestTimestamp == null || t.isAfter(latestTimestamp))) {
-                        latestTimestamp = t;
+                try {
+                    if (!beliefs.isEmpty()) {
+                        processAgent(agentId, beliefs, newEvidence, tenantId);
                     }
-                }
-                if (latestTimestamp != null && !latestTimestamp.equals(agentCursor)) {
-                    var cursorName = CURSOR_NODE_NAME + ":" + agentId;
-                    if (cursorInfo != null) {
-                        saveCursor(cursorInfo.subgraphId, cursorInfo.subgraphId,
-                                   cursorInfo.nodeId, latestTimestamp, tenantId);
-                    } else if (!cognitiveSubgraphs.isEmpty()) {
-                        saveCursor(cognitiveSubgraphs.get(0).id(), null,
-                                   null, latestTimestamp, tenantId, cursorName);
+                    if (!schemas.isEmpty()) {
+                        processAgentSchemas(agentId, schemas, newEvidence, tenantId);
                     }
+                    Instant latestTimestamp = agentCursor;
+                    for (var ev : newEvidence) {
+                        Instant t = evidenceTime(ev, ev.createdAt());
+                        if (t != null && (latestTimestamp == null || t.isAfter(latestTimestamp))) {
+                            latestTimestamp = t;
+                        }
+                    }
+                    if (latestTimestamp != null && !latestTimestamp.equals(agentCursor)) {
+                        var cursorName = CURSOR_NODE_NAME + ":" + agentId;
+                        if (cursorInfo != null) {
+                            saveCursor(cursorInfo.subgraphId, cursorInfo.subgraphId,
+                                       cursorInfo.nodeId, latestTimestamp, tenantId);
+                        } else if (!cognitiveSubgraphs.isEmpty()) {
+                            saveCursor(cognitiveSubgraphs.get(0).id(), null,
+                                       null, latestTimestamp, tenantId, cursorName);
+                        }
+                    }
+                    processed++;
+                    revise.item(processed, processed, 0,
+                            "revised " + agentId + " — " + beliefs.size() + " beliefs, " + schemas.size() + " schemas");
+                } catch (Exception e) {
+                    LOG.log(Level.WARNING, agentId + ": belief revision failed, cursor not advanced", e);
+                    processed++;
+                    revise.item(processed, processed - 1, 1, "failed " + agentId);
                 }
-            } catch (Exception e) {
-                LOG.log(Level.WARNING, agentId + ": belief revision failed, cursor not advanced", e);
             }
         }
     }

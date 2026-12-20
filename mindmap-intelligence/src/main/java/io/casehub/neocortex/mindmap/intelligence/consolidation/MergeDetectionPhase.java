@@ -35,6 +35,7 @@ public class MergeDetectionPhase implements ConsolidationPhase {
     private final List<AttentionSignal> pendingSignals = new ArrayList<>();
     final         MergeDetectionConfig  config;
     private int lastMergeCount;
+    private volatile io.casehub.neocortex.cognition.progress.ProgressScope progressScope;
 
     @Inject
     public MergeDetectionPhase(MindMapStore store,
@@ -81,6 +82,11 @@ public class MergeDetectionPhase implements ConsolidationPhase {
     }
 
     @Override
+    public void setProgressScope(io.casehub.neocortex.cognition.progress.ProgressScope scope) {
+        this.progressScope = scope;
+    }
+
+    @Override
     public void beginTick() {
         pendingSignals.clear();
         lastMergeCount = 0;
@@ -104,7 +110,13 @@ public class MergeDetectionPhase implements ConsolidationPhase {
         List<String> subgraphIds = orderedSubgraphs(tenantId, subgraphPriority);
         int          mergeCount  = 0;
 
+        var scope = progressScope != null ? progressScope
+                : io.casehub.neocortex.cognition.progress.ProgressScope.NOOP;
+        int processIdx = 0;
+        try (var process = scope.beginSubStage("process",
+                "Detecting and merging duplicates", subgraphIds.size())) {
         for (String sgId : subgraphIds) {
+            processIdx++;
             if (mergeCount >= maxPerPass()) {break;}
             List<MergeCandidate> candidates = detectCandidates(sgId, tenantId);
 
@@ -139,6 +151,8 @@ public class MergeDetectionPhase implements ConsolidationPhase {
                             "flagged for review (score " + String.format("%.2f", candidate.score()) + ")"));
                 }
             }
+            process.item(processIdx, mergeCount, 0, "subgraph " + sgId);
+        }
         }
         lastMergeCount = mergeCount;
     }

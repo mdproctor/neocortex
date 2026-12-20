@@ -45,6 +45,7 @@ public class RelationalSchemaEvolutionPhase implements ConsolidationPhase {
     private final @Nullable EffectiveCognitiveDefaults effectiveDefaults;
     private final @Nullable MentalModelLookup mentalModelLookup;
     private final String peopleSubgraphName;
+    private volatile io.casehub.neocortex.cognition.progress.ProgressScope progressScope;
 
     @Inject
     public RelationalSchemaEvolutionPhase(
@@ -85,6 +86,11 @@ public class RelationalSchemaEvolutionPhase implements ConsolidationPhase {
     }
 
     @Override
+    public void setProgressScope(io.casehub.neocortex.cognition.progress.ProgressScope scope) {
+        this.progressScope = scope;
+    }
+
+    @Override
     public void run(String tenantId, List<String> subgraphPriority) {
         var subgraphs = mindMapStore.listSubgraphs(tenantId);
         var peopleSg = subgraphs.stream()
@@ -93,28 +99,40 @@ public class RelationalSchemaEvolutionPhase implements ConsolidationPhase {
 
         if (peopleSg.isEmpty()) { return; }
 
+        var scope = progressScope != null ? progressScope
+                : io.casehub.neocortex.cognition.progress.ProgressScope.NOOP;
+
         var nodes = mindMapStore.nodesIn(peopleSg.get().id(), tenantId);
 
         var sharedNodes = new HashMap<String, MindMapNode>();
+        var overlays = new java.util.ArrayList<MindMapNode>();
         for (var node : nodes) {
             if (!node.traits().contains("overlay")) {
                 node.property("agentId").ifPresent(aid -> sharedNodes.put(node.id(), node));
+            } else {
+                overlays.add(node);
             }
         }
 
-        for (var overlay : nodes) {
-            if (!overlay.traits().contains("overlay")) continue;
-            var observerId = overlay.property(OverlayRef.AGENT_ID).orElse(null);
-            if (observerId == null) continue;
+        try (var evolve = scope.beginSubStage("evolve", "Evolving relational schemas", overlays.size())) {
+            int processed = 0;
+            int updated = 0;
+            for (var overlay : overlays) {
+                var observerId = overlay.property(OverlayRef.AGENT_ID).orElse(null);
+                if (observerId == null) { processed++; continue; }
 
-            var targetNodeId = OverlayRef.sharedNodeId(overlay).orElse(null);
-            if (targetNodeId == null) continue;
-            var sharedNode = sharedNodes.get(targetNodeId);
-            if (sharedNode == null) continue;
-            var targetAgentId = sharedNode.property("agentId").orElse(null);
-            if (targetAgentId == null) continue;
+                var targetNodeId = OverlayRef.sharedNodeId(overlay).orElse(null);
+                if (targetNodeId == null) { processed++; continue; }
+                var sharedNode = sharedNodes.get(targetNodeId);
+                if (sharedNode == null) { processed++; continue; }
+                var targetAgentId = sharedNode.property("agentId").orElse(null);
+                if (targetAgentId == null) { processed++; continue; }
 
-            updateSchema(overlay, observerId, targetAgentId, tenantId);
+                updateSchema(overlay, observerId, targetAgentId, tenantId);
+                processed++;
+                updated++;
+                evolve.item(processed, updated, 0, observerId + " → " + targetAgentId);
+            }
         }
     }
 

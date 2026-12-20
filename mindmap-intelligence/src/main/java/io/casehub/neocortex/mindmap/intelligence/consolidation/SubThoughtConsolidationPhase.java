@@ -55,6 +55,7 @@ public class SubThoughtConsolidationPhase implements ConsolidationPhase {
     private final int graduationThreshold;
     private final int concernThreshold;
     private final List<AttentionSignal> pendingSignals = new ArrayList<>();
+    private volatile io.casehub.neocortex.cognition.progress.ProgressScope progressScope;
     private final List<String> unresolvedIntentions = new ArrayList<>();
     private final Map<String, List<String>> unresolvedIntentionsByAgent = new java.util.concurrent.ConcurrentHashMap<>();
     private final Map<String, Boolean> lastAffectPolarity = new HashMap<>();
@@ -84,6 +85,11 @@ public class SubThoughtConsolidationPhase implements ConsolidationPhase {
     @Override
     public void setClock(java.time.Clock clock) {
         this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
+
+    @Override
+    public void setProgressScope(io.casehub.neocortex.cognition.progress.ProgressScope scope) {
+        this.progressScope = scope;
     }
 
     @Override
@@ -121,11 +127,18 @@ public class SubThoughtConsolidationPhase implements ConsolidationPhase {
     public void run(String tenantId, List<String> subgraphPriority) {
         if (memoryStore == null || mindMapStore == null) return;
 
+        var scope = progressScope != null ? progressScope
+                : io.casehub.neocortex.cognition.progress.ProgressScope.NOOP;
+
         String cursor = loadCursor(tenantId);
 
-        List<Memory> memories = memoryStore.scan(
-            new MemoryScanRequest(tenantId, ExperienceEvents.DOMAIN.name(),
-                null, null, MAX_PER_PASS, cursor));
+        List<Memory> memories;
+        try (var scan = scope.beginSubStage("scan", "Scanning experience memories", 0)) {
+            memories = memoryStore.scan(
+                new MemoryScanRequest(tenantId, ExperienceEvents.DOMAIN.name(),
+                    null, null, MAX_PER_PASS, cursor));
+            scan.item(1, memories.size(), 0, "found " + memories.size() + " memories");
+        }
 
         if (memories.isEmpty()) return;
 
@@ -160,8 +173,6 @@ public class SubThoughtConsolidationPhase implements ConsolidationPhase {
                 String type = memory.attributes().get(SubThoughtAttributeKeys.type(i));
                 if (entity == null || type == null) continue;
 
-                // Sub-thoughts are counted per agent: two agents' concerns about one entity are two
-                // separate, smaller concerns, and what graduates from them belongs to that agent.
                 String owner = ExperienceOwner.of(memory);
                 if (owner == null) continue;
                 var key = new EntityTypePair(owner, entity, type);
@@ -179,18 +190,24 @@ public class SubThoughtConsolidationPhase implements ConsolidationPhase {
             detectAffectPolarityShifts(entityTypes, tenantId, agent);
         }
 
-        var graduated = new ArrayList<EntityTypePair>();
-        var graduatedNodeIds = new HashMap<EntityTypePair, String>();
-        for (var entry : accumulation.entrySet()) {
-            if (entry.getValue().size() >= graduationThreshold) {
-                String nodeId = graduateSubThought(entry.getKey(), entry.getValue(), tenantId, transcriptRefs);
-                graduated.add(entry.getKey());
-                if (nodeId != null) graduatedNodeIds.put(entry.getKey(), nodeId);
+        try (var grad = scope.beginSubStage("graduate", "Graduating sub-thoughts", accumulation.size())) {
+            var graduated = new ArrayList<EntityTypePair>();
+            var graduatedNodeIds = new HashMap<EntityTypePair, String>();
+            int processed = 0;
+            for (var entry : accumulation.entrySet()) {
+                processed++;
+                if (entry.getValue().size() >= graduationThreshold) {
+                    String nodeId = graduateSubThought(entry.getKey(), entry.getValue(), tenantId, transcriptRefs);
+                    graduated.add(entry.getKey());
+                    if (nodeId != null) graduatedNodeIds.put(entry.getKey(), nodeId);
+                }
             }
-        }
-        graduated.forEach(accumulation::remove);
+            graduated.forEach(accumulation::remove);
 
-        linkCausalChains(graduatedNodeIds, tenantId);
+            linkCausalChains(graduatedNodeIds, tenantId);
+            grad.item(processed, graduatedNodeIds.size(), 0,
+                    "graduated " + graduatedNodeIds.size() + " sub-thoughts");
+        }
 
         saveCursor(tenantId, lastProcessedId);
         saveAccumulation(tenantId, accumulation);

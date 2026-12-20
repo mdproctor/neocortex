@@ -43,6 +43,7 @@ public class GoalRecognitionPhase implements ConsolidationPhase {
     private final CognitiveGoalRecognizer recognizer;
     private final SubThoughtConsolidationPhase subThoughtPhase;
     private final List<AttentionSignal> pendingSignals = new ArrayList<>();
+    private volatile io.casehub.neocortex.cognition.progress.ProgressScope progressScope;
 
     @Inject
     public GoalRecognitionPhase(Instance<MindMapStore> mindMapStore,
@@ -78,6 +79,11 @@ public class GoalRecognitionPhase implements ConsolidationPhase {
     }
 
     @Override
+    public void setProgressScope(io.casehub.neocortex.cognition.progress.ProgressScope scope) {
+        this.progressScope = scope;
+    }
+
+    @Override
     public void beginTick() {
         pendingSignals.clear();
     }
@@ -101,6 +107,9 @@ public class GoalRecognitionPhase implements ConsolidationPhase {
                 new MemoryScanRequest(tenantId, "experience", null, null, 100, cursor));
         if (experiences.isEmpty()) {return;}
 
+        var scope = progressScope != null ? progressScope
+                : io.casehub.neocortex.cognition.progress.ProgressScope.NOOP;
+
         // One recogniser call per agent, over that agent's own experiences and with that agent's own
         // goals as context. Pooling every agent's text into one call made one agent's private aims
         // into goals (and a broadcast) for all of them. An experience whose owner cannot be told is
@@ -112,8 +121,14 @@ public class GoalRecognitionPhase implements ConsolidationPhase {
         }
         java.util.Set<String> agents = new java.util.TreeSet<>(byAgent.keySet());
 
+        int recognizeIdx = 0;
+        try (var recognize = scope.beginSubStage("recognize",
+                "Recognizing goals from experiences", agents.size())) {
         for (String agentId : agents) {
+            recognizeIdx++;
             recognizeFor(agentId, byAgent.getOrDefault(agentId, List.of()), goalSgId, tenantId);
+            recognize.item(recognizeIdx, recognizeIdx, 0, "agent " + agentId);
+        }
         }
 
         if (!experiences.isEmpty()) {

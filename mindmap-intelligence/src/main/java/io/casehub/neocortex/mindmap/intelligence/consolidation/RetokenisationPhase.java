@@ -49,6 +49,7 @@ public class RetokenisationPhase implements ConsolidationPhase {
     private final Function<String, SurfaceFormTrie> trieProvider;
     private final int batchSize;
     private int lastUpdated;
+    private volatile io.casehub.neocortex.cognition.progress.ProgressScope progressScope;
 
     @Inject
     public RetokenisationPhase(
@@ -75,6 +76,11 @@ public class RetokenisationPhase implements ConsolidationPhase {
     }
 
     @Override
+    public void setProgressScope(io.casehub.neocortex.cognition.progress.ProgressScope scope) {
+        this.progressScope = scope;
+    }
+
+    @Override
     public PhaseOutcome runWithOutcome(String tenantId, List<String> subgraphPriority) {
         lastUpdated = 0;
         run(tenantId, subgraphPriority);
@@ -91,9 +97,16 @@ public class RetokenisationPhase implements ConsolidationPhase {
             return;
         }
 
+        var scope = progressScope != null ? progressScope
+                : io.casehub.neocortex.cognition.progress.ProgressScope.NOOP;
+
         String cursor = loadCursor(tenantId);
-        List<Memory> memories = memoryStore.scan(
-            new MemoryScanRequest(tenantId, null, null, null, batchSize, cursor));
+        List<Memory> memories;
+        try (var scan = scope.beginSubStage("scan", "Loading memories from cursor", 0)) {
+            memories = memoryStore.scan(
+                new MemoryScanRequest(tenantId, null, null, null, batchSize, cursor));
+            scan.item(1, 1, 0, "found " + memories.size() + " memories");
+        }
 
         if (memories.isEmpty()) {
             return;
@@ -101,22 +114,32 @@ public class RetokenisationPhase implements ConsolidationPhase {
 
         String lastProcessedId = cursor;
         int updated = 0;
+        int failed = 0;
 
-        for (Memory memory : memories) {
-            try {
-                if (memory.text() == null || memory.text().isBlank()) {
+        try (var retokenise = scope.beginSubStage("retokenise", "Retokenising memories", memories.size())) {
+            int processed = 0;
+            for (Memory memory : memories) {
+                try {
+                    if (memory.text() == null || memory.text().isBlank()) {
+                        lastProcessedId = memory.memoryId();
+                        processed++;
+                        continue;
+                    }
+                    String plainText = TokenFormat.stripTokens(memory.text());
+                    String tokenised = EntityTokeniser.tokenise(plainText, trie);
+                    if (!tokenised.equals(memory.text())) {
+                        memoryStore.updateText(memory.memoryId(), tokenised, tenantId);
+                        updated++;
+                    }
                     lastProcessedId = memory.memoryId();
-                    continue;
+                    processed++;
+                    retokenise.item(processed, updated, failed, "processed " + processed + "/" + memories.size());
+                } catch (Exception e) {
+                    LOG.log(Level.WARNING, "Failed to retokenise memory " + memory.memoryId(), e);
+                    processed++;
+                    failed++;
+                    retokenise.item(processed, updated, failed, "failed " + memory.memoryId());
                 }
-                String plainText = TokenFormat.stripTokens(memory.text());
-                String tokenised = EntityTokeniser.tokenise(plainText, trie);
-                if (!tokenised.equals(memory.text())) {
-                    memoryStore.updateText(memory.memoryId(), tokenised, tenantId);
-                    updated++;
-                }
-                lastProcessedId = memory.memoryId();
-            } catch (Exception e) {
-                LOG.log(Level.WARNING, "Failed to retokenise memory " + memory.memoryId(), e);
             }
         }
 

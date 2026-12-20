@@ -35,6 +35,7 @@ public class CommunitySummaryPhase implements ConsolidationPhase {
 
     private final MindMapStore store;
     private volatile SessionPipeline sessionPipeline;
+    private volatile io.casehub.neocortex.cognition.progress.ProgressScope progressScope;
     private final int k;
     private final int minClusterSize;
     private final int maxPerPass;
@@ -83,16 +84,26 @@ public class CommunitySummaryPhase implements ConsolidationPhase {
         this.sessionPipeline = pipeline;
     }
 
+    @Override
+    public void setProgressScope(io.casehub.neocortex.cognition.progress.ProgressScope scope) {
+        this.progressScope = scope;
+    }
+
 
     @Override
     public void run(String tenantId, List<String> subgraphPriority) {
         if (!enabled) return;
+
+        var scope = progressScope != null ? progressScope
+                : io.casehub.neocortex.cognition.progress.ProgressScope.NOOP;
+
         List<String> sgIds     = orderedSubgraphs(tenantId, subgraphPriority);
         int          generated = 0;
 
         List<NodeInput>    newSummaryInputs    = new ArrayList<>();
         List<List<String>> newSummaryMemberIds = new ArrayList<>();
 
+        try (var detect = scope.beginSubStage("detect", "Detecting communities", sgIds.size())) {
         for (String sgId : sgIds) {
             if (generated >= maxPerPass) {break;}
             List<MindMapAnalyzer.KCore> rawCores = MindMapAnalyzer.kCores(store, sgId, tenantId, k);
@@ -163,7 +174,10 @@ public class CommunitySummaryPhase implements ConsolidationPhase {
                 }
             }
         }
+        detect.item(1, sgIds.size(), 0, generated + " communities found across " + sgIds.size() + " subgraphs");
+        }
 
+        try (var summarize = scope.beginSubStage("summarize", "Generating summaries", newSummaryInputs.size())) {
         if (!newSummaryInputs.isEmpty()) {
             List<String>    summaryIds = store.addNodes(newSummaryInputs, tenantId);
             List<EdgeInput> edgeInputs = new ArrayList<>();
@@ -174,6 +188,9 @@ public class CommunitySummaryPhase implements ConsolidationPhase {
                 }
             }
             store.addEdges(edgeInputs, tenantId);
+        }
+        summarize.item(1, newSummaryInputs.size(), 0,
+                "created " + newSummaryInputs.size() + " summary nodes");
         }
     }
 

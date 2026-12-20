@@ -43,6 +43,7 @@ public class GoalResolutionPhase implements ConsolidationPhase {
     private final GoalLifecycleProvider lifecycleProvider;
     private final List<AttentionSignal> pendingSignals = new ArrayList<>();
     private int _nodesAdded, _nodesUpdated, _edgesAdded, _nodesMerged, _nodesRemoved;
+    private volatile io.casehub.neocortex.cognition.progress.ProgressScope progressScope;
 
     @Inject
     public GoalResolutionPhase(Instance<MindMapStore> store,
@@ -83,6 +84,11 @@ public class GoalResolutionPhase implements ConsolidationPhase {
     }
 
     @Override
+    public void setProgressScope(io.casehub.neocortex.cognition.progress.ProgressScope scope) {
+        this.progressScope = scope;
+    }
+
+    @Override
     public void beginTick() {
         pendingSignals.clear();
     }
@@ -110,12 +116,23 @@ public class GoalResolutionPhase implements ConsolidationPhase {
         List<MindMapNode> goalNodes = writableGoals(goalSgId, tenantId);
         if (goalNodes.isEmpty()) {return PhaseOutcome.ZERO;}
 
-        prune(goalNodes, tenantId);
-        expand(tenantId, goalSgId);
-        merge(tenantId, goalSgId);
-        revise(tenantId, goalSgId);
-        sync(tenantId, goalSgId);
-        computeProgress(tenantId, goalSgId);
+        var scope = progressScope != null ? progressScope
+                : io.casehub.neocortex.cognition.progress.ProgressScope.NOOP;
+
+        try (var stage = scope.beginSubStage("resolve", "Resolving goals", goalNodes.size())) {
+            prune(goalNodes, tenantId);
+            stage.item(1, 1, 0, "pruned distant sub-goals");
+            expand(tenantId, goalSgId);
+            stage.item(2, 2, 0, "expanded urgent goals");
+            merge(tenantId, goalSgId);
+            stage.item(3, 3, 0, "merged duplicate sub-goals");
+            revise(tenantId, goalSgId);
+            stage.item(4, 4, 0, "revised blocked goals");
+            sync(tenantId, goalSgId);
+            stage.item(5, 5, 0, "synced lifecycle states");
+            computeProgress(tenantId, goalSgId);
+            stage.item(6, 6, 0, "computed goal progress");
+        }
         return new PhaseOutcome(_nodesAdded, _nodesUpdated, _edgesAdded, _nodesMerged, _nodesRemoved);
     }
 

@@ -36,6 +36,7 @@ public class GoalPrioritizationPhase implements ConsolidationPhase {
     private final List<AttentionSignal> pendingSignals = new ArrayList<>();
     /** Per-pass guard: one signal per goal and category within a consolidation pass. */
     private final Set<String>           emittedSignals = new HashSet<>();
+    private volatile io.casehub.neocortex.cognition.progress.ProgressScope progressScope;
     /**
      * Conditions that are currently true and have already been signalled. A condition that
      * simply persists (a goal that is still urgent, still decaying) is not news; it is
@@ -87,6 +88,11 @@ public class GoalPrioritizationPhase implements ConsolidationPhase {
     private double priorityShiftThreshold()     {return config != null ? config.priorityShiftThreshold() : 0.2;}
 
     @Override
+    public void setProgressScope(io.casehub.neocortex.cognition.progress.ProgressScope scope) {
+        this.progressScope = scope;
+    }
+
+    @Override
     public String name() {
         return "goal-prioritization";
     }
@@ -116,6 +122,9 @@ public class GoalPrioritizationPhase implements ConsolidationPhase {
         String goalSgId = findGoalSubgraph(tenantId);
         if (goalSgId == null) {return PhaseOutcome.ZERO;}
 
+        var scope = progressScope != null ? progressScope
+                : io.casehub.neocortex.cognition.progress.ProgressScope.NOOP;
+
         List<MindMapNode> goalNodes = writableGoals(goalSgId, tenantId);
         // Literal status=active on purpose, here and in decay(): the general rule is that a goal with no
         // status is active (GoalStatus), but this phase rewrites priority from a formula with no term for a
@@ -128,11 +137,21 @@ public class GoalPrioritizationPhase implements ConsolidationPhase {
 
         heldThisPass.clear();
         int updated = 0;
-        if (!activeGoals.isEmpty()) {
-            updated += prioritize(activeGoals, tenantId);
+        try (var stage = scope.beginSubStage("prioritize",
+                "Prioritizing active goals", activeGoals.size())) {
+            if (!activeGoals.isEmpty()) {
+                updated += prioritize(activeGoals, tenantId);
+            }
+            stage.item(1, activeGoals.size(), 0,
+                    "prioritized " + activeGoals.size() + " active goals");
         }
 
-        updated += decay(goalNodes, tenantId);
+        try (var stage = scope.beginSubStage("decay",
+                "Checking goal decay", goalNodes.size())) {
+            updated += decay(goalNodes, tenantId);
+            stage.item(1, goalNodes.size(), 0,
+                    "checked " + goalNodes.size() + " goals for decay");
+        }
 
         String tenantPrefix = tenantId + "|";
         latched.removeIf(key -> key.startsWith(tenantPrefix) && !heldThisPass.contains(key));

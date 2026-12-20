@@ -82,6 +82,7 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
     private final int reinforcementScale;
     private final int promptTopK;
     private final double displacementDecay;
+    private volatile io.casehub.neocortex.cognition.progress.ProgressScope progressScope;
 
     private final io.casehub.neocortex.cognitive.index.EffectiveCognitiveDefaults effectiveDefaults;
     private final CbrRecordStore cbrRecordStore;
@@ -225,6 +226,11 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
 
 
     @Override
+    public void setProgressScope(io.casehub.neocortex.cognition.progress.ProgressScope scope) {
+        this.progressScope = scope;
+    }
+
+    @Override
     public String name() {
         return "behavioral-synthesis";
     }
@@ -250,6 +256,9 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
         List<MindMapNode> graduated = findUnprocessedGraduated(tenantId);
         if (graduated.isEmpty()) {return;}
 
+        var scope = progressScope != null ? progressScope
+                : io.casehub.neocortex.cognition.progress.ProgressScope.NOOP;
+
         Map<String, List<MindMapNode>> byAgent = graduated.stream()
                                                           .filter(n -> n.property("agent-id").isPresent())
                                                           .collect(Collectors.groupingBy(
@@ -257,7 +266,11 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
 
         String      behavioralSgId     = findOrCreateBehavioralSubgraph(tenantId);
         Set<String> existingAttractors = loadExistingAttractorNodeIds(tenantId);
+        int synthesizeIdx = 0;
+        try (var synthesize = scope.beginSubStage("synthesize",
+                "Synthesizing behavioral attractors", byAgent.size())) {
         for (var agentEntry : byAgent.entrySet()) {
+            synthesizeIdx++;
             String            agentId    = agentEntry.getKey();
             List<MindMapNode> agentNodes = agentEntry.getValue();
 
@@ -461,6 +474,9 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
                 LOG.log(Level.WARNING,
                         "CAPS settling failed for agent " + agentId, e);
             }
+            synthesize.item(synthesizeIdx, synthesizeIdx, 0,
+                    "agent " + agentId + ": " + agentNodes.size() + " nodes");
+        }
         }
 
     }

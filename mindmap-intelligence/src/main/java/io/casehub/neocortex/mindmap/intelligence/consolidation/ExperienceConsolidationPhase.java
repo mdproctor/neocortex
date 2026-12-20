@@ -70,6 +70,7 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
     private final int minCorroboration;
     private final TextSimilarityCorroborator textSimilarity;
     private final io.casehub.neocortex.cognition.memory.ConsolidationSummariser summariser;
+    private volatile io.casehub.neocortex.cognition.progress.ProgressScope progressScope;
 
 
     @Inject
@@ -169,6 +170,11 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
     }
 
     @Override
+    public void setProgressScope(io.casehub.neocortex.cognition.progress.ProgressScope scope) {
+        this.progressScope = scope;
+    }
+
+    @Override
     public void beginTick() {
         pendingSignals.clear();
         lastNodesAdded = lastNodesUpdated = lastEdgesAdded = 0;
@@ -218,6 +224,9 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
                  + " pending=" + pending.size() + " for tenant=" + tenantId);
         if (window.isEmpty()) {return;}
 
+        var scope = progressScope != null ? progressScope
+                : io.casehub.neocortex.cognition.progress.ProgressScope.NOOP;
+
         // Evidence keys touched by this window; only pending memories with one of these are re-checked.
         Set<PendingKey> touched = new java.util.HashSet<>();
         for (Memory m : window) {
@@ -259,7 +268,10 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
         Map<String, GraduationResult> classified = new HashMap<>();
         java.util.function.Function<Memory, GraduationResult> classify =
                 m -> classified.computeIfAbsent(m.memoryId(), k -> classifier.classify(m));
+        int graduateIdx = 0;
+        try (var graduate = scope.beginSubStage("graduate", "Graduating experiences", candidates.size())) {
         for (Memory memory : candidates) {
+            graduateIdx++;
             try {
                 if (absorbed.contains(memory.memoryId())) {
                     pending.remove(memory.memoryId());
@@ -332,6 +344,9 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
                 LOG.log(Level.WARNING, "Failed to graduate memory "
                                        + memory.memoryId() + " for tenant " + tenantId, e);
             }
+        }
+        graduate.item(candidates.size(), formed.size(), 0,
+                formed.size() + " formed, " + strengthenings.size() + " strengthened");
         }
 
         for (var entry : strengthenings.entrySet()) {

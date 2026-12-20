@@ -69,6 +69,7 @@ public class HygieneAdaptationPhase implements ConsolidationPhase {
             new ConcurrentHashMap<>();
     private final ConcurrentHashMap<String, String> activeCaseIds =
             new ConcurrentHashMap<>();
+    private volatile io.casehub.neocortex.cognition.progress.ProgressScope progressScope;
 
     /**
      * CDI constructor. The gap summary comes from the host's {@link MemoryHygieneOrchestrator} bean
@@ -152,6 +153,11 @@ public class HygieneAdaptationPhase implements ConsolidationPhase {
     }
 
     @Override
+    public void setProgressScope(io.casehub.neocortex.cognition.progress.ProgressScope scope) {
+        this.progressScope = scope;
+    }
+
+    @Override
     public void beginTick() {
         if (!activeTenants.isEmpty()) {
             adaptiveConfig.evictAbsent(activeTenants);
@@ -170,76 +176,86 @@ public class HygieneAdaptationPhase implements ConsolidationPhase {
         var currentSummary = gapSummaries.apply(tenantId);
         if (currentSummary.totalScored() == 0) {return;}
 
-        var previous = previousSummaries.get(tenantId);
-        var currentConfig = adaptiveConfig.current(tenantId);
+        var scope = progressScope != null ? progressScope
+                : io.casehub.neocortex.cognition.progress.ProgressScope.NOOP;
 
-        if (previous == null) {
-            retrievePriorConfig(tenantId, currentSummary);
-            previousSummaries.put(tenantId, currentSummary);
-            previousConfigs.put(tenantId, adaptiveConfig.current(tenantId));
-            return;
-        }
+        try (var adapt = scope.beginSubStage("adapt", "Adapting retention threshold", 1)) {
+            var previous = previousSummaries.get(tenantId);
+            var currentConfig = adaptiveConfig.current(tenantId);
 
-        double pressure = (double) currentSummary.lowRetentionCount() / currentSummary.totalScored();
-        double previousPressure = previous.totalScored() > 0
-                                  ? (double) previous.lowRetentionCount() / previous.totalScored()
-                                  : 0.0;
-
-        var prevConfig = previousConfigs.getOrDefault(tenantId, currentConfig);
-        boolean previouslyAdjusted =
-                prevConfig.retentionThreshold() != currentConfig.retentionThreshold();
-
-        if (previouslyAdjusted) {
-            boolean improving =
-                    Math.abs(pressure - targetMidpoint()) < Math.abs(previousPressure - targetMidpoint());
-            if (improving) {
+            if (previous == null) {
+                retrievePriorConfig(tenantId, currentSummary);
                 previousSummaries.put(tenantId, currentSummary);
-                previousConfigs.put(tenantId, currentConfig);
+                previousConfigs.put(tenantId, adaptiveConfig.current(tenantId));
+                adapt.item(1, 1, 0, "initialized from prior config");
                 return;
             }
-        }
 
-        double newThreshold = currentConfig.retentionThreshold();
-        HygieneAdaptationEvent.AdaptationDirection direction;
+            double pressure = (double) currentSummary.lowRetentionCount() / currentSummary.totalScored();
+            double previousPressure = previous.totalScored() > 0
+                                      ? (double) previous.lowRetentionCount() / previous.totalScored()
+                                      : 0.0;
 
-        if (pressure > config.evictionPressureUpperThreshold()) {
-            newThreshold -= config.stepSize();
-            direction = HygieneAdaptationEvent.AdaptationDirection.LOWERED;
-        } else if (pressure < config.evictionPressureLowerThreshold()) {
-            newThreshold += config.stepSize();
-            direction = HygieneAdaptationEvent.AdaptationDirection.RAISED;
-        } else {
-            int counter = stabilityCounters.merge(tenantId, 1, Integer::sum);
-            if (counter >= config.stabilityThreshold()) {
-                double stablePressure = (double) currentSummary.lowRetentionCount() / currentSummary.totalScored();
-                storeStableConfig(tenantId, currentConfig, stablePressure,
-                        currentSummary.totalScored(), currentSummary.consolidationGroups());
+            var prevConfig = previousConfigs.getOrDefault(tenantId, currentConfig);
+            boolean previouslyAdjusted =
+                    prevConfig.retentionThreshold() != currentConfig.retentionThreshold();
+
+            if (previouslyAdjusted) {
+                boolean improving =
+                        Math.abs(pressure - targetMidpoint()) < Math.abs(previousPressure - targetMidpoint());
+                if (improving) {
+                    previousSummaries.put(tenantId, currentSummary);
+                    previousConfigs.put(tenantId, currentConfig);
+                    adapt.item(1, 1, 0, "improving — no change");
+                    return;
+                }
             }
+
+            double newThreshold = currentConfig.retentionThreshold();
+            HygieneAdaptationEvent.AdaptationDirection direction;
+
+            if (pressure > config.evictionPressureUpperThreshold()) {
+                newThreshold -= config.stepSize();
+                direction = HygieneAdaptationEvent.AdaptationDirection.LOWERED;
+            } else if (pressure < config.evictionPressureLowerThreshold()) {
+                newThreshold += config.stepSize();
+                direction = HygieneAdaptationEvent.AdaptationDirection.RAISED;
+            } else {
+                int counter = stabilityCounters.merge(tenantId, 1, Integer::sum);
+                if (counter >= config.stabilityThreshold()) {
+                    double stablePressure = (double) currentSummary.lowRetentionCount() / currentSummary.totalScored();
+                    storeStableConfig(tenantId, currentConfig, stablePressure,
+                            currentSummary.totalScored(), currentSummary.consolidationGroups());
+                }
+                previousSummaries.put(tenantId, currentSummary);
+                previousConfigs.put(tenantId, currentConfig);
+                adapt.item(1, 1, 0, "pressure in band — stable");
+                return;
+            }
+
+            newThreshold = Math.max(config.minRetentionThreshold(),
+                                    Math.min(config.maxRetentionThreshold(), newThreshold));
+
+            if (newThreshold == currentConfig.retentionThreshold()) {
+                previousSummaries.put(tenantId, currentSummary);
+                previousConfigs.put(tenantId, currentConfig);
+                adapt.item(1, 1, 0, "threshold clamped — no change");
+                return;
+            }
+
+            var newConfig = new RetentionConfig(newThreshold,
+                                                currentConfig.recencyWeight(), currentConfig.frequencyWeight());
+
+            adaptiveConfig.update(tenantId, newConfig);
+
+            eventSink.accept(new HygieneAdaptationEvent(
+                    tenantId, currentConfig, newConfig, pressure, direction, clock.instant()));
+
+            stabilityCounters.put(tenantId, 0);
             previousSummaries.put(tenantId, currentSummary);
-            previousConfigs.put(tenantId, currentConfig);
-            return;
+            previousConfigs.put(tenantId, newConfig);
+            adapt.item(1, 1, 0, direction + " threshold to " + String.format("%.3f", newThreshold));
         }
-
-        newThreshold = Math.max(config.minRetentionThreshold(),
-                                Math.min(config.maxRetentionThreshold(), newThreshold));
-
-        if (newThreshold == currentConfig.retentionThreshold()) {
-            previousSummaries.put(tenantId, currentSummary);
-            previousConfigs.put(tenantId, currentConfig);
-            return;
-        }
-
-        var newConfig = new RetentionConfig(newThreshold,
-                                            currentConfig.recencyWeight(), currentConfig.frequencyWeight());
-
-        adaptiveConfig.update(tenantId, newConfig);
-
-        eventSink.accept(new HygieneAdaptationEvent(
-                tenantId, currentConfig, newConfig, pressure, direction, clock.instant()));
-
-        stabilityCounters.put(tenantId, 0);
-        previousSummaries.put(tenantId, currentSummary);
-        previousConfigs.put(tenantId, newConfig);
     }
 
     private double targetMidpoint() {
