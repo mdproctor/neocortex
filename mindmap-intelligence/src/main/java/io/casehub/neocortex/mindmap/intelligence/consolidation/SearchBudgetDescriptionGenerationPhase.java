@@ -108,6 +108,7 @@ public class SearchBudgetDescriptionGenerationPhase implements ConsolidationPhas
 
     @Override
     public void run(String tenantId, List<String> subgraphPriority) {
+        if (effectiveDefaults == null) return;
         var tasks = new ArrayList<java.util.function.Consumer<AgentSession>>();
         var agentConfigs = new ArrayList<Map.Entry<String, LearningProfile>>();
 

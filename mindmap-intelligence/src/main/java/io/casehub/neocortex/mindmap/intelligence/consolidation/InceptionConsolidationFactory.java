@@ -118,4 +118,62 @@ public static SurfacingAggregationPhase surfacingAggregation(
         return new BehavioralSynthesisPhase(store, capsEngine, classifier, maxPerPass);
     }
 
+    public static DriveProfileDerivationPhase driveProfileDerivation(
+            MindMapStore store,
+            io.casehub.neocortex.caps.SituationClassifier classifier,
+            io.casehub.neocortex.caps.CapsTopology topology) {
+        return new DriveProfileDerivationPhase(store, classifier, topology);
+    }
+
+    public static EdgeInferencePhase edgeInference(
+            MindMapStore store, CaseMemoryStore memory,
+            int degreeThreshold, int maxCandidates) {
+        return new EdgeInferencePhase(store, memory, degreeThreshold, maxCandidates);
+    }
+
+    public static DriveDescriptionGenerationPhase driveDescriptionGeneration(MindMapStore store) {
+        return new DriveDescriptionGenerationPhase(store);
+    }
+
+    public static SelfStandardDerivationPhase selfStandardDerivation(MindMapStore store) {
+        return new SelfStandardDerivationPhase(store);
+    }
+
+    public static OtherModelDerivationPhase otherModelDerivation(MindMapStore store) {
+        return new OtherModelDerivationPhase(store);
+    }
+
+    public static PrioritySignatureDerivationPhase prioritySignatureDerivation(MindMapStore store) {
+        return new PrioritySignatureDerivationPhase(store);
+    }
+
+    public static SearchBudgetDescriptionGenerationPhase searchBudgetDescriptionGeneration(
+            MindMapStore store) {
+        return new SearchBudgetDescriptionGenerationPhase(store, null,
+                (io.casehub.platform.agent.session.SessionPipeline) null);
+    }
+
+    public static CuriosityDescriptionGenerationPhase curiosityDescriptionGeneration(
+            MindMapStore store) {
+        var gapDetector = new io.casehub.neocortex.mindmap.intelligence.InformationGapDetector(store);
+        return new CuriosityDescriptionGenerationPhase(store, gapDetector, null, null);
+    }
+
+    public static CommunitySummaryPhase communitySummary(MindMapStore store) {
+        return new CommunitySummaryPhase(store, 3, 3, 10);
+    }
+
+    public static CuriosityRefreshPhase curiosityRefresh(
+            MindMapStore store, CaseMemoryStore memory) {
+        var generator = new io.casehub.neocortex.mindmap.intelligence.CuriositySignalGenerator(
+                store, memory, io.casehub.neocortex.mindmap.CuriosityConfig.defaults(), null, null);
+        return new CuriosityRefreshPhase(generator);
+    }
+
+    public static GoalRecognitionPhase goalRecognition(
+            MindMapStore store, CaseMemoryStore memory,
+            io.casehub.neocortex.mindmap.CognitiveGoalRecognizer recognizer) {
+        return new GoalRecognitionPhase(store, memory, recognizer);
+    }
+
 }

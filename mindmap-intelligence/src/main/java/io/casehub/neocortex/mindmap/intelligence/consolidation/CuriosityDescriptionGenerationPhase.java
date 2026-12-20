@@ -111,6 +111,7 @@ public class CuriosityDescriptionGenerationPhase implements ConsolidationPhase {
 
     @Override
     public void run(String tenantId, List<String> subgraphPriority) {
+        if (effectiveDefaults == null) return;
         var gaps = gapDetector.detectGaps(tenantId, null);
         if (gaps.isEmpty()) return;
 

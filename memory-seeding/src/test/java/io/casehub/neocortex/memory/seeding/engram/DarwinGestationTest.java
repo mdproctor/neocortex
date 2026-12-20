@@ -152,20 +152,33 @@ class DarwinGestationTest {
 
         // Consolidation — phases ordered by @Priority (lower = earlier)
         var accessFrequency = InceptionConsolidationFactory.accessFrequency(mindMap);
-        var surfacing = InceptionConsolidationFactory.surfacingAggregation(mindMap, memory);
         var retokenise = InceptionConsolidationFactory.retokenisation(memory, mindMap);
+        var surfacing = InceptionConsolidationFactory.surfacingAggregation(mindMap, memory);
         var experience = InceptionConsolidationFactory.experienceConsolidation(memory, mindMap);
         var subThought = InceptionConsolidationFactory.subThoughtConsolidation(memory, mindMap);
         var classifier = new RuleBasedSituationClassifier(caps.topology());
         var behavioural = InceptionConsolidationFactory.behavioralSynthesis(mindMap, caps, classifier, 50);
+        var driveProfile = InceptionConsolidationFactory.driveProfileDerivation(mindMap, classifier, caps.topology());
+        var edgeInference = InceptionConsolidationFactory.edgeInference(mindMap, memory, 1, 30);
+        var driveDescription = InceptionConsolidationFactory.driveDescriptionGeneration(mindMap);
+        var selfStandard = InceptionConsolidationFactory.selfStandardDerivation(mindMap);
         var merge = InceptionConsolidationFactory.mergeDetection(mindMap);
         var recurring = InceptionConsolidationFactory.recurringThought(memory, mindMap);
+        var otherModel = InceptionConsolidationFactory.otherModelDerivation(mindMap);
         var schema = InceptionConsolidationFactory.schemaDiscovery(mindMap);
+        var knowledgeEnrichment = InceptionConsolidationFactory.knowledgeEnrichment(mindMap, null);
+        var prioritySignature = InceptionConsolidationFactory.prioritySignatureDerivation(mindMap);
         var contradictionResolution = InceptionConsolidationFactory.contradictionResolution(mindMap);
+        var searchBudget = InceptionConsolidationFactory.searchBudgetDescriptionGeneration(mindMap);
+        var curiosityDescription = InceptionConsolidationFactory.curiosityDescriptionGeneration(mindMap);
+        var communitySummary = InceptionConsolidationFactory.communitySummary(mindMap);
         var goalResolution = InceptionConsolidationFactory.goalResolution(mindMap);
         var goalAffect = InceptionConsolidationFactory.goalAffect(mindMap);
         var goalPriority = InceptionConsolidationFactory.goalPrioritization(mindMap);
+        var curiosityRefresh = InceptionConsolidationFactory.curiosityRefresh(mindMap, memory);
         var confidenceCalibration = InceptionConsolidationFactory.confidenceCalibration(mindMap, memory);
+        var goalRecognition = InceptionConsolidationFactory.goalRecognition(mindMap, memory,
+                (text, existing, tenant) -> java.util.List.of());
         var snapshotConfig = new io.casehub.neocortex.mindmap.intelligence.consolidation.ConcernSnapshotConfig(
                 io.casehub.neocortex.mindmap.intelligence.consolidation.ConcernSnapshotDepth.CURRENT_ONLY, 10);
         var concernWriter = new io.casehub.neocortex.mindmap.intelligence.consolidation.ConcernWriter(mindMap, snapshotConfig);
@@ -175,23 +188,35 @@ class DarwinGestationTest {
         var qualityRemediation = InceptionConsolidationFactory.qualityRemediation(qualityInspection, mindMap, null, concernWriter);
 
         gestationPhases = List.of(
-                accessFrequency,       // @Priority(10)
-                surfacing,             // @Priority(12)
-                retokenise,            // @Priority(12)
-                experience,            // @Priority(15)
-                subThought,            // @Priority(16)
-                behavioural,           // @Priority(19)
-                merge,                 // @Priority(24)
-                recurring,             // @Priority(25)
-                schema,                // @Priority(26)
-                contradictionResolution, // @Priority(28)
-                goalResolution,        // @Priority(35)
-                goalAffect,            // @Priority(37)
-                goalPriority,          // @Priority(38)
-                confidenceCalibration, // @Priority(44)
-                concernApplication,    // @Priority(49)
-                qualityInspection,     // @Priority(50)
-                qualityRemediation     // @Priority(51)
+                accessFrequency,         // @Priority(10)
+                retokenise,              // @Priority(20)
+                surfacing,               // @Priority(30)
+                experience,              // @Priority(50)
+                subThought,              // @Priority(60)
+                behavioural,             // @Priority(100)
+                driveProfile,            // @Priority(120)
+                edgeInference,           // @Priority(130)
+                driveDescription,        // @Priority(140)
+                selfStandard,            // @Priority(150)
+                merge,                   // @Priority(160)
+                recurring,               // @Priority(170)
+                otherModel,              // @Priority(180)
+                schema,                  // @Priority(190)
+                knowledgeEnrichment,     // @Priority(200)
+                prioritySignature,       // @Priority(210)
+                contradictionResolution, // @Priority(220)
+                searchBudget,            // @Priority(230)
+                curiosityDescription,    // @Priority(240)
+                communitySummary,        // @Priority(250)
+                goalResolution,          // @Priority(260)
+                goalAffect,              // @Priority(270)
+                goalPriority,            // @Priority(280)
+                curiosityRefresh,        // @Priority(290)
+                confidenceCalibration,   // @Priority(300)
+                goalRecognition,         // @Priority(310)
+                concernApplication,      // @Priority(340)
+                qualityInspection,       // @Priority(360)
+                qualityRemediation       // @Priority(370)
         );
 
         convergenceResult = runPhasesToConvergence();
