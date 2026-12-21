@@ -88,7 +88,9 @@ class PsycheSnapshotCompletenessTest {
             Map.entry("ConsolidationScheduler.executor", "the background thread; a simulated world drives the phases itself"),
             Map.entry("ConsolidationScheduler.sessionPipeline", "wiring set after construction"),
             Map.entry("ConsolidationScheduler.cognitiveJournal", "wiring set after construction"),
-            Map.entry("ConsolidationScheduler.pipelineProgress", "wiring set after construction"));
+            Map.entry("ConsolidationScheduler.pipelineProgress", "wiring set after construction"),
+            Map.entry("BehavioralSynthesisPhase.progressScope", "wiring set by the scheduler for progress reporting"),
+            Map.entry("ExperienceConsolidationPhase.progressScope", "wiring set by the scheduler for progress reporting"));
 
     /** Collections and settable fields that are configuration or collaborators, set when the world is built. */
     static final Map<String, String> CONFIGURATION = Map.ofEntries(
