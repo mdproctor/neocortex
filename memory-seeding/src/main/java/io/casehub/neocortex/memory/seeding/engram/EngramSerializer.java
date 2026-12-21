@@ -129,7 +129,7 @@ public final class EngramSerializer {
             if (attrs != null) {
                 for (var entry : attrs.entrySet()) {
                     String engramKey = ATTR_TO_ENGRAM.getOrDefault(entry.getKey(),
-                            entry.getKey().replace('-', '_'));
+                            entry.getKey());
                     m.put(engramKey, entry.getValue());
                 }
             }

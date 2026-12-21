@@ -150,6 +150,8 @@ final class MemoryImportPhase {
         buildRelationship(attrs, cogNode, mem);
         buildGutFeeling(attrs, cogNode, mem);
 
+        passUnknownFields(attrs, mem);
+
         return attrs;
     }
 
@@ -358,6 +360,35 @@ final class MemoryImportPhase {
             if (gutFeeling.has("intensity"))
                 attrs.put("gut-feeling-intensity", String.format("%.2f", gutFeeling.get("intensity").asDouble()));
             if (gutFeeling.has("resonance")) attrs.put("gut-feeling-resonance", gutFeeling.get("resonance").asText());
+        }
+    }
+
+    private static final java.util.Set<String> STRUCTURAL_FIELDS = java.util.Set.of(
+            "text", "domain", "pad", "confidence", "cognitive",
+            "event_type", "period", "source_passage", "enrichment_version",
+            "extraction_method", "extraction_pass", "extraction_phase",
+            "enrichment_timestamp", "pad_justification", "drive_justification",
+            "confidence_justification", "temporal_period", "contradicts",
+            "developmental_period", "situation_types", "salience_multiplier",
+            "reinforcement_schedule", "belief_extraction", "caps_training_labels",
+            "defense_mechanisms", "moral_reasoning", "cultural_context",
+            "mentioned_entities", "related_entities", "source_start", "source_end",
+            "reflection_level", "source_memory_indices",
+            "occ_emotions", "action_tendencies", "cognitive_distortions",
+            "sec", "sec_appraisal", "drive_impact", "sub_thoughts",
+            "habituation", "caps_inputs", "caps_expected_outputs",
+            "goal_impacts", "relationship", "gut_feeling");
+
+    private static void passUnknownFields(Map<String, String> attrs, JsonNode mem) {
+        var fields = mem.fields();
+        while (fields.hasNext()) {
+            var f = fields.next();
+            if (STRUCTURAL_FIELDS.contains(f.getKey())) continue;
+            if (attrs.containsValue(f.getValue().asText(null))) continue;
+            String key = f.getKey();
+            if (!attrs.containsKey(key) && f.getValue().isValueNode()) {
+                attrs.put(key, f.getValue().asText());
+            }
         }
     }
 

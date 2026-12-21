@@ -9,8 +9,14 @@ import io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore;
 import io.casehub.platform.api.identity.CurrentPrincipal;
 import org.junit.jupiter.api.Test;
 
+import io.casehub.neocortex.memory.MemoryDomain;
+import io.casehub.neocortex.memory.MemoryInput;
+import io.casehub.neocortex.memory.MemoryScanRequest;
+import io.casehub.neocortex.memory.Subject;
+
 import java.io.ByteArrayInputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.Map;
 import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -120,5 +126,45 @@ class EngramSerializerTest {
         assertThat(tree.has("entity_enrichments")).isTrue();
         assertThat(tree.has("personality_profile")).isTrue();
         assertThat(tree.has("trajectories")).isTrue();
+    }
+
+    @Test
+    void attributeKeysPreservedOnRoundTrip() throws Exception {
+        var mindMap = new InMemoryMindMapStore();
+        var memory = new InMemoryMemoryStore(PRINCIPAL);
+        var caps = new InMemoryCapsEngine();
+        var registry = new CognitiveDefaultsRegistry();
+        var config = new ImportConfig(TENANT, "agent", "Alice", "alice");
+
+        var importer = new EngramImporter(mindMap, memory, caps, registry);
+        importer.importEngram(
+                new ByteArrayInputStream(MINIMAL_ENGRAM.getBytes(StandardCharsets.UTF_8)), config);
+
+        var subject = new Subject("person", "alice");
+        memory.store(MemoryInput.of(subject, new MemoryDomain("experience"), TENANT,
+                "A graduated memory")
+                .withAttributes(Map.of(
+                        "source-memory-id", "mem-123",
+                        "sub-thought-graduated-0", "true",
+                        "event-type", "observation")));
+
+        String serialized = EngramSerializer.serialize(mindMap, memory, caps, registry,
+                TENANT, "Alice");
+
+        var mindMap2 = new InMemoryMindMapStore();
+        var memory2 = new InMemoryMemoryStore(PRINCIPAL);
+        var importer2 = new EngramImporter(mindMap2, memory2, caps, registry);
+        importer2.importEngram(
+                new ByteArrayInputStream(serialized.getBytes(StandardCharsets.UTF_8)), config);
+
+        var reimported = memory2.scan(new MemoryScanRequest(TENANT, "experience", null, null, 1000, null));
+        var graduated = reimported.stream()
+                .filter(m -> "A graduated memory".equals(m.text()))
+                .findFirst().orElseThrow();
+
+        assertThat(graduated.attributes()).containsKey("source-memory-id");
+        assertThat(graduated.attributes()).containsKey("sub-thought-graduated-0");
+        assertThat(graduated.attributes().get("source-memory-id")).isEqualTo("mem-123");
+        assertThat(graduated.attributes().get("sub-thought-graduated-0")).isEqualTo("true");
     }
 }
