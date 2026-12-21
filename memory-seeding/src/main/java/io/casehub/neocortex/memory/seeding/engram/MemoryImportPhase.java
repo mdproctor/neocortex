@@ -364,7 +364,7 @@ final class MemoryImportPhase {
     }
 
     private static final java.util.Set<String> STRUCTURAL_FIELDS = java.util.Set.of(
-            "text", "domain", "pad", "confidence", "cognitive",
+            "text", "domain", "pad", "confidence", "cognitive", "subject",
             "event_type", "period", "source_passage", "enrichment_version",
             "extraction_method", "extraction_pass", "extraction_phase",
             "enrichment_timestamp", "pad_justification", "drive_justification",
@@ -384,7 +384,6 @@ final class MemoryImportPhase {
         while (fields.hasNext()) {
             var f = fields.next();
             if (STRUCTURAL_FIELDS.contains(f.getKey())) continue;
-            if (attrs.containsValue(f.getValue().asText(null))) continue;
             String key = f.getKey();
             if (!attrs.containsKey(key) && f.getValue().isValueNode()) {
                 attrs.put(key, f.getValue().asText());
