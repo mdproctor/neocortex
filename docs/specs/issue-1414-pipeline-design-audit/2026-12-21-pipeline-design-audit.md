@@ -52,7 +52,55 @@ The pipeline's next evolution separates the orchestrator (analytical, graph-awar
 - Quality control: the orchestrator reviews what came back and re-briefs if the prose is thin
 - Maps directly to the STATUS.md finding: golden briefs work because "three plain sentences are enough: who the person is to W, what has happened, how W feels." The orchestrator's job is to write those three sentences for each situation
 
+**Performance constraint:** "Fresh LLM" means fresh context, not fresh process. Platform's `AgentProvider` supports pooling warm instances and clearing conversation context between calls. Each targeted call reuses a pooled instance with cleared context — no cold-start overhead.
+
+**Orchestrator can be code, not a second LLM.** The code already knows the entity inventory, periods, and what BioML blocks are expected. It assembles targeted briefs — select a situation, list participants with full names and relationships, describe the tension. No LLM needed for orchestration.
+
 **Relationship to current pipeline:** the current generation path (inventory -> BioML -> compilation) is a prototype of this idea with the orchestrator and prose generator collapsed into one LLM call. The evolution separates them.
+
+---
+
+## Resolution Plan — Goals 5-9
+
+### Goal 5: LLM Mode Separation (after Darwin re-run)
+
+Refactor `BiomlGenerator.generateBioml()` from one big call ("generate everything for this period") into N targeted calls per situation. The orchestrator is code, not a second LLM — it selects situations from the inventory, assembles a brief with targeted participants (full names, relationships), and describes the tension to explore. Each prose LLM call gets only that brief via a pooled `AgentProvider` instance with cleared context. Results are merged into one BioML document.
+
+Not needed before Darwin re-run because Darwin uses existing biography text, not generated BioML.
+
+### Goal 6: Source Fidelity (F5 fix before Darwin)
+
+**F5:** `KnowledgeEnrichmentPhase.forceInferred()` sets all enrichment-generated content to INFERRED. Change to SPECULATED — it's genuinely speculative content from LLM parametric memory, not text-grounded inference. Make the graduation scorer read the existing `source=llm-enrichment` property and apply a discount. The property is already written (line 166-168); it just needs a consumer.
+
+**F12 (confidence taxonomy):** Don't try to fix LLM self-calibration. Instead, use structural signals as proxy: passage mention count, independent relationship count. These are computable from the graph without trusting the LLM's confidence label. File for later — scorer refactoring.
+
+### Goal 8: Downstream Utility (analysis before Darwin)
+
+Trace backwards from the cognitive pipeline to build a coverage matrix:
+- What node types, properties, edge types does `BehavioralSynthesisPhase` read?
+- What do the prompt sections (`BehavioralPromptSection`, `ShadowArchetypePromptSection`, `EmergentGoalPromptSection`) read?
+- What does CAPS settle over?
+
+Compare against what the generation pipeline produces. Any consumed type the pipeline doesn't produce is a gap. This is an analysis task — no code change, just verification.
+
+### Goal 9: Psychological Gap Detection (before Darwin)
+
+Add richness categories to `QualityInspectionPhase`:
+- `THIN_INNER_LIFE` — entity has relationships but no cognitive-kind nodes (beliefs, fears, reflections) about it
+- `MISSING_AFFECT` — entity involved in multiple events but no PAD values assigned
+- `PERIOD_SKEW` — >70% of graduated nodes from one life period
+- `COGNITIVE_TYPE_GAP` — entire BioML cognitive categories (e.g., fears, reflections) with zero entries
+
+These are ratio/count checks, not LLM calls. They fit the existing `FindingCategory` + `InspectionFinding` pattern.
+
+### Pre-Darwin Checklist
+
+| Item | Goal | Size |
+|------|------|------|
+| Fix synthesis prompt (F2) | — | XS |
+| Change enrichment confidence to SPECULATED, add scorer discount (F5) | 6 | S |
+| Trace CAPS/BDI data consumption, produce coverage matrix | 8 | S |
+| Add 4 psychological richness categories to quality inspection | 9 | S-M |
 
 ---
 
