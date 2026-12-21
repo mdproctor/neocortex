@@ -132,14 +132,14 @@ public class SchemaDiscoveryPhase implements ConsolidationPhase {
             List<String> enumVals = inferEnumValues(values);
             boolean required = frequency >= requiredThreshold;
 
-            updates.put(SCHEMA_PREFIX + fieldName + ".type", inferredType);
-            updates.put(SCHEMA_PREFIX + fieldName + ".required", String.valueOf(required));
-            updates.put(SCHEMA_PREFIX + fieldName + ".source", "discovered");
+            putIfChanged(updates, typeNode, SCHEMA_PREFIX + fieldName + ".type", inferredType);
+            putIfChanged(updates, typeNode, SCHEMA_PREFIX + fieldName + ".required", String.valueOf(required));
+            putIfChanged(updates, typeNode, SCHEMA_PREFIX + fieldName + ".source", "discovered");
             if (isCollection) {
-                updates.put(SCHEMA_PREFIX + fieldName + ".collection", "true");
+                putIfChanged(updates, typeNode, SCHEMA_PREFIX + fieldName + ".collection", "true");
             }
             if (enumVals != null) {
-                updates.put(SCHEMA_PREFIX + fieldName + ".enum", String.join(",", enumVals));
+                putIfChanged(updates, typeNode, SCHEMA_PREFIX + fieldName + ".enum", String.join(",", enumVals));
             }
             if (typeNode.property(SCHEMA_PREFIX + fieldName + ".first-seen-epoch").isEmpty()) {
                 updates.put(SCHEMA_PREFIX + fieldName + ".first-seen-epoch", epochStr);
@@ -153,6 +153,13 @@ public class SchemaDiscoveryPhase implements ConsolidationPhase {
             lastNodesUpdated++;
             LOG.info("Discovered schema field(s) for type '" + typeName
                 + "' in tenant '" + tenantId + "'");
+        }
+    }
+
+    private static void putIfChanged(Map<String, String> updates, MindMapNode node,
+                                      String key, String newValue) {
+        if (!node.property(key).map(newValue::equals).orElse(false)) {
+            updates.put(key, newValue);
         }
     }
 
