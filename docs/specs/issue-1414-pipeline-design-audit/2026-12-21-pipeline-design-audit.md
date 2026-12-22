@@ -24,7 +24,7 @@ The pipeline's core tension: **completeness vs. psychological fidelity**. Too mu
 | 4 | **Minimal structure** — enough for engram import, no more | BioML design |
 | 5 | **LLM mode separation** — structural/analytical and prose generation must use separate LLM contexts | NOT YET ADDRESSED |
 | 6 | **Source fidelity** — distinguish known from guessed | Confidence taxonomy (STATED/INFERRED/SPECULATED) |
-| 7 | **Cross-cutting coherence** — themes, developmental arcs, recurring patterns span periods | NOT YET ADDRESSED |
+| 7 | **Cross-cutting coherence** — themes, developmental arcs, recurring patterns span periods | Addressed — BioML top-level cognitive + theme blocks |
 | 8 | **Downstream utility** — the graph must contain what CAPS/BDI actually consume | BioML captures events/goals/beliefs/fears/reflections |
 | 9 | **Gap detectability** — tell what's missing, not just what's present | Quality inspection + InformationGapDetector |
 
@@ -111,7 +111,7 @@ These are ratio/count checks, not LLM calls. They fit the existing `FindingCateg
 **F2. Synthesis prompt contradicts its own instructions**
 `MindMapExtractor.parseSynthesis()` sends entity names grouped by type with NO passage text, but the SYNTHESIS_PROMPT instructs: "Only include relationships supported by the passage text provided." The LLM either hallucinates relationships from training data or produces nothing.
 - **File:** `MindMapExtractor.java:121-145`
-- **Fix:** Either pass passage excerpts or change the instruction to "Only include relationships you are confident about based on the entity names and types provided"
+- **Fix:** Change the instruction to "Only include relationships you are confident about based on the entity names, types, and your knowledge of the subject." Passing passage excerpts would bloat the prompt for marginal gain — the synthesis pass's value is cross-passage inference from entity co-occurrence, not passage-level evidence.
 - **Empirical test:** Count relationships returned by synthesis; check whether they're derivable from names alone or require narrative context
 
 ### Observe During Darwin Re-Run
@@ -126,9 +126,9 @@ These findings become an observation checklist — look for them in the Darwin o
 All memories come from the same extraction pipeline. "Corroboration" = repeated mention across passages. This biases graduation toward well-documented events over rare-but-formative moments.
 - **Observe:** Compare graduated vs. non-graduated nodes. Are psychologically important but rarely-mentioned facts missing from the graduated set?
 
-**F5. KnowledgeEnrichment injects LLM-generated content at uniform INFERRED confidence**
-Gap-fills use LLM parametric memory with no source text. `source=llm-enrichment` marks them but nothing downstream reads that marker.
-- **Observe:** Count nodes with `source=llm-enrichment`. Cross-reference against source text. How many assert facts not in any source?
+**F5. KnowledgeEnrichment injects LLM-generated content at uniform confidence**
+Gap-fills use LLM parametric memory with no source text. Pre-Darwin fix changes confidence from INFERRED to SPECULATED and adds scorer discount. Post-fix observation: does the discount adequately separate enrichment content from text-grounded content in graduation?
+- **Observe:** Count nodes with `source=llm-enrichment` that still graduate after the scorer discount. Cross-reference against source text — how many assert facts not in any source?
 
 **F7. Ambivalence is structurally unrepresentable**
 PAD is a single triple per node. Genuine conflict ("torn between X and Y") becomes either an average or two separate nodes that lose the tension.
