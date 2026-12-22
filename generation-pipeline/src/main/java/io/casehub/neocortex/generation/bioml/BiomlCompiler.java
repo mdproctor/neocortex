@@ -60,19 +60,26 @@ public class BiomlCompiler {
     }
 
     private static void compileEntity(BiomlBlock.Entity entity, CompileContext ctx) {
-        String subgraphType = mapEntityTypeToSubgraph(entity.type());
-        String subgraphId   = ctx.getOrCreateSubgraph(subgraphType, entity.type());
+        String nodeId;
+        var    existing = ctx.mindMap.resolveNode(entity.canonical(), null, ctx.tenantId);
+        if (existing != null) {
+            nodeId = existing.id();
+        } else {
+            String subgraphType = mapEntityTypeToSubgraph(entity.type());
+            String subgraphId   = ctx.getOrCreateSubgraph(subgraphType, entity.type());
 
-        var nodeInput = NodeInput.of(entity.canonical(), subgraphId)
-                                 .withConfidence(mapConfidence(entity.confidence()));
+            var nodeInput = NodeInput.of(entity.canonical(), subgraphId)
+                                     .withConfidence(mapConfidence(entity.confidence()));
 
-        if (!entity.aliases().isEmpty()) {
-            nodeInput = nodeInput.withProperty("aliases", String.join(", ", entity.aliases()));
+            if (!entity.aliases().isEmpty()) {
+                nodeInput = nodeInput.withProperty("aliases", String.join(", ", entity.aliases()));
+            }
+
+            nodeId = ctx.mindMap.addNode(nodeInput, ctx.tenantId);
+            ctx.nodeCount++;
         }
 
-        String nodeId = ctx.mindMap.addNode(nodeInput, ctx.tenantId);
         ctx.entityNodeIds.put(entity.id(), nodeId);
-        ctx.nodeCount++;
 
         for (String alias : entity.aliases()) {
             ctx.mindMap.addAlias(nodeId, alias, ctx.tenantId);

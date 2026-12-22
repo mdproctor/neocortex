@@ -1,8 +1,12 @@
 package io.casehub.neocortex.generation.bioml;
 
 import io.casehub.neocortex.memory.CaseMemoryStore;
+import io.casehub.neocortex.memory.MemoryScanRequest;
 import io.casehub.neocortex.memory.inmem.InMemoryMemoryStore;
+import io.casehub.neocortex.mindmap.MindMapQuery;
 import io.casehub.neocortex.mindmap.MindMapStore;
+import io.casehub.neocortex.mindmap.NodeInput;
+import io.casehub.neocortex.mindmap.SubgraphInput;
 import io.casehub.neocortex.mindmap.SubgraphTypes;
 import io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore;
 import io.casehub.platform.api.identity.CurrentPrincipal;
@@ -186,4 +190,116 @@ class BiomlCompilerTest {
         assertEquals(2, result.nodes(), "Entity + cognitive node — no phantom for 'darwen'");
         assertFalse(result.entityNodeIds().containsKey("darwen"), "Typo reference should not create an entity");
     }
+
+    @Test
+    void reusesExistingNodeWhenCanonicalNameMatches() {
+        // Pre-populate store with an entity (simulating InventoryCompiler)
+        String subgraphId      = mindMap.createSubgraph(new SubgraphInput("person", SubgraphTypes.PERSON, null), TENANT);
+        String inventoryNodeId = mindMap.addNode(NodeInput.of("Charles Darwin", subgraphId), TENANT);
+
+        String bioml = """
+                       @bioml
+                         version: 1
+                         subject: test
+                         subject-name: "Test"
+                         sources: test-source
+                       
+                       @entity darwin
+                         type: person
+                         canonical: "Charles Darwin"
+                         confidence: stated
+                       """;
+        var doc    = BiomlParser.parse(bioml);
+        var result = BiomlCompiler.compile(doc, mindMap, memory, TENANT);
+
+        assertEquals(0, result.nodes(), "Should not create a new node for existing entity");
+        var  allNodes    = mindMap.search(MindMapQuery.of(TENANT, 10000));
+        long darwinNodes = allNodes.stream().filter(n -> n.name().equals("Charles Darwin")).count();
+        assertEquals(1, darwinNodes, "Only one node with canonical name 'Charles Darwin'");
+    }
+
+    @Test
+    void dedupedEntityMapsIdToExistingNodeId() {
+        String subgraphId      = mindMap.createSubgraph(new SubgraphInput("person", SubgraphTypes.PERSON, null), TENANT);
+        String inventoryNodeId = mindMap.addNode(NodeInput.of("Charles Darwin", subgraphId), TENANT);
+
+        String bioml = """
+                       @bioml
+                         version: 1
+                         subject: test
+                         subject-name: "Test"
+                         sources: test-source
+                       
+                       @entity darwin
+                         type: person
+                         canonical: "Charles Darwin"
+                         confidence: stated
+                       """;
+        var doc    = BiomlParser.parse(bioml);
+        var result = BiomlCompiler.compile(doc, mindMap, memory, TENANT);
+
+        assertEquals(inventoryNodeId, result.entityNodeIds().get("darwin"),
+                     "BioML entity ID should map to the inventory's existing node ID");
+    }
+
+    @Test
+    void dedupedEntityStillAddsAliases() {
+        String subgraphId      = mindMap.createSubgraph(new SubgraphInput("person", SubgraphTypes.PERSON, null), TENANT);
+        String inventoryNodeId = mindMap.addNode(NodeInput.of("Charles Darwin", subgraphId), TENANT);
+
+        String bioml = """
+                       @bioml
+                         version: 1
+                         subject: test
+                         subject-name: "Test"
+                         sources: test-source
+                       
+                       @entity darwin
+                         type: person
+                         canonical: "Charles Darwin"
+                         confidence: stated
+                         aliases: "C. Darwin", "Charles Robert Darwin"
+                       """;
+        var doc = BiomlParser.parse(bioml);
+        BiomlCompiler.compile(doc, mindMap, memory, TENANT);
+
+        var aliases = mindMap.getAliases(inventoryNodeId, TENANT);
+        assertTrue(aliases.contains("c. darwin"), "BioML alias should be added to existing node");
+        assertTrue(aliases.contains("charles robert darwin"), "BioML alias should be added to existing node");
+    }
+
+    @Test
+    void dedupedEntityStillCompilesPsychAndPeriodContent() {
+        String subgraphId = mindMap.createSubgraph(new SubgraphInput("person", SubgraphTypes.PERSON, null), TENANT);
+        mindMap.addNode(NodeInput.of("Bartholomew Sulivan", subgraphId), TENANT);
+
+        String bioml = """
+                       @bioml
+                         version: 1
+                         subject: test
+                         subject-name: "Test"
+                         sources: test-source
+                       
+                       @entity sulivan
+                         type: person
+                         canonical: "Bartholomew Sulivan"
+                         confidence: stated
+                       
+                         @period beagle (1831-1836)
+                           description: Served as second lieutenant on HMS Beagle.
+                       
+                           psych
+                             felt: respected, safe
+                       """;
+        var doc    = BiomlParser.parse(bioml);
+        var result = BiomlCompiler.compile(doc, mindMap, memory, TENANT);
+
+        assertEquals(0, result.nodes(), "Should not create duplicate node");
+        assertTrue(result.memories() > 0, "Psych and period content should still produce memories");
+        var moods = memory.scan(new MemoryScanRequest(TENANT, "mood", null, null, 100, null));
+        assertTrue(moods.stream().anyMatch(m -> m.text().contains("respected")),
+                   "Mood memory from psych block should exist");
+    }
+
+
 }
