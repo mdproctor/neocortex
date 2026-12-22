@@ -28,7 +28,7 @@ The pipeline's core tension: **completeness vs. psychological fidelity**. Too mu
 | 8 | **Downstream utility** — the graph must contain what CAPS/BDI actually consume | BioML captures events/goals/beliefs/fears/reflections |
 | 9 | **Gap detectability** — tell what's missing, not just what's present | Quality inspection + InformationGapDetector |
 
-Goals 5 and 7 are the unaddressed gaps that the audit surfaced.
+Goal 7 is addressed by the BioML format — top-level `@belief`, `@goal`, `@fear`, `@reflection`, `@relationship`, `@theme`, `@wound`, `@tension`, `@drive`, `@muse` blocks exist outside any `@period`. The Darwin cognitive BioML proves the LLM generates them (7 goals, 5 beliefs, 5 fears, 5 reflections, 5 relationships at document level). Goal 5 is the remaining unaddressed gap.
 
 ---
 
@@ -175,13 +175,76 @@ No controlled comparison showing graph-mediated behaviour beats prose retrieval.
 
 ---
 
+## Darwin Observation Criteria
+
+Each "observe during Darwin" finding needs a concrete pass/fail check so the Darwin run produces data, not debate.
+
+| Finding | Pass criterion | Fail criterion |
+|---------|---------------|----------------|
+| F1 (inventory condensation) | Lesser-known entities (< 3 passage mentions) have at least 2 cognitive-kind connections each | > 30% of lesser-known entities have zero cognitive-kind connections |
+| F4 (graduation bias) | At least 3 of the 5 "psychologically important" events from the hand-curated list (to be written pre-run) graduate | Fewer than 2 graduate, while > 80% of frequently-mentioned mundane facts do |
+| F5 (enrichment hallucination) | < 10% of `source=llm-enrichment` nodes assert facts contradicted by or absent from source text | > 20% are unsupported by source text |
+| F7 (ambivalence) | Darwin's publishing ambivalence, Emma religious conflict, and slavery/FitzRoy tension each appear as at least two nodes with contrasting PAD or as cognitive entries with contrasting content | Any of the three is flattened to a single averaged PAD value |
+| F8 (psychological richness) | New richness categories (Goal 9) report < 5 THIN_INNER_LIFE findings for top-20 entities | > 10 THIN_INNER_LIFE findings for top-20 entities |
+| F10 (max-pooling) | Attractor strength for repeatedly-evidenced patterns (approach, curiosity) is at least 1.5x single-evidence patterns | Repeatedly-evidenced and single-evidence patterns have comparable attractor strengths (< 1.2x) |
+
+**Pre-run preparation:** Write the "psychologically important events" list for F4 before the run — 5 events that are rarely mentioned but formative (e.g., mother's death, father's "disgrace" speech, Fanny Owen's departure, McCormick rivalry, writing the murder confession letter to Hooker).
+
+---
+
+## Open Questions
+
+### OQ1: Mode Separation Spike (Goal 5)
+
+The orchestrator + fresh LLM architecture is designed but untested. Risk: if orchestrator-assembled briefs produce thin content, the architecture doesn't help. Before committing to the full refactor post-Darwin, run a small spike:
+
+- Pick one situation from the Darwin BioML (e.g., the slavery confrontation with FitzRoy)
+- Generate content two ways: (a) current single-call BiomlGenerator, (b) code-assembled brief → fresh AgentProvider call with cleared context
+- Compare psychological richness of the output
+
+If (b) is comparable or worse than (a), the mode separation hypothesis is wrong and the architecture needs rethinking. If (b) is richer, proceed with the refactor.
+
+**When:** After Darwin re-run, before committing to Goal 5 implementation.
+
+### OQ2: The Extraction Bet (F0)
+
+No controlled comparison exists showing graph-mediated behaviour beats prose retrieval for character behaviour. The Darwin re-run tests the pipeline end-to-end, but without a prose-retrieval baseline, we can't know if the graph adds value over simpler approaches.
+
+**Proposed comparison (post-Darwin):**
+- Take 5 cognitive TCK entries
+- Path A: full pipeline → graph → CAPS → behaviour
+- Path B: same source passages stored as memories, retrieved by relevance, with hand-written three-sentence framing (the golden brief approach)
+- Measure: does Path A match or beat Path B on the TCK entries?
+
+If Path B matches Path A, the extraction pipeline is engineering overhead for the behavioural path (though the graph still provides completeness checking, gap detection, and quality control — value that prose retrieval doesn't offer).
+
+**Status:** Acknowledged open question. Not blocking. The graph's value may be in orchestration and quality control rather than in direct behavioural improvement — the orchestrator architecture (D2) leans into this.
+
+### OQ3: Generation Reliability for Unknown Subjects
+
+The Darwin BioML is rich because Darwin is well-documented and well-known to LLMs. The BioML format supports cross-cutting content (@belief, @fear, @reflection, @theme, @wound, @tension) and the Darwin generation proves the LLM produces them. But for lesser-known subjects, will the LLM generate enough cross-cutting psychological content, or will it fall back to chronological event listing?
+
+**When to test:** When the pipeline is applied to a subject less well-known than Darwin or Franklin. The first such subject is the real test of Goal 1 (completeness) and Goal 7 (cross-cutting coherence) under stress.
+
+**Mitigation:** The orchestrator architecture (D2) partially addresses this — targeted briefs can explicitly ask for beliefs, fears, tensions, and reflections even when the LLM wouldn't volunteer them unprompted.
+
+---
+
 ## Acceptance Criteria (from issue)
 
 - [x] Each pipeline stage reviewed with specific findings
 - [x] Findings classified: fix now / file for later / by design
 - [ ] Any "fix now" items resolved before Darwin re-run
 
-**Fix now:** F2 (synthesis prompt contradiction). Estimated: 10 minutes.
+**Pre-Darwin checklist:**
+
+| Item | Goal | Size | Status |
+|------|------|------|--------|
+| Fix synthesis prompt (F2) | — | XS | todo |
+| Change enrichment confidence to SPECULATED, add scorer discount (F5) | 6 | S | todo |
+| Trace CAPS/BDI data consumption, produce coverage matrix | 8 | S | todo |
+| Add 4 psychological richness categories to quality inspection | 9 | S-M | todo |
+| Write "psychologically important events" list for F4 observation | — | XS | todo |
 
 ---
 
