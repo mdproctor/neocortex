@@ -80,6 +80,7 @@ public class BiomlCompiler {
         }
 
         ctx.entityNodeIds.put(entity.id(), nodeId);
+        ctx.canonicalNames.put(entity.id(), entity.canonical());
 
         for (String alias : entity.aliases()) {
             ctx.mindMap.addAlias(nodeId, alias, ctx.tenantId);
@@ -149,8 +150,13 @@ public class BiomlCompiler {
     private static void compilePeriodMemories(BiomlBlock.Period period,
             String entityRef, CompileContext ctx) {
         if (period.description() != null && !period.description().isBlank()) {
+            String text = period.description();
+            String entityName = ctx.resolveCanonicalName(entityRef);
+            if (entityName != null) {
+                text = entityName + ": " + text;
+            }
             var subject = Subject.of("entity", entityRef);
-            var input = MemoryInput.of(subject, EXPERIENCE, ctx.tenantId, period.description())
+            var input = MemoryInput.of(subject, EXPERIENCE, ctx.tenantId, text)
                     .withAttribute("period-id", period.id())
                     .withAttribute("date-range", period.dateRange() != null ? period.dateRange() : "");
             ctx.memory.store(input);
@@ -179,6 +185,12 @@ public class BiomlCompiler {
 
         for (var participant : event.participants()) {
             var sb = new StringBuilder();
+
+            String participantName = ctx.resolveCanonicalName(participant.entityRef());
+            if (participantName != null) {
+                sb.append(participantName).append(": ");
+            }
+
             sb.append(event.description());
 
             for (var psych : participant.psychBlocks()) {
@@ -190,12 +202,14 @@ public class BiomlCompiler {
                 }
             }
 
+            appendRelates(event.relates(), sb, ctx);
+
             var subject = Subject.of("entity", participant.entityRef());
             var input = MemoryInput.of(subject, EXPERIENCE, ctx.tenantId, sb.toString())
-                    .withConfidence(mapConfidence(event.confidence()))
-                    .withAttribute("event-id", event.id())
-                    .withAttribute("when", event.when())
-                    .withAttribute("role", participant.role());
+                                   .withConfidence(mapConfidence(event.confidence()))
+                                   .withAttribute("event-id", event.id())
+                                   .withAttribute("when", event.when())
+                                   .withAttribute("role", participant.role());
 
             if (event.where() != null && !event.where().isEmpty()) {
                 input = input.withAttribute("where", event.where());
@@ -205,10 +219,10 @@ public class BiomlCompiler {
             }
 
             var computed = participant.psychBlocks().stream()
-                    .map(BiomlBlock.Psych::computed)
-                    .filter(c -> c != null)
-                    .findFirst()
-                    .orElse(null);
+                                      .map(BiomlBlock.Psych::computed)
+                                      .filter(c -> c != null)
+                                      .findFirst()
+                                      .orElse(null);
 
             if (computed != null && !computed.appraisal().isEmpty()) {
                 Double p = computed.appraisal().get("conduciveness");
@@ -226,15 +240,33 @@ public class BiomlCompiler {
         }
 
         if (event.participants().isEmpty()) {
+            var sb = new StringBuilder(event.description());
+            appendRelates(event.relates(), sb, ctx);
+
             var subject = Subject.of("entity", subjectId);
-            var input = MemoryInput.of(subject, EXPERIENCE, ctx.tenantId, event.description())
-                    .withConfidence(mapConfidence(event.confidence()))
-                    .withAttribute("event-id", event.id())
-                    .withAttribute("when", event.when());
+            var input = MemoryInput.of(subject, EXPERIENCE, ctx.tenantId, sb.toString())
+                                   .withConfidence(mapConfidence(event.confidence()))
+                                   .withAttribute("event-id", event.id())
+                                   .withAttribute("when", event.when());
             ctx.memory.store(input);
             ctx.memoryCount++;
         }
     }
+
+    private static void appendRelates(java.util.List<String> relates, StringBuilder sb, CompileContext ctx) {
+        if (relates == null || relates.isEmpty()) {return;}
+        var names = new java.util.ArrayList<String>();
+        for (String ref : relates) {
+            String name = ctx.resolveCanonicalName(ref);
+            if (name != null) {
+                names.add(name);
+            }
+        }
+        if (!names.isEmpty()) {
+            sb.append(" Related to: ").append(String.join(", ", names)).append(".");
+        }
+    }
+
 
     private static void compileRelationship(BiomlBlock.Relationship rel,
                                             String sourceNodeId, CompileContext ctx) {
@@ -397,6 +429,8 @@ public class BiomlCompiler {
         int nodeCount;
         int edgeCount;
         int memoryCount;
+        final Map<String, String> canonicalNames = new LinkedHashMap<>();
+
 
         CompileContext(BiomlDocument doc, MindMapStore mindMap,
                 CaseMemoryStore memory, String tenantId) {
@@ -412,5 +446,17 @@ public class BiomlCompiler {
                 return mindMap.createSubgraph(input, tenantId);
             });
         }
+
+        String resolveCanonicalName(String entityRef) {
+            String cached = canonicalNames.get(entityRef);
+            if (cached != null) {return cached;}
+            String nodeId = entityNodeIds.get(entityRef);
+            if (nodeId == null) {return null;}
+            var node = mindMap.getNode(nodeId, tenantId);
+            if (node == null) {return null;}
+            canonicalNames.put(entityRef, node.name());
+            return node.name();
+        }
+
     }
 }

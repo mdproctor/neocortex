@@ -301,5 +301,95 @@ class BiomlCompilerTest {
                    "Mood memory from psych block should exist");
     }
 
+    @Test
+    void participantMemoryIncludesCanonicalName() {
+        String bioml = """
+                       @bioml
+                         version: 1
+                         subject: darwin
+                         subject-name: "Charles Darwin"
+                         sources: test
+                       
+                       @entity sulivan
+                         type: person
+                         canonical: "Bartholomew James Sulivan"
+                         confidence: stated
+                       
+                       @period voyage (1831-1836)
+                       
+                         @event survey-work
+                           when: 1834
+                           confidence: stated
+                           description: Sulivan conducted hydrographic surveys.
+                       
+                           @participant sulivan
+                             role: surveyor
+                       """;
+        var doc    = BiomlParser.parse(bioml);
+        var result = BiomlCompiler.compile(doc, mindMap, memory, TENANT);
+
+        var experiences = memory.scan(new MemoryScanRequest(TENANT, "experience", null, null, 100, null));
+        boolean found = experiences.stream().anyMatch(m ->
+                                                              m.text().contains("Bartholomew James Sulivan") && m.text().contains("surveys"));
+        assertTrue(found, "Participant memory text should include entity canonical name");
+    }
+
+    @Test
+    void eventRelatesRendersCanonicalNames() {
+        String bioml = """
+                       @bioml
+                         version: 1
+                         subject: darwin
+                         subject-name: "Charles Darwin"
+                         sources: test
+                       
+                       @entity wedgwood-family
+                         type: organisation
+                         canonical: "Wedgwood family"
+                         confidence: stated
+                       
+                       @period cambridge (1828-1831)
+                       
+                         @event abolitionism
+                           when: 1830
+                           confidence: stated
+                           description: Darwin became involved in abolitionist circles.
+                           relates: wedgwood-family
+                       """;
+        var doc = BiomlParser.parse(bioml);
+        BiomlCompiler.compile(doc, mindMap, memory, TENANT);
+
+        var experiences = memory.scan(new MemoryScanRequest(TENANT, "experience", null, null, 100, null));
+        boolean found = experiences.stream().anyMatch(m ->
+                                                              m.text().contains("Wedgwood family") && m.text().contains("abolitionist"));
+        assertTrue(found, "Related entity canonical name should appear in memory text");
+    }
+
+    @Test
+    void entityPeriodDescriptionIncludesEntityName() {
+        String bioml = """
+                       @bioml
+                         version: 1
+                         subject: darwin
+                         subject-name: "Charles Darwin"
+                         sources: test
+                       
+                       @entity sulivan
+                         type: person
+                         canonical: "Bartholomew James Sulivan"
+                         confidence: stated
+                       
+                         @period beagle (1831-1836)
+                           description: Served as second lieutenant on HMS Beagle.
+                       """;
+        var doc = BiomlParser.parse(bioml);
+        BiomlCompiler.compile(doc, mindMap, memory, TENANT);
+
+        var experiences = memory.scan(new MemoryScanRequest(TENANT, "experience", null, null, 100, null));
+        boolean found = experiences.stream().anyMatch(m ->
+                                                              m.text().contains("Bartholomew James Sulivan") && m.text().contains("second lieutenant"));
+        assertTrue(found, "Entity period description should include entity canonical name");
+    }
+
 
 }
