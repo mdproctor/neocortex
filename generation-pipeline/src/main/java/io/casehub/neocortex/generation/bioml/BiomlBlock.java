@@ -27,6 +27,7 @@ public sealed interface BiomlBlock {
     record Period(
             String id,
             String dateRange,
+            String role,
             String description,
             List<Period> subPeriods,
             List<Event> events,

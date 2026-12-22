@@ -255,6 +255,7 @@ public class BiomlParser {
             id = idAndDate;
         }
 
+        String       role          = null;
         String       description   = "";
         var          subPeriods    = new ArrayList<BiomlBlock.Period>();
         var          events        = new ArrayList<BiomlBlock.Event>();
@@ -283,7 +284,8 @@ public class BiomlParser {
                 String key   = keyOf(line.content);
                 String value = valueOf(line.content);
                 switch (key) {
-                    case "role", "description" -> description = value;
+                    case "role" -> role = value;
+                    case "description" -> description = value;
                     case "layer" -> {
                         try {layer = (int) Double.parseDouble(value);} catch (NumberFormatException ignored) {}
                     }
@@ -292,7 +294,7 @@ public class BiomlParser {
                 }
             }
         }
-        return new BiomlBlock.Period(id, dateRange, description, subPeriods, events,
+        return new BiomlBlock.Period(id, dateRange, role, description, subPeriods, events,
                                      relationships, psychBlocks,
                                      new BiomlBlock.BlockMeta(layer, supersededBy, replaces));
     }

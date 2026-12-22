@@ -134,6 +134,9 @@ public class SeedRestructurePhase {
 
         return new BiomlBlock.Period(
                 first.id(), first.dateRange(),
+                first.role() != null ? first.role() : sameId.stream()
+                        .map(BiomlBlock.Period::role)
+                        .filter(r -> r != null).findFirst().orElse(null),
                 first.description().isEmpty() ? sameId.stream()
                         .map(BiomlBlock.Period::description)
                         .filter(d -> !d.isEmpty()).findFirst().orElse("")

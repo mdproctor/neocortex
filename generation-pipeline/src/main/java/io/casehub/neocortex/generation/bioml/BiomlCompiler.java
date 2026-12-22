@@ -87,10 +87,7 @@ public class BiomlCompiler {
             compilePeriodRelationships(period, nodeId, ctx);
             compilePeriodPsych(period, nodeId, ctx);
             compilePeriodMemories(period, entity.id(), ctx);
-            for (var event : period.events()) {
-                if (event.meta().supersededBy() != null) {continue;}
-                compileEvent(event, ctx);
-            }
+            compileEntityPeriodEvents(period, ctx);
         }
 
         for (var rel : entity.relationships()) {
@@ -118,6 +115,17 @@ public class BiomlCompiler {
         for (var subPeriod : period.subPeriods()) {
             if (subPeriod.meta().supersededBy() != null) {continue;}
             compilePeriod(subPeriod, ctx);
+        }
+    }
+
+    private static void compileEntityPeriodEvents(BiomlBlock.Period period, CompileContext ctx) {
+        for (var event : period.events()) {
+            if (event.meta().supersededBy() != null) {continue;}
+            compileEvent(event, ctx);
+        }
+        for (var subPeriod : period.subPeriods()) {
+            if (subPeriod.meta().supersededBy() != null) {continue;}
+            compileEntityPeriodEvents(subPeriod, ctx);
         }
     }
 

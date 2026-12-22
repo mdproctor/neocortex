@@ -94,9 +94,9 @@ class SeedRestructurePhaseTest {
         void sameIdPeriodsMergedWithCombinedEvents() {
             var event1 = event("slavery-argument", "1833");
             var event2 = event("bahia-landing", "1833");
-            var p1 = new BiomlBlock.Period("bahia", "1832-1834", "", List.of(),
+            var p1 = new BiomlBlock.Period("bahia", "1832-1834", null, "", List.of(),
                     List.of(event1), List.of(), List.of(), BiomlBlock.BlockMeta.NONE);
-            var p2 = new BiomlBlock.Period("bahia", "1832-1834", "", List.of(),
+            var p2 = new BiomlBlock.Period("bahia", "1832-1834", null, "", List.of(),
                     List.of(event2), List.of(), List.of(), BiomlBlock.BlockMeta.NONE);
             var doc1 = new BiomlDocument(header(), List.of(), List.of(p1), List.of(), List.of(), null);
             var doc2 = new BiomlDocument(header(), List.of(), List.of(p2), List.of(), List.of(), null);
@@ -369,7 +369,7 @@ class SeedRestructurePhaseTest {
     }
 
     private static BiomlBlock.Period period(String id, String dateRange) {
-        return new BiomlBlock.Period(id, dateRange, "", List.of(), List.of(), List.of(), List.of(),
+        return new BiomlBlock.Period(id, dateRange, null, "", List.of(), List.of(), List.of(), List.of(),
                 BiomlBlock.BlockMeta.NONE);
     }
 

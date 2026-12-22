@@ -196,7 +196,7 @@ public class BiomlMerger {
                 .map(p -> replacePeriod(p, replacements))
                 .toList();
         if (newEvents.equals(period.events()) && newSubPeriods.equals(period.subPeriods())) return period;
-        return new BiomlBlock.Period(period.id(), period.dateRange(), period.description(),
+        return new BiomlBlock.Period(period.id(), period.dateRange(), period.role(), period.description(),
                 newSubPeriods, newEvents, period.relationships(), period.psychBlocks(), period.meta());
     }
 

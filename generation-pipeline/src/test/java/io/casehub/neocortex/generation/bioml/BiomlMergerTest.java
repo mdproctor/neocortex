@@ -185,9 +185,9 @@ class BiomlMergerTest {
 
         @Test
         void periodsFromBothAreCombined() {
-            var periodA = new BiomlBlock.Period("childhood", "1809-1825", "", List.of(),
+            var periodA = new BiomlBlock.Period("childhood", "1809-1825", null, "", List.of(),
                     List.of(), List.of(), List.of(), BiomlBlock.BlockMeta.NONE);
-            var periodB = new BiomlBlock.Period("beagle", "1831-1836", "", List.of(),
+            var periodB = new BiomlBlock.Period("beagle", "1831-1836", null, "", List.of(),
                     List.of(), List.of(), List.of(), BiomlBlock.BlockMeta.NONE);
             var a = new BiomlBlock.Entity("darwin", "", "Charles Darwin", List.of(), "", List.of(),
                     List.of(periodA), List.of(), List.of(), BiomlBlock.BlockMeta.NONE);
@@ -371,7 +371,7 @@ class BiomlMergerTest {
         void eventMergeUpdatesNestedEventsInPeriods() {
             var e1 = event("slavery-argument", "1833", List.of("darwin", "fitzroy"));
             var e2 = event("slavery-dispute", "1833", List.of("darwin"));
-            var period = new BiomlBlock.Period("bahia", "1833", "", List.of(),
+            var period = new BiomlBlock.Period("bahia", "1833", null, "", List.of(),
                     List.of(e1, e2), List.of(), List.of(), BiomlBlock.BlockMeta.NONE);
             var doc = docWith(List.of(), List.of(period), List.of(), List.of());
 
@@ -388,7 +388,7 @@ class BiomlMergerTest {
         void eventMergeUpdatesEventsInEntityPeriods() {
             var e1 = event("slavery-argument", "1833", List.of("darwin"));
             var e2 = event("slavery-dispute", "1833", List.of("darwin"));
-            var period = new BiomlBlock.Period("bahia", "1833", "", List.of(),
+            var period = new BiomlBlock.Period("bahia", "1833", null, "", List.of(),
                     List.of(e1, e2), List.of(), List.of(), BiomlBlock.BlockMeta.NONE);
             var entity = new BiomlBlock.Entity("darwin", "", "Charles Darwin", List.of(), "", List.of(),
                     List.of(period), List.of(), List.of(), BiomlBlock.BlockMeta.NONE);
@@ -447,9 +447,9 @@ class BiomlMergerTest {
         void eventMergeInSubPeriodUpdates() {
             var e1 = event("slavery-argument", "1833", List.of("darwin"));
             var e2 = event("slavery-dispute", "1833", List.of("darwin"));
-            var subPeriod = new BiomlBlock.Period("bahia-stay", "1833", "", List.of(),
+            var subPeriod = new BiomlBlock.Period("bahia-stay", "1833", null, "", List.of(),
                     List.of(e1, e2), List.of(), List.of(), BiomlBlock.BlockMeta.NONE);
-            var period = new BiomlBlock.Period("bahia", "1832-1834", "", List.of(subPeriod),
+            var period = new BiomlBlock.Period("bahia", "1832-1834", null, "", List.of(subPeriod),
                     List.of(), List.of(), List.of(), BiomlBlock.BlockMeta.NONE);
             var doc = docWith(List.of(), List.of(period), List.of(), List.of());
 

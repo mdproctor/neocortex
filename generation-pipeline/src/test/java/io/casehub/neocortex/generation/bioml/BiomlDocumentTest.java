@@ -40,7 +40,7 @@ class BiomlDocumentTest {
                 List.of("candid", "unguarded"),
                 List.of(), List.of("shared-physical-work"),
                 null);
-        var period = new BiomlBlock.Period("beagle-voyage", "1831-1836",
+        var period = new BiomlBlock.Period("beagle-voyage", "1831-1836", null,
                                            "Five-year circumnavigation",
                                            List.of(), List.of(), List.of(rel), List.of(psych),
                                            BiomlBlock.BlockMeta.NONE);

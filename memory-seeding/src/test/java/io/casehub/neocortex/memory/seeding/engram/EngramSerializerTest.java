@@ -35,9 +35,9 @@ class EngramSerializerTest {
     private static final String MINIMAL_ENGRAM = """
             {
               "nodes": [
-                {"name": "Alice", "type": "person",
+                {"name": "Alice", "subgraph_type": "person",
                  "pad": {"pleasure": 0.3, "arousal": 0.1, "dominance": 0.5}},
-                {"name": "Learn painting", "type": "goal"}
+                {"name": "Learn painting", "subgraph_type": "goal"}
               ],
               "edges": [
                 {"source": "Alice", "target": "Learn painting", "type": "pursues"}
