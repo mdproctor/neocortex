@@ -298,4 +298,107 @@ class QualityInspectionPhaseTest {
                                   .toList();
         assertThat(noiseFindings).isEmpty();
     }
+
+
+    @Test
+    void detectsThinInnerLife() {
+        String personSg = store.createSubgraph(new SubgraphInput("persons", "person", null), TENANT);
+        String cogSg    = store.createSubgraph(new SubgraphInput("cognitive", "cognitive", null), TENANT);
+
+        String darwinId  = store.addNode(NodeInput.of("Darwin", personSg), TENANT);
+        String beagleId  = store.addNode(NodeInput.of("Beagle", personSg), TENANT);
+        String henslowId = store.addNode(NodeInput.of("Henslow", personSg), TENANT);
+        String emmaId    = store.addNode(NodeInput.of("Emma", personSg), TENANT);
+        store.addEdge(EdgeInput.of(darwinId, beagleId, "sailed-on"), TENANT);
+        store.addEdge(EdgeInput.of(darwinId, henslowId, "mentored-by"), TENANT);
+        store.addEdge(EdgeInput.of(darwinId, emmaId, "married-to"), TENANT);
+
+        InspectionReport report = phase.inspect(TENANT);
+        List<InspectionFinding> findings = report.findings().stream()
+                                                 .filter(f -> f.category() == FindingCategory.THIN_INNER_LIFE)
+                                                 .toList();
+        assertThat(findings).isNotEmpty();
+        assertThat(findings.stream().anyMatch(
+                f -> f.description().contains("Darwin"))).isTrue();
+    }
+
+    @Test
+    void thinInnerLifeNotFlaggedWhenCognitiveNodesExist() {
+        String personSg = store.createSubgraph(new SubgraphInput("persons", "person", null), TENANT);
+        String cogSg    = store.createSubgraph(new SubgraphInput("cognitive", "cognitive", null), TENANT);
+
+        String darwinId  = store.addNode(NodeInput.of("Darwin", personSg), TENANT);
+        String beagleId  = store.addNode(NodeInput.of("Beagle", personSg), TENANT);
+        String henslowId = store.addNode(NodeInput.of("Henslow", personSg), TENANT);
+        String emmaId    = store.addNode(NodeInput.of("Emma", personSg), TENANT);
+        store.addEdge(EdgeInput.of(darwinId, beagleId, "sailed-on"), TENANT);
+        store.addEdge(EdgeInput.of(darwinId, henslowId, "mentored-by"), TENANT);
+        store.addEdge(EdgeInput.of(darwinId, emmaId, "married-to"), TENANT);
+
+        String beliefId = store.addNode(NodeInput.of("gradualism", cogSg)
+                                                 .withProperty("cognitiveKind", "belief"), TENANT);
+        store.addEdge(EdgeInput.of(darwinId, beliefId, "holds-belief"), TENANT);
+
+        InspectionReport report = phase.inspect(TENANT);
+        List<InspectionFinding> findings = report.findings().stream()
+                                                 .filter(f -> f.category() == FindingCategory.THIN_INNER_LIFE)
+                                                 .filter(f -> f.description().contains("Darwin"))
+                                                 .toList();
+        assertThat(findings).isEmpty();
+    }
+
+    @Test
+    void detectsCognitiveTypeGap() {
+        String cogSg = store.createSubgraph(new SubgraphInput("cognitive", "cognitive", null), TENANT);
+        store.addNode(NodeInput.of("gradualism", cogSg)
+                               .withProperty("cognitiveKind", "belief"), TENANT);
+        store.addNode(NodeInput.of("reputation", cogSg)
+                               .withProperty("cognitiveKind", "intention"), TENANT);
+
+        InspectionReport report = phase.inspect(TENANT);
+        List<InspectionFinding> findings = report.findings().stream()
+                                                 .filter(f -> f.category() == FindingCategory.COGNITIVE_TYPE_GAP)
+                                                 .toList();
+        assertThat(findings).isNotEmpty();
+        assertThat(findings.stream().anyMatch(
+                f -> f.description().contains("fear"))).isTrue();
+    }
+
+    @Test
+    void detectsMissingAffect() {
+        String personSg  = store.createSubgraph(new SubgraphInput("persons", "person", null), TENANT);
+        String darwinId  = store.addNode(NodeInput.of("Darwin", personSg), TENANT);
+        String beagleId  = store.addNode(NodeInput.of("Beagle", personSg), TENANT);
+        String henslowId = store.addNode(NodeInput.of("Henslow", personSg), TENANT);
+        String emmaId    = store.addNode(NodeInput.of("Emma", personSg), TENANT);
+        store.addEdge(EdgeInput.of(darwinId, beagleId, "sailed-on"), TENANT);
+        store.addEdge(EdgeInput.of(darwinId, henslowId, "mentored-by"), TENANT);
+        store.addEdge(EdgeInput.of(darwinId, emmaId, "married-to"), TENANT);
+
+        InspectionReport report = phase.inspect(TENANT);
+        List<InspectionFinding> findings = report.findings().stream()
+                                                 .filter(f -> f.category() == FindingCategory.MISSING_AFFECT)
+                                                 .toList();
+        assertThat(findings).isNotEmpty();
+        assertThat(findings.stream().anyMatch(
+                f -> f.description().contains("Darwin"))).isTrue();
+    }
+
+    @Test
+    void detectsPeriodSkew() {
+        String cog1 = store.createSubgraph(new SubgraphInput("cog-beagle", "cognitive", null), TENANT);
+        String cog2 = store.createSubgraph(new SubgraphInput("cog-childhood", "cognitive", null), TENANT);
+        for (int i = 0; i < 9; i++) {
+            store.addNode(NodeInput.of("node-beagle-" + i, cog1), TENANT);
+        }
+        store.addNode(NodeInput.of("node-childhood-0", cog2), TENANT);
+
+        InspectionReport report = phase.inspect(TENANT);
+        List<InspectionFinding> findings = report.findings().stream()
+                                                 .filter(f -> f.category() == FindingCategory.PERIOD_SKEW)
+                                                 .toList();
+        assertThat(findings).isNotEmpty();
+        assertThat(findings.getFirst().description()).contains("cog-beagle");
+    }
+
 }

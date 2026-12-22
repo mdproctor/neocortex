@@ -119,7 +119,7 @@ public class QualityInspectionPhase implements ConsolidationPhase {
         Map<String, Integer> mentionCache = buildMentionCache(tenantId);
         List<InspectionFinding> allFindings = new ArrayList<>();
 
-        try (var detect = scope.beginSubStage("detect", "Running detectors", 8)) {
+        try (var detect = scope.beginSubStage("detect", "Running detectors", 12)) {
             allFindings.addAll(detectOrphans(subgraphs, mentionCache, tenantId));
             detect.item(1, 1, 0, "orphaned-nodes");
 
@@ -143,6 +143,18 @@ public class QualityInspectionPhase implements ConsolidationPhase {
 
             allFindings.addAll(detectStructuralAnomalies(subgraphs, tenantId));
             detect.item(8, 8, 0, "structural-anomalies");
+
+            allFindings.addAll(detectThinInnerLife(subgraphs, tenantId));
+            detect.item(9, 9, 0, "thin-inner-life");
+
+            allFindings.addAll(detectMissingAffect(subgraphs, tenantId));
+            detect.item(10, 10, 0, "missing-affect");
+
+            allFindings.addAll(detectPeriodSkew(subgraphs, tenantId));
+            detect.item(11, 11, 0, "period-skew");
+
+            allFindings.addAll(detectCognitiveTypeGap(tenantId));
+            detect.item(12, 12, 0, "cognitive-type-gap");
         }
 
         if (concernWriter != null) {
@@ -422,6 +434,152 @@ public class QualityInspectionPhase implements ConsolidationPhase {
         return findings;
     }
 
+
+    private static final Set<String> COGNITIVE_KINDS = Set.of(
+            "belief", "intention", "prediction", "judgment", "fear", "desire");
+
+    List<InspectionFinding> detectThinInnerLife(List<MindMapSubgraph> subgraphs,
+                                                String tenantId) {
+        Set<String> holderIds = new java.util.HashSet<>();
+        for (var sg : subgraphs) {
+            if (!SubgraphTypes.COGNITIVE.equals(sg.type())) {continue;}
+            for (var node : store.nodesIn(sg.id(), tenantId)) {
+                String kind = node.property("cognitiveKind").orElse(null);
+                if (kind != null && COGNITIVE_KINDS.contains(kind)) {
+                    for (var edge : store.neighbors(node.id(), tenantId)) {
+                        if (edge.edgeType().startsWith("holds-")) {
+                            String holderId = edge.sourceNodeId().equals(node.id())
+                                              ? edge.targetNodeId() : edge.sourceNodeId();
+                            holderIds.add(holderId);
+                        }
+                    }
+                }
+            }
+        }
+
+        List<InspectionFinding> findings = new ArrayList<>();
+        for (var sg : subgraphs) {
+            if (SubgraphTypes.COGNITIVE.equals(sg.type())) {continue;}
+            if (SubgraphTypes.BEHAVIORAL.equals(sg.type())) {continue;}
+            if (SubgraphTypes.TYPE_SYSTEM.equals(sg.type())) {continue;}
+            if (SubgraphTypes.CONCERN_REGISTRY.equals(sg.type())) {continue;}
+            for (var node : store.nodesIn(sg.id(), tenantId)) {
+                if (node.traits().contains("Summary")) {continue;}
+                int edges = store.neighbors(node.id(), tenantId).size();
+                if (edges >= 3 && !holderIds.contains(node.id())) {
+                    findings.add(new InspectionFinding(
+                            FindingCategory.THIN_INNER_LIFE,
+                            InspectionSeverity.MEDIUM,
+                            "Entity '" + node.name() + "' has " + edges
+                            + " relationships but no beliefs, fears, or reflections",
+                            List.of(node.id()),
+                            "What does the subject believe, fear, or reflect about "
+                            + node.name() + "?",
+                            Map.of("entityName", node.name(),
+                                   "edgeCount", String.valueOf(edges))));
+                    if (findings.size() >= config.maxFindingsPerCategory()) {return findings;}
+                }
+            }
+        }
+        return findings;
+    }
+
+    List<InspectionFinding> detectMissingAffect(List<MindMapSubgraph> subgraphs,
+                                                String tenantId) {
+        List<InspectionFinding> findings = new ArrayList<>();
+        for (var sg : subgraphs) {
+            if (SubgraphTypes.COGNITIVE.equals(sg.type())) {continue;}
+            if (SubgraphTypes.BEHAVIORAL.equals(sg.type())) {continue;}
+            if (SubgraphTypes.TYPE_SYSTEM.equals(sg.type())) {continue;}
+            if (SubgraphTypes.CONCERN_REGISTRY.equals(sg.type())) {continue;}
+            for (var node : store.nodesIn(sg.id(), tenantId)) {
+                if (node.traits().contains("Summary")) {continue;}
+                int edges = store.neighbors(node.id(), tenantId).size();
+                if (edges < 3) {continue;}
+                boolean hasPad = node.pleasure() != null || node.arousal() != null
+                                 || node.dominance() != null;
+                if (!hasPad) {
+                    findings.add(new InspectionFinding(
+                            FindingCategory.MISSING_AFFECT,
+                            InspectionSeverity.LOW,
+                            "Entity '" + node.name() + "' has " + edges
+                            + " relationships but no affect (PAD) values",
+                            List.of(node.id()),
+                            "How does the subject feel about " + node.name() + "?",
+                            Map.of("entityName", node.name(),
+                                   "edgeCount", String.valueOf(edges))));
+                    if (findings.size() >= config.maxFindingsPerCategory()) {return findings;}
+                }
+            }
+        }
+        return findings;
+    }
+
+    List<InspectionFinding> detectPeriodSkew(List<MindMapSubgraph> subgraphs,
+                                             String tenantId) {
+        List<InspectionFinding> findings        = new ArrayList<>();
+        Map<String, Integer>    countBySubgraph = new java.util.LinkedHashMap<>();
+        int                     totalCognitive  = 0;
+        for (var sg : subgraphs) {
+            if (!SubgraphTypes.COGNITIVE.equals(sg.type())) {continue;}
+            int count = store.nodesIn(sg.id(), tenantId).size();
+            countBySubgraph.put(sg.name() != null ? sg.name() : sg.id(), count);
+            totalCognitive += count;
+        }
+        if (totalCognitive < 10) {return findings;}
+
+        for (var entry : countBySubgraph.entrySet()) {
+            double ratio = (double) entry.getValue() / totalCognitive;
+            if (ratio > 0.7) {
+                findings.add(new InspectionFinding(
+                        FindingCategory.PERIOD_SKEW,
+                        InspectionSeverity.MEDIUM,
+                        "Subgraph '" + entry.getKey() + "' contains "
+                        + String.format("%.0f%%", ratio * 100)
+                        + " of cognitive nodes (" + entry.getValue()
+                        + "/" + totalCognitive + ")",
+                        List.of(),
+                        "Is the subject's inner life well-represented across all life periods?",
+                        Map.of("subgraphName", entry.getKey(),
+                               "nodeCount", String.valueOf(entry.getValue()),
+                               "totalCognitive", String.valueOf(totalCognitive),
+                               "ratio", String.format("%.2f", ratio))));
+                if (findings.size() >= config.maxFindingsPerCategory()) {return findings;}
+            }
+        }
+        return findings;
+    }
+
+    List<InspectionFinding> detectCognitiveTypeGap(String tenantId) {
+        Map<String, Integer> countByKind = new java.util.LinkedHashMap<>();
+        for (String kind : COGNITIVE_KINDS) {
+            countByKind.put(kind, 0);
+        }
+        for (var sg : store.listSubgraphs(tenantId)) {
+            if (!SubgraphTypes.COGNITIVE.equals(sg.type())) {continue;}
+            for (var node : store.nodesIn(sg.id(), tenantId)) {
+                String kind = node.property("cognitiveKind").orElse(null);
+                if (kind != null && countByKind.containsKey(kind)) {
+                    countByKind.merge(kind, 1, Integer::sum);
+                }
+            }
+        }
+
+        List<InspectionFinding> findings = new ArrayList<>();
+        for (var entry : countByKind.entrySet()) {
+            if (entry.getValue() == 0) {
+                findings.add(new InspectionFinding(
+                        FindingCategory.COGNITIVE_TYPE_GAP,
+                        InspectionSeverity.MEDIUM,
+                        "No '" + entry.getKey() + "' cognitive entries found",
+                        List.of(),
+                        "Does the subject have any " + entry.getKey() + "s?",
+                        Map.of("cognitiveKind", entry.getKey())));
+                if (findings.size() >= config.maxFindingsPerCategory()) {return findings;}
+            }
+        }
+        return findings;
+    }
 
     Map<String, Integer> buildMentionCache(String tenantId) {
         Map<String, Integer> cache = new HashMap<>();
