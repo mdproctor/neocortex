@@ -34,4 +34,5 @@ biographies/tests/__pycache__/
 biographies/*/connectome-*.json
 biographies/*/generation-latest.json
 biographies/*/variance-envelope.json
+biographies/*/engram-java-pipeline.json
 

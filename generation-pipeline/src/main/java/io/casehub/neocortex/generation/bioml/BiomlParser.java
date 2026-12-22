@@ -129,7 +129,9 @@ public class BiomlParser {
                 String[] parts = line.content.split("\\s+", 2);
                 String   type  = parts[0].substring(1);
                 String   id    = parts.length > 1 ? parts[1] : "";
-                checkDuplicateBlockId(seenBlockIds, type, id, line.lineNumber);
+                if (!"relationship".equals(type)) {
+                    checkDuplicateBlockId(seenBlockIds, type, id, line.lineNumber);
+                }
                 ctx.next();
                 cognitiveEntries.add(parseCognitive(ctx, line));
             } else if (line.content.startsWith("@theme ") || line.content.startsWith("@wound ") || line.content.startsWith("@tension ") || line.content.startsWith("@drive ") || line.content.startsWith("@muse ")) {

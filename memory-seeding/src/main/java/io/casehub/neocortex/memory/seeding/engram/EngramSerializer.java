@@ -66,7 +66,7 @@ public final class EngramSerializer {
         for (MindMapNode node : allNodes) {
             ObjectNode n = nodes.addObject();
             n.put("name", node.name());
-            n.put("type", node.subgraphType() != null ? node.subgraphType() : "general");
+            n.put("subgraph_type", node.subgraphType() != null ? node.subgraphType() : "general");
 
             if (node.pleasure() != null || node.arousal() != null || node.dominance() != null) {
                 ObjectNode pad = n.putObject("pad");
