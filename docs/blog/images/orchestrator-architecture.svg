@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#475569" stroke-width="1.5"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="360" y="28" text-anchor="middle" font-size="15" font-weight="600" fill="#1e293b">Current vs Orchestrator Architecture</text>
+
+  <!-- Left: Current -->
+  <text x="180" y="58" text-anchor="middle" font-size="12" font-weight="600" fill="#64748b">CURRENT</text>
+
+  <rect x="60" y="70" width="240" height="44" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="180" y="88" text-anchor="middle" font-weight="600" fill="#92400e">Single LLM Call</text>
+  <text x="180" y="104" text-anchor="middle" font-size="11" fill="#92400e">structure + values + prose</text>
+
+  <line x1="180" y1="114" x2="180" y2="140" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="80" y="142" width="200" height="36" rx="6" fill="#fee2e2" stroke="#ef4444" stroke-width="1"/>
+  <text x="180" y="165" text-anchor="middle" font-size="12" fill="#991b1b">Mode contamination</text>
+
+  <line x1="180" y1="178" x2="180" y2="204" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="80" y="206" width="200" height="36" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+  <text x="180" y="229" text-anchor="middle" font-size="12" fill="#475569">Psychologically thin output</text>
+
+  <!-- Right: Orchestrator -->
+  <text x="540" y="58" text-anchor="middle" font-size="12" font-weight="600" fill="#64748b">ORCHESTRATOR</text>
+
+  <rect x="420" y="70" width="240" height="44" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="540" y="88" text-anchor="middle" font-weight="600" fill="#1e40af">Orchestrator (code)</text>
+  <text x="540" y="104" text-anchor="middle" font-size="11" fill="#1e40af">reads graph, selects situations</text>
+
+  <line x1="540" y1="114" x2="540" y2="140" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+  <rect x="430" y="142" width="220" height="50" rx="6" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="540" y="162" text-anchor="middle" font-weight="600" fill="#166534">Brief</text>
+  <text x="540" y="180" text-anchor="middle" font-size="11" fill="#166534">participants + tension + context</text>
+
+  <line x1="540" y1="192" x2="540" y2="218" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+  <rect x="420" y="220" width="240" height="44" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="540" y="238" text-anchor="middle" font-weight="600" fill="#5b21b6">Fresh LLM</text>
+  <text x="540" y="254" text-anchor="middle" font-size="11" fill="#5b21b6">cleared context, narrative mode</text>
+
+  <line x1="540" y1="264" x2="540" y2="290" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+  <rect x="430" y="292" width="220" height="36" rx="6" fill="#f0fdf4" stroke="#22c55e" stroke-width="1"/>
+  <text x="540" y="315" text-anchor="middle" font-size="12" fill="#166534">Rich psychological prose</text>
+
+  <!-- Divider -->
+  <line x1="360" y1="50" x2="360" y2="340" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="6,4"/>
+
+  <!-- Key insight -->
+  <rect x="140" y="350" width="440" height="36" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="360" y="373" text-anchor="middle" font-size="12" fill="#475569">Fresh context = fresh process thinking, not fresh process. AgentProvider pools and clears.</text>
+</svg>
