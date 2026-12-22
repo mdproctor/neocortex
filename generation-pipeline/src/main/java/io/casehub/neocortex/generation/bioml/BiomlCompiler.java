@@ -19,6 +19,9 @@ import java.util.Map;
 public class BiomlCompiler {
 
     private static final MemoryDomain EXPERIENCE = new MemoryDomain("experience");
+    private static final MemoryDomain REFLECTION = new MemoryDomain("reflection");
+    private static final MemoryDomain RELATIONSHIP = new MemoryDomain("relationship");
+    private static final MemoryDomain MOOD = new MemoryDomain("mood");
 
     public record CompileResult(
         int nodes, int edges, int memories,
@@ -47,6 +50,11 @@ public class BiomlCompiler {
             compileCognitive(cognitive, ctx);
         }
 
+        for (var theme : doc.themes()) {
+            if (theme.meta().supersededBy() != null) {continue;}
+            compileTheme(theme, ctx);
+        }
+
         return new CompileResult(ctx.nodeCount, ctx.edgeCount, ctx.memoryCount,
                                  Map.copyOf(ctx.entityNodeIds));
     }
@@ -70,10 +78,15 @@ public class BiomlCompiler {
             ctx.mindMap.addAlias(nodeId, alias, ctx.tenantId);
         }
 
+        for (var psych : entity.psychBlocks()) {
+            storePsychMemories(psych, entity.id(), entity.id(), ctx);
+        }
+
         for (var period : entity.periods()) {
             if (period.meta().supersededBy() != null) {continue;}
             compilePeriodRelationships(period, nodeId, ctx);
             compilePeriodPsych(period, nodeId, ctx);
+            compilePeriodMemories(period, entity.id(), ctx);
             for (var event : period.events()) {
                 if (event.meta().supersededBy() != null) {continue;}
                 compileEvent(event, ctx);
@@ -86,6 +99,18 @@ public class BiomlCompiler {
     }
 
     private static void compilePeriod(BiomlBlock.Period period, CompileContext ctx) {
+        String subjectId = ctx.doc.header().subject();
+        if (period.description() != null && !period.description().isBlank()) {
+            var subject = Subject.of("entity", subjectId);
+            var input = MemoryInput.of(subject, EXPERIENCE, ctx.tenantId, period.description())
+                    .withAttribute("period-id", period.id())
+                    .withAttribute("date-range", period.dateRange() != null ? period.dateRange() : "");
+            ctx.memory.store(input);
+            ctx.memoryCount++;
+        }
+        for (var psych : period.psychBlocks()) {
+            storePsychMemories(psych, subjectId, period.id(), ctx);
+        }
         for (var event : period.events()) {
             if (event.meta().supersededBy() != null) {continue;}
             compileEvent(event, ctx);
@@ -103,6 +128,25 @@ public class BiomlCompiler {
         }
         for (var subPeriod : period.subPeriods()) {
             compilePeriodRelationships(subPeriod, sourceNodeId, ctx);
+        }
+    }
+
+    private static void compilePeriodMemories(BiomlBlock.Period period,
+            String entityRef, CompileContext ctx) {
+        if (period.description() != null && !period.description().isBlank()) {
+            var subject = Subject.of("entity", entityRef);
+            var input = MemoryInput.of(subject, EXPERIENCE, ctx.tenantId, period.description())
+                    .withAttribute("period-id", period.id())
+                    .withAttribute("date-range", period.dateRange() != null ? period.dateRange() : "");
+            ctx.memory.store(input);
+            ctx.memoryCount++;
+        }
+        for (var psych : period.psychBlocks()) {
+            storePsychMemories(psych, entityRef, period.id(), ctx);
+        }
+        for (var subPeriod : period.subPeriods()) {
+            if (subPeriod.meta().supersededBy() != null) {continue;}
+            compilePeriodMemories(subPeriod, entityRef, ctx);
         }
     }
 
@@ -160,6 +204,10 @@ public class BiomlCompiler {
 
             ctx.memory.store(input);
             ctx.memoryCount++;
+
+            for (var psych : participant.psychBlocks()) {
+                storePsychMemories(psych, participant.entityRef(), event.id(), ctx);
+            }
         }
 
         if (event.participants().isEmpty()) {
@@ -200,6 +248,33 @@ public class BiomlCompiler {
                 ctx.edgeCount++;
             }
         }
+
+        if (cognitive.content() != null && !cognitive.content().isBlank()) {
+            String holderId = cognitive.holder() != null ? cognitive.holder() : ctx.doc.header().subject();
+            var subject = Subject.of("entity", holderId);
+            var domain = "relationship".equals(cognitive.kind()) ? RELATIONSHIP : REFLECTION;
+            var input = MemoryInput.of(subject, domain, ctx.tenantId, cognitive.content())
+                    .withConfidence(mapConfidence(cognitive.confidence()))
+                    .withAttribute("kind", cognitive.kind())
+                    .withAttribute("cognitive-id", cognitive.id());
+            ctx.memory.store(input);
+            ctx.memoryCount++;
+        }
+    }
+
+    private static void compileTheme(BiomlBlock.Theme theme, CompileContext ctx) {
+        if (theme.description() != null && !theme.description().isBlank()) {
+            String holderId = ctx.doc.header().subject();
+            var subject = Subject.of("entity", holderId);
+            var input = MemoryInput.of(subject, REFLECTION, ctx.tenantId, theme.description())
+                    .withAttribute("kind", theme.kind())
+                    .withAttribute("theme-id", theme.id());
+            ctx.memory.store(input);
+            ctx.memoryCount++;
+        }
+        for (var psych : theme.psychBlocks()) {
+            storePsychMemories(psych, ctx.doc.header().subject(), theme.id(), ctx);
+        }
     }
 
     private static String resolveEntityNode(String entityRef, CompileContext ctx) {
@@ -215,6 +290,50 @@ public class BiomlCompiler {
         java.util.logging.Logger.getLogger("BiomlCompiler").warning(
                 "Unresolved entity reference '" + entityRef + "' — skipping");
         return null;
+    }
+
+    private static void storePsychMemories(BiomlBlock.Psych psych,
+            String entityRef, String contextId, CompileContext ctx) {
+        var subject = Subject.of("entity", entityRef);
+        if (!psych.felt().isEmpty()) {
+            var input = MemoryInput.of(subject, MOOD, ctx.tenantId,
+                    String.join("; ", psych.felt()))
+                    .withAttribute("context-id", contextId);
+            ctx.memory.store(input);
+            ctx.memoryCount++;
+        }
+        if (!psych.patterns().isEmpty()) {
+            var input = MemoryInput.of(subject, REFLECTION, ctx.tenantId,
+                    String.join("; ", psych.patterns()))
+                    .withAttribute("context-id", contextId)
+                    .withAttribute("kind", "pattern");
+            ctx.memory.store(input);
+            ctx.memoryCount++;
+        }
+        if (!psych.mechanisms().isEmpty()) {
+            var input = MemoryInput.of(subject, REFLECTION, ctx.tenantId,
+                    String.join("; ", psych.mechanisms()))
+                    .withAttribute("context-id", contextId)
+                    .withAttribute("kind", "mechanism");
+            ctx.memory.store(input);
+            ctx.memoryCount++;
+        }
+        if (!psych.behavioral().isEmpty()) {
+            var input = MemoryInput.of(subject, EXPERIENCE, ctx.tenantId,
+                    String.join("; ", psych.behavioral()))
+                    .withAttribute("context-id", contextId)
+                    .withAttribute("kind", "behavioral");
+            ctx.memory.store(input);
+            ctx.memoryCount++;
+        }
+        if (!psych.triggers().isEmpty()) {
+            var input = MemoryInput.of(subject, REFLECTION, ctx.tenantId,
+                    String.join("; ", psych.triggers()))
+                    .withAttribute("context-id", contextId)
+                    .withAttribute("kind", "trigger");
+            ctx.memory.store(input);
+            ctx.memoryCount++;
+        }
     }
 
     private static void applyComputedToNode(BiomlBlock.Computed computed,
