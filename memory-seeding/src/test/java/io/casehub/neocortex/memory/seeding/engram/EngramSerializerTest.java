@@ -167,4 +167,5 @@ class EngramSerializerTest {
         assertThat(graduated.attributes().get("source-memory-id")).isEqualTo("mem-123");
         assertThat(graduated.attributes().get("sub-thought-graduated-0")).isEqualTo("true");
     }
+
 }

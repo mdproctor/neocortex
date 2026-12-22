@@ -25,7 +25,8 @@ public class BiomlCompiler {
 
     public record CompileResult(
         int nodes, int edges, int memories,
-        Map<String, String> entityNodeIds
+        Map<String, String> entityNodeIds,
+        BiomlBlock.Personality personality
     ) {}
 
     public static CompileResult compile(
@@ -56,7 +57,7 @@ public class BiomlCompiler {
         }
 
         return new CompileResult(ctx.nodeCount, ctx.edgeCount, ctx.memoryCount,
-                                 Map.copyOf(ctx.entityNodeIds));
+                                 Map.copyOf(ctx.entityNodeIds), doc.personality());
     }
 
     private static void compileEntity(BiomlBlock.Entity entity, CompileContext ctx) {

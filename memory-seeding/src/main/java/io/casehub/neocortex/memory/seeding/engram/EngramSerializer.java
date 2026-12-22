@@ -1,5 +1,6 @@
 package io.casehub.neocortex.memory.seeding.engram;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
@@ -41,6 +42,13 @@ public final class EngramSerializer {
     public static String serialize(MindMapStore mindMap, CaseMemoryStore memory,
                                    CapsEngine caps, CognitiveDefaultsRegistry defaults,
                                    String tenantId, String subjectName) {
+        return serialize(mindMap, memory, caps, defaults, tenantId, subjectName, null);
+    }
+
+    public static String serialize(MindMapStore mindMap, CaseMemoryStore memory,
+                                   CapsEngine caps, CognitiveDefaultsRegistry defaults,
+                                   String tenantId, String subjectName,
+                                   JsonNode personalityProfile) {
         ObjectNode root = MAPPER.createObjectNode();
 
         root.put("format", "engram-v1");
@@ -51,7 +59,11 @@ public final class EngramSerializer {
         serializeEdges(root, mindMap, tenantId, allNodes);
         serializeMemories(root, memory, tenantId);
         root.putObject("entity_enrichments");
-        root.putObject("personality_profile");
+        if (personalityProfile != null && personalityProfile.isObject()) {
+            root.set("personality_profile", personalityProfile);
+        } else {
+            root.putObject("personality_profile");
+        }
         root.putObject("trajectories");
 
         try {

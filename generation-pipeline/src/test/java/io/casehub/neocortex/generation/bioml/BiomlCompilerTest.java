@@ -391,5 +391,89 @@ class BiomlCompilerTest {
         assertTrue(found, "Entity period description should include entity canonical name");
     }
 
+    @Test
+    void compileReturnsPersonalityFromDocument() {
+        String bioml = """
+                       @bioml
+                         version: 1
+                         subject: darwin
+                         subject-name: "Charles Darwin"
+                         sources: test
 
+                       @personality darwin
+                         disposition-socialOrient: introvert
+                         disposition-ruleFollowing: strict
+                         disposition-riskAppetite: cautious
+                         disposition-autonomy: autonomous
+                         disposition-conflictMode: avoiding
+                         facet-anxiousness: 65
+                         facet-withdrawal: 55
+                         attachment-style: secure-anxious
+                       """;
+        var doc = BiomlParser.parse(bioml);
+        var result = BiomlCompiler.compile(doc, mindMap, memory, TENANT);
+
+        assertNotNull(result.personality(), "Personality should be returned in CompileResult");
+        assertEquals("introvert", result.personality().disposition().get("socialOrient"));
+        assertEquals(65, result.personality().facets().get("anxiousness"));
+        assertEquals("secure-anxious", result.personality().attachment().get("style"));
+    }
+
+    @Test
+    void personalityProfileBuilderProducesEngramFormat() throws Exception {
+        String bioml = """
+                       @bioml
+                         version: 1
+                         subject: darwin
+                         subject-name: "Charles Darwin"
+                         sources: test
+
+                       @personality darwin
+                         disposition-socialOrient: introvert
+                         disposition-ruleFollowing: strict
+                         disposition-riskAppetite: cautious
+                         disposition-autonomy: autonomous
+                         disposition-conflictMode: avoiding
+                         facet-anxiousness: 65
+                         facet-withdrawal: 55
+                         attachment-style: secure-anxious
+                       """;
+        var doc = BiomlParser.parse(bioml);
+        var result = BiomlCompiler.compile(doc, mindMap, memory, TENANT);
+        var profileJson = PersonalityProfileBuilder.toJson(result.personality());
+
+        assertNotNull(profileJson);
+        assertEquals("introvert", profileJson.path("disposition").path("socialOrient").asText());
+        assertEquals(65, profileJson.path("frameworks").path("ampd").path("anxiousness").asInt());
+        assertEquals("secure-anxious", profileJson.path("frameworks").path("attachment").path("style").asText());
+    }
+
+    @Test
+    void personalityProfileIncludedInSerializedEngram() throws Exception {
+        String bioml = """
+                       @bioml
+                         version: 1
+                         subject: darwin
+                         subject-name: "Charles Darwin"
+                         sources: test
+
+                       @personality darwin
+                         disposition-socialOrient: introvert
+                         disposition-autonomy: autonomous
+                         facet-anxiousness: 65
+                       """;
+        var doc = BiomlParser.parse(bioml);
+        var result = BiomlCompiler.compile(doc, mindMap, memory, TENANT);
+        var profileJson = PersonalityProfileBuilder.toJson(result.personality());
+
+        var caps = new io.casehub.neocortex.caps.testing.InMemoryCapsEngine();
+        var registry = new io.casehub.neocortex.cognitive.index.CognitiveDefaultsRegistry();
+        String engramJson = io.casehub.neocortex.memory.seeding.engram.EngramSerializer.serialize(
+                mindMap, memory, caps, registry, TENANT, "Charles Darwin", profileJson);
+
+        var tree = new com.fasterxml.jackson.databind.ObjectMapper().readTree(engramJson);
+        var profile = tree.path("personality_profile");
+        assertEquals("introvert", profile.path("disposition").path("socialOrient").asText());
+        assertEquals(65, profile.path("frameworks").path("ampd").path("anxiousness").asInt());
+    }
 }
