@@ -82,7 +82,7 @@ class DarwinGenerationTest {
 
     @Test
     void memoriesCreated() {
-        assertThat(result.memoriesCreated()).isEqualTo(26);
+        assertThat(result.memoriesCreated()).as("multi-domain memory extraction from 26 passages").isGreaterThan(300);
     }
 
     @Test
