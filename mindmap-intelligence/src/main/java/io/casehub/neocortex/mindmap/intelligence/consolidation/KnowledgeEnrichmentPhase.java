@@ -156,7 +156,7 @@ public class KnowledgeEnrichmentPhase implements ConsolidationPhase {
         var parsed = extractor.parse(prompt, tenantId, existingNames);
         if (parsed == null) {return;}
 
-        var forced = forceInferred(parsed);
+        var forced = forceSpeculated(parsed);
         var result = extractor.apply(forced, tenantId);
         LOG.info("  " + type + ": " + result.entities().size() + " entities, "
                  + result.relationships().size() + " relationships");
@@ -169,14 +169,14 @@ public class KnowledgeEnrichmentPhase implements ConsolidationPhase {
         }
     }
 
-    static ParsedExtraction forceInferred(ParsedExtraction parsed) {
+    static ParsedExtraction forceSpeculated(ParsedExtraction parsed) {
         var entities = parsed.entities().stream()
                              .map(e -> new ParsedEntity(e.name(), e.type(), e.properties(),
-                                                        ConfidenceOrigin.INFERRED, e.pleasure(), e.arousal(), e.dominance()))
+                                                        ConfidenceOrigin.SPECULATED, e.pleasure(), e.arousal(), e.dominance()))
                              .toList();
         var relationships = parsed.relationships().stream()
                                   .map(r -> new ParsedRelationship(r.source(), r.target(), r.type(),
-                                                                   ConfidenceOrigin.INFERRED))
+                                                                   ConfidenceOrigin.SPECULATED))
                                   .toList();
         return new ParsedExtraction(entities, relationships, parsed.contradictions(),
                                     parsed.mentions());

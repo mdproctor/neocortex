@@ -97,7 +97,7 @@ class KnowledgeEnrichmentPhaseTest {
     }
 
     @Test
-    void forceInferredOverridesStatedConfidence() {
+    void forceSpeculatedOverridesStatedConfidence() {
         var entity = new io.casehub.neocortex.mindmap.intelligence.ParsedEntity(
                 "Darwin", "PERSON", java.util.Map.of(), io.casehub.neocortex.cognitive.ConfidenceOrigin.STATED,
                 null, null, null);
@@ -106,23 +106,23 @@ class KnowledgeEnrichmentPhaseTest {
         var parsed = new io.casehub.neocortex.mindmap.intelligence.ParsedExtraction(
                 List.of(entity), List.of(relationship), List.of());
 
-        var forced = KnowledgeEnrichmentPhase.forceInferred(parsed);
+        var forced = KnowledgeEnrichmentPhase.forceSpeculated(parsed);
 
         assertThat(forced.entities().getFirst().origin())
-                .isEqualTo(io.casehub.neocortex.cognitive.ConfidenceOrigin.INFERRED);
+                .isEqualTo(io.casehub.neocortex.cognitive.ConfidenceOrigin.SPECULATED);
         assertThat(forced.relationships().getFirst().origin())
-                .isEqualTo(io.casehub.neocortex.cognitive.ConfidenceOrigin.INFERRED);
+                .isEqualTo(io.casehub.neocortex.cognitive.ConfidenceOrigin.SPECULATED);
     }
 
     @Test
-    void forceInferredPreservesEntityData() {
+    void forceSpeculatedPreservesEntityData() {
         var entity = new io.casehub.neocortex.mindmap.intelligence.ParsedEntity(
                 "Darwin", "PERSON", java.util.Map.of("birth", "1809"),
                 io.casehub.neocortex.cognitive.ConfidenceOrigin.STATED, 0.5, 0.3, 0.7);
         var parsed = new io.casehub.neocortex.mindmap.intelligence.ParsedExtraction(
                 List.of(entity), List.of(), List.of());
 
-        var forced = KnowledgeEnrichmentPhase.forceInferred(parsed);
+        var forced = KnowledgeEnrichmentPhase.forceSpeculated(parsed);
         var e      = forced.entities().getFirst();
 
         assertThat(e.name()).isEqualTo("Darwin");

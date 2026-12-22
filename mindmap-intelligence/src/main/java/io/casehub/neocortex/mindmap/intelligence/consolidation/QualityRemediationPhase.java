@@ -210,7 +210,7 @@ public class QualityRemediationPhase implements ConsolidationPhase {
                         .toList();
             }
 
-            var forced = KnowledgeEnrichmentPhase.forceInferred(parsed);
+            var forced = KnowledgeEnrichmentPhase.forceSpeculated(parsed);
             var extraction = extractor.apply(forced, tenantId);
 
             for (var entity : extraction.entities()) {
