@@ -145,6 +145,39 @@ public class MindMapExtractor {
 
     private static final int MAX_SYNTHESIS_ENTITIES = 500;
 
+    private static final String MEMORY_PROMPT = """
+            You are a biographical memory extraction agent. Extract MEMORIES from the passage — \
+            structured records of experiences, relationships, and reflections.
+
+            Use ONLY the canonical entity names provided. Do not abbreviate or alter names.
+
+            For each memory:
+            - text: summarised memory (1-2 sentences capturing the key experience)
+            - domain: one of:
+              * "experience" — something the subject experienced, observed, did, or the outcome \
+            of an action. Events with emotional content are experiences, not moods.
+              * "relationship" — a change or event in a relationship between two people. \
+            Include quality_signal (POSITIVE/NEGATIVE/NEUTRAL), other_agent, and \
+            trust_trajectory (increasing/stable/decreasing).
+              * "reflection" — a synthesised insight, belief, or realisation that goes beyond \
+            factual content
+            - event_type: observation | action | outcome | formative-experience
+            - subject: entity this memory is about (use canonical name)
+            - period: approximate date or year
+            - related_entities: other entities involved (list of canonical names)
+
+            For formative experiences (events that shaped personality, coping style, worldview):
+            - developmental_period: childhood | adolescence | early_adulthood | adulthood
+            - situation_types: comma-separated CAPS situation types
+            - salience_multiplier: 0.5-2.0 (traumatic=1.5-2.0, formative=1.0-1.5, routine=0.5-1.0)
+
+            When a passage describes a RELATIONSHIP change, create BOTH an experience memory \
+            and a relationship memory.
+
+            Extract aggressively — a rich passage should produce 10-20 memories. Distinct events, \
+            observations, reflections, and relationship changes each get their own memory.
+
+            Respond with JSON only: {"memories": [...]}""";
 
     private static final String SYSTEM_PROMPT = """
                                                 You are a knowledge graph extraction agent. Given a conversation turn \
@@ -763,6 +796,24 @@ public class MindMapExtractor {
     private String normalizeType(String type) {
         if (type == null || type.isBlank()) return SubgraphTypes.GENERAL;
         return type.strip().toLowerCase();
+    }
+
+    public MemoryExtractionResult parseMemories(String passageText, List<String> entityNames,
+                                                String subjectName, String tenantId) {
+        if (passageText == null || passageText.isBlank()) return null;
+        if (agentProviderInstance.isUnsatisfied()) return null;
+
+        var sb = new StringBuilder();
+        sb.append("Subject: ").append(subjectName).append("\n\n");
+        sb.append("Known entities (use these exact canonical names in memory text):\n");
+        for (String name : entityNames) {
+            sb.append("- ").append(name).append("\n");
+        }
+        sb.append("\nText passage:\n").append(passageText);
+
+        String llmResponse = invokeLlm(MEMORY_PROMPT, sb.toString());
+        if (llmResponse == null) return null;
+        return MemoryExtractionJsonParser.parse(llmResponse);
     }
 
     private String invokeLlm(String systemPrompt, String userPrompt) {

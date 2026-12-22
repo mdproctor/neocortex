@@ -97,13 +97,37 @@ public class GenerationPipeline {
                     }
                 }
 
-                var memoryInput = MemoryInput.of(
-                        new Subject("person", config.subjectSlug()),
-                        new MemoryDomain("experience"),
-                        tenantId,
-                        passage.text());
-                memory.store(memoryInput);
-                memories++;
+                List<String> allEntityNames = mindMap.search(
+                        io.casehub.neocortex.mindmap.MindMapQuery.of(tenantId, 10000)).stream()
+                        .map(io.casehub.neocortex.mindmap.MindMapNode::name)
+                        .toList();
+                var memResult = extractor.parseMemories(
+                        passage.text(), allEntityNames, config.subjectName(), tenantId);
+                if (memResult != null && !memResult.memories().isEmpty()) {
+                    for (var em : memResult.memories()) {
+                        var domain = new MemoryDomain(em.domain() != null ? em.domain() : "experience");
+                        var subject = new Subject("person", em.subject() != null ? em.subject() : config.subjectSlug());
+                        var input = MemoryInput.of(subject, domain, tenantId, em.text());
+                        if (em.eventType() != null) input = input.withAttribute("event-type", em.eventType());
+                        if (em.period() != null) input = input.withAttribute("period", em.period());
+                        if (em.developmentalPeriod() != null) input = input.withAttribute("developmental-period", em.developmentalPeriod());
+                        if (!em.situationTypes().isEmpty()) input = input.withAttribute("situation-types", String.join(",", em.situationTypes()));
+                        if (!em.relatedEntities().isEmpty()) input = input.withAttribute("related-entities", String.join(",", em.relatedEntities()));
+                        for (var extra : em.extra().entrySet()) {
+                            input = input.withAttribute(extra.getKey(), extra.getValue());
+                        }
+                        memory.store(input);
+                        memories++;
+                    }
+                } else {
+                    var input = MemoryInput.of(
+                            new Subject("person", config.subjectSlug()),
+                            new MemoryDomain("experience"),
+                            tenantId,
+                            passage.text());
+                    memory.store(input);
+                    memories++;
+                }
                 gen.item(i + 1, i + 1, 0,
                          passage.text().substring(0, Math.min(60, passage.text().length())));
             }
