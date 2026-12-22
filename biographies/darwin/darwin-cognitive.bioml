@@ -1273,3 +1273,24 @@
     no personal interaction. The relationship reveals the class
     structure that enabled Victorian science: gentlemen theorised;
     servants laboured; the labour was invisible.
+
+@personality charles-darwin
+  disposition-socialOrient: introvert
+  disposition-ruleFollowing: strict
+  disposition-riskAppetite: cautious
+  disposition-autonomy: autonomous
+  disposition-conflictMode: avoiding
+  facet-callousness: 25
+  facet-manipulativeness: 18
+  facet-grandiosity: 32
+  facet-deceitfulness: 22
+  facet-attention_seeking: 28
+  facet-hostility: 48
+  facet-suspiciousness: 62
+  facet-intimacy_avoidance: 55
+  facet-emotional_lability: 72
+  facet-anxiousness: 76
+  facet-risk_taking: 25
+  facet-impulsivity: 20
+  facet-withdrawal: 68
+  attachment-style: anxious-preoccupied

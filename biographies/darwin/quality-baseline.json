@@ -1,6 +1,6 @@
 {
   "subject": "darwin",
-  "timestamp": "2026-12-22T03:34:29.017232Z",
+  "timestamp": "2026-12-22T05:56:05.290470Z",
   "pre_gestation": {
     "nodes": 788, "edges": 1012, "memories": 438, "subgraphs": 10, "goals": 248,
     "orphan_count": 407, "orphan_ratio": 0.516,
@@ -9,22 +9,22 @@
     "mean_gap_intensity": 0.256, "high_intensity_gaps": 0
   },
   "post_gestation": {
-    "nodes": 1373, "edges": 17899, "memories": 874,
-    "cognitive_nodes": 207, "behavioral_nodes": 504,
-    "orphan_count": 457, "orphan_ratio": 0.333,
-    "contradiction_count": 544, "singleton_contradiction_count": 0,
-    "low_confidence_count": 613, "traited_node_count": 945,
-    "mean_gap_intensity": 0.430, "high_intensity_gaps": 0
+    "nodes": 1374, "edges": 18156, "memories": 874,
+    "cognitive_nodes": 208, "behavioral_nodes": 504,
+    "orphan_count": 456, "orphan_ratio": 0.332,
+    "contradiction_count": 545, "singleton_contradiction_count": 0,
+    "low_confidence_count": 616, "traited_node_count": 945,
+    "mean_gap_intensity": 0.429, "high_intensity_gaps": 0
   },
   "entity_reference_coverage": {
-    "entity_nodes": 380, "referenced": 93, "coverage": 0.245,
-    "memories_scanned": 874, "memories_with_references": 617
+    "entity_nodes": 380, "referenced": 92, "coverage": 0.242,
+    "memories_scanned": 874, "memories_with_references": 610
   }
 ,
   "convergence": {
     "passes": 5,
     "converged": true,
-    "per_pass_mutations": [7395, 7123, 5829, 283, 276],
+    "per_pass_mutations": [7445, 7244, 5828, 282, 275],
     "reason": "threshold_reached"
   }
 }
