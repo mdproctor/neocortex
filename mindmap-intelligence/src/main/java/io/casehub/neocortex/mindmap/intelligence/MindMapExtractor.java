@@ -120,10 +120,8 @@ public class MindMapExtractor {
                                                     - Respond with valid JSON only""";
     private static final String SYNTHESIS_PROMPT  = """
                                                     You are a knowledge graph synthesis agent. Below is a list of entities \
-                                                    extracted from a biographical text, grouped by type, along with passage \
-                                                    excerpts where each entity was mentioned. Identify RELATIONSHIPS between \
-                                                    entities that appeared in different passages and were not connected during \
-                                                    per-passage extraction.
+                                                    extracted from a biographical text, grouped by type. Identify RELATIONSHIPS \
+                                                    between entities that were not connected during per-passage extraction.
                                                     
                                                     Focus on:
                                                     - Mentor/student, collaborator, rival, friend relationships
@@ -141,8 +139,9 @@ public class MindMapExtractor {
                                                       "mentions": []
                                                     }
                                                     
-                                                    Only include relationships supported by the passage text provided. Do not \
-                                                    add relationships from general knowledge.""";
+                                                    Only include relationships you are confident about based on the entity \
+                                                    names, types, and your knowledge of the subject. Do not fabricate \
+                                                    relationships without reasonable basis.""";
 
     private static final int MAX_SYNTHESIS_ENTITIES = 500;
 
