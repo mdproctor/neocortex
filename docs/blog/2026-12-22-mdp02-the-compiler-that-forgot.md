@@ -49,4 +49,8 @@ Even with 377 memories from the Java pipeline, the gestation results don't match
 
 The harder problem is entity reference coverage. The Python engram's prose naturally embeds canonical names — "Darwin challenged FitzRoy over slavery" — which the entity tokenisation trie can match. The BioML compiler's memory text uses entity IDs in structured references, not canonical names. Entity coverage is 6% versus the Python baseline's 24%.
 
-These aren't coverage gaps that more BioML files would fix. They're compiler issues — the BioML format *has* the entity canonical names, the compiler just doesn't render them into memory text. That and the entity dedup between inventory and BioML compilation (which prevents convergence) are the pipeline parity blockers.
+Three things block parity, all compiler issues:
+
+1. **Entity dedup** — the inventory and BioML compilation create duplicate nodes for the same entities. Merge-detection finds ten near-duplicates per gestation pass and never settles. Convergence fails.
+2. **Entity reference rendering** — the BioML format *has* the canonical names, the compiler just doesn't render them into memory text. It writes entity IDs where it should write "Darwin challenged FitzRoy."
+3. **Personality profile** — the Python pipeline derived OCEAN, MBTI, disposition axes, and AMPD facets from the biography. The Java pipeline has no equivalent. Without a personality profile, CAPS never initialises and personality-dependent gestation phases produce nothing.
