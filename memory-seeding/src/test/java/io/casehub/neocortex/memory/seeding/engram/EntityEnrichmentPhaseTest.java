@@ -124,6 +124,20 @@ class EntityEnrichmentPhaseTest {
     }
 
     @Test
+    void entityIdentity_registersAliasesInStore() {
+        var mindMap = new InMemoryMindMapStore();
+        var importer = new EngramImporter(mindMap, new InMemoryMemoryStore(PRINCIPAL),
+                                          new InMemoryCapsEngine(), new CognitiveDefaultsRegistry());
+        importer.importEngram(new ByteArrayInputStream(ENGRAM_WITH_ENRICHMENTS.getBytes(StandardCharsets.UTF_8)), CONFIG);
+
+        var wallace = mindMap.search(MindMapQuery.of(TENANT, 10).withText("Alfred Wallace"));
+        assertThat(wallace).hasSize(1);
+        var aliases = mindMap.getAliases(wallace.getFirst().id(), TENANT);
+        assertThat(aliases).contains("wallace", "a.r. wallace");
+    }
+
+
+    @Test
     void relationshipStages_storedAsMemories() {
         var memory = new InMemoryMemoryStore(PRINCIPAL);
         var importer = new EngramImporter(new InMemoryMindMapStore(), memory,

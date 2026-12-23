@@ -7,13 +7,12 @@ import io.casehub.neocortex.cognitive.ConfidenceOrigin;
 import io.casehub.neocortex.cognitive.index.DispositionAxes;
 import io.casehub.neocortex.memory.CaseMemoryStore;
 import io.casehub.neocortex.memory.MemoryDomain;
-import io.casehub.neocortex.memory.MemoryInput;
 import io.casehub.neocortex.memory.Subject;
-import io.casehub.platform.api.identity.PrincipalId;
 import io.casehub.neocortex.mindmap.EdgeInput;
 import io.casehub.neocortex.mindmap.MindMapStore;
 import io.casehub.neocortex.mindmap.NodeInput;
 import io.casehub.neocortex.mindmap.NodeUpdate;
+import io.casehub.platform.api.identity.PrincipalId;
 
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -132,28 +131,35 @@ final class EntityEnrichmentPhase {
     }
 
     private static int importEntityIdentity(JsonNode data, MindMapStore store,
-                                             String nodeId, String tenantId) {
+                                            String nodeId, String tenantId) {
         JsonNode identity = data.get("entity_identity");
-        if (identity == null || !identity.isObject() || nodeId == null) return 0;
+        if (identity == null || !identity.isObject() || nodeId == null) {return 0;}
         var props = new HashMap<String, String>();
-        if (identity.has("canonical_name")) props.put("entity.canonical-name", identity.get("canonical_name").asText());
-        if (identity.has("pronouns")) props.put("entity.pronouns", identity.get("pronouns").asText());
-        if (identity.has("role_description")) props.put("entity.role-description", identity.get("role_description").asText());
+        if (identity.has("canonical_name")) {
+            props.put("entity.canonical-name", identity.get("canonical_name").asText());
+        }
+        if (identity.has("pronouns")) {props.put("entity.pronouns", identity.get("pronouns").asText());}
+        if (identity.has("role_description")) {
+            props.put("entity.role-description", identity.get("role_description").asText());
+        }
 
         JsonNode aliases = identity.get("aliases");
         if (aliases != null && aliases.isArray() && !aliases.isEmpty()) {
             var sb = new StringBuilder();
             for (JsonNode a : aliases) {
-                if (!sb.isEmpty()) sb.append(",");
+                if (!sb.isEmpty()) {sb.append(",");}
                 sb.append(a.asText());
             }
             props.put("entity.aliases", sb.toString());
+            for (JsonNode a : aliases) {
+                AliasRegistration.registerIfUnambiguous(nodeId, a.asText(), store, tenantId);
+            }
         }
         JsonNode preferred = identity.get("preferred_forms");
         if (preferred != null && preferred.isArray() && !preferred.isEmpty()) {
             var sb = new StringBuilder();
             for (JsonNode p : preferred) {
-                if (!sb.isEmpty()) sb.append(",");
+                if (!sb.isEmpty()) {sb.append(",");}
                 sb.append(p.asText());
             }
             props.put("entity.preferred-forms", sb.toString());
