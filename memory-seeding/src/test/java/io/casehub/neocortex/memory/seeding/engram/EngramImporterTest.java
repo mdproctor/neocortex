@@ -130,5 +130,134 @@ class EngramImporterTest {
                 .contains("darwin");
     }
 
+    @Test
+    void organisationNode_dropsLeadingTheAndRegistersAcronym() {
+        var store = new InMemoryMindMapStore();
+        var importer = new EngramImporter(
+                store, new InMemoryMemoryStore(PRINCIPAL),
+                new InMemoryCapsEngine(), new CognitiveDefaultsRegistry());
+        importJson(importer, """
+                             {"format":"v2","subject":"test","nodes":[
+                               {"name":"The Royal Society of London","subgraph_type":"organisation","confidence":{"origin":"STATED","value":0.9}}
+                             ],"edges":[],"memories":[],"entity_enrichments":{},
+                              "personality_profile":{},"trajectories":{},"stats":{}}
+                             """);
+
+        var node = store.resolveNode("The Royal Society of London", null, "tenant-1");
+        assertThat(node).isNotNull();
+        var aliases = store.getAliases(node.id(), "tenant-1");
+        assertThat(aliases).contains("royal society of london");
+        assertThat(aliases).contains("rsl");
+    }
+
+    @Test
+    void organisationNode_dropsCommonSuffix() {
+        var store = new InMemoryMindMapStore();
+        var importer = new EngramImporter(
+                store, new InMemoryMemoryStore(PRINCIPAL),
+                new InMemoryCapsEngine(), new CognitiveDefaultsRegistry());
+        importJson(importer, """
+                             {"format":"v2","subject":"test","nodes":[
+                               {"name":"Darwin Trading Company","subgraph_type":"organisation","confidence":{"origin":"STATED","value":0.9}}
+                             ],"edges":[],"memories":[],"entity_enrichments":{},
+                              "personality_profile":{},"trajectories":{},"stats":{}}
+                             """);
+
+        var node = store.resolveNode("Darwin Trading Company", null, "tenant-1");
+        assertThat(node).isNotNull();
+        assertThat(store.getAliases(node.id(), "tenant-1")).contains("darwin trading");
+    }
+
+    @Test
+    void placeNode_dropsQualifier() {
+        var store = new InMemoryMindMapStore();
+        var importer = new EngramImporter(
+                store, new InMemoryMemoryStore(PRINCIPAL),
+                new InMemoryCapsEngine(), new CognitiveDefaultsRegistry());
+        importJson(importer, """
+                             {"format":"v2","subject":"test","nodes":[
+                               {"name":"City of Edinburgh","subgraph_type":"place","confidence":{"origin":"STATED","value":0.9}}
+                             ],"edges":[],"memories":[],"entity_enrichments":{},
+                              "personality_profile":{},"trajectories":{},"stats":{}}
+                             """);
+
+        var node = store.resolveNode("City of Edinburgh", null, "tenant-1");
+        assertThat(node).isNotNull();
+        assertThat(store.getAliases(node.id(), "tenant-1")).contains("edinburgh");
+    }
+
+    @Test
+    void conceptNode_dropsTheoryOfPrefix() {
+        var store = new InMemoryMindMapStore();
+        var importer = new EngramImporter(
+                store, new InMemoryMemoryStore(PRINCIPAL),
+                new InMemoryCapsEngine(), new CognitiveDefaultsRegistry());
+        importJson(importer, """
+                             {"format":"v2","subject":"test","nodes":[
+                               {"name":"the theory of natural selection","subgraph_type":"concept","confidence":{"origin":"STATED","value":0.9}}
+                             ],"edges":[],"memories":[],"entity_enrichments":{},
+                              "personality_profile":{},"trajectories":{},"stats":{}}
+                             """);
+
+        var node = store.resolveNode("the theory of natural selection", null, "tenant-1");
+        assertThat(node).isNotNull();
+        assertThat(store.getAliases(node.id(), "tenant-1")).contains("natural selection");
+    }
+
+    @Test
+    void conceptNode_dropsLeadingThe() {
+        var store = new InMemoryMindMapStore();
+        var importer = new EngramImporter(
+                store, new InMemoryMemoryStore(PRINCIPAL),
+                new InMemoryCapsEngine(), new CognitiveDefaultsRegistry());
+        importJson(importer, """
+                             {"format":"v2","subject":"test","nodes":[
+                               {"name":"the Beagle voyage","subgraph_type":"concept","confidence":{"origin":"STATED","value":0.9}}
+                             ],"edges":[],"memories":[],"entity_enrichments":{},
+                              "personality_profile":{},"trajectories":{},"stats":{}}
+                             """);
+
+        var node = store.resolveNode("the Beagle voyage", null, "tenant-1");
+        assertThat(node).isNotNull();
+        assertThat(store.getAliases(node.id(), "tenant-1")).contains("beagle voyage");
+    }
+
+    @Test
+    void projectNode_dropsVersionSuffix() {
+        var store = new InMemoryMindMapStore();
+        var importer = new EngramImporter(
+                store, new InMemoryMemoryStore(PRINCIPAL),
+                new InMemoryCapsEngine(), new CognitiveDefaultsRegistry());
+        importJson(importer, """
+                             {"format":"v2","subject":"test","nodes":[
+                               {"name":"On the Origin of Species v2","subgraph_type":"project","confidence":{"origin":"STATED","value":0.9}}
+                             ],"edges":[],"memories":[],"entity_enrichments":{},
+                              "personality_profile":{},"trajectories":{},"stats":{}}
+                             """);
+
+        var node = store.resolveNode("On the Origin of Species v2", null, "tenant-1");
+        assertThat(node).isNotNull();
+        assertThat(store.getAliases(node.id(), "tenant-1")).contains("on the origin of species");
+    }
+
+    @Test
+    void crossTypeAliasCollision_secondRegistrationSkipped() {
+        var store = new InMemoryMindMapStore();
+        var importer = new EngramImporter(
+                store, new InMemoryMemoryStore(PRINCIPAL),
+                new InMemoryCapsEngine(), new CognitiveDefaultsRegistry());
+        importJson(importer, """
+                             {"format":"v2","subject":"test","nodes":[
+                               {"name":"Charles Robert Darwin","subgraph_type":"person","confidence":{"origin":"STATED","value":0.9}},
+                               {"name":"the theory of Darwin","subgraph_type":"concept","confidence":{"origin":"STATED","value":0.9}}
+                             ],"edges":[],"memories":[],"entity_enrichments":{},
+                              "personality_profile":{},"trajectories":{},"stats":{}}
+                             """);
+
+        var darwin = store.resolveNode("Darwin", null, "tenant-1");
+        assertThat(darwin).isNotNull();
+        assertThat(darwin.name()).isEqualTo("Charles Robert Darwin");
+    }
+
 
 }

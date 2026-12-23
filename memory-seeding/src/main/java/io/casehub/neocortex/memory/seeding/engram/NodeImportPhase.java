@@ -5,7 +5,6 @@ import io.casehub.neocortex.cognitive.Confidence;
 import io.casehub.neocortex.cognitive.ConfidenceOrigin;
 import io.casehub.neocortex.mindmap.JaroWinkler;
 import io.casehub.neocortex.mindmap.LifecycleResolver;
-import io.casehub.neocortex.mindmap.MindMapNode;
 import io.casehub.neocortex.mindmap.MindMapStore;
 import io.casehub.neocortex.mindmap.NodeInput;
 import io.casehub.neocortex.mindmap.NodeRef;
@@ -83,24 +82,112 @@ final class NodeImportPhase {
 
     static void registerNamePartAliases(String name, String type, String nodeId,
                                         MindMapStore store, String tenantId) {
-        if (!"person".equalsIgnoreCase(type)) {return;}
-        String[] parts = name.trim().split("\\s+");
-        if (parts.length < 2) {return;}
-
-        String lastName = parts[parts.length - 1];
-        registerIfUnambiguous(nodeId, lastName, store, tenantId);
-
-        if (parts.length > 2) {
-            String firstLast = parts[0] + " " + lastName;
-            registerIfUnambiguous(nodeId, firstLast, store, tenantId);
+        if (name == null || name.isBlank()) {return;}
+        switch (type.toLowerCase()) {
+            case "person" -> registerPersonAliases(name, nodeId, store, tenantId);
+            case "organisation" -> registerOrganisationAliases(name, nodeId, store, tenantId);
+            case "place" -> registerPlaceAliases(name, nodeId, store, tenantId);
+            case "concept" -> registerConceptAliases(name, nodeId, store, tenantId);
+            case "project" -> registerProjectAliases(name, nodeId, store, tenantId);
+            default -> {}
         }
     }
 
-    private static void registerIfUnambiguous(String nodeId, String alias,
+    private static void registerPersonAliases(String name, String nodeId,
                                               MindMapStore store, String tenantId) {
-        MindMapNode existing = store.resolveNode(alias, null, tenantId);
-        if (existing != null && !existing.id().equals(nodeId)) {return;}
-        store.addAlias(nodeId, alias, tenantId);
+        String[] parts = name.trim().split("\\s+");
+        if (parts.length < 2) {return;}
+        String lastName = parts[parts.length - 1];
+        AliasRegistration.registerIfUnambiguous(nodeId, lastName, store, tenantId);
+        if (parts.length > 2) {
+            String firstLast = parts[0] + " " + lastName;
+            AliasRegistration.registerIfUnambiguous(nodeId, firstLast, store, tenantId);
+        }
+    }
+
+    private static void registerOrganisationAliases(String name, String nodeId,
+                                                    MindMapStore store, String tenantId) {
+        String working = name.trim();
+        if (working.toLowerCase().startsWith("the ") && working.length() > 4) {
+            String withoutThe = working.substring(4).trim();
+            if (withoutThe.split("\\s+").length >= 2) {
+                AliasRegistration.registerIfUnambiguous(nodeId, withoutThe, store, tenantId);
+            }
+        }
+        String[] suffixes = {"Ltd", "Inc", "Company", "Co", "Society", "Corporation",
+                             "Corp", "Association", "Foundation", "Institute"};
+        for (String suffix : suffixes) {
+            if (working.endsWith(" " + suffix)) {
+                String stripped = working.substring(0, working.length() - suffix.length() - 1).trim();
+                if (!stripped.isBlank() && !stripped.equals(working)) {
+                    AliasRegistration.registerIfUnambiguous(nodeId, stripped, store, tenantId);
+                }
+                break;
+            }
+        }
+        Set<String>   stopWords = Set.of("the", "of", "and", "for", "in", "on", "at", "to", "a", "an");
+        String[]      words     = working.split("\\s+");
+        StringBuilder acronym   = new StringBuilder();
+        for (String word : words) {
+            if (!word.isEmpty() && Character.isUpperCase(word.charAt(0))
+                && !stopWords.contains(word.toLowerCase())) {
+                acronym.append(word.charAt(0));
+            }
+        }
+        if (acronym.length() >= 3) {
+            AliasRegistration.registerIfUnambiguous(nodeId, acronym.toString(), store, tenantId);
+        }
+    }
+
+    private static void registerPlaceAliases(String name, String nodeId,
+                                             MindMapStore store, String tenantId) {
+        String working = name.trim();
+        String[] qualifiers = {"City of ", "Port of ", "Isle of ", "County of ",
+                               "Province of ", "Republic of "};
+        for (String q : qualifiers) {
+            if (working.toLowerCase().startsWith(q.toLowerCase())) {
+                String stripped = working.substring(q.length()).trim();
+                if (stripped.length() >= 2) {
+                    AliasRegistration.registerIfUnambiguous(nodeId, stripped, store, tenantId);
+                }
+                break;
+            }
+        }
+    }
+
+    private static void registerConceptAliases(String name, String nodeId,
+                                               MindMapStore store, String tenantId) {
+        String working = name.trim();
+        String lower   = working.toLowerCase();
+        String[] qualifiers = {"the theory of ", "the principle of ", "the concept of ",
+                               "the law of ", "the idea of "};
+        for (String q : qualifiers) {
+            if (lower.startsWith(q)) {
+                String stripped = working.substring(q.length()).trim();
+                if (!stripped.isBlank()) {
+                    AliasRegistration.registerIfUnambiguous(nodeId, stripped, store, tenantId);
+                }
+                return;
+            }
+        }
+        if (lower.startsWith("the ") && working.length() > 4) {
+            String withoutThe = working.substring(4).trim();
+            if (withoutThe.split("\\s+").length >= 2) {
+                AliasRegistration.registerIfUnambiguous(nodeId, withoutThe, store, tenantId);
+            }
+        }
+    }
+
+    private static void registerProjectAliases(String name, String nodeId,
+                                               MindMapStore store, String tenantId) {
+        String working  = name.trim();
+        String stripped = working.replaceAll("\\s+v\\d+.*$", "").trim();
+        if (stripped.equals(working)) {
+            stripped = working.replaceAll("\\s+\\d+\\.\\d+.*$", "").trim();
+        }
+        if (!stripped.equals(working) && !stripped.isBlank()) {
+            AliasRegistration.registerIfUnambiguous(nodeId, stripped, store, tenantId);
+        }
     }
 
 
