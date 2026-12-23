@@ -1,6 +1,11 @@
 package io.casehub.neocortex.generation.bioml;
 
 import io.casehub.neocortex.cognitive.Confidence;
+import io.casehub.neocortex.cognitive.index.CognitiveDefaultsRegistry;
+import io.casehub.neocortex.cognitive.index.CognitiveDerivationEngine;
+import io.casehub.neocortex.cognitive.index.DescriptorView;
+import io.casehub.neocortex.cognitive.index.DispositionAxes;
+import io.casehub.neocortex.cognitive.index.PersonalityFacet;
 import io.casehub.neocortex.memory.CaseMemoryStore;
 import io.casehub.neocortex.memory.MemoryDomain;
 import io.casehub.neocortex.memory.MemoryInput;
@@ -13,7 +18,9 @@ import io.casehub.neocortex.mindmap.SubgraphInput;
 import io.casehub.neocortex.mindmap.SubgraphTypes;
 
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 public class BiomlCompiler {
@@ -21,35 +28,45 @@ public class BiomlCompiler {
     private static final MemoryDomain EXPERIENCE = new MemoryDomain("experience");
 
     public record CompileResult(
-        int nodes, int edges, int memories,
-        Map<String, String> entityNodeIds
+            int nodes, int edges, int memories,
+            Map<String, String> entityNodeIds,
+            boolean personalityDerived
     ) {}
 
     public static CompileResult compile(
             BiomlDocument doc,
             MindMapStore mindMap,
             CaseMemoryStore memory,
-            String tenantId) {
-        var ctx = new CompileContext(doc, mindMap, memory, tenantId);
+            String tenantId) {return compile(doc, mindMap, memory, tenantId, null, null);}
+
+    public static CompileResult compile(
+            BiomlDocument doc,
+            MindMapStore mindMap,
+            CaseMemoryStore memory,
+            String tenantId,
+            CognitiveDefaultsRegistry registry,
+            String agentId) {
+        var ctx = new CompileContext(doc, mindMap, memory, tenantId, registry, agentId);
 
         for (var entity : doc.entities()) {
             if (entity.meta().supersededBy() != null) {continue;}
             compileEntity(entity, ctx);
         }
-
         for (var period : doc.periods()) {
             if (period.meta().supersededBy() != null) {continue;}
             compilePeriod(period, ctx);
         }
-
         for (var cognitive : doc.cognitiveEntries()) {
             if (cognitive.meta().supersededBy() != null) {continue;}
             compileCognitive(cognitive, ctx);
         }
 
+        boolean personalityDerived = compilePersonality(doc.personality(), ctx);
+
         return new CompileResult(ctx.nodeCount, ctx.edgeCount, ctx.memoryCount,
-                                 Map.copyOf(ctx.entityNodeIds));
+                                 Map.copyOf(ctx.entityNodeIds), personalityDerived);
     }
+
 
     private static void compileEntity(BiomlBlock.Entity entity, CompileContext ctx) {
         String subgraphType = mapEntityTypeToSubgraph(entity.type());
@@ -228,6 +245,53 @@ public class BiomlCompiler {
         }
     }
 
+
+    private static boolean compilePersonality(BiomlBlock.Personality personality,
+                                              CompileContext ctx) {
+        if (personality == null || ctx.registry == null || ctx.agentId == null) {
+            return false;
+        }
+        if (personality.disposition().isEmpty()) {return false;}
+
+        var axes = new DispositionAxes(
+                personality.disposition().getOrDefault("socialOrient", "moderate"),
+                personality.disposition().getOrDefault("ruleFollowing", "moderate"),
+                personality.disposition().getOrDefault("riskAppetite", "moderate"),
+                personality.disposition().getOrDefault("autonomy", "moderate"),
+                personality.disposition().getOrDefault("conflictMode", "moderate"));
+
+        var facets = new ArrayList<PersonalityFacet>();
+        for (var entry : personality.facets().entrySet()) {
+            String normalized = normalizeFacetName(entry.getKey());
+            double score      = Math.max(0.0, Math.min(1.0, entry.getValue() / 100.0));
+            facets.add(new PersonalityFacet(normalized, score, "bioml"));
+        }
+
+        var descriptor = new DescriptorView(ctx.agentId, axes,
+                                            List.of(), List.of(), null, facets);
+        var defaults = CognitiveDerivationEngine.derive(descriptor);
+        ctx.registry.register(defaults);
+        return true;
+    }
+
+    private static String normalizeFacetName(String name) {
+        var     sb        = new StringBuilder();
+        boolean nextUpper = true;
+        for (char c : name.replace('_', ' ').toCharArray()) {
+            if (Character.isWhitespace(c)) {
+                nextUpper = true;
+                sb.append(c);
+            } else if (nextUpper) {
+                sb.append(Character.toUpperCase(c));
+                nextUpper = false;
+            } else {
+                sb.append(Character.toLowerCase(c));
+                nextUpper = false;
+            }
+        }
+        return sb.toString();
+    }
+
     private static Confidence mapConfidence(String confidenceStr) {
         if (confidenceStr == null || confidenceStr.isEmpty()) {
             return Confidence.unknown(0.5);
@@ -254,22 +318,27 @@ public class BiomlCompiler {
     }
 
     private static class CompileContext {
-        final BiomlDocument doc;
-        final MindMapStore mindMap;
-        final CaseMemoryStore memory;
-        final String tenantId;
-        final Map<String, String> entityNodeIds = new LinkedHashMap<>();
-        final Map<String, String> subgraphIds = new LinkedHashMap<>();
+        final BiomlDocument             doc;
+        final MindMapStore              mindMap;
+        final CaseMemoryStore           memory;
+        final String                    tenantId;
+        final CognitiveDefaultsRegistry registry;
+        final String                    agentId;
+        final Map<String, String>       entityNodeIds = new LinkedHashMap<>();
+        final Map<String, String>       subgraphIds   = new LinkedHashMap<>();
         int nodeCount;
         int edgeCount;
         int memoryCount;
 
         CompileContext(BiomlDocument doc, MindMapStore mindMap,
-                CaseMemoryStore memory, String tenantId) {
-            this.doc = doc;
-            this.mindMap = mindMap;
-            this.memory = memory;
+                       CaseMemoryStore memory, String tenantId,
+                       CognitiveDefaultsRegistry registry, String agentId) {
+            this.doc      = doc;
+            this.mindMap  = mindMap;
+            this.memory   = memory;
             this.tenantId = tenantId;
+            this.registry = registry;
+            this.agentId  = agentId;
         }
 
         String getOrCreateSubgraph(String type, String name) {
