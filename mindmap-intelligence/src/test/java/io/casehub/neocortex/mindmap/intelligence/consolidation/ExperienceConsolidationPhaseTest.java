@@ -640,6 +640,25 @@ class ExperienceConsolidationPhaseTest {
     }
 
     @Test
+    void graduatedNode_resolvesEntityByAlias() {
+        String rsId = createEntityNode("The Royal Society of London", SubgraphTypes.ORGANISATION);
+        mindMapStore.addAlias(rsId, "RSL", TENANT);
+
+        storeExperience("a1", "observation", "Paper presented to RSL",
+                        Map.of("subject", "Darwin", "related-entities", "RSL"), 0.8);
+
+        phase.run(TENANT, List.of());
+
+        var nodes = cognitiveNodes();
+        assertEquals(1, nodes.size());
+        var edges     = edgesOf(nodes.get(0).id());
+        var targetIds = edges.stream().map(MindMapEdge::targetNodeId).toList();
+        assertThat(targetIds).as("alias 'RSL' should resolve to The Royal Society of London")
+                             .contains(rsId);
+    }
+
+
+    @Test
     void graduatedNode_noEntitiesInGraph_flaggedAsUnresolved() {
         storeExperience("a1", "observation", "Unknown person did something",
                         Map.of("subject", "Unknown", "related-entities", "NonExistent"), 0.8);

@@ -427,11 +427,14 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
     }
 
     private String resolveEntityNode(String name, String tenantId) {
+        MindMapNode resolved = mindMapStore.resolveNode(name, null, tenantId);
+        if (resolved != null) {
+            return resolved.id();
+        }
         var results = mindMapStore.search(MindMapQuery.of(tenantId, 5).withText(name));
         for (var node : results) {
             if (name.equalsIgnoreCase(node.name())) {return node.id();}
         }
-        // Fallback: accept first FTS result whose name contains the search term
         for (var node : results) {
             if (node.name() != null && node.name().toLowerCase(java.util.Locale.ROOT)
                                            .contains(name.toLowerCase(java.util.Locale.ROOT))) {
