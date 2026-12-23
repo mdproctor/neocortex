@@ -72,8 +72,10 @@ class DarwinGestationTest {
 
 
     static Path resolveEngramPath() {
+        String override = System.getProperty("darwin.engram.path");
+        if (override != null) {return Path.of(override);}
         var fromRoot = Path.of("biographies/darwin/engram.json");
-        if (Files.exists(fromRoot)) return fromRoot;
+        if (Files.exists(fromRoot)) {return fromRoot;}
         var fromModule = Path.of("../biographies/darwin/engram.json");
         return Files.exists(fromModule) ? fromModule : fromRoot;
     }
