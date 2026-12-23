@@ -157,9 +157,18 @@ public class RetokenisationPhase implements ConsolidationPhase {
     static SurfaceFormTrie buildTrieFromGraph(MindMapStore store, String tenantId) {
         List<SurfaceForm> allForms = new ArrayList<>();
         for (var subgraph : store.listSubgraphs(tenantId)) {
-            if (!ENTITY_SUBGRAPH_TYPES.contains(subgraph.type())) continue;
-            for (var node : store.nodesIn(subgraph.id(), tenantId)) {
-                EntityIdentity identity = buildIdentity(node);
+            if (!ENTITY_SUBGRAPH_TYPES.contains(subgraph.type())) {continue;}
+            var                      nodes       = store.nodesIn(subgraph.id(), tenantId);
+            Map<String, Set<String>> aliasByNode = new HashMap<>();
+            for (var node : nodes) {
+                Set<String> aliases = store.getAliases(node.id(), tenantId);
+                if (!aliases.isEmpty()) {
+                    aliasByNode.put(node.id(), aliases);
+                }
+            }
+            for (var node : nodes) {
+                EntityIdentity identity = buildIdentity(node,
+                                                        aliasByNode.getOrDefault(node.id(), Set.of()));
                 if (identity != null) {
                     allForms.addAll(identity.surfaceForms());
                 }
@@ -168,19 +177,19 @@ public class RetokenisationPhase implements ConsolidationPhase {
         return allForms.isEmpty() ? null : SurfaceFormTrie.build(allForms);
     }
 
-    private static EntityIdentity buildIdentity(MindMapNode node) {
+    private static EntityIdentity buildIdentity(MindMapNode node, Set<String> aliases) {
         String name = node.name();
-        if (name == null || name.isBlank()) return null;
+        if (name == null || name.isBlank()) {return null;}
 
-        Map<String, String> props = node.properties();
+        Map<String, String> props     = node.properties();
         Map<String, String> nameParts = new LinkedHashMap<>();
-        Map<String, String> pronouns = new HashMap<>();
+        Map<String, String> pronouns  = new HashMap<>();
         Map<String, String> preferred = new HashMap<>();
 
         for (var entry : props.entrySet()) {
-            String key = entry.getKey();
+            String key   = entry.getKey();
             String value = entry.getValue();
-            if (value == null || value.isBlank()) continue;
+            if (value == null || value.isBlank()) {continue;}
 
             if (key.startsWith("canonical") && !"canonicalFull".equals(key)) {
                 nameParts.put(key, value);
@@ -192,7 +201,7 @@ public class RetokenisationPhase implements ConsolidationPhase {
         }
 
         String canonicalFull = props.getOrDefault("canonicalFull", name);
-        return EntityIdentity.of(node.id(), canonicalFull, nameParts, pronouns, preferred, Set.of());
+        return EntityIdentity.of(node.id(), canonicalFull, nameParts, pronouns, preferred, aliases);
     }
 
     private String loadCursor(String tenantId) {

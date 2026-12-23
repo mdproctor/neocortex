@@ -125,4 +125,26 @@ class RetokenisationPhaseTest {
                                        .as("zero mutations on re-run").isZero();
     }
 
+    @Test
+    void buildTrieFromGraph_includesRegisteredAliases() {
+        var sgId = mindMapStore.createSubgraph(
+                new io.casehub.neocortex.mindmap.SubgraphInput("People",
+                                                               io.casehub.neocortex.mindmap.SubgraphTypes.PERSON, null), TENANT);
+        var nodeId = mindMapStore.addNode(
+                io.casehub.neocortex.mindmap.NodeInput.of("Charles Robert Darwin", sgId), TENANT);
+        mindMapStore.addAlias(nodeId, "Darwin", TENANT);
+
+        memoryStore.store(MemoryInput.of(
+                Subject.of("agent", "a1"), DOMAIN, TENANT, "Darwin sailed on the Beagle"));
+
+        var graphPhase = new RetokenisationPhase(memoryStore, mindMapStore,
+                                                 t -> RetokenisationPhase.buildTrieFromGraph(mindMapStore, t), 50);
+        graphPhase.run(TENANT, List.of());
+
+        var memories = memoryStore.scan(new MemoryScanRequest(TENANT, null, null, null, 100, null));
+        assertTrue(memories.get(0).text().contains("{{" + nodeId + ":"),
+                   "Alias 'Darwin' should be tokenised to the node");
+    }
+
+
 }
