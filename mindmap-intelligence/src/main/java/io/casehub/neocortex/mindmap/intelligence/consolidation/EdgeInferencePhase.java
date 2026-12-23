@@ -1,5 +1,7 @@
 package io.casehub.neocortex.mindmap.intelligence.consolidation;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import io.casehub.neocortex.cognitive.ConfidenceOrigin;
 import io.casehub.neocortex.cognitive.index.EffectiveCognitiveDefaults;
 import io.casehub.neocortex.cognitive.index.GraphStructureDefaults;
@@ -7,11 +9,11 @@ import io.casehub.neocortex.inference.DenseEmbedder;
 import io.casehub.neocortex.memory.CaseMemoryStore;
 import io.casehub.neocortex.memory.Memory;
 import io.casehub.neocortex.memory.MemoryScanRequest;
+import io.casehub.neocortex.mindmap.ConsolidationTraits;
 import io.casehub.neocortex.mindmap.EdgeInput;
 import io.casehub.neocortex.mindmap.MindMapConfidenceDefaults;
 import io.casehub.neocortex.mindmap.MindMapNode;
 import io.casehub.neocortex.mindmap.MindMapStore;
-import io.casehub.neocortex.mindmap.ConsolidationTraits;
 import io.casehub.neocortex.mindmap.MindMapSubgraph;
 import io.casehub.neocortex.mindmap.intelligence.ParsedRelationship;
 import io.casehub.platform.agent.AgentEvent;
@@ -24,9 +26,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.inject.Instance;
 import jakarta.inject.Inject;
 
-import java.time.Instant;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -35,8 +35,6 @@ import java.util.Set;
 import java.util.function.Consumer;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 
 @ApplicationScoped
 @IfBuildProperty(name = "casehub.mindmap.consolidation.edge-inference.enabled",
@@ -310,41 +308,54 @@ public class EdgeInferencePhase implements ConsolidationPhase {
     }
 
     private List<CandidatePair> buildCandidates(Scope scope, List<MindMapNode> underConnected, String tenantId) {
-        MindMapStore mindMapStore = scope.graph();
-        Map<String, MindMapNode> lowerToNode = new HashMap<>();
+        MindMapStore             mindMapStore = scope.graph();
+        Map<String, MindMapNode> lowerToNode  = new HashMap<>();
         for (MindMapNode n : underConnected) {lowerToNode.put(n.name().toLowerCase(), n);}
-        Set<String> nodeNamesLower = new HashSet<>();
-        Map<String, String> lowerToId = new HashMap<>();
-        Map<String, String> lowerToName = new HashMap<>();
+        Set<String>         nodeNamesLower        = new HashSet<>();
+        Map<String, String> lowerToId             = new HashMap<>();
+        Map<String, String> lowerToName           = new HashMap<>();
+        Map<String, String> lowerToCanonicalLower = new HashMap<>();
         for (MindMapNode n : underConnected) {
             String lower = n.name().toLowerCase();
             nodeNamesLower.add(lower);
             lowerToId.put(lower, n.id());
             lowerToName.put(lower, n.name());
+            lowerToCanonicalLower.put(lower, lower);
+        }
+        for (MindMapNode n : underConnected) {
+            String      canonicalLower = n.name().toLowerCase();
+            Set<String> aliases        = mindMapStore.getAliases(n.id(), tenantId);
+            for (String alias : aliases) {
+                String aliasLower = alias.toLowerCase();
+                if (!nodeNamesLower.contains(aliasLower)) {
+                    nodeNamesLower.add(aliasLower);
+                    lowerToId.put(aliasLower, n.id());
+                    lowerToName.put(aliasLower, n.name());
+                    lowerToCanonicalLower.put(aliasLower, canonicalLower);
+                }
+            }
         }
 
-        Map<String, Integer> pairCounts = new HashMap<>();
+        Map<String, Integer>      pairCounts   = new HashMap<>();
         Map<String, List<String>> pairContexts = new HashMap<>();
 
-        // Most recent co-occurrences: a scan without a cursor is oldest-first and would freeze
-        // inference on the first 500 experiences ever recorded. For an agent: its own experiences only.
         var newest = MemoryScanRequest.newest(tenantId, "experience", 500);
         List<Memory> memories = scope.agentId() != null
-            ? memoryStore.scanSubject(newest, scope.agentId())
-            : memoryStore.scan(newest);
+                                ? memoryStore.scanSubject(newest, scope.agentId())
+                                : memoryStore.scan(newest);
 
         for (Memory mem : memories) {
-            String subject = mem.attributes().getOrDefault("subject", "").toLowerCase();
-            String relatedRaw = mem.attributes().getOrDefault("related_entities", "");
-            Set<String> mentionedNames = new HashSet<>();
-            if (nodeNamesLower.contains(subject)) mentionedNames.add(subject);
+            String      subject            = mem.attributes().getOrDefault("subject", "").toLowerCase();
+            String      relatedRaw         = mem.attributes().getOrDefault("related_entities", "");
+            Set<String> mentionedCanonical = new HashSet<>();
+            if (nodeNamesLower.contains(subject)) {mentionedCanonical.add(lowerToCanonicalLower.get(subject));}
             for (String part : relatedRaw.split(",")) {
                 String trimmed = part.strip().toLowerCase();
-                if (nodeNamesLower.contains(trimmed)) mentionedNames.add(trimmed);
+                if (nodeNamesLower.contains(trimmed)) {mentionedCanonical.add(lowerToCanonicalLower.get(trimmed));}
             }
-            if (mentionedNames.size() < 2) continue;
+            if (mentionedCanonical.size() < 2) {continue;}
 
-            List<String> sorted = new ArrayList<>(mentionedNames);
+            List<String> sorted = new ArrayList<>(mentionedCanonical);
             sorted.sort(String::compareTo);
             for (int i = 0; i < sorted.size(); i++) {
                 for (int j = i + 1; j < sorted.size(); j++) {
@@ -360,29 +371,20 @@ public class EdgeInferencePhase implements ConsolidationPhase {
         }
 
         List<CandidatePair> candidates = new ArrayList<>();
-        int minCount = minCoOccurrence(connectiveBias(tenantId));
+        int                 minCount   = minCoOccurrence(connectiveBias(tenantId));
         for (var entry : pairCounts.entrySet()) {
-            if (entry.getValue() < minCount) continue;
-            String[] parts = entry.getKey().split("\\|");
-            if (parts.length != 2) continue;
-            String idA = lowerToId.get(parts[0]);
-            String idB = lowerToId.get(parts[1]);
-            if (idA == null || idB == null) continue;
-            if (!scope.mayLink(lowerToNode.get(parts[0]), lowerToNode.get(parts[1]))) continue;
-
-            boolean hasEdge = mindMapStore.neighbors(idA, tenantId).stream()
-                .anyMatch(e -> e.targetNodeId().equals(idB) || e.sourceNodeId().equals(idB));
-            if (hasEdge) continue;
-
+            if (entry.getValue() < minCount) {continue;}
+            String[] ids   = entry.getKey().split("\\|");
+            String   nameA = lowerToName.getOrDefault(ids[0], ids[0]);
+            String   nameB = lowerToName.getOrDefault(ids[1], ids[1]);
             candidates.add(new CandidatePair(
-                idA, lowerToName.get(parts[0]),
-                idB, lowerToName.get(parts[1]),
-                entry.getValue(),
-                pairContexts.getOrDefault(entry.getKey(), List.of())));
+                    ids[0], nameA,
+                    ids[1], nameB,
+                    entry.getValue(),
+                    pairContexts.getOrDefault(entry.getKey(), List.of())));
         }
-
-        candidates.sort(Comparator.comparingInt(CandidatePair::coOccurrenceCount).reversed());
-        return candidates.subList(0, Math.min(maxCandidates, candidates.size()));
+        candidates.sort((a, b) -> Integer.compare(b.coOccurrenceCount(), a.coOccurrenceCount()));
+        return candidates;
     }
 
     /** Tenant-wide form, kept for unit tests of the thresholds; {@link #run} works agent by agent. */

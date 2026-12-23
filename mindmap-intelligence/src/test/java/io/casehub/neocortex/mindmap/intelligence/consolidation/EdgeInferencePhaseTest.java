@@ -119,6 +119,28 @@ class EdgeInferencePhaseTest {
         assertThat(candidates.getFirst().coOccurrenceCount()).isGreaterThanOrEqualTo(1);
     }
 
+    @Test
+    void buildsCandidates_matchesEntityByAlias() {
+        var phase = phase(1, 30);
+        String sgId = mindMapStore.createSubgraph(
+                new SubgraphInput(SubgraphTypes.PERSON, SubgraphTypes.PERSON, null), TENANT);
+        String darwinId = mindMapStore.addNode(NodeInput.of("Charles Robert Darwin", sgId), TENANT);
+        String lyellId  = mindMapStore.addNode(NodeInput.of("Charles Lyell", sgId), TENANT);
+        mindMapStore.addAlias(darwinId, "Darwin", TENANT);
+        mindMapStore.addAlias(lyellId, "Lyell", TENANT);
+
+        storeExperienceMemory("Darwin", "Lyell", "Darwin discussed geology with Lyell");
+
+        List<MindMapNode> underConnected = phase.findUnderConnectedNodes(TENANT);
+        List<EdgeInferencePhase.CandidatePair> candidates =
+                phase.buildCandidates(underConnected, TENANT);
+
+        assertThat(candidates).as("alias-based co-occurrence should produce a candidate")
+                              .hasSize(1);
+        assertThat(candidates.getFirst().coOccurrenceCount()).isGreaterThanOrEqualTo(1);
+    }
+
+
     // --- GraphStructureDefaults.inferenceStyle (tenant mean connectiveBias) ---
 
     private static io.casehub.neocortex.cognitive.index.EffectiveCognitiveDefaults agentsWithBias(double... biases) {
