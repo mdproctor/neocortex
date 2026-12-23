@@ -82,7 +82,7 @@ final class NodeImportPhase {
 
     static void registerNamePartAliases(String name, String type, String nodeId,
                                         MindMapStore store, String tenantId) {
-        if (name == null || name.isBlank()) {return;}
+        if (name == null || name.isBlank() || type == null) {return;}
         switch (type.toLowerCase()) {
             case "person" -> registerPersonAliases(name, nodeId, store, tenantId);
             case "organisation" -> registerOrganisationAliases(name, nodeId, store, tenantId);

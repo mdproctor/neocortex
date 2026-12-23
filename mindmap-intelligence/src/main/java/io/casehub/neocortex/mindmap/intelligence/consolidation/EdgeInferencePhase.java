@@ -308,30 +308,23 @@ public class EdgeInferencePhase implements ConsolidationPhase {
     }
 
     private List<CandidatePair> buildCandidates(Scope scope, List<MindMapNode> underConnected, String tenantId) {
-        MindMapStore             mindMapStore = scope.graph();
-        Map<String, MindMapNode> lowerToNode  = new HashMap<>();
-        for (MindMapNode n : underConnected) {lowerToNode.put(n.name().toLowerCase(), n);}
-        Set<String>         nodeNamesLower        = new HashSet<>();
-        Map<String, String> lowerToId             = new HashMap<>();
-        Map<String, String> lowerToName           = new HashMap<>();
-        Map<String, String> lowerToCanonicalLower = new HashMap<>();
+        MindMapStore        mindMapStore   = scope.graph();
+        Set<String>         nodeNamesLower = new HashSet<>();
+        Map<String, String> lowerToId      = new HashMap<>();
+        Map<String, String> idToName       = new HashMap<>();
         for (MindMapNode n : underConnected) {
             String lower = n.name().toLowerCase();
             nodeNamesLower.add(lower);
             lowerToId.put(lower, n.id());
-            lowerToName.put(lower, n.name());
-            lowerToCanonicalLower.put(lower, lower);
+            idToName.put(n.id(), n.name());
         }
         for (MindMapNode n : underConnected) {
-            String      canonicalLower = n.name().toLowerCase();
-            Set<String> aliases        = mindMapStore.getAliases(n.id(), tenantId);
+            Set<String> aliases = mindMapStore.getAliases(n.id(), tenantId);
             for (String alias : aliases) {
                 String aliasLower = alias.toLowerCase();
                 if (!nodeNamesLower.contains(aliasLower)) {
                     nodeNamesLower.add(aliasLower);
                     lowerToId.put(aliasLower, n.id());
-                    lowerToName.put(aliasLower, n.name());
-                    lowerToCanonicalLower.put(aliasLower, canonicalLower);
                 }
             }
         }
@@ -345,17 +338,17 @@ public class EdgeInferencePhase implements ConsolidationPhase {
                                 : memoryStore.scan(newest);
 
         for (Memory mem : memories) {
-            String      subject            = mem.attributes().getOrDefault("subject", "").toLowerCase();
-            String      relatedRaw         = mem.attributes().getOrDefault("related_entities", "");
-            Set<String> mentionedCanonical = new HashSet<>();
-            if (nodeNamesLower.contains(subject)) {mentionedCanonical.add(lowerToCanonicalLower.get(subject));}
+            String      subject      = mem.attributes().getOrDefault("subject", "").toLowerCase();
+            String      relatedRaw   = mem.attributes().getOrDefault("related_entities", "");
+            Set<String> mentionedIds = new HashSet<>();
+            if (nodeNamesLower.contains(subject)) {mentionedIds.add(lowerToId.get(subject));}
             for (String part : relatedRaw.split(",")) {
                 String trimmed = part.strip().toLowerCase();
-                if (nodeNamesLower.contains(trimmed)) {mentionedCanonical.add(lowerToCanonicalLower.get(trimmed));}
+                if (nodeNamesLower.contains(trimmed)) {mentionedIds.add(lowerToId.get(trimmed));}
             }
-            if (mentionedCanonical.size() < 2) {continue;}
+            if (mentionedIds.size() < 2) {continue;}
 
-            List<String> sorted = new ArrayList<>(mentionedCanonical);
+            List<String> sorted = new ArrayList<>(mentionedIds);
             sorted.sort(String::compareTo);
             for (int i = 0; i < sorted.size(); i++) {
                 for (int j = i + 1; j < sorted.size(); j++) {
@@ -375,8 +368,8 @@ public class EdgeInferencePhase implements ConsolidationPhase {
         for (var entry : pairCounts.entrySet()) {
             if (entry.getValue() < minCount) {continue;}
             String[] ids   = entry.getKey().split("\\|");
-            String   nameA = lowerToName.getOrDefault(ids[0], ids[0]);
-            String   nameB = lowerToName.getOrDefault(ids[1], ids[1]);
+            String   nameA = idToName.getOrDefault(ids[0], ids[0]);
+            String   nameB = idToName.getOrDefault(ids[1], ids[1]);
             candidates.add(new CandidatePair(
                     ids[0], nameA,
                     ids[1], nameB,
