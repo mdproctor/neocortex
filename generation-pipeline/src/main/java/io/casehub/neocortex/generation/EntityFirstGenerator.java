@@ -80,11 +80,30 @@ public class EntityFirstGenerator {
     }
 
     public String generateInventory(String subjectName) {
-        String userPrompt = "Produce a complete entity inventory for: " + subjectName
-                + "\n\nBe exhaustive. Include every person, place, event, organisation, "
-                + "concept, project, and goal from their entire life. This is a completeness "
-                + "test — gaps are permanent.";
-        return invokeLlm(INVENTORY_PROMPT, userPrompt);
+        return generateInventory(subjectName, java.util.List.of());
+    }
+
+    public String generateInventory(String subjectName,
+                                    java.util.List<Passage> sourcePassages) {
+        var sb = new StringBuilder();
+        sb.append("Produce a complete entity inventory for: ").append(subjectName)
+          .append("\n\nBe exhaustive. Include every person, place, event, organisation, ")
+          .append("concept, project, and goal from their entire life. This is a completeness ")
+          .append("test — gaps are permanent.");
+
+        if (sourcePassages != null && !sourcePassages.isEmpty()) {
+            sb.append("\n\nSource material about the subject follows. Use it to identify ")
+              .append("entities that LLM parametric recall may miss — especially ")
+              .append("lesser-known associates, private relationships, abandoned ")
+              .append("projects, internal conflicts, and relationships with non-famous ")
+              .append("people.\n\n");
+            for (var passage : sourcePassages) {
+                sb.append("---\n").append(passage.text()).append("\n");
+            }
+            sb.append("---");
+        }
+
+        return invokeLlm(INVENTORY_PROMPT, sb.toString());
     }
 
     private String invokeLlm(String systemPrompt, String userPrompt) {

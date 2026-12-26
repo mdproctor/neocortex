@@ -8,7 +8,11 @@ import org.junit.jupiter.api.Test;
 
 import java.util.concurrent.atomic.AtomicInteger;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class BiomlGeneratorTest {
 
@@ -77,6 +81,60 @@ class BiomlGeneratorTest {
         String result = generator.generateBioml(INVENTORY, "early-life");
         assertNotNull(result);
     }
+
+    @Test
+    void sourcePassagesIncludedInUserPrompt() {
+        var capturedRequest = new java.util.concurrent.atomic.AtomicReference<ChatRequest>();
+        ChatModel model = stubChatModel(request -> {
+            capturedRequest.set(request);
+            return VALID_BIOML;
+        });
+
+        var passages = java.util.List.of(
+                new io.casehub.neocortex.generation.Passage("Darwin suffered from chronic illness throughout his adult life."),
+                new io.casehub.neocortex.generation.Passage("His relationship with FitzRoy was deeply strained by the slavery debate.")
+                                        );
+
+        var generator = new BiomlGenerator(model);
+        generator.generateBioml(INVENTORY, "early-life", passages);
+
+        assertNotNull(capturedRequest.get());
+        var userMsg = capturedRequest.get().messages().stream()
+                                     .filter(m -> m instanceof dev.langchain4j.data.message.UserMessage)
+                                     .map(m -> ((dev.langchain4j.data.message.UserMessage) m).singleText())
+                                     .findFirst().orElseThrow();
+        assertTrue(userMsg.contains("chronic illness"), "Source text should appear in user prompt");
+        assertTrue(userMsg.contains("slavery debate"), "All passages should appear in user prompt");
+    }
+
+    @Test
+    void emptyPassagesProducesSamePromptAsNoPassages() {
+        var withoutPassages   = new java.util.concurrent.atomic.AtomicReference<ChatRequest>();
+        var withEmptyPassages = new java.util.concurrent.atomic.AtomicReference<ChatRequest>();
+
+        ChatModel model1 = stubChatModel(request -> {
+            withoutPassages.set(request);
+            return VALID_BIOML;
+        });
+        ChatModel model2 = stubChatModel(request -> {
+            withEmptyPassages.set(request);
+            return VALID_BIOML;
+        });
+
+        new BiomlGenerator(model1).generateBioml(INVENTORY, "early-life");
+        new BiomlGenerator(model2).generateBioml(INVENTORY, "early-life", java.util.List.of());
+
+        var msg1 = withoutPassages.get().messages().stream()
+                                  .filter(m -> m instanceof dev.langchain4j.data.message.UserMessage)
+                                  .map(m -> ((dev.langchain4j.data.message.UserMessage) m).singleText())
+                                  .findFirst().orElseThrow();
+        var msg2 = withEmptyPassages.get().messages().stream()
+                                    .filter(m -> m instanceof dev.langchain4j.data.message.UserMessage)
+                                    .map(m -> ((dev.langchain4j.data.message.UserMessage) m).singleText())
+                                    .findFirst().orElseThrow();
+        assertEquals(msg1, msg2, "Empty passage list should produce identical prompt");
+    }
+
 
     private static ChatModel stubChatModel(java.util.function.Function<ChatRequest, String> handler) {
         return new ChatModel() {

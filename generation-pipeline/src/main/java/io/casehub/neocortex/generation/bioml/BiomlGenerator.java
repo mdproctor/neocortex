@@ -112,16 +112,36 @@ public class BiomlGenerator {
     }
 
     public String generateBioml(String inventoryJson, String period) {
+        return generateBioml(inventoryJson, period, java.util.List.of());
+    }
+
+    public String generateBioml(String inventoryJson, String period,
+                                java.util.List<io.casehub.neocortex.generation.Passage> sourcePassages) {
         String condensed = condenseInventory(inventoryJson);
-        String userPrompt = "Generate BioML cognitive content for the "
-                            + period + " period of the subject's life.\n\n"
-                            + "DO NOT list entity definitions — they are compiled "
-                            + "separately from the inventory. Focus your entire output "
-                            + "on events (with participants and psych), goals, beliefs, "
-                            + "fears, reflections, relationship dynamics, and "
-                            + "developmental dimensions (wounds, tensions, drives, muses).\n\n"
-                            + "Reference entities by their id from this entity reference list:\n"
-                            + condensed;
+        var sb = new StringBuilder();
+        sb.append("Generate BioML cognitive content for the ")
+          .append(period).append(" period of the subject's life.\n\n")
+          .append("DO NOT list entity definitions — they are compiled ")
+          .append("separately from the inventory. Focus your entire output ")
+          .append("on events (with participants and psych), goals, beliefs, ")
+          .append("fears, reflections, relationship dynamics, and ")
+          .append("developmental dimensions (wounds, tensions, drives, muses).\n\n");
+
+        if (sourcePassages != null && !sourcePassages.isEmpty()) {
+            sb.append("Source material about the subject follows. Use it to ground ")
+              .append("your generation in documented facts, especially for private ")
+              .append("doubts, failed relationships, abandoned ideas, internal ")
+              .append("conflicts, and relationships with non-famous people that ")
+              .append("LLM parametric recall tends to miss.\n\n");
+            for (var passage : sourcePassages) {
+                sb.append("---\n").append(passage.text()).append("\n");
+            }
+            sb.append("---\n\n");
+        }
+
+        sb.append("Reference entities by their id from this entity reference list:\n")
+          .append(condensed);
+        String userPrompt = sb.toString();
 
         String  lastResponse  = null;
         boolean lastTruncated = false;
