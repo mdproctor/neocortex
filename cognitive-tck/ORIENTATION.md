@@ -49,7 +49,8 @@ scripted stand-ins. Any application can state what it needs the same way, as a l
 
 Reference, when needed: `GB-*.yaml` (entries; each ends with `constructs:`, its brief set against the engine
 sentence by sentence: what the engine holds of it and what its prompt says today), `characters/` (who the people are: personality and memories),
-`results.yaml` (every run), `data/` (raw replies), `roles.yaml` (which model runs which operation).
+`GAME.md` and `game/` (the hidden-role game of issue #1419: its people, its situations, what they cover and what they
+cannot; no model has been run on it), `results.yaml` (every run), `data/` (raw replies), `roles.yaml` (which model runs which operation).
 
 ## What the module does for you
 

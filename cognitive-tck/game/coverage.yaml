@@ -1,0 +1,33 @@
+# What the game cannot bring out, and why; and what it brings out by being played at all.
+# GameCoverageTest fails when something the engine can hold is neither in situations.yaml nor here, and when
+# something is here that a situation claims.
+run_wide:   # exercised by every game, not by one moment
+  DIRECTIVE_PROMPTS: must be off for an emergent character; a game asserts it is off
+  character-nodes: the past of every person, stored as events
+  resource-pool: a long evening of talk spends it
+  snapshot-store: every twin is a fork of one saved evening
+  cache-eviction: a person who leaves is evicted
+  character-source: set to emergent, or to briefed in the briefed arm
+  emergent-lint: set to refuse
+not_exercised:
+  capabilities:
+    mood-congruent-goal-appraisal: left unwired on purpose by the engine
+    heuristic-action-appraisal: left unwired on purpose by the engine
+    cbr-record-hygiene: left unwired on purpose by the engine
+  feelings:
+    HAPPY_FOR: no part of the engine produces it; wanted by S23
+    LOVE: no part of the engine produces it; wanted by S25
+    HATE: no part of the engine produces it; wanted by S11
+    RESENTMENT: no part of the engine produces it; wanted by S11
+    GLOATING: no part of the engine produces it; wanted by S11
+    PITY: only from a goal that names whom it affects, which the host would have to store; wanted by S15
+    GRATIFICATION: only from the action appraisal that is left unwired; wanted by S23
+  readiness:
+    REJECTION: no part of the engine produces it
+    INDIFFERENCE: no part of the engine produces it
+rules_without_an_event:   # what happens in the game that social inference has no event for
+  recruitment: {situation: S22, today: "the number of hidden ones is fixed when an agent is registered"}
+  unknown number of hidden ones: {situation: S03, today: "the number is given"}
+  the end game vote: {situation: S25, today: "a vote is a vote against one person"}
+  work and money: {situation: S23, today: "none"}
+  a shield handed on or spoken of: {situation: S13, today: "a shield that saved its holder is known; talk about it is a claim"}

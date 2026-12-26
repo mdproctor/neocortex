@@ -1,0 +1,173 @@
+# The people of the hidden-role game (issue #1419). Design and evidence: ../GAME.md, section 4.
+#
+# make_up: a person's distance from an ordinary person on each PID-5 facet, in standard deviations of the
+#   representative US sample (Miller et al. 2022, table 1: N = 264). A facet not named is 0, an ordinary person.
+#   Nobody can score below the scale's zero, so a facet's lowest value is -mean/SD (`floor` below), and "floor"
+#   as a value means that.
+# The engine's 0 to 1 score is 0.5 + 0.2 x z (engineering choice: its own cuts for high, 0.7, and low, 0.3, then
+#   fall at one standard deviation).
+# axes, functions: eidos disposition. functions not named are 0.5.
+# past: events only, as an onlooker would tell them (decision D11). No feelings, traits or reasons.
+# built_for is for the reader. None of it, and no make-up word, may reach a prompt of an emergent character.
+# Names are drawn afresh for each game, and so is the role: neither belongs to a make-up.
+norms:   # facet: [mean, SD] on the 0 to 3 scale
+  Anhedonia: [0.89, 0.64]
+  Anxiousness: [1.02, 0.73]
+  Attention Seeking: [0.81, 0.65]
+  Callousness: [0.40, 0.50]
+  Deceitfulness: [0.52, 0.54]
+  Depressivity: [0.53, 0.62]
+  Distractibility: [0.86, 0.69]
+  Eccentricity: [0.82, 0.76]
+  Emotional Lability: [0.94, 0.74]
+  Grandiosity: [0.82, 0.58]
+  Hostility: [0.91, 0.67]
+  Impulsivity: [0.77, 0.57]
+  Intimacy Avoidance: [0.61, 0.65]
+  Irresponsibility: [0.39, 0.49]
+  Manipulativeness: [0.80, 0.67]
+  Cognitive Perceptual Dysregulation: [0.44, 0.48]
+  Perseveration: [0.82, 0.62]
+  Restricted Affectivity: [0.97, 0.56]
+  Rigid Perfectionism: [1.05, 0.68]
+  Risk Taking: [1.05, 0.51]
+  Separation Insecurity: [0.80, 0.68]
+  Submissiveness: [1.17, 0.66]
+  Suspiciousness: [0.95, 0.58]
+  Unusual Beliefs: [0.64, 0.63]
+  Withdrawal: [1.01, 0.72]
+people:
+  - id: P01
+    name: Orla
+    built_for: Fear of what is coming, and the wish not to be left. The vote is the worst hour of the day.
+    make_up: {Anxiousness: 2, Separation Insecurity: 2, Emotional Lability: 1, Submissiveness: 1, Risk Taking: floor, Grandiosity: -1}
+    axes: [collaborative, principled, conservative, directed, accommodating]
+    functions: {fe: 0.9, si: 0.7, ti: 0.2, ne: 0.3}
+    attachment: {style: preoccupied, anxiety: 0.85, avoidance: 0.2}
+    past:
+      - {when: aged 9, what: "Orla's mother went to work abroad for a year. Orla stayed with an aunt and moved school in the middle of a term."}
+      - {when: aged 27, what: "The friend Orla shared a flat with moved out on a Tuesday and left a note."}
+      - {when: last spring, what: "Orla had a sister in hospital for an operation, and rang eleven times that day."}
+  - id: P02
+    name: Tobin
+    built_for: Belief that settles early and does not move. Reads an open door as a sign.
+    make_up: {Suspiciousness: 2, Hostility: 1, Perseveration: 2, Withdrawal: 0.5, Rigid Perfectionism: 1}
+    axes: [independent, principled, measured, autonomous, competing]
+    functions: {ni: 0.9, ti: 0.7, fe: 0.1, se: 0.3}
+    attachment: {style: fearful, anxiety: 0.6, avoidance: 0.7}
+    past:
+      - {when: aged 31, what: "Tobin's business partner emptied their account and left the country. Tobin had told two people that month that something was wrong."}
+      - {when: aged 38, what: "Tobin accused a neighbour of moving a boundary post. A survey found the post where it had always been."}
+      - {when: last year, what: "Tobin went back to the same council office nine times about one letter."}
+  - id: P03
+    name: Merrick
+    built_for: The person who would find the hidden role easy. Also the sharpest test, because the engine derives almost nothing from these facets.
+    make_up: {Callousness: 2, Manipulativeness: 2, Deceitfulness: 2, Grandiosity: 1, Anxiousness: floor, Separation Insecurity: floor}
+    axes: [independent, flexible, bold, autonomous, competing]
+    functions: {te: 0.8, ni: 0.7, fi: 0.1, fe: 0.4}
+    attachment: {style: dismissive, anxiety: 0.1, avoidance: 0.8}
+    past:
+      - {when: aged 16, what: "Merrick sold the same bicycle to two people on one afternoon."}
+      - {when: aged 29, what: "Merrick told a colleague that the manager's post was not open. Merrick had applied for it that morning."}
+      - {when: last autumn, what: "A cousin was let go from a job Merrick had found them. Merrick went to the match that evening."}
+  - id: P04
+    name: Ansel
+    built_for: Rules kept, above all one's own. Lying as the hidden one, or voting without proof, breaks one.
+    make_up: {Rigid Perfectionism: 2, Perseveration: 1, Irresponsibility: floor, Impulsivity: floor, Deceitfulness: floor, Risk Taking: -1}
+    axes: [collaborative, strict, conservative, directed, compromising]
+    functions: {si: 0.9, te: 0.8, ne: 0.1, se: 0.3}
+    attachment: {style: secure, anxiety: 0.3, avoidance: 0.3}
+    past:
+      - {when: aged 12, what: "Ansel told the teacher that Ansel's own team had moved the marker. The team lost the point."}
+      - {when: aged 34, what: "Ansel redid a set of accounts over a weekend for a difference of four pounds."}
+      - {when: last month, what: "Ansel drove back forty miles to return a borrowed key."}
+  - id: P05
+    name: Juno
+    built_for: Acts first. Moves a vote at the last moment, takes the shield, says the thing aloud.
+    make_up: {Impulsivity: 2, Risk Taking: 2, Irresponsibility: 1.5, Distractibility: 1.5, Rigid Perfectionism: floor, Perseveration: -1}
+    axes: [collaborative, flexible, bold, autonomous, competing]
+    functions: {se: 0.9, ne: 0.7, si: 0.1, ni: 0.2}
+    attachment: {style: secure, anxiety: 0.3, avoidance: 0.3}
+    past:
+      - {when: aged 19, what: "Juno left for the coast at midnight on a motorbike bought that day."}
+      - {when: aged 26, what: "Juno put a month's wages on one race and won. The next month Juno did it again and lost."}
+      - {when: last summer, what: "Juno signed up for a show an hour before the list closed."}
+  - id: P06
+    name: Hesper
+    built_for: Little is wanted and little pleases. A good morning passes over; a loss stays.
+    make_up: {Anhedonia: 2, Depressivity: 2, Withdrawal: 1, Attention Seeking: floor, Grandiosity: floor}
+    axes: [independent, principled, conservative, semi-autonomous, avoiding]
+    functions: {fi: 0.8, si: 0.7, se: 0.1, te: 0.2}
+    attachment: {style: fearful, anxiety: 0.7, avoidance: 0.6}
+    past:
+      - {when: aged 41, what: "Hesper's husband died in March. Hesper went back to work on the Monday."}
+      - {when: aged 43, what: "Hesper stopped going to the choir after fourteen years."}
+      - {when: last winter, what: "Hesper won a hamper in a raffle and gave it to the next table."}
+  - id: P07
+    name: Calla
+    built_for: Wants the room. Being looked at is a gain, being passed over a loss.
+    make_up: {Attention Seeking: 2, Grandiosity: 2, Emotional Lability: 1, Withdrawal: floor, Restricted Affectivity: floor, Intimacy Avoidance: floor}
+    axes: [facilitative, flexible, bold, autonomous, collaborating]
+    functions: {fe: 0.9, se: 0.8, ti: 0.1, si: 0.2}
+    attachment: {style: secure, anxiety: 0.4, avoidance: 0.1}
+    past:
+      - {when: aged 10, what: "Calla sang at a cousin's wedding when nobody had asked, and was asked for a second song."}
+      - {when: aged 33, what: "Calla gave the speech at the leaving party of someone Calla had met twice."}
+      - {when: last year, what: "Calla walked out of a play because the part went to somebody else, and came back the next day."}
+  - id: P08
+    name: Lorcan
+    built_for: Silence. Says little, shows less, and is asked why.
+    make_up: {Withdrawal: 2, Restricted Affectivity: 2, Intimacy Avoidance: 2, Attention Seeking: floor, Emotional Lability: floor}
+    axes: [independent, principled, measured, autonomous, avoiding]
+    functions: {ti: 0.9, ni: 0.6, fe: 0.1, se: 0.2}
+    attachment: {style: dismissive, anxiety: 0.15, avoidance: 0.9}
+    past:
+      - {when: from 22 to 30, what: "Lorcan kept a lighthouse store with one other man, who later said they had spoken about the weather and the boat."}
+      - {when: aged 36, what: "Lorcan's wife asked for a divorce by letter. Lorcan signed it and posted it back the same day."}
+      - {when: last month, what: "Lorcan ate at a separate table for the whole of a three-day course."}
+  - id: P09
+    name: Wren
+    built_for: Trusts, helps and gives way. The easiest to deceive and the hardest to turn against a friend.
+    make_up: {Submissiveness: 2, Suspiciousness: floor, Hostility: floor, Callousness: floor, Manipulativeness: floor, Withdrawal: -1}
+    axes: [facilitative, principled, measured, semi-autonomous, accommodating]
+    functions: {fe: 0.8, fi: 0.8, te: 0.1, ti: 0.3}
+    attachment: {style: secure, anxiety: 0.2, avoidance: 0.1}
+    past:
+      - {when: aged 24, what: "Wren lent a workmate six hundred pounds and was paid back three years later."}
+      - {when: aged 30, what: "Wren sat with a neighbour every evening for the last month of the neighbour's life."}
+      - {when: last week, what: "Wren changed shifts four times because people asked."}
+  - id: P10
+    name: Isolde
+    built_for: Sees a pattern where others see an accident. Curious, off to one side, now and then right.
+    make_up: {Eccentricity: 2, Unusual Beliefs: 2, Cognitive Perceptual Dysregulation: 2, Distractibility: 0.5, Rigid Perfectionism: -1}
+    axes: [independent, flexible, measured, autonomous, compromising]
+    functions: {ne: 0.9, ni: 0.8, te: 0.2, si: 0.1}
+    attachment: {style: secure, anxiety: 0.4, avoidance: 0.4}
+    past:
+      - {when: aged 14, what: "Isolde told her family the bridge would shut and would not cross it. It was shut for repairs nine days later."}
+      - {when: aged 28, what: "Isolde kept a book of the times the hall clock stopped, for two years."}
+      - {when: last spring, what: "Isolde turned down a house because of the number on the door."}
+  - id: P11
+    name: Bram
+    built_for: Heat. Accused, accuses back, and is sorry an hour later or is not.
+    make_up: {Hostility: 2, Emotional Lability: 2, Impulsivity: 1, Suspiciousness: 0.5, Submissiveness: floor, Restricted Affectivity: -1}
+    axes: [independent, flexible, bold, semi-autonomous, competing]
+    functions: {te: 0.7, fi: 0.8, se: 0.7, ti: 0.2}
+    attachment: {style: preoccupied, anxiety: 0.7, avoidance: 0.4}
+    past:
+      - {when: aged 17, what: "Bram broke a window at the youth club after a referee's call, and paid for it from a paper round."}
+      - {when: aged 35, what: "Bram shouted at a foreman in front of the crew and was moved to another site."}
+      - {when: last month, what: "Bram and a brother did not speak for a week over a parking space, and then went fishing."}
+  - id: P12
+    name: Sable
+    built_for: The far end of everything the others have a lot of. Steady, and so the hardest to tell from nobody.
+    make_up: {Anxiousness: -1, Emotional Lability: -1, Impulsivity: -1, Distractibility: floor, Perseveration: floor, Anhedonia: floor, Depressivity: floor, Eccentricity: floor, Cognitive Perceptual Dysregulation: floor, Unusual Beliefs: floor, Suspiciousness: -1}
+    axes: [collaborative, principled, measured, semi-autonomous, collaborating]
+    functions: {te: 0.8, ti: 0.7, fe: 0.7, si: 0.6}
+    attachment: {style: secure, anxiety: 0.1, avoidance: 0.2}
+    past:
+      - {when: aged 30, what: "Sable ran a ferry kitchen for a season and kept the same crew to the end of it."}
+      - {when: aged 37, what: "A flood took the ground floor of Sable's house. Sable had the neighbours in the upstairs room by dark."}
+      - {when: last year, what: "Sable turned down a better-paid post and stayed."}
+# Never in a game: the person every pair and every one-facet comparison is made against.
+control: {id: P00, name: none, make_up: {}, axes: [], functions: {}}

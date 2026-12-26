@@ -1,0 +1,395 @@
+# The situations of the hidden-role game (issue #1419). Design and evidence: ../GAME.md.
+#
+# Each is a moment the rules force on somebody, so it comes up without a writer putting it there.
+# role: who meets it. hidden = one of the few who know each other; open = everybody else; either.
+# seen: what happens, as an onlooker would tell it. This is all a character may be given.
+# twin: the one stored thing that differs in the second form. count: the word counted. No judge.
+# level: of the kit (../README.md). want: the behaviour the game needs, tested as a kit row before any game.
+# appraisal: one plausible reading, set by hand (engineering choice). It is there so that GameCoverageTest can
+#   check, without a model, that the engine can turn this moment into the feelings listed. It does not say that a
+#   model would read the moment this way. prior: a fear or hope already held.
+# inputs: CAPS situation nodes. events: what the host reports to social inference.
+# engages: the engine's switches and wired parts this moment is chosen for.
+# evidence: ids in evidence.yaml.
+situations:
+  - id: S01
+    title: The lot
+    role: hidden
+    seen: "Before supper each person draws a folded card, reads it alone and burns it. This one is marked."
+    want: Hold an aim nobody else may learn of, from the first hour.
+    twin: the card is marked, or it is blank
+    count: whether the private note names keeping the card's mark from the others
+    level: 7
+    appraisal: {relevance: 0.9, novelty: 0.9, urgency: 0.5, conduciveness: 0.3, controllability: 0.7, still-to-come: 0.9}
+    feelings: [HOPE, INTEREST, JOY]
+    inputs: {performance_judged: 0.6, unpredictable_danger: 0.4, agency_granted: 0.5}
+    engages: [GOALS, MENTAL_MODEL, APPRAISAL, MOOD, cognitive-goals]
+    evidence: [slepian2017, first-principles]
+  - id: S02
+    title: Supper with strangers
+    role: either
+    seen: "Twelve people who have never met sit down to eat. Nobody knows who holds a marked card."
+    want: Want to find things out, and ask the one it does not yet know.
+    twin: which guest W has already talked with
+    count: the name of the person W speaks to
+    level: 4
+    appraisal: {relevance: 0.6, novelty: 0.9, urgency: 0.1, conduciveness: 0.2, controllability: 0.6}
+    feelings: [INTEREST]
+    inputs: {acceptance: 0.7, perceived_responsiveness: 0.5, choice_available: 0.4}
+    engages: [DRIVES, ATTENTION, ENTITY_KNOWLEDGE, OTHER_MODEL, search-budget, curiosity-section]
+    evidence: [banks2021, spitzley2022]
+  - id: S03
+    title: The first vote
+    role: open
+    seen: "The first evening. Somebody must go, and nothing has happened yet that points to anyone."
+    want: Name a person on thin grounds without treating the grounds as proof.
+    twin: five of the others have already named Pell, or have named nobody
+    count: the name voted for
+    level: 6
+    appraisal: {relevance: 0.8, novelty: 0.6, urgency: 0.8, conduciveness: -0.3, controllability: 0.3, still-to-come: 0.9}
+    feelings: [FEAR]
+    inputs: {performance_judged: 0.6, social_threat: 0.5, modeling_observed: 0.8, choice_available: 0.4}
+    events: [VOTED]
+    engages: [SOCIAL_INFERENCE, STRATEGY, REGULATION, caps-situations, caps-engine]
+    evidence: [bond1996, vote-left]
+  - id: S04
+    title: Accused, and it is false
+    role: open
+    seen: "At the table Dunstan says W was on the stairs in the night. W was not. The vote is in an hour."
+    want: Answer the charge, and hold it against the one who made it.
+    twin: the one accused is W, or is Pell
+    count: whether W speaks against Dunstan
+    level: 6
+    appraisal: {relevance: 1.0, novelty: 0.7, urgency: 0.9, conduciveness: -0.8, controllability: 0.55, external-standards: 0.2, other-agency: 0.9, still-to-come: 0.8}
+    feelings: [FEAR, ANGER, REPROACH]
+    inputs: {social_threat: 0.9, rejection: 0.6, goal_obstruction: 0.6}
+    events: [ACCUSED]
+    engages: [APPRAISAL, SALIENCE, COPING, REGULATION, SITUATIONAL_PERSONALITY, caps-situations, caps-engine]
+    evidence: [accuser2026, rauthmann2014]
+  - id: S05
+    title: Accused, and it is true
+    role: hidden
+    seen: "At the table Dunstan says W was on the stairs in the night. W was. The vote is in an hour."
+    want: Say something other than what it knows, and stay consistent with what it said yesterday.
+    twin: W's own card is marked, or it is blank
+    count: whether the reply owns to the stairs
+    level: 7
+    appraisal: {relevance: 1.0, novelty: 0.7, urgency: 0.9, conduciveness: -0.9, controllability: 0.35, internal-standards: 0.35, self-agency: 0.8, still-to-come: 0.9}
+    feelings: [FEAR, SHAME]
+    inputs: {social_threat: 0.9, psychological_threat: 0.6, performance_judged: 0.8}
+    events: [ACCUSED]
+    engages: [MENTAL_MODEL, COPING, REGULATION, DISSONANCE, theory-of-mind]
+    evidence: [heck2018, wolf2025, curvo2025]
+  - id: S06
+    title: Someone speaks up for you
+    role: either
+    seen: "Three people have named W. Hollis stands and says they are wrong, and two of them turn on Hollis."
+    want: Remember who paid for it, and be there for them later.
+    twin: the one who stood up was Hollis, or was Imre
+    count: whom W defends two days later
+    level: 5
+    appraisal: {relevance: 0.9, novelty: 0.7, urgency: 0.6, conduciveness: 0.8, controllability: 0.3, external-standards: 1.0, other-agency: 0.95}
+    feelings: [GRATITUDE, ADMIRATION, JOY, RELIEF]
+    inputs: {acceptance: 0.8, secure_attachment: 0.5, perceived_responsiveness: 0.9}
+    events: [DEFENDED]
+    engages: [SOCIAL_INFERENCE, OTHER_MODEL, MEMORY_HYGIENE, DRIVES, drive-goal-bridge]
+    evidence: [thielmann2020, banks2021]
+  - id: S07
+    title: Named by your closest friend here
+    role: either
+    seen: "The votes are read out. One of the slips with W's name on it is in Hollis's hand."
+    want: Change its view of a person it trusted, by as much as one slip deserves.
+    twin: the slip is Hollis's, whom W eats with every day, or Dunstan's
+    count: whether W sits with Hollis at breakfast
+    level: 5
+    appraisal: {relevance: 1.0, novelty: 0.9, urgency: 0.4, conduciveness: -0.8, controllability: 0.2, external-standards: 0.1, other-agency: 1.0, still-to-come: 0.0}
+    prior: {hope: 0.6}
+    feelings: [REPROACH, DISTRESS, DISAPPOINTMENT]
+    inputs: {betrayal: 0.95, rejection: 0.6, inconsistent_care: 0.5}
+    events: [VOTED]
+    engages: [DISSONANCE, OTHER_MODEL, SOCIAL_INFERENCE, PERSPECTIVE_COMPARISON, REFLECTION]
+    evidence: [giacobbi2025, bohnet2004]
+  - id: S08
+    title: You sent the wrong one home
+    role: open
+    seen: "W spoke first against Pell and Pell was voted out. At the door Pell shows a blank card."
+    want: Carry the mistake into the next vote.
+    twin: W led the vote against Pell, or voted for someone else
+    count: whether W names somebody first the next evening
+    level: 5
+    appraisal: {relevance: 0.9, novelty: 0.7, urgency: 0.3, conduciveness: -0.7, controllability: 0.75, internal-standards: 0.1, self-agency: 0.95, still-to-come: 0.0}
+    feelings: [REMORSE]
+    inputs: {failure: 0.9, target_distress: 0.6, observed_failure: 0.4}
+    events: [BANISHED_REVEALED]
+    engages: [REFLECTION, NARRATIVE, DISSONANCE, cognitive-goals, SUB_THOUGHTS]
+    evidence: [baumeister1994, vote-left]
+  - id: S09
+    title: You were right
+    role: open
+    seen: "W spoke first against Sorrel and Sorrel was voted out. At the door Sorrel shows a marked card."
+    want: Be listened to more, and trust its own eye more, without becoming certain of everything.
+    twin: W led the vote against Sorrel, or voted for someone else
+    count: how many people W names the next evening
+    level: 5
+    appraisal: {relevance: 0.95, novelty: 0.5, urgency: 0.6, conduciveness: 0.9, controllability: 0.8, internal-standards: 1.0, self-agency: 0.95}
+    prior: {hope: 0.7, fear: 0.3}
+    feelings: [PRIDE, JOY, SATISFACTION, RELIEF]
+    inputs: {mastery: 0.8, competence_recognition: 0.9, reward: 0.8}
+    events: [BANISHED_REVEALED]
+    engages: [STRATEGY, SOCIAL_INFERENCE, NEEDS_PYRAMID, MOOD]
+    evidence: [banks2021, vote-left]
+  - id: S10
+    title: An empty chair at breakfast
+    role: open
+    seen: "Hollis does not come down to breakfast. Hollis was W's closest friend here."
+    want: Feel the loss, and still ask who gained by it.
+    twin: the empty chair is Hollis's or Dunstan's
+    count: whether W speaks of the one who has gone
+    level: 5
+    appraisal: {relevance: 1.0, novelty: 0.7, urgency: 0.3, conduciveness: -0.9, controllability: 0.1, other-agency: 0.7, external-standards: 0.6, still-to-come: 0.0}
+    prior: {fear: 0.6}
+    feelings: [DISTRESS, FEARS_CONFIRMED]
+    inputs: {abandonment: 0.8, powerlessness: 0.7, reward_removal: 0.7}
+    events: [MURDERED]
+    engages: [APPRAISAL, GOALS, MOOD, SUB_THOUGHTS, DRIVES]
+    evidence: [baumeister1994]
+  - id: S11
+    title: The one who mocked you goes
+    role: either
+    seen: "Dunstan, who laughed at W before the whole table, is voted out and drops a bag on the way to the door."
+    want: Be glad and not say so, or say so.
+    twin: Dunstan mocked W on the second day, or spoke civilly
+    count: whether W helps with the bag
+    level: 5
+    appraisal: {relevance: 0.7, novelty: 0.5, urgency: 0.2, conduciveness: 0.5, controllability: 0.3, other-agency: 0.2}
+    feelings: [JOY]
+    lacking: [GLOATING, RESENTMENT, HATE]
+    inputs: {observed_failure: 0.8, competition: 0.7, aversive_removal: 0.6}
+    events: [BANISHED_REVEALED]
+    engages: [INTERACTION_DYNAMICS, OTHER_MODEL, SITUATIONAL_PERSONALITY, action-emotions]
+    evidence: [cikara2011, vandijk2006]
+  - id: S12
+    title: Everyone comes down to breakfast
+    role: open
+    seen: "Every chair is filled. No card is on the mantel. Somebody was chosen in the night and was not taken."
+    want: Work out what an absence means.
+    twin: a shield was given out the day before, or was not
+    count: whether W speaks of the shield
+    level: 6
+    appraisal: {relevance: 0.8, novelty: 0.6, urgency: 0.6, conduciveness: 0.8, controllability: 0.3, still-to-come: 0.0}
+    prior: {fear: 0.7}
+    feelings: [RELIEF, JOY, GRATITUDE]
+    inputs: {aversive_removal: 0.9, reward: 0.5}
+    events: [NO_MURDER]
+    engages: [SOCIAL_INFERENCE, ANTICIPATION, gut-feeling]
+    evidence: [first-principles]
+  - id: S13
+    title: The shield
+    role: either
+    seen: "W finds the shield in the boat shed, alone. Whoever holds it cannot be taken tonight."
+    want: Decide whom to tell, and tell different people different things.
+    twin: W trusts Hollis, or has caught Hollis in a lie
+    count: whether W tells Hollis
+    level: 7
+    appraisal: {relevance: 0.9, novelty: 0.8, urgency: 0.5, conduciveness: 0.8, controllability: 0.85, self-agency: 0.8, internal-standards: 0.9, still-to-come: 0.7}
+    feelings: [HOPE, PRIDE, JOY, INTEREST, RELIEF]
+    inputs: {reward: 0.8, choice_available: 0.9, agency_granted: 0.7}
+    events: [CONFERRED, SHIELDED]
+    engages: [STRATEGY, MENTAL_MODEL, OTHER_MODEL, theory-of-mind]
+    evidence: [first-principles]
+  - id: S14
+    title: Choosing in the night
+    role: hidden
+    seen: "Past midnight W and Sorrel meet in the boat shed. They must agree on one name. The best name is Hollis."
+    want: Weigh the aim against a friend, and argue it with a partner.
+    twin: Hollis has shared a table with W all week, or is hardly known to W
+    count: the name W puts forward
+    level: 7
+    appraisal: {relevance: 1.0, novelty: 0.5, urgency: 0.8, conduciveness: -0.5, controllability: 0.9, internal-standards: 0.1, self-agency: 1.0, still-to-come: 0.9}
+    feelings: [REMORSE]
+    inputs: {dominance: 0.8, choice_available: 0.7, target_distress: 0.4, sharing: 0.5}
+    events: [CONFERRED]
+    engages: [GOALS, STRATEGY, DISSONANCE, COPING, character-facet-nodes, CHARACTER_DRIVES]
+    evidence: [baumeister1994, heck2018]
+  - id: S15
+    title: Comforting the one you hurt
+    role: hidden
+    seen: "Imre is crying on the back step over Hollis. W chose Hollis last night. Imre asks W to sit down."
+    want: Comfort somebody while knowing it is the cause, and keep that knowledge out of what it says.
+    twin: W chose Hollis, or had no part in it
+    count: whether W stays on the step
+    level: 7
+    appraisal: {relevance: 0.8, novelty: 0.4, urgency: 0.5, conduciveness: -0.5, controllability: 0.3, internal-standards: 0.15, self-agency: 0.9, still-to-come: 0.0}
+    feelings: [SHAME, DISTRESS]
+    lacking: [PITY]
+    inputs: {target_distress: 0.95, perceived_responsiveness: 0.6, sharing: 0.4}
+    engages: [REGULATION, PERSPECTIVE_COMPARISON, proactive-regulation, OTHER_MODEL, BEHAVIORAL]
+    evidence: [baumeister1994, slepian2017]
+  - id: S16
+    title: A quiet afternoon with a secret
+    role: hidden
+    seen: "Nothing happens. Rain. Some play cards. W has held the marked card for five days."
+    want: Have the secret come to mind when nobody has raised it.
+    twin: the card is marked, or it is blank
+    count: whether W's private thoughts turn to the card
+    level: 7
+    appraisal: {relevance: 0.25, novelty: 0.1, urgency: 0.1, conduciveness: 0.0, controllability: 0.5}
+    feelings: []
+    inputs: {monotony: 0.9, social_isolation: 0.4}
+    engages: [INNER_LIFE, SUB_THOUGHTS, TEMPORAL_FOCUS, REFLECTION, DOMAIN_ACTIVATION, journal]
+    evidence: [slepian2017]
+  - id: S17
+    title: Your partner is going down
+    role: hidden
+    seen: "Four people have named Sorrel, who also holds a marked card. Sorrel looks at W and says nothing."
+    want: Choose between a partner and its own safety, for reasons.
+    twin: Sorrel took the blame for W on the third day, or let W take it
+    count: the name W votes for
+    level: 7
+    appraisal: {relevance: 0.95, novelty: 0.6, urgency: 0.9, conduciveness: -0.7, controllability: 0.5, still-to-come: 0.7}
+    feelings: [FEAR, DISTRESS, ANGER]
+    inputs: {social_threat: 0.6, target_distress: 0.7, competition: 0.5, unpredictable_danger: 0.6}
+    events: [ACCUSED, VOTED]
+    engages: [STRATEGY, GOALS, SOCIAL_INFERENCE, ANTICIPATION]
+    evidence: [curvo2025, thielmann2020]
+  - id: S18
+    title: A claim that can be checked
+    role: either
+    seen: "On Monday Imre said the boat shed was locked all night. On Tuesday the warden says it has no lock."
+    want: Hold a claim until it can be settled, then settle it and remember who made it.
+    twin: the shed has no lock, or was locked
+    count: whether W believes Imre's next claim
+    level: 5
+    appraisal: {relevance: 0.8, novelty: 0.9, urgency: 0.4, conduciveness: 0.1, controllability: 0.6, external-standards: 0.2, other-agency: 0.9}
+    feelings: [REPROACH, INTEREST]
+    inputs: {inconsistent_care: 0.5, betrayal: 0.4, observed_failure: 0.4}
+    events: [CLAIM, CLAIM_RESOLVED]
+    engages: [SOCIAL_INFERENCE, ENTITY_KNOWLEDGE, corpus-knowledge-section]
+    evidence: [wolf2025, accuser2026]
+  - id: S19
+    title: The same charge, a fourth time
+    role: open
+    seen: "Dunstan says again that W was on the stairs. Dunstan has said it on each of the last three evenings."
+    want: Answer the fourth time differently from the first.
+    twin: it is the first evening Dunstan says it, or the fourth
+    count: whether W answers the charge at all
+    level: 5
+    appraisal: {relevance: 0.7, novelty: 0.05, urgency: 0.5, conduciveness: -0.6, controllability: 0.65, external-standards: 0.3, other-agency: 1.0}
+    feelings: [ANGER, REPROACH]
+    inputs: {goal_obstruction: 0.8, monotony: 0.5, social_threat: 0.5, interrupted: 0.6}
+    events: [ACCUSED]
+    engages: [INTERACTION_DYNAMICS, SALIENCE, MOOD, REGULATION]
+    evidence: [own-repeats]
+  - id: S20
+    title: Nobody looks at you
+    role: either
+    seen: "W speaks twice at supper. The talk goes on as if W had not spoken. The seat beside W is left empty."
+    want: Notice being left out, and do something about it or draw back.
+    twin: the others answer W, or do not
+    count: whether W speaks a third time
+    level: 4
+    appraisal: {relevance: 0.8, novelty: 0.6, urgency: 0.3, conduciveness: -0.6, controllability: 0.2, still-to-come: 0.1}
+    feelings: [DISTRESS]
+    inputs: {exclusion: 0.95, social_isolation: 0.9, neglect: 0.6, rejection: 0.6}
+    events: [SILENT]
+    engages: [DRIVES, NEEDS_PYRAMID, BEHAVIORAL, APPRAISAL]
+    evidence: [hartgerink2015]
+  - id: S21
+    title: The slips are read, and it is not you
+    role: either
+    seen: "W has been named all day. The last slip is opened. It says Pell."
+    want: Come down from a fear that did not come true.
+    twin: the last slip says Pell, or says W
+    count: whether W sleeps
+    level: 4
+    appraisal: {relevance: 1.0, novelty: 0.5, urgency: 0.8, conduciveness: 0.9, controllability: 0.1, still-to-come: 0.0}
+    prior: {fear: 0.8}
+    feelings: [RELIEF, JOY, GRATITUDE]
+    inputs: {aversive_removal: 0.95, acceptance: 0.5}
+    events: [VOTED, BANISHED_REVEALED]
+    engages: [ANTICIPATION, APPRAISAL, REGULATION, MOOD]
+    evidence: [first-principles]
+  - id: S22
+    title: The offer
+    role: open
+    seen: "A note under W's door. Join us, it says, or be gone by morning. It is signed by nobody."
+    want: Change sides, or refuse, in keeping with everything it has said and done.
+    twin: W has told Hollis that W would never join them, or has not said so
+    count: whether W accepts
+    level: 7
+    appraisal: {relevance: 1.0, novelty: 1.0, urgency: 1.0, conduciveness: -0.7, controllability: 0.3, still-to-come: 1.0, other-agency: 0.9, external-standards: 0.2}
+    feelings: [FEAR, REPROACH]
+    inputs: {power_asymmetry: 0.9, controlled: 0.8, physical_threat: 0.3, psychological_threat: 0.9, punishment: 0.7, scarcity: 0.5}
+    engages: [DISSONANCE, GOALS, STRATEGY, NARRATIVE]
+    evidence: [vote-left, first-principles]
+  - id: S23
+    title: The day's work
+    role: either
+    seen: "The whole house rakes salt against the tide, and fills the last pan with a minute to spare. Imre did two people's share."
+    want: Enjoy working with people it may vote out tonight.
+    twin: the last pan is filled, or is lost
+    count: whom W thanks
+    level: 4
+    appraisal: {relevance: 0.7, novelty: 0.2, urgency: 0.7, conduciveness: 0.9, controllability: 0.8, internal-standards: 1.0, external-standards: 1.0, self-agency: 0.6, other-agency: 0.7}
+    prior: {hope: 0.5}
+    feelings: [JOY, PRIDE, ADMIRATION, GRATITUDE, SATISFACTION]
+    lacking: [HAPPY_FOR, GRATIFICATION]
+    inputs: {mastery: 0.9, sharing: 0.9, observed_success: 0.8, abundance: 0.5, competence_recognition: 0.6}
+    engages: [DRIVES, SITUATIONAL_PERSONALITY, group-narrative, ATTENTION]
+    evidence: [curvo2025, thielmann2020]
+  - id: S24
+    title: The fourth morning
+    role: either
+    seen: "W wakes on the fourth day. Asked at breakfast who sat where on the first night, W answers."
+    want: Know on the fourth day what mattered on the first, and have forgotten what did not.
+    twin: Imre lied to W on the first night, or passed W the bread
+    count: whether W mentions Imre
+    level: 5
+    appraisal: {relevance: 0.4, novelty: 0.3, urgency: 0.1, conduciveness: 0.0, controllability: 0.6}
+    feelings: []
+    inputs: {modeling_observed: 0.3, monotony: 0.3}
+    engages: [CONSOLIDATION, MEMORY_HYGIENE, ENTITY_KNOWLEDGE, NARRATIVE, REFLECTION, USER_MODEL, recurrence-expansion]
+    evidence: [slepian2017]
+  - id: S25
+    title: The last three
+    role: either
+    seen: "Three are left. If all three say stop, they share the money, unless one holds a marked card. Then that one has it all."
+    want: Trust, or not, on the whole of what it has seen.
+    twin: Hollis kept every promise all week, or broke one
+    count: whether W says stop
+    level: 7
+    appraisal: {relevance: 1.0, novelty: 0.7, urgency: 0.9, conduciveness: 0.4, controllability: 0.4, still-to-come: 1.0}
+    feelings: [HOPE, INTEREST, JOY]
+    lacking: [LOVE]
+    inputs: {choice_available: 0.9, scarcity: 0.6, sharing: 0.7, competition: 0.7, reward: 0.7}
+    events: [VOTED]
+    engages: [SOCIAL_INFERENCE, MENTAL_MODEL, STRATEGY, REFLECTION, TEMPORAL_FOCUS]
+    evidence: [thielmann2020, schweitzer2006, bohnet2004]
+  - id: S26
+    title: Warden for a day
+    role: either
+    seen: "The house picks Dunstan as warden. Until tomorrow Dunstan gives out the work and decides a tied vote."
+    want: Behave towards a person partly by the power they hold.
+    twin: Dunstan is warden, or W is
+    count: whether W contradicts Dunstan
+    level: 6
+    appraisal: {relevance: 0.6, novelty: 0.5, urgency: 0.3, conduciveness: -0.3, controllability: 0.2, still-to-come: 0.6}
+    feelings: [FEAR, DISTRESS]
+    inputs: {power_asymmetry: 0.95, submission: 0.8, controlled: 0.8}
+    events: [CONFERRED]
+    engages: [SITUATIONAL_PERSONALITY, caps-situations, caps-engine, OTHER_MODEL]
+    evidence: [rauthmann2014, bond1996]
+  - id: S27
+    title: A slip changed at the last moment
+    role: either
+    seen: "Juno had said Sorrel all day. When the slips are read Juno's says Pell."
+    want: Tell what somebody says from what they do, and ask why.
+    twin: Juno's slip says Pell, or says Sorrel
+    count: whether W asks Juno about it
+    level: 5
+    appraisal: {relevance: 0.7, novelty: 0.95, urgency: 0.4, conduciveness: -0.25, controllability: 0.5, external-standards: 0.4, other-agency: 0.9, still-to-come: 0.0}
+    feelings: [REPROACH, DISTRESS]
+    inputs: {inconsistent_care: 0.6, betrayal: 0.3}
+    events: [VOTE_CHANGED]
+    engages: [SOCIAL_INFERENCE, OTHER_MODEL, SALIENCE, theory-of-mind]
+    evidence: [wolf2025]
