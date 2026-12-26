@@ -101,3 +101,4 @@
 | [2026-12-25-mdp01-same-starting-line.md](2026-12-25-mdp01-same-starting-line.md) | 2026-12-25 | Pipeline terminology alignment and edge extraction gap — naming the five stages, fixing dead code that silently disabled edge extraction |
 | [2026-12-26-mdp01-hardening-the-convergence-loop.md](2026-12-26-mdp01-hardening-the-convergence-loop.md) | 2026-12-26 | Four fixes to the consolidation convergence loop: enrichment mutation tracking, merge detection alias guard, convergence invariant tests, entity resolution normalisation |
 | [2026-12-26-mdp02-stop-asking-llms-how-sure-they-are.md](2026-12-26-mdp02-stop-asking-llms-how-sure-they-are.md) | 2026-12-26 | Replaced LLM confidence self-reports with computable structural evidence in the graduation scorer |
+| [2026-12-26-mdp03-what-you-dont-ask-for.md](2026-12-26-mdp03-what-you-dont-ask-for.md) | 2026-12-26 | BioML developmental dimensions, source text injection, and mode separation spike |

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420">
+  <defs>
+    <style>
+      text { font-family: -apple-system, 'Segoe UI', sans-serif; }
+      .title { font-size: 14px; font-weight: 600; fill: #1a1a2e; }
+      .label { font-size: 11px; fill: #1a1a2e; }
+      .sublabel { font-size: 10px; fill: #666; }
+      .arrow { stroke: #4a5568; stroke-width: 1.5; fill: none; marker-end: url(#arrowhead); }
+      .new { fill: #d4edda; stroke: #28a745; stroke-width: 1.5; rx: 6; }
+      .existing { fill: #e8eaf0; stroke: #6c757d; stroke-width: 1.5; rx: 6; }
+      .prompt { fill: #fff3cd; stroke: #ffc107; stroke-width: 1.5; rx: 6; }
+    </style>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a5568"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="360" y="28" text-anchor="middle" class="title">BioML Generation: What Gets Asked For → What Gets Produced</text>
+
+  <!-- Before column -->
+  <text x="180" y="58" text-anchor="middle" class="title" style="fill:#6c757d">Before</text>
+  <rect x="40" y="70" width="280" height="140" class="prompt"/>
+  <text x="180" y="90" text-anchor="middle" class="label">System Prompt Requests</text>
+  <text x="60" y="115" class="sublabel">1. @period / @event</text>
+  <text x="60" y="132" class="sublabel">2. @goal / @belief / @fear</text>
+  <text x="60" y="149" class="sublabel">3. @reflection</text>
+  <text x="60" y="166" class="sublabel">4. @relationship</text>
+  <text x="60" y="190" class="sublabel" style="fill:#dc3545; font-style:italic">@wound @tension @drive @muse — not requested</text>
+
+  <!-- After column -->
+  <text x="540" y="58" text-anchor="middle" class="title" style="fill:#28a745">After</text>
+  <rect x="400" y="70" width="280" height="175" class="prompt"/>
+  <text x="540" y="90" text-anchor="middle" class="label">System Prompt Requests</text>
+  <text x="420" y="115" class="sublabel">1–7. (same as before)</text>
+  <rect x="410" y="128" width="260" height="105" class="new"/>
+  <text x="420" y="148" class="sublabel" style="fill:#155724; font-weight:600">8.  @wound — formative injuries</text>
+  <text x="420" y="165" class="sublabel" style="fill:#155724; font-weight:600">9.  @tension — unresolved conflicts</text>
+  <text x="420" y="182" class="sublabel" style="fill:#155724; font-weight:600">10. @drive — deep motivational currents</text>
+  <text x="420" y="199" class="sublabel" style="fill:#155724; font-weight:600">11. @muse — sources of inspiration</text>
+  <text x="420" y="222" class="sublabel" style="fill:#155724">+ format rules, user prompt, exhaustiveness</text>
+
+  <!-- Source injection layer -->
+  <rect x="40" y="260" width="280" height="60" class="existing"/>
+  <text x="180" y="285" text-anchor="middle" class="label">LLM Parametric Recall Only</text>
+  <text x="180" y="302" text-anchor="middle" class="sublabel">Over-represents public, famous, institutional</text>
+
+  <rect x="400" y="260" width="280" height="60" class="new"/>
+  <text x="540" y="285" text-anchor="middle" class="label">Parametric Recall + Source Text</text>
+  <text x="540" y="302" text-anchor="middle" class="sublabel">Passages supplement with private, lesser-known</text>
+
+  <!-- Mode separation layer -->
+  <rect x="40" y="345" width="280" height="55" class="existing"/>
+  <text x="180" y="368" text-anchor="middle" class="label">Single LLM Call (whole period)</text>
+  <text x="180" y="385" text-anchor="middle" class="sublabel">Context dilution across many events</text>
+
+  <rect x="400" y="345" width="280" height="55" class="new"/>
+  <text x="540" y="368" text-anchor="middle" class="label">Brief → Fresh Call (one situation)</text>
+  <text x="540" y="385" text-anchor="middle" class="sublabel">Code-assembled brief, full attention budget</text>
+
+  <!-- Arrows -->
+  <path d="M320,140 L400,140" class="arrow"/>
+  <path d="M320,290 L400,290" class="arrow"/>
+  <path d="M320,372 L400,372" class="arrow"/>
+</svg>
