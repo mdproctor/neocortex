@@ -343,6 +343,13 @@ public final class Engine {
     /** How many calls each of the engine's model seams made to the scripted stand-in. */
     public Map<String, Integer> seamCalls() {return seams.calls();}
 
+    /** Every part the engine reports it has, live or not, by the engine's own names. */
+    public Set<String> capabilities() {
+        var names = new java.util.TreeSet<String>();
+        core.capabilityManifest().forEach(c -> names.add(c.name()));
+        return names;
+    }
+
     /** The character's graph, for a test of this package that puts a thing into the engine by hand: no script of the kit does. */
     InMemoryMindMapStore mindMap() {return mindMap;}
 

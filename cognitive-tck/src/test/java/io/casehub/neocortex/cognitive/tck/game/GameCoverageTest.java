@@ -3,12 +3,12 @@ package io.casehub.neocortex.cognitive.tck.game;
 import io.casehub.neocortex.caps.NodeType;
 import io.casehub.neocortex.caps.engine.CapsTopologyLoader;
 import io.casehub.neocortex.cognition.appraisal.ActionReadiness;
-import io.casehub.neocortex.cognition.core.CognitionConfig;
 import io.casehub.neocortex.cognition.coping.CopingStrategy;
 import io.casehub.neocortex.cognition.regulation.EmotionRegulationStrategy;
 import io.casehub.neocortex.cognition.situational.SituationalMode;
 import io.casehub.neocortex.cognitive.EmotionType;
 import io.casehub.neocortex.cognitive.tck.Kit;
+import io.casehub.neocortex.cognitive.tck.engine.Engine;
 import io.casehub.neocortex.social.inference.EventType;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -94,15 +94,21 @@ class GameCoverageTest {
         accounted(nodes, game.situations.stream().flatMap(s -> Game.numbers(s.get("inputs")).keySet().stream()).collect(Collectors.toSet()), Map.of());
     }
 
-    /** The switches come from the engine; the parts wired without a switch are checked by name in {@link #engagedNamesExist}. */
+    /** Against the engine's own manifest: the switches, and the parts wired without one. */
     @Test
     @SuppressWarnings("unchecked")
-    void everySwitchIsEngagedOrTheReasonIsGiven() {
-        var up = claimed("engages");
-        up.addAll(((Map<String, Object>) game.coverage.get("run_wide")).keySet());
-        assertThat(up).containsAll(names(Arrays.asList(CognitionConfig.Subsystem.values())));
-        assertThat(up).doesNotContainAnyElementsOf(not("capabilities").keySet());
+    void everyPartOfTheEngineIsEngagedOrTheReasonIsGiven() {
+        var parts = new Engine("w", Engine.neutral("collaborative", "principled", "measured", "semi-autonomous", "compromising"))
+                .capabilities().stream().map(GameCoverageTest::plain).collect(Collectors.toCollection(TreeSet::new));
+        var up = Stream.concat(claimed("engages").stream(), ((Map<String, Object>) game.coverage.get("run_wide")).keySet().stream())
+                       .map(GameCoverageTest::plain).collect(Collectors.toCollection(TreeSet::new));
+        var excused = new LinkedHashMap<String, Object>();
+        not("capabilities").forEach((k, v) -> excused.put(plain(k), v));
+        accounted(parts, up, excused);
     }
+
+    /** One spelling for the switch {@code MENTAL_MODEL} and the manifest's name for it. */
+    private static String plain(String name) {return name.replaceAll("[^A-Za-z]", "").toLowerCase();}
 
     @Test
     void everySituationRestsOnRecordedEvidence() {
