@@ -413,10 +413,11 @@ class BiomlCompilerTest {
         var doc = BiomlParser.parse(bioml);
         var result = BiomlCompiler.compile(doc, mindMap, memory, TENANT);
 
-        assertNotNull(result.personality(), "Personality should be returned in CompileResult");
-        assertEquals("introvert", result.personality().disposition().get("socialOrient"));
-        assertEquals(65, result.personality().facets().get("anxiousness"));
-        assertEquals("secure-anxious", result.personality().attachment().get("style"));
+        var personality = doc.personality();
+        assertNotNull(personality, "Personality should be parsed from document");
+        assertEquals("introvert", personality.disposition().get("socialOrient"));
+        assertEquals(65, personality.facets().get("anxiousness"));
+        assertEquals("secure-anxious", personality.attachment().get("style"));
     }
 
     @Test
@@ -440,7 +441,7 @@ class BiomlCompilerTest {
                        """;
         var doc = BiomlParser.parse(bioml);
         var result = BiomlCompiler.compile(doc, mindMap, memory, TENANT);
-        var profileJson = PersonalityProfileBuilder.toJson(result.personality());
+        var profileJson = PersonalityProfileBuilder.toJson(doc.personality());
 
         assertNotNull(profileJson);
         assertEquals("introvert", profileJson.path("disposition").path("socialOrient").asText());
@@ -464,7 +465,7 @@ class BiomlCompilerTest {
                        """;
         var doc = BiomlParser.parse(bioml);
         var result = BiomlCompiler.compile(doc, mindMap, memory, TENANT);
-        var profileJson = PersonalityProfileBuilder.toJson(result.personality());
+        var profileJson = PersonalityProfileBuilder.toJson(doc.personality());
 
         var caps = new io.casehub.neocortex.caps.testing.InMemoryCapsEngine();
         var registry = new io.casehub.neocortex.cognitive.index.CognitiveDefaultsRegistry();
@@ -548,4 +549,82 @@ class BiomlCompilerTest {
         assertTrue(anxiousness.isPresent());
         assertEquals(0.80, anxiousness.get().score(), 0.001);
     }
+
+    @Test
+    void compilesThemeBlocksToReflectionMemories() {
+        String bioml = """
+                       @bioml
+                         version: 1
+                         subject: darwin
+                         subject-name: "Charles Darwin"
+                         sources: test
+                       
+                       @wound self-doubt
+                         description: Persistent anxiety about professional adequacy
+                         manifests-in: event:publication-delay, event:illness-episodes
+                         relates: entity:darwin
+                       
+                       @tension faith-vs-science
+                         description: Irreconcilable conflict between religious upbringing and geological evidence
+                         manifests-in: event:coral-reef-theory
+                       
+                       @drive truth-seeking
+                         description: Compulsive need to follow evidence regardless of social cost
+                         relates: entity:darwin, entity:fitzroy
+                       
+                       @muse natural-world
+                         description: Deep aesthetic and intellectual response to biodiversity
+                         manifests-in: event:galapagos-finches
+                       """;
+        var doc    = BiomlParser.parse(bioml);
+        var result = BiomlCompiler.compile(doc, mindMap, memory, TENANT);
+
+        assertEquals(4, result.memories(), "Each theme block should produce one reflection memory");
+
+        var reflections = memory.scan(new MemoryScanRequest(TENANT, "reflection", null, null, 100, null));
+        assertEquals(4, reflections.size());
+
+        assertTrue(reflections.stream().anyMatch(m ->
+                                                         m.text().contains("anxiety about professional adequacy")
+                                                         && m.attributes().getOrDefault("kind", "").equals("wound")));
+        assertTrue(reflections.stream().anyMatch(m ->
+                                                         m.text().contains("Irreconcilable conflict")
+                                                         && m.attributes().getOrDefault("kind", "").equals("tension")));
+        assertTrue(reflections.stream().anyMatch(m ->
+                                                         m.text().contains("follow evidence")
+                                                         && m.attributes().getOrDefault("kind", "").equals("drive")));
+        assertTrue(reflections.stream().anyMatch(m ->
+                                                         m.text().contains("biodiversity")
+                                                         && m.attributes().getOrDefault("kind", "").equals("muse")));
+    }
+
+    @Test
+    void themeBlockPsychProducesAdditionalMemories() {
+        String bioml = """
+                       @bioml
+                         version: 1
+                         subject: darwin
+                         subject-name: "Charles Darwin"
+                         sources: test
+                       
+                       @wound self-doubt
+                         description: Persistent anxiety about professional adequacy
+                         psych
+                           felt: anxious, inadequate
+                           mechanism: rumination, avoidance
+                       """;
+        var doc    = BiomlParser.parse(bioml);
+        var result = BiomlCompiler.compile(doc, mindMap, memory, TENANT);
+
+        assertTrue(result.memories() > 1, "Theme description + psych sub-blocks should produce multiple memories");
+        var moods = memory.scan(new MemoryScanRequest(TENANT, "mood", null, null, 100, null));
+        assertTrue(moods.stream().anyMatch(m -> m.text().contains("anxious")),
+                   "Psych felt should produce mood memory");
+        var mechs = memory.scan(new MemoryScanRequest(TENANT, "reflection", null, null, 100, null));
+        assertTrue(mechs.stream().anyMatch(m ->
+                                                   m.text().contains("rumination") && m.attributes().getOrDefault("kind", "").equals("mechanism")),
+                   "Psych mechanism should produce reflection memory");
+    }
+
+
 }

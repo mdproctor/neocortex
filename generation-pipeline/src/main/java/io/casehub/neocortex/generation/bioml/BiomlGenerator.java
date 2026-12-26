@@ -39,6 +39,22 @@ public class BiomlGenerator {
                                               5. @fear blocks — anxieties and avoidances
                                               6. @reflection blocks — meta-observations and learned patterns
                                               7. @relationship blocks — interpersonal dynamics with psych
+                                              8. @wound blocks — formative injuries, traumas, or losses \
+                                              that shaped the subject's psychology. Include description, \
+                                              manifests-in (events where the wound surfaces), relates \
+                                              (entities involved), and a psych block
+                                              9. @tension blocks — unresolved internal conflicts or \
+                                              contradictions the subject lived with (e.g. faith vs \
+                                              evidence, ambition vs duty). Include description, \
+                                              manifests-in, relates, and psych
+                                              10. @drive blocks — deep motivational currents that \
+                                              persistently directed the subject's choices (e.g. \
+                                              truth-seeking, legacy-building). Include description, \
+                                              manifests-in, relates, and psych
+                                              11. @muse blocks — sources of sustained inspiration, \
+                                              fascination, or aesthetic response that energised the \
+                                              subject's work and identity. Include description, \
+                                              manifests-in, relates, and psych
                                               
                                               BioML format rules:
                                               - @bioml header with version, subject, subject-name, sources
@@ -64,6 +80,11 @@ public class BiomlGenerator {
                                                 - type: relationship-type
                                                 - psych block with felt, pattern, mechanism, trigger
                                                 - description: narrative of the dynamic
+                                              - @wound, @tension, @drive, @muse id
+                                                - description: narrative of the dimension
+                                                - manifests-in: event-refs where it surfaces
+                                                - relates: entity-refs involved
+                                                - psych block with felt, pattern, mechanism
                                               - psych blocks: felt, pattern, mechanism, behavioral, \
                                                 contrast, trigger
                                               - computed sub-blocks: appraisal (key=value), \
@@ -73,12 +94,13 @@ public class BiomlGenerator {
                                               - Reference entities by their inventory id
                                               
                                               Be exhaustive. Include every event, goal, belief, fear, \
-                                              reflection, and relationship you can derive from the \
-                                              inventory and your knowledge of the subject. Do not \
-                                              curate or filter for importance — downstream processing \
-                                              handles relevance ranking and restructuring. Mundane \
-                                              events are still events. Minor relationships still \
-                                              matter. Capture everything.
+                                              reflection, relationship, wound, tension, drive, and \
+                                              muse you can derive from the inventory and your \
+                                              knowledge of the subject. Do not curate or filter \
+                                              for importance — downstream processing handles \
+                                              relevance ranking and restructuring. Mundane events \
+                                              are still events. Minor relationships still matter. \
+                                              Capture everything.
                                               
                                               Respond with valid BioML only — no markdown fences, \
                                               no commentary. Output the BioML document directly.""";
@@ -96,7 +118,8 @@ public class BiomlGenerator {
                             + "DO NOT list entity definitions — they are compiled "
                             + "separately from the inventory. Focus your entire output "
                             + "on events (with participants and psych), goals, beliefs, "
-                            + "fears, reflections, and relationship dynamics.\n\n"
+                            + "fears, reflections, relationship dynamics, and "
+                            + "developmental dimensions (wounds, tensions, drives, muses).\n\n"
                             + "Reference entities by their id from this entity reference list:\n"
                             + condensed;
 

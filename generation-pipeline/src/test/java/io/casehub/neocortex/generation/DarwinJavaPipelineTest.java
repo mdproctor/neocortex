@@ -69,13 +69,15 @@ class DarwinJavaPipelineTest {
         inventoryResult = InventoryCompiler.compile(inventory, mindMap, TENANT);
 
         // Phase 2: BioML cognitive content (both files, if present)
+        io.casehub.neocortex.generation.bioml.BiomlDocument doc1Parsed = null;
+        io.casehub.neocortex.generation.bioml.BiomlDocument doc2Parsed = null;
         if (Files.exists(bioml1Path)) {
-            var doc1 = BiomlParser.parse(Files.readString(bioml1Path));
-            bioml1Result = BiomlCompiler.compile(doc1, mindMap, memory, TENANT);
+            doc1Parsed = BiomlParser.parse(Files.readString(bioml1Path));
+            bioml1Result = BiomlCompiler.compile(doc1Parsed, mindMap, memory, TENANT);
         }
         if (Files.exists(bioml2Path)) {
-            var doc2 = BiomlParser.parse(Files.readString(bioml2Path));
-            bioml2Result = BiomlCompiler.compile(doc2, mindMap, memory, TENANT);
+            doc2Parsed = BiomlParser.parse(Files.readString(bioml2Path));
+            bioml2Result = BiomlCompiler.compile(doc2Parsed, mindMap, memory, TENANT);
         }
 
         totalNodes = mindMap.search(MindMapQuery.of(TENANT, 100_000)).size();
@@ -85,10 +87,10 @@ class DarwinJavaPipelineTest {
 
         // Phase 3: Build personality profile from compiled BioML
         JsonNode personalityJson = null;
-        if (bioml2Result != null && bioml2Result.personality() != null) {
-            personalityJson = PersonalityProfileBuilder.toJson(bioml2Result.personality());
-        } else if (bioml1Result != null && bioml1Result.personality() != null) {
-            personalityJson = PersonalityProfileBuilder.toJson(bioml1Result.personality());
+        if (doc2Parsed != null && doc2Parsed.personality() != null) {
+            personalityJson = PersonalityProfileBuilder.toJson(doc2Parsed.personality());
+        } else if (doc1Parsed != null && doc1Parsed.personality() != null) {
+            personalityJson = PersonalityProfileBuilder.toJson(doc1Parsed.personality());
         }
 
         // Phase 4: Serialize to engram format
