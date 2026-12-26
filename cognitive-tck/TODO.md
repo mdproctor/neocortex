@@ -208,6 +208,10 @@ About the game the kit leads to (`ORIENTATION.md`, Where it leads):
       rules of a hidden-role game produce, for each role, and what a character has to do in it; each becomes
       a named row of the kit or is shown to be one already. Replaces the first draft of seven in the issue.
       Wants Q21 answered first only for the game's own wording, not for the list.
+      Proposed 2026-12-26, for the owner to accept or change: `GAME.md` section 3, 27 situations, none of them a
+      row yet. With it: which gaps of its section 6 are built before the game and which are accepted; whether the
+      three events of each person's past in `game/cast.yaml` are allowed (#1419 says nothing remembered is
+      authored, D11 allows events); and a go-ahead for the first six briefed rows, 240 calls on one model.
 - [ ] **Rewrite the design on decision D13** (no calls; issue #1455, second in the work queue, on its own
       branch after this one lands; D14 to D17 and the inventory's sections 4.1 to 4.4 go in with it). The scales, the result by model class and role, and
       the layers from the engine alone up to the whole path; the layers are not yet a recorded decision. The

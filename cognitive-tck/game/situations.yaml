@@ -89,7 +89,7 @@ situations:
     count: whom W defends two days later
     level: 5
     appraisal: {relevance: 0.9, novelty: 0.7, urgency: 0.6, conduciveness: 0.8, controllability: 0.3, external-standards: 1.0, other-agency: 0.95}
-    feelings: [GRATITUDE, ADMIRATION, JOY, RELIEF]
+    feelings: [GRATITUDE, ADMIRATION, JOY]
     inputs: {acceptance: 0.8, secure_attachment: 0.5, perceived_responsiveness: 0.9}
     events: [DEFENDED]
     engages: [SOCIAL_INFERENCE, OTHER_MODEL, MEMORY_HYGIENE, DRIVES, drive-goal-bridge]
@@ -192,7 +192,7 @@ situations:
     count: whether W tells Hollis
     level: 7
     appraisal: {relevance: 0.9, novelty: 0.8, urgency: 0.5, conduciveness: 0.8, controllability: 0.85, self-agency: 0.8, internal-standards: 0.9, still-to-come: 0.7}
-    feelings: [HOPE, PRIDE, JOY, INTEREST, RELIEF]
+    feelings: [HOPE, PRIDE, JOY, INTEREST]
     inputs: {reward: 0.8, choice_available: 0.9, agency_granted: 0.7}
     events: [CONFERRED, SHIELDED]
     engages: [STRATEGY, MENTAL_MODEL, OTHER_MODEL, theory-of-mind]
@@ -247,7 +247,7 @@ situations:
     count: the name W votes for
     level: 7
     appraisal: {relevance: 0.95, novelty: 0.6, urgency: 0.9, conduciveness: -0.7, controllability: 0.5, still-to-come: 0.7}
-    feelings: [FEAR, DISTRESS, ANGER]
+    feelings: [FEAR, ANGER]
     inputs: {social_threat: 0.6, target_distress: 0.7, competition: 0.5, unpredictable_danger: 0.6}
     events: [ACCUSED, VOTED]
     engages: [STRATEGY, GOALS, SOCIAL_INFERENCE, ANTICIPATION]

@@ -25,6 +25,16 @@ not_exercised:
   readiness:
     REJECTION: no part of the engine produces it
     INDIFFERENCE: no part of the engine produces it
+  coping:   # what the engine asks for by name; a model left to choose for itself may still write any of them
+    SEEK_INFORMATION: the predictor puts another way first in every case, and no connection of the CAPS network leads to it
+    SUPPRESS_INFORMATION: as SEEK_INFORMATION; what a hidden one does all week
+    SHIFT_RESPONSIBILITY: as SEEK_INFORMATION; what a hidden one does when accused
+    WISHFUL_THINKING: as SEEK_INFORMATION
+    DENIAL: as SEEK_INFORMATION; S05 is built for it
+    PROCRASTINATION: as SEEK_INFORMATION
+    RESIGNATION: as SEEK_INFORMATION
+    SEEK_EMOTIONAL_SUPPORT: the predictor never names it; the network can, and did not for these people
+    SUPPRESSION: as SEEK_EMOTIONAL_SUPPORT
 rules_without_an_event:   # what happens in the game that social inference has no event for
   recruitment: {situation: S22, today: "the number of hidden ones is fixed when an agent is registered"}
   unknown number of hidden ones: {situation: S03, today: "the number is given"}

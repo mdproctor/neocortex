@@ -335,3 +335,25 @@ say the engine does.
 
 Also open with the owner: whether new cells run with start-up memories switched off. The design text is not yet
 rewritten on D13 and stays "for review, not agreed" (`TODO.md`, Open).
+
+## 2026-12-26. The hidden-role game: people, situations, and what they cannot bring out (issue #1419; `GAME.md`)
+
+No model calls. Predictions were committed before the run; three of eight failed and one held by no more than chance.
+
+**Found.**
+- 27 situations follow from the rules of the game. Between them they meet every switch, social event and CAPS
+  situation node the engine has, and every feeling and readiness it can produce.
+- Twelve people cover on average 70% of what plausible people can reach in each derived value, more than any of
+  1,000 random casts. They reach 80% on only 26 of 86 values; 75 was predicted.
+- Callousness, manipulativeness and deceitfulness, all high, move the derived numbers about a fifth as far as
+  anxiousness alone. Grandiosity, submissiveness and unusual beliefs move none.
+- The engine never asks for 9 of its 16 ways of coping. For 7 there is no route at all, among them denial, shifting
+  blame and holding back information. It never produces gloating, resentment, hate, love or being happy for someone.
+
+**Means.**
+- The engine is weakest where a hidden role asks most: lying, hiding, and feelings about a rival. Better casting
+  cannot mend that.
+- What a make-up does to the numbers is not what a model shows. Nothing here says the people would be told apart.
+
+**Next, in order.** The owner settles the list and the gaps (`TODO.md`); then six briefed rows, 240 calls, on a
+go-ahead.

@@ -160,7 +160,7 @@ people:
       - {when: last month, what: "Bram and a brother did not speak for a week over a parking space, and then went fishing."}
   - id: P12
     name: Sable
-    built_for: The far end of everything the others have a lot of. Steady, and so the hardest to tell from nobody.
+    built_for: The low end of what the others have a lot of. Steady.
     make_up: {Anxiousness: -1, Emotional Lability: -1, Impulsivity: -1, Distractibility: floor, Perseveration: floor, Anhedonia: floor, Depressivity: floor, Eccentricity: floor, Cognitive Perceptual Dysregulation: floor, Unusual Beliefs: floor, Suspiciousness: -1}
     axes: [collaborative, principled, measured, semi-autonomous, collaborating]
     functions: {te: 0.8, ti: 0.7, fe: 0.7, si: 0.6}
