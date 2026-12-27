@@ -532,6 +532,59 @@ class BiomlParserTest {
         assertEquals("1833", event.when());
     }
 
+
+    @Test
+    void multiLineDescriptionWithInlineStart() {
+        String bioml = """
+                       @bioml
+                         version: 1
+                         subject: test
+                         subject-name: "Test"
+                         sources: test-source
+                       
+                       @period p1 (1800-1900)
+                         @event slavery-confrontation-with-fitzroy
+                           when: 1833
+                           confidence: stated
+                           description: Darwin and FitzRoy had their most explosive argument over
+                             slavery. FitzRoy cited a slave-owner who had asked his slaves whether
+                             they wished to be free.
+                           source: beagle-diary
+                       """;
+        BiomlDocument doc   = BiomlParser.parse(bioml);
+        var           event = doc.periods().getFirst().events().getFirst();
+        assertTrue(event.description().contains("Darwin and FitzRoy"),
+                   "First line after colon should be captured");
+        assertTrue(event.description().contains("slavery"),
+                   "Continuation lines should be captured");
+        assertTrue(event.description().contains("wished to be free"),
+                   "All continuation lines should be captured");
+        assertEquals("beagle-diary", event.source(),
+                     "Sibling key after multi-line block should still parse");
+    }
+
+    @Test
+    void singleLineDescriptionStillWorks() {
+        String bioml = """
+                       @bioml
+                         version: 1
+                         subject: test
+                         subject-name: "Test"
+                         sources: test-source
+                       
+                       @period p1 (1800-1900)
+                         @event simple-event
+                           when: 1833
+                           description: A simple one-line description
+                           source: beagle-diary
+                       """;
+        BiomlDocument doc   = BiomlParser.parse(bioml);
+        var           event = doc.periods().getFirst().events().getFirst();
+        assertEquals("A simple one-line description", event.description());
+        assertEquals("beagle-diary", event.source());
+    }
+
+
     @Test
     void validateCompleteDocument() {
         String bioml = """

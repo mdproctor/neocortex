@@ -554,10 +554,7 @@ public class BiomlParser {
     }
 
     private static String parseMultiLine(ParseContext ctx, Line descLine, String firstValue) {
-        if (!firstValue.isEmpty()) {
-            return firstValue;
-        }
-        var sb            = new StringBuilder();
+        var sb            = new StringBuilder(firstValue);
         int contentIndent = descLine.indent + 2;
         while (ctx.hasMore() && ctx.peek().indent >= contentIndent && !ctx.peek().content.startsWith("@")) {
             if (!sb.isEmpty()) {sb.append("\n");}
