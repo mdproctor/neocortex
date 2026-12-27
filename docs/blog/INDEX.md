@@ -102,3 +102,4 @@
 | [2026-12-26-mdp01-hardening-the-convergence-loop.md](2026-12-26-mdp01-hardening-the-convergence-loop.md) | 2026-12-26 | Four fixes to the consolidation convergence loop: enrichment mutation tracking, merge detection alias guard, convergence invariant tests, entity resolution normalisation |
 | [2026-12-26-mdp02-stop-asking-llms-how-sure-they-are.md](2026-12-26-mdp02-stop-asking-llms-how-sure-they-are.md) | 2026-12-26 | Replaced LLM confidence self-reports with computable structural evidence in the graduation scorer |
 | [2026-12-26-mdp03-what-you-dont-ask-for.md](2026-12-26-mdp03-what-you-dont-ask-for.md) | 2026-12-26 | BioML developmental dimensions, source text injection, and mode separation spike |
+| [2026-12-27-mdp01-the-line-that-ate-the-rest.md](2026-12-27-mdp01-the-line-that-ate-the-rest.md) | 2026-12-27 | BiomlParser.parseMultiLine() silently dropped continuation lines when description text started on the same line as the colon |
