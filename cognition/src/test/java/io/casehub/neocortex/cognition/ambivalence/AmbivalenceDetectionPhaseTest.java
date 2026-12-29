@@ -1,9 +1,9 @@
 package io.casehub.neocortex.cognition.ambivalence;
 
-import io.casehub.neocortex.cognition.dissonance.TensionSnapshot;
-import io.casehub.neocortex.mindmap.NodeInput;
 import io.casehub.neocortex.mindmap.EdgeInput;
+import io.casehub.neocortex.mindmap.NodeInput;
 import io.casehub.neocortex.mindmap.SubgraphInput;
+import io.casehub.neocortex.mindmap.MindMapQuery;
 import io.casehub.neocortex.mindmap.SubgraphTypes;
 import io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore;
 import org.junit.jupiter.api.BeforeEach;
@@ -92,6 +92,122 @@ class AmbivalenceDetectionPhaseTest {
         assertEquals("ambivalence-detection", phase.name());
     }
 
+    @Test
+    void createsEmergentStancesFromConflictingPadSignals() {
+        String subjectId = seedSubjectNode("publishing");
+        seedPadNode("scientific ambition", subjectId, "relates-to", 0.7, 0.8, 0.5);
+        seedPadNode("fear of backlash", subjectId, "relates-to", -0.5, 0.6, -0.3);
+
+        phase.run(TENANT, List.of());
+
+        var snapshots = phase.cachedAmbivalenceSnapshots(AGENT, TENANT);
+        assertEquals(1, snapshots.size());
+        var s = snapshots.getFirst();
+        assertEquals("approach-avoidance", s.tensionType());
+        assertTrue(s.strength() > 0.3);
+    }
+
+    @Test
+    void noEmergentStancesWhenSignalsAgree() {
+        String subjectId = seedSubjectNode("career");
+        seedPadNode("ambition", subjectId, "relates-to", 0.7, 0.5, 0.6);
+        seedPadNode("drive", subjectId, "relates-to", 0.5, 0.4, 0.3);
+
+        phase.run(TENANT, List.of());
+
+        assertTrue(phase.cachedAmbivalenceSnapshots(AGENT, TENANT).isEmpty());
+    }
+
+    @Test
+    void noEmergentStancesWhenBelowThreshold() {
+        String subjectId = seedSubjectNode("hobby");
+        seedPadNode("mild interest", subjectId, "relates-to", 0.1, 0.05, 0.05);
+        seedPadNode("mild annoyance", subjectId, "relates-to", -0.1, 0.05, 0.05);
+
+        phase.run(TENANT, List.of());
+
+        assertTrue(phase.cachedAmbivalenceSnapshots(AGENT, TENANT).isEmpty());
+    }
+
+    @Test
+    void skipsEntitiesWithAuthoredStances() {
+        String subjectId = seedSubjectNode("emma");
+        seedStance("approach", "Deep love", subjectId, 0.8, 0.4, 0.3);
+        seedStance("avoidance", "Religious pain", subjectId, -0.5, 0.5, -0.4);
+        seedPadNode("affection", subjectId, "relates-to", 0.6, 0.3, 0.2);
+        seedPadNode("frustration", subjectId, "relates-to", -0.4, 0.5, -0.2);
+
+        phase.run(TENANT, List.of());
+
+        var snapshots = phase.cachedAmbivalenceSnapshots(AGENT, TENANT);
+        assertEquals(1, snapshots.size());
+    }
+
+    @Test
+    void groupsEmergentSignalsByAgentId() {
+        String subjectId = seedSubjectNode("publishing");
+        seedPadNodeForAgent("agent1 positive", subjectId, "relates-to", 0.7, 0.8, 0.5, AGENT);
+        seedPadNodeForAgent("agent1 negative", subjectId, "relates-to", -0.5, 0.6, -0.3, AGENT);
+        seedPadNodeForAgent("agent2 positive", subjectId, "relates-to", 0.6, 0.4, 0.3, "agent-2");
+
+        phase.run(TENANT, List.of());
+
+        assertFalse(phase.cachedAmbivalenceSnapshots(AGENT, TENANT).isEmpty());
+        assertTrue(phase.cachedAmbivalenceSnapshots("agent-2", TENANT).isEmpty());
+    }
+
+    @Test
+    void skipsNodesWithoutAgentId() {
+        String subjectId = seedSubjectNode("orphan");
+        String nodeId = store.addNode(
+                NodeInput.of("orphan signal", cognitiveSubgraphId)
+                         .withPad(0.7, 0.5, 0.3)
+                         .withProvenance("test"),
+                TENANT);
+        store.addEdge(EdgeInput.of(nodeId, subjectId, "relates-to")
+                               .withProvenance("test"), TENANT);
+
+        phase.run(TENANT, List.of());
+
+        assertTrue(phase.cachedAmbivalenceSnapshots(AGENT, TENANT).isEmpty());
+    }
+
+    @Test
+    void updatesExistingEmergentStancesOnRerun() {
+        String subjectId = seedSubjectNode("publishing");
+        seedPadNode("ambition", subjectId, "relates-to", 0.7, 0.8, 0.5);
+        seedPadNode("fear", subjectId, "relates-to", -0.5, 0.6, -0.3);
+
+        phase.run(TENANT, List.of());
+        int nodeCountAfterFirstRun = store.nodesIn(cognitiveSubgraphId, TENANT).size();
+
+        seedPadNode("more ambition", subjectId, "relates-to", 0.6, 0.7, 0.4);
+        phase.run(TENANT, List.of());
+        int nodeCountAfterSecondRun = store.nodesIn(cognitiveSubgraphId, TENANT).size();
+
+        assertEquals(nodeCountAfterFirstRun + 1, nodeCountAfterSecondRun);
+    }
+
+    @Test
+    void emergentStancePadReflectsWeightedAggregate() {
+        String subjectId = seedSubjectNode("publishing");
+        seedPadNode("strong ambition", subjectId, "relates-to", 0.8, 0.6, 0.4);
+        seedPadNode("mild interest", subjectId, "relates-to", 0.4, 0.2, 0.1);
+        seedPadNode("fear", subjectId, "relates-to", -0.6, 0.5, -0.3);
+
+        phase.run(TENANT, List.of());
+
+        var stances = store.search(MindMapQuery.of(TENANT, 10)
+                                               .withTraits(Set.of(StanceConstants.STANCE_TRAIT, StanceConstants.APPROACH_TRAIT))
+                                               .withPropertyFilter(StanceConstants.AMBIVALENCE_SOURCE_PROP,
+                                                                   StanceConstants.SOURCE_EMERGENT));
+        assertEquals(1, stances.size());
+        var approachStance = stances.getFirst();
+        assertNotNull(approachStance.pleasure());
+        assertTrue(approachStance.pleasure() > 0, "Approach stance should have positive pleasure");
+    }
+
+
     private String seedSubjectNode(String name) {
         return store.addNode(
             NodeInput.of(name, cognitiveSubgraphId)
@@ -117,4 +233,25 @@ class AmbivalenceDetectionPhaseTest {
         store.addEdge(EdgeInput.of(stanceId, subjectId, "evaluates")
             .withProvenance("test"), TENANT);
     }
+
+    private String seedPadNode(String name, String subjectId, String edgeType,
+                               double p, double a, double d) {
+        return seedPadNodeForAgent(name, subjectId, edgeType, p, a, d, AGENT);
+    }
+
+    private String seedPadNodeForAgent(String name, String subjectId, String edgeType,
+                                       double p, double a, double d, String agentId) {
+        var props = Map.of("agent-id", agentId);
+        String nodeId = store.addNode(
+                NodeInput.of(name, cognitiveSubgraphId)
+                         .withPad(p, a, d)
+                         .withProvenance("test")
+                         .withProperties(props),
+                TENANT);
+        store.addEdge(EdgeInput.of(nodeId, subjectId, edgeType)
+                               .withProvenance("test"), TENANT);
+        return nodeId;
+    }
+
+
 }
