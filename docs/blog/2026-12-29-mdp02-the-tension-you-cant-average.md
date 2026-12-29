@@ -5,7 +5,7 @@ date: 2026-12-29
 entry_type: note
 subtype: diary
 projects: [casehubio/neocortex]
-tags: [cognition, graph-model, ambivalence, pad, evaluative-space-model]
+tags: [cognition, graph-model, ambivalence, pad, evaluative-space-model, emergent-detection, consolidation]
 ---
 
 # The Tension You Can't Average
@@ -80,8 +80,22 @@ The issue named three cases. Each maps to a different mechanism:
 
 The third case was never ambivalence. Darwin wasn't torn about slavery — he was firmly against it. The tension was between his moral conviction and his friendship with FitzRoy. That's exactly what `DissonanceDetectionPhase` already handles. The two subsystems complement each other: dissonance for contradictions between beliefs, ambivalence for competing evaluations of the same entity.
 
-## What's Still Ahead
+## Ambivalence the Author Didn't Write
 
-The initial detection phase finds *authored* stance pairs — ambivalence the extraction pipeline identifies from biographical material. Full emergent detection, where the consolidation pipeline discovers ambivalence from conflicting affect signals across accumulated memories, needs cross-subgraph scanning that the current MindMapStore API doesn't make easy. That's a follow-up, not a gap — the structural representation is in place, and the detection algorithm is mechanical once the data is accessible.
+Authored stances are explicit — the extraction pipeline identified them from biographical material and tagged them in BioML. But what about ambivalence nobody wrote down? Darwin's accumulated memories might carry conflicting affect about an entity without anyone having labelled it as ambivalence. If six memories about "publishing" carry positive pleasure and three carry negative pleasure, the tension is in the data. The graph just wasn't looking for it.
 
-There's also the question of how ambivalence resolves. Right now a stance node is static once created. In reality, Darwin's publishing ambivalence resolved — he published. The avoidance stance should decay or be superseded when the approach prevails. That's a consolidation lifecycle concern, and the decay machinery from the dissonance subsystem provides the pattern.
+The emergent detection pass runs after the authored scan, inside the same `AmbivalenceDetectionPhase`. It walks every PAD-carrying node in the cognitive subgraphs, follows its edges to find what entity it connects to, and classifies the signal by pleasure sign: positive is approach, negative is avoidance. Where both sides exceed the threshold for the same entity, it creates emergent stance nodes — same shape as authored ones, but with `ambivalence-source=emergent` and lower confidence.
+
+The concern from the original issue was that cross-subgraph entity resolution would need new API surface. It didn't. `MindMapStore.neighbors()` already crosses subgraph boundaries — an entity in the person subgraph with edges from cognitive nodes is reachable from either side. The query capability was there; the detection logic was what was missing.
+
+![Emergent ambivalence detection flow](images/emergent-ambivalence-flow.svg)
+
+One thing the existing authored scan didn't anticipate: once emergent stances exist in the graph, they look just like authored ones to the next consolidation run. The authored scan was finding its own emergent stances, pairing them, and producing duplicate snapshots. The fix is straightforward — filter by `ambivalence-source` so the authored scan only pairs authored stances and the emergent pass handles everything else.
+
+## Stances That Come and Go
+
+Authored stances are permanent — they represent evaluations from biographical material. Emergent stances are transient. They exist only as long as the underlying affect signals support them.
+
+Each consolidation run re-evaluates: if both approach and avoidance signals still exceed the threshold, the emergent stances are updated with fresh PAD values. If signals converge — all positive or all negative — the opposing stance is superseded. If new opposing signals appear later, it's reinstated. The lifecycle uses the same `supersede`/`reinstate` machinery the graph already has for other node types.
+
+Authored stances always take precedence. If authored stances appear for an entity that already has emergent ones, the emergent stances are superseded — the explicit evaluation wins over the inferred one. Darwin's publishing ambivalence might emerge from accumulated memories, but once the extraction pipeline produces an authored `@tension` block with specific PAD values, the emergent versions step aside.
