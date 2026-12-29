@@ -11,6 +11,7 @@ import io.casehub.neocortex.memory.MemoryDomain;
 import io.casehub.neocortex.memory.MemoryInput;
 import io.casehub.neocortex.memory.Subject;
 import io.casehub.neocortex.mindmap.EdgeInput;
+import io.casehub.neocortex.mindmap.MindMapQuery;
 import io.casehub.neocortex.mindmap.MindMapStore;
 import io.casehub.neocortex.mindmap.NodeInput;
 import io.casehub.neocortex.mindmap.NodeUpdate;
@@ -372,6 +373,22 @@ public class BiomlCompiler {
         props.put("description", pole.description());
         props.put("ambivalence-source", "authored");
         if (ctx.agentId != null) {props.put("agent-id", ctx.agentId);}
+
+        var existingQuery = MindMapQuery.of(ctx.tenantId, 1)
+                                        .withTraits(java.util.Set.of("evaluative-stance", directionTrait))
+                                        .withPropertyFilter("subject-id", subjectNodeId);
+        var existing = ctx.mindMap.search(existingQuery);
+
+        if (!existing.isEmpty()) {
+            String existingId = existing.getFirst().id();
+            ctx.mindMap.updateNode(existingId,
+                                   NodeUpdate.empty()
+                                             .withName(pole.description())
+                                             .withPad(pole.pleasure(), pole.arousal(), pole.dominance())
+                                             .withPropertiesToSet(props),
+                                   ctx.tenantId);
+            return;
+        }
 
         var nodeInput = NodeInput.of(pole.description(), cogSubgraphId)
                                  .withTraits(java.util.Set.of("evaluative-stance", directionTrait))

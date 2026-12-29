@@ -711,4 +711,94 @@ class BiomlCompilerTest {
         assertEquals(1, stances.size(), "Should create only one stance node");
         assertTrue(stances.getFirst().traits().contains("approach"));
     }
+
+    @Test
+    void reimportAmbivalentTensionDoesNotDuplicateStances() {
+        String bioml = """
+                       @bioml
+                         version: 1
+                         subject: darwin
+                         subject-name: "Charles Darwin"
+                         sources: test
+                       
+                       @entity publishing
+                         type: concept
+                         canonical: publishing
+                       
+                       @tension publishing-ambivalence
+                         subject: publishing
+                         approach
+                           description: Scientific ambition
+                           pad: 0.7, 0.8, 0.5
+                         avoidance
+                           description: Fear of backlash
+                           pad: -0.3, 0.6, -0.2
+                       """;
+        var doc = BiomlParser.parse(bioml);
+        BiomlCompiler.compile(doc, mindMap, memory, TENANT);
+        BiomlCompiler.compile(doc, mindMap, memory, TENANT);
+
+        var allNodes = new java.util.ArrayList<io.casehub.neocortex.mindmap.MindMapNode>();
+        for (var sg : mindMap.listSubgraphs(TENANT)) {
+            allNodes.addAll(mindMap.nodesIn(sg.id(), TENANT));
+        }
+
+        var stances = allNodes.stream()
+                              .filter(n -> n.traits().contains("evaluative-stance"))
+                              .toList();
+        assertEquals(2, stances.size(),
+                     "Re-import should update, not duplicate stance nodes; found " + stances.size());
+    }
+
+    @Test
+    void reimportUpdatesStanceDescription() {
+        String bioml1 = """
+                        @bioml
+                          version: 1
+                          subject: darwin
+                          subject-name: "Charles Darwin"
+                          sources: test
+                        
+                        @entity publishing
+                          type: concept
+                          canonical: publishing
+                        
+                        @tension publishing-ambivalence
+                          subject: publishing
+                          approach
+                            description: Original description
+                            pad: 0.5, 0.5, 0.5
+                        """;
+        String bioml2 = """
+                        @bioml
+                          version: 1
+                          subject: darwin
+                          subject-name: "Charles Darwin"
+                          sources: test
+                        
+                        @entity publishing
+                          type: concept
+                          canonical: publishing
+                        
+                        @tension publishing-ambivalence
+                          subject: publishing
+                          approach
+                            description: Updated description
+                            pad: 0.8, 0.7, 0.6
+                        """;
+        BiomlCompiler.compile(BiomlParser.parse(bioml1), mindMap, memory, TENANT);
+        BiomlCompiler.compile(BiomlParser.parse(bioml2), mindMap, memory, TENANT);
+
+        var allNodes = new java.util.ArrayList<io.casehub.neocortex.mindmap.MindMapNode>();
+        for (var sg : mindMap.listSubgraphs(TENANT)) {
+            allNodes.addAll(mindMap.nodesIn(sg.id(), TENANT));
+        }
+
+        var stances = allNodes.stream()
+                              .filter(n -> n.traits().contains("evaluative-stance"))
+                              .toList();
+        assertEquals(1, stances.size(), "Should have exactly one stance after re-import");
+        assertEquals(0.8, stances.getFirst().pleasure(), 0.001, "PAD should be updated");
+    }
+
 }
