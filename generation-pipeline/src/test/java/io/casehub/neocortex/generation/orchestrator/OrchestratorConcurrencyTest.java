@@ -1,7 +1,6 @@
 package io.casehub.neocortex.generation.orchestrator;
 
 import dev.langchain4j.data.message.AiMessage;
-import dev.langchain4j.data.message.UserMessage;
 import dev.langchain4j.model.chat.ChatModel;
 import dev.langchain4j.model.chat.request.ChatRequest;
 import dev.langchain4j.model.chat.response.ChatResponse;
@@ -12,7 +11,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class OrchestratorConcurrencyTest {
 
@@ -156,6 +155,51 @@ class OrchestratorConcurrencyTest {
         assertTrue(l0DiscoveryIdx < l0ProseIdx, "L0 discovery before L0 prose");
         assertTrue(l0ProseIdx < l1DiscoveryIdx, "L0 prose before L1 discovery");
         assertTrue(l1DiscoveryIdx < l2ReflectionIdx, "L1 discovery before L2 discovery");
+    }
+
+
+    @Test
+    void l0DiscoveryCallsRunInParallelAcrossPeriods() {
+        var periods = List.of(
+                BEAGLE,
+                new PeriodSpec("london", java.time.LocalDate.of(1836, 10, 3),
+                               java.time.LocalDate.of(1842, 9, 1), "London years"),
+                new PeriodSpec("down-house", java.time.LocalDate.of(1842, 9, 2),
+                               java.time.LocalDate.of(1859, 11, 23), "Down House"));
+
+        var maxConcurrentDiscovery     = new AtomicInteger(0);
+        var currentConcurrentDiscovery = new AtomicInteger(0);
+
+        ChatModel mock = new ChatModel() {
+            @Override
+            public ChatResponse doChat(ChatRequest request) {
+                String systemText = extractSystem(request);
+                if (systemText.contains("cataloguer of biographical events")) {
+                    int current = currentConcurrentDiscovery.incrementAndGet();
+                    maxConcurrentDiscovery.updateAndGet(max -> Math.max(max, current));
+                    try {Thread.sleep(80);} catch (InterruptedException ignored) {}
+                    currentConcurrentDiscovery.decrementAndGet();
+                    return respond("[{\"id\":\"e1\",\"description\":\"E1\",\"when\":\"1832\",\"participants\":[\"charles-darwin\"],\"confidence\":\"stated\"}]");
+                }
+                if (systemText.contains("@event")) {
+                    return respond(String.format(EVENT_PROSE_TEMPLATE, "e1", "1832", "Event prose"));
+                }
+                if (systemText.contains("cataloguer of")) {
+                    return respond("[]");
+                }
+                return respond("");
+            }
+        };
+
+        long start     = System.currentTimeMillis();
+        var  generator = new OrchestratedBiomlGenerator(mock);
+        generator.generate(INVENTORY, periods, List.of());
+        long elapsed = System.currentTimeMillis() - start;
+
+        assertTrue(maxConcurrentDiscovery.get() >= 2,
+                   "Discovery calls should run concurrently across periods, max was " + maxConcurrentDiscovery.get());
+        assertTrue(elapsed < 400,
+                   "3 discovery calls at 80ms should overlap, not take " + elapsed + "ms");
     }
 
     private static String extractSystem(ChatRequest request) {

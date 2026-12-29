@@ -41,32 +41,60 @@ public class OrchestratedBiomlGenerator {
 
     public String generate(String inventoryJson, List<PeriodSpec> periods, List<Passage> passages) {
         String condensedInventory = InventoryCondenser.condenseWithRelationships(inventoryJson);
-        String subject = extractSubject(inventoryJson);
+        String subject            = extractSubject(inventoryJson);
 
-        // L0: Event discovery + prose
-        var eventFragmentsByPeriod = new HashMap<String, List<String>>();
+        // L0: Event discovery (parallel across periods) + prose (parallel across all events)
         var allEventSkeletons = new ArrayList<EventSkeleton>();
-        var allEventProse = new HashMap<String, String>();
+        var allEventProse     = new HashMap<String, String>();
+        var skeletonsByPeriod = new HashMap<String, List<EventSkeleton>>();
 
-        for (PeriodSpec period : periods) {
-            List<Passage> periodPassages = PassageRouter.forPeriod(passages, period);
-            List<EventSkeleton> skeletons = discoverEvents(condensedInventory, period, periodPassages);
-            allEventSkeletons.addAll(skeletons);
-
-            List<String> fragments = executeProseCallsParallel(
-                    skeletons.stream().map(s -> buildEventBrief(s, inventoryJson, skeletons, passages)).toList(),
-                    "event", subject);
-            var nonNullFragments = new ArrayList<String>();
-            for (int i = 0; i < fragments.size(); i++) {
-                String frag = fragments.get(i);
-                if (frag != null) {
-                    nonNullFragments.add(frag);
-                    if (i < skeletons.size()) {
-                        allEventProse.put(skeletons.get(i).id(), frag);
+        var discoveryFutures = new HashMap<String, CompletableFuture<List<EventSkeleton>>>();
+        var semaphore        = new Semaphore(concurrencyLimit);
+        try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
+            for (PeriodSpec period : periods) {
+                List<Passage> periodPassages = PassageRouter.forPeriod(passages, period);
+                discoveryFutures.put(period.id(), CompletableFuture.supplyAsync(() -> {
+                    semaphore.acquireUninterruptibly();
+                    try {
+                        return discoverEvents(condensedInventory, period, periodPassages);
+                    } finally {
+                        semaphore.release();
                     }
-                }
+                }, executor));
             }
-            eventFragmentsByPeriod.put(period.id(), nonNullFragments);
+
+            for (var entry : discoveryFutures.entrySet()) {
+                List<EventSkeleton> skeletons = entry.getValue().join();
+                skeletonsByPeriod.put(entry.getKey(), skeletons);
+                allEventSkeletons.addAll(skeletons);
+            }
+        }
+
+        // Build all event briefs across all periods, then run prose in one parallel batch
+        var allBriefs            = new ArrayList<ContentBrief>();
+        var briefToSkeletonIndex = new ArrayList<EventSkeleton>();
+        var briefToPeriodId      = new ArrayList<String>();
+        for (PeriodSpec period : periods) {
+            List<EventSkeleton> skeletons = skeletonsByPeriod.getOrDefault(period.id(), List.of());
+            for (EventSkeleton s : skeletons) {
+                allBriefs.add(buildEventBrief(s, inventoryJson, allEventSkeletons, passages));
+                briefToSkeletonIndex.add(s);
+                briefToPeriodId.add(period.id());
+            }
+        }
+
+        List<String> allFragments = executeProseCallsParallel(allBriefs, "event", subject);
+
+        var eventFragmentsByPeriod = new HashMap<String, List<String>>();
+        for (PeriodSpec period : periods) {
+            eventFragmentsByPeriod.put(period.id(), new ArrayList<>());
+        }
+        for (int i = 0; i < allFragments.size(); i++) {
+            String frag = allFragments.get(i);
+            if (frag != null) {
+                eventFragmentsByPeriod.get(briefToPeriodId.get(i)).add(frag);
+                allEventProse.put(briefToSkeletonIndex.get(i).id(), frag);
+            }
         }
 
         String condensedEvents = condenseEvents(allEventSkeletons, allEventProse);
@@ -92,7 +120,7 @@ public class OrchestratedBiomlGenerator {
                 "relationship", subject).stream().filter(Objects::nonNull).toList();
 
         return BiomlMergeAssembler.merge(subject, periods, eventFragmentsByPeriod,
-                cognitiveFragments, reflectionFragments, relationshipFragments);
+                                         cognitiveFragments, reflectionFragments, relationshipFragments);
     }
 
     // --- Discovery calls ---
