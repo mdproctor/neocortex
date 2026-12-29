@@ -1,7 +1,7 @@
 package io.casehub.neocortex.cognition.ambivalence;
 
-import io.casehub.neocortex.cognitive.Confidence;
 import io.casehub.neocortex.cognition.dissonance.TensionSnapshot;
+import io.casehub.neocortex.cognitive.Confidence;
 import io.casehub.neocortex.mindmap.EdgeInput;
 import io.casehub.neocortex.mindmap.MindMapNode;
 import io.casehub.neocortex.mindmap.MindMapQuery;
@@ -43,6 +43,8 @@ public class AmbivalenceDetectionPhase implements ConsolidationPhase {
     public void run(String tenantId, List<String> subgraphPriority) {
         if (!config.enabled()) {return;}
 
+        cache.clear();
+
         var subgraphs = store.listSubgraphs(tenantId);
         var cognitiveSubgraphs = subgraphs.stream()
                                           .filter(sg -> SubgraphTypes.COGNITIVE.equals(sg.type()))
@@ -53,9 +55,11 @@ public class AmbivalenceDetectionPhase implements ConsolidationPhase {
 
         for (var sg : cognitiveSubgraphs) {
             for (var node : store.nodesIn(sg.id(), tenantId)) {
-                if (!node.traits().contains(StanceConstants.STANCE_TRAIT)) {continue;}
+                if (!node.traits().contains(StanceConstants.STANCE_TRAIT)) continue;
+                if (StanceConstants.SOURCE_EMERGENT.equals(
+                        node.property(StanceConstants.AMBIVALENCE_SOURCE_PROP).orElse(null))) continue;
                 var agentId = node.property("agent-id").orElse(null);
-                if (agentId == null) {continue;}
+                if (agentId == null) continue;
                 stancesByAgent.computeIfAbsent(agentId, k -> new ArrayList<>()).add(node);
             }
         }
@@ -74,14 +78,13 @@ public class AmbivalenceDetectionPhase implements ConsolidationPhase {
             }
             var snapshots = detectAmbivalence(stances);
             var cacheKey  = agentId + ":" + tenantId;
-            if (snapshots.isEmpty()) {
-                cache.remove(cacheKey);
-            } else {
+            if (!snapshots.isEmpty()) {
                 cache.put(cacheKey, snapshots);
             }
         }
 
-        detectEmergentAmbivalence(tenantId, cognitiveSubgraphs, authoredSubjectIds);
+        var activeEmergentKeys = detectEmergentAmbivalence(tenantId, cognitiveSubgraphs, authoredSubjectIds);
+        decayConvergedEmergentStances(tenantId, activeEmergentKeys, authoredSubjectIds);
     }
 
     public List<TensionSnapshot> cachedAmbivalenceSnapshots(String agentId, String tenantId) {
@@ -141,7 +144,7 @@ public class AmbivalenceDetectionPhase implements ConsolidationPhase {
         return snapshots;
     }
 
-    void detectEmergentAmbivalence(String tenantId,
+    Set<String> detectEmergentAmbivalence(String tenantId,
                                    List<MindMapSubgraph> cognitiveSubgraphs,
                                    Set<String> authoredSubjectIds) {
         var entitySignals = new LinkedHashMap<String, List<AffectSignal>>();
@@ -174,6 +177,8 @@ public class AmbivalenceDetectionPhase implements ConsolidationPhase {
             }
         }
 
+        var activeEmergentKeys = new HashSet<String>();
+
         for (var entry : entitySignals.entrySet()) {
             var parts      = entry.getKey().split(":", 2);
             var entityId   = parts[0];
@@ -195,6 +200,8 @@ public class AmbivalenceDetectionPhase implements ConsolidationPhase {
             if (approachIntensity < config.minimumSignalThreshold()
                 || avoidanceIntensity < config.minimumSignalThreshold()) {continue;}
 
+            activeEmergentKeys.add(entry.getKey());
+
             createOrUpdateEmergentStances(tenantId, entityId, agentId, entityName,
                                           approachPad, avoidancePad, approach, avoidance, cognitiveSubgraphs.getFirst().id());
 
@@ -211,6 +218,37 @@ public class AmbivalenceDetectionPhase implements ConsolidationPhase {
                     strength,
                     "Approach/avoidance ambivalence toward " + entityName,
                     Map.of(), Map.of()));
+        }
+
+        return activeEmergentKeys;
+    }
+
+    private void decayConvergedEmergentStances(String tenantId,
+                                               Set<String> activeEmergentKeys, Set<String> authoredSubjectIds) {
+        var allEmergent = store.search(MindMapQuery.of(tenantId, 500)
+                                                   .withTraits(Set.of(StanceConstants.STANCE_TRAIT))
+                                                   .withPropertyFilter(StanceConstants.AMBIVALENCE_SOURCE_PROP,
+                                                                       StanceConstants.SOURCE_EMERGENT));
+
+        for (var stance : allEmergent) {
+            var subjectId = stance.property(StanceConstants.SUBJECT_ID_PROP).orElse(null);
+            var agentId   = stance.property("agent-id").orElse(null);
+            if (subjectId == null || agentId == null) {continue;}
+
+            String entityKey = subjectId + ":" + agentId;
+            if (authoredSubjectIds.contains(entityKey)) {
+                String direction = stance.traits().contains(StanceConstants.APPROACH_TRAIT)
+                                   ? "approach" : "avoidance";
+                store.supersede(stance.id(), stance.id(),
+                                "Authored stance takes precedence over emergent " + direction, tenantId);
+                continue;
+            }
+            if (activeEmergentKeys.contains(entityKey)) {continue;}
+
+            String direction = stance.traits().contains(StanceConstants.APPROACH_TRAIT)
+                               ? "approach" : "avoidance";
+            store.supersede(stance.id(), stance.id(),
+                            "Emergent " + direction + " signals converged", tenantId);
         }
     }
 
@@ -236,7 +274,8 @@ public class AmbivalenceDetectionPhase implements ConsolidationPhase {
                                                 .withTraits(Set.of(StanceConstants.STANCE_TRAIT))
                                                 .withPropertyFilter(StanceConstants.AMBIVALENCE_SOURCE_PROP, StanceConstants.SOURCE_EMERGENT)
                                                 .withPropertyFilter(StanceConstants.SUBJECT_ID_PROP, entityId)
-                                                .withPropertyFilter("agent-id", agentId));
+                                                .withPropertyFilter("agent-id", agentId)
+                                                .withIncludeSuperseded(true));
 
         MindMapNode existingApproach = null, existingAvoidance = null;
         for (var node : existing) {
@@ -245,6 +284,8 @@ public class AmbivalenceDetectionPhase implements ConsolidationPhase {
         }
 
         if (existingApproach != null) {
+            var status = store.getSupersessionStatus(existingApproach.id(), tenantId);
+            if (status.superseded()) {store.reinstate(existingApproach.id(), tenantId);}
             store.updateNode(existingApproach.id(), NodeUpdate.empty()
                                                               .withPad(approachPad[0], approachPad[1], approachPad[2])
                                                               .withPropertiesToSet(Map.of("source-node-ids",
@@ -258,6 +299,8 @@ public class AmbivalenceDetectionPhase implements ConsolidationPhase {
         }
 
         if (existingAvoidance != null) {
+            var status = store.getSupersessionStatus(existingAvoidance.id(), tenantId);
+            if (status.superseded()) {store.reinstate(existingAvoidance.id(), tenantId);}
             store.updateNode(existingAvoidance.id(), NodeUpdate.empty()
                                                                .withPad(avoidancePad[0], avoidancePad[1], avoidancePad[2])
                                                                .withPropertiesToSet(Map.of("source-node-ids",

@@ -1,9 +1,9 @@
 package io.casehub.neocortex.cognition.ambivalence;
 
 import io.casehub.neocortex.mindmap.EdgeInput;
+import io.casehub.neocortex.mindmap.MindMapQuery;
 import io.casehub.neocortex.mindmap.NodeInput;
 import io.casehub.neocortex.mindmap.SubgraphInput;
-import io.casehub.neocortex.mindmap.MindMapQuery;
 import io.casehub.neocortex.mindmap.SubgraphTypes;
 import io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore;
 import org.junit.jupiter.api.BeforeEach;
@@ -13,7 +13,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class AmbivalenceDetectionPhaseTest {
 
@@ -205,6 +208,69 @@ class AmbivalenceDetectionPhaseTest {
         var approachStance = stances.getFirst();
         assertNotNull(approachStance.pleasure());
         assertTrue(approachStance.pleasure() > 0, "Approach stance should have positive pleasure");
+    }
+
+    @Test
+    void supersedesEmergentStanceWhenSignalsConverge() {
+        String subjectId = seedSubjectNode("hobby");
+        seedPadNode("enthusiasm", subjectId, "relates-to", 0.7, 0.6, 0.4);
+        String negativeId = seedPadNode("frustration", subjectId, "relates-to", -0.5, 0.5, -0.3);
+
+        phase.run(TENANT, List.of());
+        assertFalse(phase.cachedAmbivalenceSnapshots(AGENT, TENANT).isEmpty());
+
+        store.eraseNode(negativeId, TENANT);
+        phase.run(TENANT, List.of());
+
+        var snapshots = phase.cachedAmbivalenceSnapshots(AGENT, TENANT);
+        assertTrue(snapshots.isEmpty(), "Should have no ambivalence after signals converge");
+
+        var avoidanceStances = store.search(MindMapQuery.of(TENANT, 10)
+                                                        .withTraits(Set.of(StanceConstants.STANCE_TRAIT, StanceConstants.AVOIDANCE_TRAIT))
+                                                        .withPropertyFilter(StanceConstants.AMBIVALENCE_SOURCE_PROP,
+                                                                            StanceConstants.SOURCE_EMERGENT)
+                                                        .withIncludeSuperseded(true));
+        if (!avoidanceStances.isEmpty()) {
+            var status = store.getSupersessionStatus(avoidanceStances.getFirst().id(), TENANT);
+            assertTrue(status.superseded(), "Avoidance stance should be superseded");
+        }
+    }
+
+    @Test
+    void reinstatesEmergentStanceWhenSignalsReturn() {
+        String subjectId = seedSubjectNode("travel");
+        seedPadNode("wanderlust", subjectId, "relates-to", 0.7, 0.6, 0.4);
+        String negativeId = seedPadNode("homesickness", subjectId, "relates-to", -0.5, 0.5, -0.3);
+
+        phase.run(TENANT, List.of());
+        assertFalse(phase.cachedAmbivalenceSnapshots(AGENT, TENANT).isEmpty());
+
+        store.eraseNode(negativeId, TENANT);
+        phase.run(TENANT, List.of());
+        assertTrue(phase.cachedAmbivalenceSnapshots(AGENT, TENANT).isEmpty());
+
+        seedPadNode("travel anxiety", subjectId, "relates-to", -0.6, 0.7, -0.4);
+        phase.run(TENANT, List.of());
+        assertFalse(phase.cachedAmbivalenceSnapshots(AGENT, TENANT).isEmpty(),
+                    "Should have ambivalence again after opposing signals return");
+    }
+
+    @Test
+    void authoredStanceSupersedesExistingEmergent() {
+        String subjectId = seedSubjectNode("work");
+        seedPadNode("ambition", subjectId, "relates-to", 0.7, 0.6, 0.4);
+        seedPadNode("stress", subjectId, "relates-to", -0.5, 0.5, -0.3);
+
+        phase.run(TENANT, List.of());
+        assertFalse(phase.cachedAmbivalenceSnapshots(AGENT, TENANT).isEmpty());
+
+        seedStance("approach", "Career drive", subjectId, 0.8, 0.7, 0.5);
+        seedStance("avoidance", "Work-life strain", subjectId, -0.4, 0.6, -0.3);
+
+        phase.run(TENANT, List.of());
+
+        var snapshots = phase.cachedAmbivalenceSnapshots(AGENT, TENANT);
+        assertEquals(1, snapshots.size(), "Should have exactly one ambivalence (from authored)");
     }
 
 
