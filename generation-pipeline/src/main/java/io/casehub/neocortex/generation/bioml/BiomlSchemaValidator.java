@@ -42,6 +42,12 @@ public class BiomlSchemaValidator {
             "type", "description", "manifests-in", "relates", "evidence-weight",
             "layer", "superseded-by", "replaces");
 
+    private static final Set<String> TENSION_KEYS = Set.of(
+            "subject", "type", "description", "manifests-in", "relates", "evidence-weight",
+            "layer", "superseded-by", "replaces");
+
+    private static final Set<String> POLE_KEYS = Set.of("description", "pad");
+
     private static final Set<String> PERSONALITY_EXACT_KEYS = Set.of(
             "layer", "superseded-by", "replaces");
 
@@ -58,20 +64,22 @@ public class BiomlSchemaValidator {
             "belief", "goal", "fear", "reflection", "relationship");
 
     private static final Set<String> THEME_KINDS = Set.of(
-            "theme", "wound", "tension", "drive", "muse");
+            "theme", "wound", "drive", "muse");
 
     private static Set<String> keysForBlock(String blockType) {
         if (COGNITIVE_KINDS.contains(blockType)) return COGNITIVE_KEYS;
         if (THEME_KINDS.contains(blockType)) return THEME_KEYS;
         return switch (blockType) {
-            case "bioml"        -> HEADER_KEYS;
-            case "entity"       -> ENTITY_KEYS;
-            case "period"       -> PERIOD_KEYS;
-            case "event"        -> EVENT_KEYS;
-            case "participant"  -> PARTICIPANT_KEYS;
-            case "psych"        -> PSYCH_KEYS;
-            case "computed"     -> COMPUTED_KEYS;
-            default             -> null;
+            case "bioml"                   -> HEADER_KEYS;
+            case "entity"                  -> ENTITY_KEYS;
+            case "period"                  -> PERIOD_KEYS;
+            case "event"                   -> EVENT_KEYS;
+            case "participant"             -> PARTICIPANT_KEYS;
+            case "psych"                   -> PSYCH_KEYS;
+            case "computed"                -> COMPUTED_KEYS;
+            case "tension"                 -> TENSION_KEYS;
+            case "approach", "avoidance"   -> POLE_KEYS;
+            default                        -> null;
         };
     }
 
@@ -85,6 +93,7 @@ public class BiomlSchemaValidator {
         var blockStack = new ArrayDeque<BlockContext>();
         boolean inMultiLineDescription = false;
         int multiLineBaseIndent = -1;
+        var tensionState = new java.util.HashMap<Integer, TensionTracker>();
 
         String[] lines = input.split("\n", -1);
         int lastLine = lines.length - 1;
@@ -102,8 +111,15 @@ public class BiomlSchemaValidator {
             String content = raw.substring(indent);
 
             while (!blockStack.isEmpty() && blockStack.peek().indent >= indent) {
-                blockStack.pop();
+                BlockContext popped = blockStack.pop();
                 inMultiLineDescription = false;
+                if (popped.type.equals("tension")) {
+                    TensionTracker tracker = tensionState.remove(popped.indent);
+                    if (tracker != null && tracker.hasPoles && !tracker.hasSubject) {
+                        deviations.add(new Deviation("tension", "subject",
+                                "required when approach/avoidance present", tracker.lineNumber));
+                    }
+                }
             }
 
             if (inMultiLineDescription && indent >= multiLineBaseIndent) {
@@ -116,6 +132,9 @@ public class BiomlSchemaValidator {
                 String marker = content.split("\\s+", 2)[0].substring(1);
                 if (KNOWN_BLOCK_MARKERS.contains(marker)) {
                     blockStack.push(new BlockContext(marker, indent));
+                    if (marker.equals("tension")) {
+                        tensionState.put(indent, new TensionTracker(lineNumber));
+                    }
                 }
                 output.append(raw).append("\n");
                 continue;
@@ -134,6 +153,21 @@ public class BiomlSchemaValidator {
 
             if (content.equals("computed")) {
                 blockStack.push(new BlockContext("computed", indent));
+                output.append(raw).append("\n");
+                continue;
+            }
+
+            if (content.equals("approach") || content.equals("avoidance")) {
+                blockStack.push(new BlockContext(content, indent));
+                if (!blockStack.isEmpty()) {
+                    for (var bc : blockStack) {
+                        if (bc.type.equals("tension")) {
+                            TensionTracker t = tensionState.get(bc.indent);
+                            if (t != null) t.hasPoles = true;
+                            break;
+                        }
+                    }
+                }
                 output.append(raw).append("\n");
                 continue;
             }
@@ -177,12 +211,56 @@ public class BiomlSchemaValidator {
 
             if (isKnownKey(currentBlockType, key)) {
                 output.append(raw).append("\n");
+                if (currentBlockType.equals("tension") && key.equals("subject")) {
+                    for (var bc : blockStack) {
+                        if (bc.type.equals("tension")) {
+                            TensionTracker t = tensionState.get(bc.indent);
+                            if (t != null) t.hasSubject = true;
+                            break;
+                        }
+                    }
+                }
+                if ((currentBlockType.equals("approach") || currentBlockType.equals("avoidance"))
+                        && key.equals("pad")) {
+                    validatePad(value, currentBlockType, lineNumber, deviations);
+                }
             } else {
                 deviations.add(new Deviation(currentBlockType, key, value, lineNumber));
             }
         }
 
+        for (var tracker : tensionState.values()) {
+            if (tracker.hasPoles && !tracker.hasSubject) {
+                deviations.add(new Deviation("tension", "subject",
+                        "required when approach/avoidance present", tracker.lineNumber));
+            }
+        }
+
         return new Result(output.toString(), deviations);
+    }
+
+    private static void validatePad(String value, String blockType, int lineNumber,
+                                     List<Deviation> deviations) {
+        String[] vals = value.split(",\\s*");
+        if (vals.length != 3) {
+            deviations.add(new Deviation(blockType, "pad",
+                    "expected 3 values, got " + vals.length, lineNumber));
+            return;
+        }
+        for (String v : vals) {
+            try {
+                double d = Double.parseDouble(v.trim());
+                if (d < -1.0 || d > 1.0) {
+                    deviations.add(new Deviation(blockType, "pad",
+                            "value " + v.trim() + " outside [-1, 1]", lineNumber));
+                    return;
+                }
+            } catch (NumberFormatException e) {
+                deviations.add(new Deviation(blockType, "pad",
+                        "non-numeric value: " + v.trim(), lineNumber));
+                return;
+            }
+        }
     }
 
     private static boolean isKnownKey(String blockType, String key) {
@@ -199,4 +277,11 @@ public class BiomlSchemaValidator {
     }
 
     private record BlockContext(String type, int indent) {}
+
+    private static class TensionTracker {
+        final int lineNumber;
+        boolean hasSubject;
+        boolean hasPoles;
+        TensionTracker(int lineNumber) { this.lineNumber = lineNumber; }
+    }
 }

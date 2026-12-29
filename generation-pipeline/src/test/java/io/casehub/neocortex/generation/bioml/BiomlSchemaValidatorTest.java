@@ -2,8 +2,6 @@ package io.casehub.neocortex.generation.bioml;
 
 import org.junit.jupiter.api.Test;
 
-import java.util.List;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -584,6 +582,134 @@ class BiomlSchemaValidatorTest {
         var result = BiomlSchemaValidator.validate(input);
         assertEquals(1, result.deviations().size());
         assertEquals(9, result.deviations().getFirst().lineNumber());
+    }
+
+
+    @Test
+    void ambivalentTensionKnownKeysPassThrough() {
+        String input = """
+                       @bioml
+                         version: 1
+                         subject: test
+                         subject-name: "Test"
+                         sources: test-source
+                       
+                       @tension publishing-ambivalence
+                         subject: publishing
+                         approach
+                           description: Scientific ambition
+                           pad: 0.7, 0.8, 0.5
+                         avoidance
+                           description: Fear of backlash
+                           pad: -0.3, 0.6, -0.2
+                       """;
+        var result = BiomlSchemaValidator.validate(input);
+        assertTrue(result.deviations().isEmpty(),
+                   "All ambivalent tension keys should pass: " + result.deviations());
+    }
+
+    @Test
+    void ambivalentTensionUnknownPoleKeyStripped() {
+        String input = """
+                       @bioml
+                         version: 1
+                         subject: test
+                         subject-name: "Test"
+                         sources: test-source
+                       
+                       @tension t1
+                         subject: entity-x
+                         approach
+                           description: Desire
+                           pad: 0.5, 0.5, 0.5
+                           intensity: high
+                       """;
+        var result = BiomlSchemaValidator.validate(input);
+        assertEquals(1, result.deviations().size());
+        assertEquals("approach", result.deviations().getFirst().blockType());
+        assertEquals("intensity", result.deviations().getFirst().fieldName());
+    }
+
+    @Test
+    void ambivalentTensionMissingSubjectReported() {
+        String input = """
+                       @bioml
+                         version: 1
+                         subject: test
+                         subject-name: "Test"
+                         sources: test-source
+                       
+                       @tension no-subject
+                         approach
+                           description: Desire
+                           pad: 0.5, 0.5, 0.5
+                       """;
+        var result = BiomlSchemaValidator.validate(input);
+        assertTrue(result.deviations().stream()
+                         .anyMatch(d -> d.fieldName().equals("subject") && d.value().contains("required")),
+                   "Missing subject on ambivalent tension should be reported: " + result.deviations());
+    }
+
+    @Test
+    void ambivalentTensionPadOutOfRangeReported() {
+        String input = """
+                       @bioml
+                         version: 1
+                         subject: test
+                         subject-name: "Test"
+                         sources: test-source
+                       
+                       @tension t1
+                         subject: entity-x
+                         approach
+                           description: Desire
+                           pad: 1.5, 0.5, -0.5
+                       """;
+        var result = BiomlSchemaValidator.validate(input);
+        assertTrue(result.deviations().stream()
+                         .anyMatch(d -> d.fieldName().equals("pad")),
+                   "PAD value out of [-1,1] should be reported: " + result.deviations());
+    }
+
+    @Test
+    void ambivalentTensionPadWrongCountReported() {
+        String input = """
+                       @bioml
+                         version: 1
+                         subject: test
+                         subject-name: "Test"
+                         sources: test-source
+                       
+                       @tension t1
+                         subject: entity-x
+                         approach
+                           description: Desire
+                           pad: 0.5, 0.5
+                       """;
+        var result = BiomlSchemaValidator.validate(input);
+        assertTrue(result.deviations().stream()
+                         .anyMatch(d -> d.fieldName().equals("pad")),
+                   "PAD with != 3 values should be reported: " + result.deviations());
+    }
+
+    @Test
+    void ambivalentTensionSinglePoleValid() {
+        String input = """
+                       @bioml
+                         version: 1
+                         subject: test
+                         subject-name: "Test"
+                         sources: test-source
+                       
+                       @tension one-sided
+                         subject: entity-x
+                         approach
+                           description: Strong attraction
+                           pad: 0.8, 0.5, 0.3
+                       """;
+        var result = BiomlSchemaValidator.validate(input);
+        assertTrue(result.deviations().isEmpty(),
+                   "Single-pole tension with subject should be valid: " + result.deviations());
     }
 
     private void assertLinePresent(String text, String fragment) {
