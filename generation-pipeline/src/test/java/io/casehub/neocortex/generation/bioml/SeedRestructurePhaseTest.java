@@ -8,7 +8,6 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class SeedRestructurePhaseTest {
@@ -349,6 +348,62 @@ class SeedRestructurePhaseTest {
 
     // --- helpers ---
 
+
+    @Nested
+    class AmbivalentTensionMerge {
+
+        @Test
+        void sameIdTensionsDeduplicated() {
+            var t1 = tension("faith-vs-science", "faith",
+                             new BiomlBlock.AmbivalentTension.Pole("Approach v1", 0.5, 0.5, 0.5),
+                             null);
+            var t2 = tension("faith-vs-science", "faith",
+                             new BiomlBlock.AmbivalentTension.Pole("Approach v2", 0.8, 0.7, 0.6),
+                             new BiomlBlock.AmbivalentTension.Pole("Avoidance v2", -0.3, 0.6, -0.2));
+            var doc1 = docWithTensions(List.of(t1));
+            var doc2 = docWithTensions(List.of(t2));
+
+            var result = SeedRestructurePhase.assembleDocuments(List.of(doc1, doc2));
+
+            assertEquals(1, result.ambivalentTensions().size(),
+                         "Same-id tensions should be deduplicated");
+        }
+
+        @Test
+        void laterTensionOverridesEarlier() {
+            var t1 = tension("faith-vs-science", "faith",
+                             new BiomlBlock.AmbivalentTension.Pole("Original approach", 0.5, 0.5, 0.5),
+                             null);
+            var t2 = tension("faith-vs-science", "faith",
+                             new BiomlBlock.AmbivalentTension.Pole("Updated approach", 0.8, 0.7, 0.6),
+                             new BiomlBlock.AmbivalentTension.Pole("New avoidance", -0.3, 0.6, -0.2));
+            var doc1 = docWithTensions(List.of(t1));
+            var doc2 = docWithTensions(List.of(t2));
+
+            var result = SeedRestructurePhase.assembleDocuments(List.of(doc1, doc2));
+            var merged = result.ambivalentTensions().getFirst();
+
+            assertNotNull(merged.approach());
+            assertEquals("Updated approach", merged.approach().description());
+            assertNotNull(merged.avoidance());
+            assertEquals("New avoidance", merged.avoidance().description());
+        }
+
+        @Test
+        void distinctTensionsPreserved() {
+            var t1 = tension("faith-vs-science", "faith",
+                             new BiomlBlock.AmbivalentTension.Pole("Approach", 0.5, 0.5, 0.5), null);
+            var t2 = tension("career-pull", "career",
+                             new BiomlBlock.AmbivalentTension.Pole("Ambition", 0.8, 0.7, 0.6), null);
+            var doc1 = docWithTensions(List.of(t1));
+            var doc2 = docWithTensions(List.of(t2));
+
+            var result = SeedRestructurePhase.assembleDocuments(List.of(doc1, doc2));
+
+            assertEquals(2, result.ambivalentTensions().size());
+        }
+    }
+
     private static BiomlDocument.Header header() {
         return new BiomlDocument.Header(1, "darwin", "Charles Darwin", List.of("test"), null);
     }
@@ -386,5 +441,15 @@ class SeedRestructurePhaseTest {
     private static BiomlBlock.Theme theme(String kind, String id, String description) {
         return new BiomlBlock.Theme(kind, id, "", description, List.of(), List.of(), "", List.of(),
                 BiomlBlock.BlockMeta.NONE);
+    }
+
+    private static BiomlBlock.AmbivalentTension tension(String id, String subject,
+                                                        BiomlBlock.AmbivalentTension.Pole approach,
+                                                        BiomlBlock.AmbivalentTension.Pole avoidance) {
+        return new BiomlBlock.AmbivalentTension(id, subject, approach, avoidance, BiomlBlock.BlockMeta.NONE);
+    }
+
+    private static BiomlDocument docWithTensions(List<BiomlBlock.AmbivalentTension> tensions) {
+        return new BiomlDocument(header(), List.of(), List.of(), List.of(), List.of(), tensions, null);
     }
 }

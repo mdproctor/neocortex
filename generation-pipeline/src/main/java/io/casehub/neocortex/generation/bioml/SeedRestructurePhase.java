@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Map;
 
 public class SeedRestructurePhase {
 
@@ -40,9 +39,7 @@ public class SeedRestructurePhase {
         var periods = mergePeriodsById(docs);
         var cognitives = mergeCognitivesById(docs);
         var themes = mergeThemesById(docs);
-        var ambivalentTensions = docs.stream()
-                .flatMap(d -> d.ambivalentTensions().stream())
-                .toList();
+        var ambivalentTensions = mergeAmbivalentTensionsById(docs);
         var personality = docs.stream()
                 .map(BiomlDocument::personality)
                 .filter(p -> p != null)
@@ -217,6 +214,22 @@ public class SeedRestructurePhase {
                         : first.description(),
                 List.copyOf(manifestsIn), List.copyOf(relates),
                 first.evidenceWeight(), List.copyOf(psychBlocks), first.meta());
+    }
+
+
+    private static List<BiomlBlock.AmbivalentTension> mergeAmbivalentTensionsById(List<BiomlDocument> docs) {
+        var byId = new LinkedHashMap<String, BiomlBlock.AmbivalentTension>();
+        for (var doc : docs) {
+            for (var t : doc.ambivalentTensions()) {
+                byId.merge(t.id(), t, (existing, incoming) -> new BiomlBlock.AmbivalentTension(
+                        incoming.id(),
+                        incoming.subject().isEmpty() ? existing.subject() : incoming.subject(),
+                        incoming.approach() != null ? incoming.approach() : existing.approach(),
+                        incoming.avoidance() != null ? incoming.avoidance() : existing.avoidance(),
+                        incoming.meta()));
+            }
+        }
+        return List.copyOf(byId.values());
     }
 
     private static String firstNonEmpty(List<String> values) {
