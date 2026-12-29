@@ -4,7 +4,9 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class InventoryCondenserTest {
 
@@ -84,5 +86,33 @@ class InventoryCondenserTest {
         assertEquals(0, entity.path("relationships").size());
         assertTrue(entity.path("aliases").isArray());
         assertEquals(0, entity.path("aliases").size());
+    }
+
+    @Test
+    void retainsSignificanceWhenPresent() throws Exception {
+        String json = """
+                      {"subject": "darwin", "entities": [
+                        {"id": "sulivan", "name": "Bartholomew Sulivan", "type": "PERSON",
+                         "significance": "Close friend from the Beagle voyage",
+                         "confidence": "stated"}
+                      ]}""";
+        String   condensed = InventoryCondenser.condenseWithRelationships(json);
+        JsonNode root      = MAPPER.readTree(condensed);
+        JsonNode entity    = root.path("entities").get(0);
+        assertTrue(entity.has("significance"));
+        assertEquals("Close friend from the Beagle voyage", entity.path("significance").asText());
+        assertFalse(entity.has("confidence"));
+    }
+
+    @Test
+    void omitsSignificanceWhenAbsent() throws Exception {
+        String json = """
+                      {"subject": "darwin", "entities": [
+                        {"id": "darwin", "name": "Charles Darwin", "type": "PERSON"}
+                      ]}""";
+        String   condensed = InventoryCondenser.condenseWithRelationships(json);
+        JsonNode root      = MAPPER.readTree(condensed);
+        JsonNode entity    = root.path("entities").get(0);
+        assertFalse(entity.has("significance"));
     }
 }

@@ -22,6 +22,10 @@ public class InventoryCondenser {
                 e.put("name", entity.get("name").asText());
                 e.put("type", entity.get("type").asText());
 
+                if (entity.has("significance")) {
+                    e.put("significance", entity.get("significance").asText());
+                }
+
                 if (entity.has("aliases") && entity.get("aliases").isArray()) {
                     e.set("aliases", entity.get("aliases").deepCopy());
                 } else {

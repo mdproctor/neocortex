@@ -136,6 +136,51 @@ class BiomlGeneratorTest {
     }
 
 
+    @Test
+    void condenseInventoryRetainsSignificance() {
+        String inventory = """
+                           {"subject": "darwin", "entities": [
+                             {"id": "sulivan", "name": "Bartholomew Sulivan", "type": "person",
+                              "significance": "Close friend from the Beagle voyage",
+                              "confidence": "stated"},
+                             {"id": "london", "name": "London", "type": "place",
+                              "significance": "Where Darwin settled after the voyage",
+                              "confidence": "stated"}
+                           ]}""";
+        String condensed = BiomlGenerator.condenseInventory(inventory);
+        assertTrue(condensed.contains("\"significance\""), "Significance should be retained");
+        assertTrue(condensed.contains("Close friend from the Beagle voyage"));
+        assertTrue(condensed.contains("Where Darwin settled after the voyage"));
+    }
+
+    @Test
+    void condenseInventoryOmitsConfidenceAndAliases() {
+        String inventory = """
+                           {"subject": "darwin", "entities": [
+                             {"id": "sulivan", "name": "Bartholomew Sulivan", "type": "person",
+                              "significance": "Close friend",
+                              "aliases": ["B.J. Sulivan", "Sullivan"],
+                              "confidence": "stated",
+                              "confidence_reason": "well documented"}
+                           ]}""";
+        String condensed = BiomlGenerator.condenseInventory(inventory);
+        assertFalse(condensed.contains("\"confidence\""), "Confidence should be stripped");
+        assertFalse(condensed.contains("\"aliases\""), "Aliases should be stripped");
+        assertFalse(condensed.contains("confidence_reason"), "Confidence reason should be stripped");
+    }
+
+    @Test
+    void condenseInventoryHandlesMissingSignificance() {
+        String inventory = """
+                           {"subject": "darwin", "entities": [
+                             {"id": "darwin", "name": "Charles Darwin", "type": "person"}
+                           ]}""";
+        String condensed = BiomlGenerator.condenseInventory(inventory);
+        assertTrue(condensed.contains("\"darwin\""));
+        assertTrue(condensed.contains("Charles Darwin"));
+        assertFalse(condensed.contains("\"significance\""), "No significance to retain");
+    }
+
     private static ChatModel stubChatModel(java.util.function.Function<ChatRequest, String> handler) {
         return new ChatModel() {
             @Override public ChatResponse doChat(ChatRequest request) {

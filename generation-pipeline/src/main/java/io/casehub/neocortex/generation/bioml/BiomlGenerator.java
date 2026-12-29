@@ -193,6 +193,9 @@ public class BiomlGenerator {
                 e.put("id", entity.get("id").asText());
                 e.put("name", entity.get("name").asText());
                 e.put("type", entity.get("type").asText());
+                if (entity.has("significance")) {
+                    e.put("significance", entity.get("significance").asText());
+                }
                 entities.add(e);
             }
             condensed.set("entities", entities);
