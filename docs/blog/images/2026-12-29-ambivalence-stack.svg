@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 380" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arr2" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#475569" stroke-width="1.5"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="350" y="24" text-anchor="middle" font-size="15" font-weight="600" fill="#1e293b">Ambivalence Cluster: Four Layers of Defence</text>
+
+  <!-- Layer boxes, bottom to top -->
+  <!-- L1: Schema Validator -->
+  <rect x="40" y="290" width="620" height="60" rx="6" fill="#ede9fe" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="60" y="316" font-weight="600" fill="#5b21b6">BiomlSchemaValidator</text>
+  <text x="60" y="336" fill="#6b7280" font-size="11">Rejects: missing subject, bad PAD values, unknown pole keys</text>
+  <text x="560" y="316" fill="#7c3aed" font-size="11" font-weight="500">Parse time</text>
+
+  <!-- L2: Seed Restructure -->
+  <rect x="40" y="210" width="620" height="60" rx="6" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="60" y="236" font-weight="600" fill="#1e40af">SeedRestructurePhase</text>
+  <text x="60" y="256" fill="#6b7280" font-size="11">Deduplicates same-id tensions across scoped documents (last-wins merge)</text>
+  <text x="560" y="236" fill="#2563eb" font-size="11" font-weight="500">Merge time</text>
+
+  <!-- L3: Compiler upsert -->
+  <rect x="40" y="130" width="620" height="60" rx="6" fill="#dcfce7" stroke="#4ade80" stroke-width="1.5"/>
+  <text x="60" y="156" font-weight="600" fill="#166534">BiomlCompiler</text>
+  <text x="60" y="176" fill="#6b7280" font-size="11">Upserts stance nodes by traits + subject-id — no duplicates on re-import</text>
+  <text x="560" y="156" fill="#16a34a" font-size="11" font-weight="500">Compile time</text>
+
+  <!-- L4: Detection phase -->
+  <rect x="40" y="50" width="620" height="60" rx="6" fill="#fef9c3" stroke="#facc15" stroke-width="1.5"/>
+  <text x="60" y="76" font-weight="600" fill="#854d0e">AmbivalenceDetectionPhase</text>
+  <text x="60" y="96" fill="#6b7280" font-size="11">Finds emergent stance pairs at runtime (capstone — next issue)</text>
+  <text x="560" y="76" fill="#a16207" font-size="11" font-weight="500">Runtime</text>
+
+  <!-- Flow arrows -->
+  <line x1="350" y1="290" x2="350" y2="278" stroke="#475569" marker-end="url(#arr2)"/>
+  <line x1="350" y1="210" x2="350" y2="198" stroke="#475569" marker-end="url(#arr2)"/>
+  <line x1="350" y1="130" x2="350" y2="118" stroke="#475569" marker-end="url(#arr2)"/>
+
+  <!-- Labels on arrows -->
+  <text x="362" y="286" fill="#64748b" font-size="10">valid BioML</text>
+  <text x="362" y="206" fill="#64748b" font-size="10">deduplicated</text>
+  <text x="362" y="126" fill="#64748b" font-size="10">unique nodes</text>
+</svg>
