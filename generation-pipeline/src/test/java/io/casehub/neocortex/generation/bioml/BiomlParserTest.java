@@ -725,6 +725,96 @@ class BiomlParserTest {
         assertEquals(1, doc.ambivalentTensions().size());
     }
 
+
+    @Test
+    void periodMultiLineDescription() {
+        String bioml = """
+                       @bioml
+                         version: 1
+                         subject: test
+                         subject-name: "Test"
+                         sources: test-source
+                       
+                       @period beagle-voyage (1831-1836)
+                         role: naturalist
+                         description: Darwin served as naturalist aboard HMS Beagle,
+                           collecting specimens across South America and the
+                           Galápagos Islands.
+                         @event departure
+                           when: 1831
+                       """;
+        BiomlDocument doc    = BiomlParser.parse(bioml);
+        var           period = doc.periods().getFirst();
+        assertTrue(period.description().contains("Darwin served as naturalist"),
+                   "First line should be captured");
+        assertTrue(period.description().contains("Galápagos Islands"),
+                   "Continuation lines should be captured");
+        assertEquals("naturalist", period.role());
+        assertEquals(1, period.events().size());
+    }
+
+    @Test
+    void themeMultiLineDescription() {
+        String bioml = """
+                       @bioml
+                         version: 1
+                         subject: test
+                         subject-name: "Test"
+                         sources: test-source
+                       
+                       @theme intellectual-courage
+                         type: drive
+                         description: Pattern of choosing truth over social comfort,
+                           even when it meant risking friendships and professional
+                           standing in Victorian society.
+                         manifests-in: event:slavery-argument
+                         evidence-weight: strong
+                       """;
+        BiomlDocument doc   = BiomlParser.parse(bioml);
+        var           theme = doc.themes().getFirst();
+        assertTrue(theme.description().contains("Pattern of choosing truth"),
+                   "First line should be captured");
+        assertTrue(theme.description().contains("Victorian society"),
+                   "Continuation lines should be captured");
+        assertEquals(List.of("event:slavery-argument"), theme.manifestsIn());
+        assertEquals("strong", theme.evidenceWeight());
+    }
+
+    @Test
+    void poleMultiLineDescription() {
+        String bioml = """
+                       @bioml
+                         version: 1
+                         subject: test
+                         subject-name: "Test"
+                         sources: test-source
+                       
+                       @tension publishing-ambivalence
+                         subject: publishing
+                         approach
+                           description: Scientific ambition drove Darwin to want
+                             recognition and to establish priority for his theory.
+                           pad: 0.7, 0.8, 0.5
+                         avoidance
+                           description: Fear of backlash from religious establishment
+                             and damage to personal relationships.
+                           pad: -0.3, 0.6, -0.2
+                       """;
+        BiomlDocument doc     = BiomlParser.parse(bioml);
+        var           tension = doc.ambivalentTensions().getFirst();
+        assertTrue(tension.approach().description().contains("Scientific ambition"),
+                   "Approach first line should be captured");
+        assertTrue(tension.approach().description().contains("establish priority"),
+                   "Approach continuation should be captured");
+        assertEquals(0.7, tension.approach().pleasure(), 0.001);
+        assertTrue(tension.avoidance().description().contains("Fear of backlash"),
+                   "Avoidance first line should be captured");
+        assertTrue(tension.avoidance().description().contains("personal relationships"),
+                   "Avoidance continuation should be captured");
+        assertEquals(-0.3, tension.avoidance().pleasure(), 0.001);
+    }
+
+
     private String loadFixture(String name) throws Exception {
         return Files.readString(Path.of("src/test/resources/bioml/" + name));
     }

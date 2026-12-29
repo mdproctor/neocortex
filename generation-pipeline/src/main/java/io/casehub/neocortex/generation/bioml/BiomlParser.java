@@ -292,7 +292,7 @@ public class BiomlParser {
                 String value = valueOf(line.content);
                 switch (key) {
                     case "role" -> role = value;
-                    case "description" -> description = value;
+                    case "description" -> description = parseMultiLine(ctx, line, value);
                     case "layer" -> {
                         try {layer = (int) Double.parseDouble(value);} catch (NumberFormatException ignored) {}
                     }
@@ -528,7 +528,7 @@ public class BiomlParser {
                 String value = valueOf(line.content);
                 switch (key) {
                     case "type" -> themeType = value;
-                    case "description" -> description = value;
+                    case "description" -> description = parseMultiLine(ctx, line, value);
                     case "manifests-in" -> manifestsIn = parseCommaSeparated(value);
                     case "relates" -> relates = parseCommaSeparated(value);
                     case "evidence-weight" -> evidenceWeight = value;
@@ -605,7 +605,7 @@ public class BiomlParser {
             String key   = keyOf(line.content);
             String value = valueOf(line.content);
             switch (key) {
-                case "description" -> description = value;
+                case "description" -> description = parseMultiLine(ctx, line, value);
                 case "pad" -> {
                     String[] vals = value.split(",\\s*");
                     if (vals.length == 3) {
