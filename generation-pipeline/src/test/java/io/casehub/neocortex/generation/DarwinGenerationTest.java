@@ -133,15 +133,15 @@ class DarwinGenerationTest {
         if (apiKey != null && !apiKey.isBlank()) {
             return AnthropicChatModel.builder()
                                      .apiKey(apiKey)
-                                     .modelName("claude-sonnet-4-20250514")
+                                     .modelName("claude-sonnet-4-6")
                                      .maxTokens(8192)
                                      .cacheSystemMessages(true)
                                      .cacheTools(true)
                                      .build();
         }
-        String gcpProject  = System.getenv().getOrDefault("GCP_PROJECT", "itpc-gcp-cp-pe-eng-claude");
-        String gcpLocation = System.getenv().getOrDefault("GCP_LOCATION", "us-east5");
-        String gcpModel    = System.getenv().getOrDefault("GCP_MODEL", "claude-sonnet-4-20250514");
+        String gcpProject  = System.getenv().getOrDefault("ANTHROPIC_VERTEX_PROJECT_ID", "itpc-gcp-cp-pe-eng-claude");
+        String gcpLocation = System.getenv().getOrDefault("CLOUD_ML_REGION", "us-east5");
+        String gcpModel    = System.getenv().getOrDefault("GCP_MODEL", "claude-sonnet-4-6");
         try {
             return io.casehub.platform.agent.vendor.VendorChatModelFactory.create("vertex", java.util.Map.of(
                     "project", gcpProject,
