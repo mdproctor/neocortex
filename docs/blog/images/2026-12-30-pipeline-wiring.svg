@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="system-ui, sans-serif">
+  <style>
+    .stage { fill: #f8f9fa; stroke: #495057; stroke-width: 1.5; rx: 8; }
+    .new { fill: #e8f5e9; stroke: #2e7d32; stroke-width: 2; rx: 8; }
+    .arrow { stroke: #868e96; stroke-width: 1.5; fill: none; marker-end: url(#arrowhead); }
+    .newarrow { stroke: #2e7d32; stroke-width: 2; fill: none; marker-end: url(#greenarrow); }
+    .label { font-size: 13px; fill: #495057; text-anchor: middle; }
+    .title { font-size: 11px; fill: #868e96; text-anchor: middle; font-style: italic; }
+    .heading { font-size: 15px; fill: #212529; font-weight: 600; }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#868e96"/>
+    </marker>
+    <marker id="greenarrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#2e7d32"/>
+    </marker>
+  </defs>
+
+  <!-- Before -->
+  <text x="360" y="30" class="heading" text-anchor="middle">Before: Two Disconnected Paths</text>
+
+  <rect x="40" y="50" width="140" height="45" class="stage"/>
+  <text x="110" y="78" class="label">Orchestrator</text>
+  <text x="110" y="92" class="title">generates BioML</text>
+
+  <text x="220" y="78" class="label" fill="#adb5bd">→ nowhere</text>
+
+  <rect x="340" y="50" width="140" height="45" class="stage"/>
+  <text x="410" y="78" class="label">GenerationPipeline</text>
+  <text x="410" y="92" class="title">extracts from passages</text>
+
+  <rect x="540" y="50" width="140" height="45" class="stage"/>
+  <text x="610" y="78" class="label">BiomlCompiler</text>
+  <text x="610" y="92" class="title">compiles static files</text>
+
+  <!-- After -->
+  <text x="360" y="160" class="heading" text-anchor="middle">After: Authoring → Extraction Wired</text>
+
+  <!-- New flow -->
+  <rect x="30" y="200" width="140" height="50" class="new"/>
+  <text x="100" y="222" class="label" fill="#2e7d32">Orchestrator</text>
+  <text x="100" y="237" class="title" fill="#2e7d32">L0 → L1 → L2</text>
+
+  <path d="M170,225 L210,225" class="newarrow"/>
+
+  <rect x="210" y="200" width="120" height="50" class="new"/>
+  <text x="270" y="222" class="label" fill="#2e7d32">BiomlParser</text>
+  <text x="270" y="237" class="title" fill="#2e7d32">parse BioML text</text>
+
+  <path d="M330,225 L370,225" class="newarrow"/>
+
+  <rect x="370" y="200" width="140" height="50" class="new"/>
+  <text x="440" y="222" class="label" fill="#2e7d32">BiomlCompiler</text>
+  <text x="440" y="237" class="title" fill="#2e7d32">nodes + edges + memories</text>
+
+  <path d="M510,225 L550,225" class="newarrow"/>
+
+  <rect x="550" y="200" width="140" height="50" class="stage"/>
+  <text x="620" y="222" class="label">Gestation</text>
+  <text x="620" y="237" class="title">consolidation passes</text>
+
+  <!-- Enclosing box -->
+  <rect x="20" y="180" width="690" height="85" fill="none" stroke="#2e7d32" stroke-width="1" stroke-dasharray="6,4" rx="10"/>
+  <text x="365" y="280" class="title" fill="#2e7d32">GenerationPipeline.generate(inventoryJson, periods, passages)</text>
+
+  <!-- Existing path still works -->
+  <text x="360" y="320" class="heading" text-anchor="middle">Existing Path: Unchanged</text>
+
+  <rect x="140" y="345" width="140" height="45" class="stage"/>
+  <text x="210" y="373" class="label">List&lt;Passage&gt;</text>
+
+  <path d="M280,367 L340,367" class="arrow"/>
+
+  <rect x="340" y="345" width="180" height="45" class="stage"/>
+  <text x="430" y="367" class="label">MindMapExtractor</text>
+  <text x="430" y="381" class="title">LLM extraction from prose</text>
+
+  <rect x="20" y="330" width="690" height="75" fill="none" stroke="#868e96" stroke-width="1" stroke-dasharray="6,4" rx="10"/>
+  <text x="365" y="418" class="title">GenerationPipeline.generate(passages)</text>
+</svg>

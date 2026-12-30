@@ -4,6 +4,9 @@ import io.casehub.neocortex.caps.CapsEngine;
 import io.casehub.neocortex.caps.SituationClassifier;
 import io.casehub.neocortex.cognition.progress.PipelineProgress;
 import io.casehub.neocortex.cognitive.index.CognitiveDefaultsRegistry;
+import io.casehub.neocortex.generation.bioml.BiomlCompiler;
+import io.casehub.neocortex.generation.bioml.BiomlParser;
+import io.casehub.neocortex.generation.orchestrator.OrchestratedBiomlGenerator;
 import io.casehub.neocortex.memory.CaseMemoryStore;
 import io.casehub.neocortex.memory.MemoryDomain;
 import io.casehub.neocortex.memory.MemoryInput;
@@ -40,6 +43,7 @@ public class GenerationPipeline {
     private static final Logger LOG = Logger.getLogger(
             GenerationPipeline.class.getName());
 
+    private final OrchestratedBiomlGenerator orchestrator;
     private final MindMapStore mindMap;
     private final CaseMemoryStore memory;
     private final CapsEngine caps;
@@ -59,15 +63,30 @@ public class GenerationPipeline {
             CognitiveDefaultsRegistry registry,
             GenerationConfig config,
             PipelineProgress progress) {
-        this.mindMap    = mindMap;
-        this.memory     = memory;
-        this.caps       = caps;
-        this.classifier = classifier;
-        this.extractor  = extractor;
-        this.registry   = registry;
-        this.config     = config;
-        this.progress   = progress != null ? progress : PipelineProgress.NOOP;
+        this(null, mindMap, memory, caps, classifier, extractor, registry, config, progress);
     }
+
+    public GenerationPipeline(
+            OrchestratedBiomlGenerator orchestrator,
+            MindMapStore mindMap,
+            CaseMemoryStore memory,
+            CapsEngine caps,
+            SituationClassifier classifier,
+            MindMapExtractor extractor,
+            CognitiveDefaultsRegistry registry,
+            GenerationConfig config,
+            PipelineProgress progress) {
+        this.orchestrator = orchestrator;
+        this.mindMap      = mindMap;
+        this.memory       = memory;
+        this.caps         = caps;
+        this.classifier   = classifier;
+        this.extractor    = extractor;
+        this.registry     = registry;
+        this.config       = config;
+        this.progress     = progress != null ? progress : PipelineProgress.NOOP;
+    }
+
 
     public GenerationResult generate(List<Passage> passages) {
         String tenantId = config.tenantId();
@@ -165,6 +184,34 @@ public class GenerationPipeline {
 
         return new GenerationResult(
                 passages.size(), entities, edges, memories,
+                merges, personalityDerived);
+    }
+
+    /**
+     * Authoring + Extraction path: generates BioML via the orchestrator,
+     * then compiles it mechanically into the mind map and memory store.
+     */
+    public GenerationResult generate(String inventoryJson, List<PeriodSpec> periods, List<Passage> passages) {
+        if (orchestrator == null) {
+            throw new IllegalStateException("Authoring path requires an OrchestratedBiomlGenerator");
+        }
+
+        String tenantId = config.tenantId();
+        createSubgraphs(tenantId);
+
+        String bioml    = orchestrator.generate(inventoryJson, periods, passages);
+        var    doc      = BiomlParser.parse(bioml);
+        var    compiled = BiomlCompiler.compile(doc, mindMap, memory, tenantId, registry, config.agentId());
+
+        boolean personalityDerived = compiled.personalityDerived() || derivePersonality(tenantId);
+
+        int merges = 0;
+        if (config.gestationEnabled()) {
+            merges = runGestation(tenantId);
+        }
+
+        return new GenerationResult(
+                0, compiled.nodes(), compiled.edges(), compiled.memories(),
                 merges, personalityDerived);
     }
 
