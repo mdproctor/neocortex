@@ -176,4 +176,12 @@ public static SurfacingAggregationPhase surfacingAggregation(
         return new GoalRecognitionPhase(store, memory, recognizer);
     }
 
+    public static io.casehub.neocortex.mindmap.intelligence.consolidation.trajectory.TrajectorySynthesisPhase trajectorySynthesis(
+            CaseMemoryStore memory, MindMapStore mindMap,
+            io.casehub.neocortex.mindmap.intelligence.consolidation.trajectory.TrajectorySynthesisConfig config,
+            io.casehub.neocortex.memory.Subject subject) {
+        return new io.casehub.neocortex.mindmap.intelligence.consolidation.trajectory.TrajectorySynthesisPhase(memory, mindMap, config, subject);
+    }
+
+
 }

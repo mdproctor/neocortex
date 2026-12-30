@@ -345,6 +345,9 @@ public class GenerationPipeline {
         var inspection         = InceptionConsolidationFactory.qualityInspection(mindMap, memory);
         inspection.setConcernWriter(concernWriter);
         var remediation = InceptionConsolidationFactory.qualityRemediation(inspection, mindMap, extractor, concernWriter);
+        var trajectoryConfig = io.casehub.neocortex.mindmap.intelligence.consolidation.trajectory.TrajectorySynthesisConfig.defaults();
+        var trajectorySynthesis = InceptionConsolidationFactory.trajectorySynthesis(
+                memory, mindMap, trajectoryConfig, Subject.of("person", config.subjectName()));
 
         List<ConsolidationPhase> phases = List.of(
                 accessFrequency,         // @Priority(10)
@@ -375,7 +378,8 @@ public class GenerationPipeline {
                 goalRecognition,         // @Priority(310)
                 concernApplication,      // @Priority(340)
                 inspection,              // @Priority(360)
-                remediation);            // @Priority(370)
+                remediation,             // @Priority(370)
+                trajectorySynthesis);    // @Priority(380)
 
         for (int pass = 0; pass < config.consolidationPasses(); pass++) {
             try (var gestation = progress.beginStage("gestation",
