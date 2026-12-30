@@ -1,8 +1,5 @@
-package io.casehub.neocortex.cognition.psyche.scoring;
+package io.casehub.neocortex.mindmap.intelligence.scoring;
 
-import io.casehub.neocortex.caps.testing.InMemoryCapsEngine;
-import io.casehub.neocortex.cognitive.index.CognitiveDefaultsRegistry;
-import io.casehub.neocortex.cognition.psyche.review.StoreContext;
 import io.casehub.neocortex.memory.MemoryDomain;
 import io.casehub.neocortex.memory.MemoryInput;
 import io.casehub.neocortex.memory.Subject;
@@ -30,15 +27,13 @@ class AffectDimensionsTest {
     };
 
     private InMemoryMemoryStore memoryStore;
-    private StoreContext ctx;
+    private ScoringContext ctx;
 
     @BeforeEach
     void setUp() {
         memoryStore = new InMemoryMemoryStore(PRINCIPAL);
         var mindMapStore = new InMemoryMindMapStore();
-        var capsEngine = new InMemoryCapsEngine();
-        ctx = new StoreContext(mindMapStore, memoryStore, capsEngine,
-                new CognitiveDefaultsRegistry(), TENANT);
+        ctx = new ScoringContext(mindMapStore, memoryStore, TENANT);
     }
 
     private void storeExperience(String text, Map<String, String> attrs,

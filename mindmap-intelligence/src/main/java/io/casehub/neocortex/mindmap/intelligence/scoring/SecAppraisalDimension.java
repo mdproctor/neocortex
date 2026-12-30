@@ -23,6 +23,6 @@ final class SecAppraisalDimension implements ConnectomeDimension {
         double pct = (double) count / total;
         return new DimensionScore("sec_appraisal", ScoringHelper.gradeOrNone(count, pct, 0.60, 0.30),
                 count, total, pct,
-                count + "/" + total + " experience memories have SEC appraisal");
+                count + "/" + total + " experience memories have appraisal dimensions");
     }
 }

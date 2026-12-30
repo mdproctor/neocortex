@@ -1,8 +1,5 @@
-package io.casehub.neocortex.cognition.psyche.scoring;
+package io.casehub.neocortex.mindmap.intelligence.scoring;
 
-import io.casehub.neocortex.caps.testing.InMemoryCapsEngine;
-import io.casehub.neocortex.cognitive.index.CognitiveDefaultsRegistry;
-import io.casehub.neocortex.cognition.psyche.review.StoreContext;
 import io.casehub.neocortex.memory.MemoryDomain;
 import io.casehub.neocortex.memory.MemoryInput;
 import io.casehub.neocortex.memory.Subject;
@@ -35,15 +32,14 @@ class ConnectomeScorerTest {
 
     private InMemoryMemoryStore memoryStore;
     private InMemoryMindMapStore mindMapStore;
-    private StoreContext ctx;
+    private ScoringContext ctx;
     private ConnectomeScorer scorer;
 
     @BeforeEach
     void setUp() {
         memoryStore = new InMemoryMemoryStore(PRINCIPAL);
         mindMapStore = new InMemoryMindMapStore();
-        ctx = new StoreContext(mindMapStore, memoryStore, new InMemoryCapsEngine(),
-                new CognitiveDefaultsRegistry(), TENANT);
+        ctx = new ScoringContext(mindMapStore, memoryStore, TENANT);
         scorer = new ConnectomeScorer();
     }
 

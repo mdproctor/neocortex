@@ -3,10 +3,15 @@ package io.casehub.neocortex.cognition.psyche.scoring;
 import io.casehub.neocortex.caps.testing.InMemoryCapsEngine;
 import io.casehub.neocortex.cognitive.index.CognitiveDefaultsRegistry;
 import io.casehub.neocortex.cognition.psyche.InceptionPipeline;
-import io.casehub.neocortex.cognition.psyche.review.StoreContext;
 import io.casehub.neocortex.memory.inmem.InMemoryMemoryStore;
 import io.casehub.neocortex.memory.seeding.engram.ImportConfig;
 import io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore;
+import io.casehub.neocortex.mindmap.intelligence.scoring.ComparisonMatrix;
+import io.casehub.neocortex.mindmap.intelligence.scoring.ConnectomeReport;
+import io.casehub.neocortex.mindmap.intelligence.scoring.ConnectomeScorer;
+import io.casehub.neocortex.mindmap.intelligence.scoring.ReportSummary;
+import io.casehub.neocortex.mindmap.intelligence.scoring.RichnessGrade;
+import io.casehub.neocortex.mindmap.intelligence.scoring.ScoringContext;
 import io.casehub.platform.api.identity.CurrentPrincipal;
 
 import java.io.FileInputStream;
@@ -70,7 +75,7 @@ public final class ConnectomeComparison {
                 continue;
             }
 
-            var ctx = new StoreContext(mindMap, memory, caps, registry, tenantId);
+            var ctx = new ScoringContext(mindMap, memory, tenantId);
             var report = scorer.score(ctx, subjectName);
 
             subjects.add(subjectName);

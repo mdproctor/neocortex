@@ -40,6 +40,6 @@ final class OccEmotionsDimension implements ConnectomeDimension {
             grade = RichnessGrade.THIN;
         }
         return new DimensionScore("occ_emotions", grade, typeCount, total, coverage,
-                typeCount + " distinct OCC types across " + memsWithOcc + "/" + total + " memories");
+                typeCount + " distinct emotion types across " + memsWithOcc + "/" + total + " memories");
     }
 }

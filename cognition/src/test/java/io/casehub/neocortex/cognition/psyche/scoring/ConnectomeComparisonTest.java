@@ -1,6 +1,7 @@
 package io.casehub.neocortex.cognition.psyche.scoring;
 
 import io.casehub.neocortex.cognitive.index.CognitiveDefaultsRegistry;
+import io.casehub.neocortex.mindmap.intelligence.scoring.ComparisonMatrix;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 
