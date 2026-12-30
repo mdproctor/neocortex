@@ -99,3 +99,20 @@ issue captures the pipeline-wide vision: per-stage configuration objects, settin
 recorded alongside output, and the ability to run experiments on shorter datasets
 — select passages or specific periods of a subject's life — to test different
 configurations cheaply before committing to a full run.
+
+## What review caught
+
+The implementation landed as designed — all eight extractors, the config
+recording, the keyword-scanning fallback for unstructured types. Review found
+one real bug: trajectory synthesis was wired inside the consolidation loop,
+which runs three passes. Memories are append-only. Three passes, three copies
+of every trajectory. The fix was to run it once after the loop converges,
+which is what the spec intended anyway — read the final enriched state, not
+participate in convergence.
+
+Review also caught a naming mismatch: the extractor stored
+`trajectory-type=relationships` but `TrajectoryImportPhase` normalises the
+Python equivalent to `relationship-trajectories`. A consumer filtering by type
+would see one but not the other. Small fix, the kind of thing that only
+surfaces when you check consistency across two codepaths that produce the same
+data shape.
