@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#666"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, sans-serif; font-size: 13px; fill: #333; }
+      .title { font-size: 11px; font-weight: bold; fill: #666; text-transform: uppercase; letter-spacing: 1px; }
+      .label { font-size: 12px; fill: #555; }
+      .strike { text-decoration: line-through; fill: #999; }
+    </style>
+  </defs>
+
+  <!-- Before -->
+  <text x="170" y="20" text-anchor="middle" class="title">Before</text>
+
+  <!-- cognition module -->
+  <rect x="20" y="35" width="300" height="130" rx="8" fill="#f0f4ff" stroke="#8899cc" stroke-width="1.5"/>
+  <text x="170" y="55" text-anchor="middle" font-weight="bold">cognition</text>
+  <rect x="40" y="65" width="260" height="45" rx="4" fill="#dde4f0" stroke="#8899cc"/>
+  <text x="170" y="82" text-anchor="middle" font-size="12">psyche/scoring/</text>
+  <text x="170" y="98" text-anchor="middle" font-size="11" fill="#666">ConnectomeScorer + 15 dimensions</text>
+  <rect x="40" y="118" width="260" height="38" rx="4" fill="#e8ecf4" stroke="#8899cc"/>
+  <text x="170" y="135" text-anchor="middle" font-size="11" fill="#666">StoreContext(MindMap, Memory,</text>
+  <text x="170" y="148" text-anchor="middle" font-size="11" fill="#c44">CapsEngine, CogDefaults, tenantId)</text>
+
+  <!-- generation-pipeline -->
+  <rect x="20" y="180" width="300" height="55" rx="8" fill="#fff0f0" stroke="#cc8888" stroke-width="1.5"/>
+  <text x="170" y="200" text-anchor="middle" font-weight="bold">generation-pipeline</text>
+  <text x="170" y="218" text-anchor="middle" font-size="11" fill="#999">no scoring</text>
+
+  <!-- X between them -->
+  <text x="170" y="175" text-anchor="middle" font-size="18" fill="#c44">✗ no dependency</text>
+
+  <!-- After -->
+  <text x="540" y="20" text-anchor="middle" class="title">After</text>
+
+  <!-- mindmap-intelligence -->
+  <rect x="390" y="35" width="310" height="130" rx="8" fill="#f0fff4" stroke="#88cc99" stroke-width="1.5"/>
+  <text x="545" y="55" text-anchor="middle" font-weight="bold">mindmap-intelligence</text>
+  <rect x="410" y="65" width="270" height="45" rx="4" fill="#ddf0e4" stroke="#88cc99"/>
+  <text x="545" y="82" text-anchor="middle" font-size="12">scoring/</text>
+  <text x="545" y="98" text-anchor="middle" font-size="11" fill="#666">ConnectomeScorer + 15 dimensions</text>
+  <rect x="410" y="118" width="270" height="38" rx="4" fill="#e8f4ec" stroke="#88cc99"/>
+  <text x="545" y="135" text-anchor="middle" font-size="11" fill="#666">ScoringContext(MindMap, Memory,</text>
+  <text x="545" y="148" text-anchor="middle" font-size="11" fill="#2a2">tenantId) — 3 fields only</text>
+
+  <!-- generation-pipeline -->
+  <rect x="390" y="210" width="310" height="80" rx="8" fill="#f0fff4" stroke="#88cc99" stroke-width="1.5"/>
+  <text x="545" y="230" text-anchor="middle" font-weight="bold">generation-pipeline</text>
+  <text x="545" y="250" text-anchor="middle" font-size="11" fill="#2a2">calls ConnectomeScorer post-gestation</text>
+  <text x="545" y="268" text-anchor="middle" font-size="11" fill="#2a2">→ ConnectomeReport in GenerationResult</text>
+
+  <!-- Arrow -->
+  <line x1="545" y1="168" x2="545" y2="205" stroke="#666" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="560" y="192" class="label">depends on</text>
+
+  <!-- Dropped fields callout -->
+  <rect x="390" y="290" width="310" height="25" rx="4" fill="#fff8e0" stroke="#ccaa44"/>
+  <text x="545" y="307" text-anchor="middle" font-size="11" fill="#886600">CapsEngine + CogDefaults: unused → dropped</text>
+</svg>
