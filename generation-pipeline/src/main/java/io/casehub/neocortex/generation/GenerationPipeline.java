@@ -16,7 +16,6 @@ import io.casehub.neocortex.mindmap.SubgraphInput;
 import io.casehub.neocortex.mindmap.SubgraphTypes;
 import io.casehub.neocortex.mindmap.intelligence.MindMapExtractor;
 import io.casehub.neocortex.mindmap.intelligence.MindMapNameTrieProvider;
-import io.casehub.neocortex.mindmap.intelligence.consolidation.BehavioralSynthesisPhase;
 import io.casehub.neocortex.mindmap.intelligence.consolidation.ConsolidationPhase;
 import io.casehub.neocortex.mindmap.intelligence.consolidation.InceptionConsolidationFactory;
 
@@ -309,29 +308,71 @@ public class GenerationPipeline {
     }
 
     private int runGestation(String tenantId) {
-        var retokenise      = InceptionConsolidationFactory.retokenisation(memory, mindMap);
-        var accessFrequency = InceptionConsolidationFactory.accessFrequency(mindMap);
-        var surfacing       = InceptionConsolidationFactory.surfacingAggregation(mindMap, memory);
-        var experience      = InceptionConsolidationFactory.experienceConsolidation(memory, mindMap);
-        var subThought      = InceptionConsolidationFactory.subThoughtConsolidation(memory, mindMap);
-        var behavioural     = new BehavioralSynthesisPhase(mindMap, caps, classifier, 50);
-        var merge           = InceptionConsolidationFactory.mergeDetection(mindMap);
-        var recurring       = InceptionConsolidationFactory.recurringThought(memory, mindMap);
-        var schema          = InceptionConsolidationFactory.schemaDiscovery(mindMap);
-        var contradiction   = InceptionConsolidationFactory.contradictionResolution(mindMap);
-        var enrichment      = InceptionConsolidationFactory.knowledgeEnrichment(mindMap, extractor);
-        var calibration     = InceptionConsolidationFactory.confidenceCalibration(mindMap, memory);
-        var inspection      = InceptionConsolidationFactory.qualityInspection(mindMap, memory);
-        var remediation     = InceptionConsolidationFactory.qualityRemediation(inspection, mindMap, extractor);
-        var goalResolution  = InceptionConsolidationFactory.goalResolution(mindMap);
-        var goalAffect      = InceptionConsolidationFactory.goalAffect(mindMap);
-        var goalPriority    = InceptionConsolidationFactory.goalPrioritization(mindMap);
+        var accessFrequency      = InceptionConsolidationFactory.accessFrequency(mindMap);
+        var retokenise           = InceptionConsolidationFactory.retokenisation(memory, mindMap);
+        var surfacing            = InceptionConsolidationFactory.surfacingAggregation(mindMap, memory);
+        var experience           = InceptionConsolidationFactory.experienceConsolidation(memory, mindMap);
+        var subThought           = InceptionConsolidationFactory.subThoughtConsolidation(memory, mindMap);
+        var behavioural          = InceptionConsolidationFactory.behavioralSynthesis(mindMap, caps, classifier, 50);
+        var driveProfile         = InceptionConsolidationFactory.driveProfileDerivation(mindMap, classifier, caps.topology());
+        var edgeInference        = InceptionConsolidationFactory.edgeInference(mindMap, memory, 1, 30);
+        var driveDescription     = InceptionConsolidationFactory.driveDescriptionGeneration(mindMap);
+        var selfStandard         = InceptionConsolidationFactory.selfStandardDerivation(mindMap);
+        var merge                = InceptionConsolidationFactory.mergeDetection(mindMap);
+        var recurring            = InceptionConsolidationFactory.recurringThought(memory, mindMap);
+        var otherModel           = InceptionConsolidationFactory.otherModelDerivation(mindMap);
+        var schema               = InceptionConsolidationFactory.schemaDiscovery(mindMap);
+        var enrichment           = InceptionConsolidationFactory.knowledgeEnrichment(mindMap, extractor);
+        var prioritySignature    = InceptionConsolidationFactory.prioritySignatureDerivation(mindMap);
+        var contradiction        = InceptionConsolidationFactory.contradictionResolution(mindMap);
+        var searchBudget         = InceptionConsolidationFactory.searchBudgetDescriptionGeneration(mindMap);
+        var curiosityDescription = InceptionConsolidationFactory.curiosityDescriptionGeneration(mindMap);
+        var communitySummary     = InceptionConsolidationFactory.communitySummary(mindMap);
+        var goalResolution       = InceptionConsolidationFactory.goalResolution(mindMap);
+        var goalAffect           = InceptionConsolidationFactory.goalAffect(mindMap);
+        var goalPriority         = InceptionConsolidationFactory.goalPrioritization(mindMap);
+        var curiosityRefresh     = InceptionConsolidationFactory.curiosityRefresh(mindMap, memory);
+        var calibration          = InceptionConsolidationFactory.confidenceCalibration(mindMap, memory);
+        var goalRecognition = InceptionConsolidationFactory.goalRecognition(mindMap, memory,
+                                                                            (text, existing, tenant) -> List.of());
+        var concernSnapshotConfig = new io.casehub.neocortex.mindmap.intelligence.consolidation.ConcernSnapshotConfig(
+                io.casehub.neocortex.mindmap.intelligence.consolidation.ConcernSnapshotDepth.CURRENT_ONLY, 10);
+        var concernWriter      = new io.casehub.neocortex.mindmap.intelligence.consolidation.ConcernWriter(mindMap, concernSnapshotConfig);
+        var concernApplication = InceptionConsolidationFactory.concernApplication(mindMap, concernWriter);
+        var inspection         = InceptionConsolidationFactory.qualityInspection(mindMap, memory);
+        inspection.setConcernWriter(concernWriter);
+        var remediation = InceptionConsolidationFactory.qualityRemediation(inspection, mindMap, extractor, concernWriter);
 
         List<ConsolidationPhase> phases = List.of(
-                accessFrequency, surfacing, retokenise,
-                experience, subThought, behavioural,
-                merge, recurring, schema, contradiction, enrichment, calibration, inspection, remediation,
-                goalResolution, goalAffect, goalPriority);
+                accessFrequency,         // @Priority(10)
+                retokenise,              // @Priority(20)
+                surfacing,               // @Priority(30)
+                experience,              // @Priority(50)
+                subThought,              // @Priority(60)
+                behavioural,             // @Priority(100)
+                driveProfile,            // @Priority(120)
+                edgeInference,           // @Priority(130)
+                driveDescription,        // @Priority(140)
+                selfStandard,            // @Priority(150)
+                merge,                   // @Priority(160)
+                recurring,               // @Priority(170)
+                otherModel,              // @Priority(180)
+                schema,                  // @Priority(190)
+                enrichment,              // @Priority(200)
+                prioritySignature,       // @Priority(210)
+                contradiction,           // @Priority(220)
+                searchBudget,            // @Priority(230)
+                curiosityDescription,    // @Priority(240)
+                communitySummary,        // @Priority(250)
+                goalResolution,          // @Priority(260)
+                goalAffect,              // @Priority(270)
+                goalPriority,            // @Priority(280)
+                curiosityRefresh,        // @Priority(290)
+                calibration,             // @Priority(300)
+                goalRecognition,         // @Priority(310)
+                concernApplication,      // @Priority(340)
+                inspection,              // @Priority(360)
+                remediation);            // @Priority(370)
 
         for (int pass = 0; pass < config.consolidationPasses(); pass++) {
             try (var gestation = progress.beginStage("gestation",
