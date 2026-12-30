@@ -16,6 +16,9 @@ import io.casehub.neocortex.mindmap.SubgraphInput;
 import io.casehub.neocortex.mindmap.SubgraphTypes;
 import io.casehub.neocortex.mindmap.intelligence.MindMapExtractor;
 import io.casehub.neocortex.mindmap.intelligence.MindMapNameTrieProvider;
+import io.casehub.neocortex.mindmap.intelligence.scoring.ConnectomeReport;
+import io.casehub.neocortex.mindmap.intelligence.scoring.ConnectomeScorer;
+import io.casehub.neocortex.mindmap.intelligence.scoring.ScoringContext;
 import io.casehub.neocortex.mindmap.intelligence.consolidation.ConsolidationPhase;
 import io.casehub.neocortex.mindmap.intelligence.consolidation.InceptionConsolidationFactory;
 
@@ -176,14 +179,14 @@ public class GenerationPipeline {
 
         boolean personalityDerived = derivePersonality(tenantId);
 
-        int merges = 0;
+        ConnectomeReport connectomeReport = null;
         if (config.gestationEnabled()) {
-            merges = runGestation(tenantId);
+            connectomeReport = runGestation(tenantId);
         }
 
         return new GenerationResult(
                 passages.size(), entities, edges, memories,
-                merges, personalityDerived);
+                0, personalityDerived, connectomeReport);
     }
 
     /**
@@ -204,14 +207,14 @@ public class GenerationPipeline {
 
         boolean personalityDerived = compiled.personalityDerived() || derivePersonality(tenantId);
 
-        int merges = 0;
+        ConnectomeReport connectomeReport = null;
         if (config.gestationEnabled()) {
-            merges = runGestation(tenantId);
+            connectomeReport = runGestation(tenantId);
         }
 
         return new GenerationResult(
                 0, compiled.nodes(), compiled.edges(), compiled.memories(),
-                merges, personalityDerived);
+                0, personalityDerived, connectomeReport);
     }
 
     private void createSubgraphs(String tenantId) {
@@ -307,7 +310,7 @@ public class GenerationPipeline {
         return result;
     }
 
-    private int runGestation(String tenantId) {
+    private ConnectomeReport runGestation(String tenantId) {
         var accessFrequency      = InceptionConsolidationFactory.accessFrequency(mindMap);
         var retokenise           = InceptionConsolidationFactory.retokenisation(memory, mindMap);
         var surfacing            = InceptionConsolidationFactory.surfacingAggregation(mindMap, memory);
@@ -390,6 +393,7 @@ public class GenerationPipeline {
             }
         }
 
-        return 0;
+        var scoringCtx = new ScoringContext(mindMap, memory, tenantId);
+        return new ConnectomeScorer().score(scoringCtx, config.subjectName());
     }
 }
