@@ -1,6 +1,5 @@
-package io.casehub.neocortex.cognition.psyche.scoring;
+package io.casehub.neocortex.mindmap.intelligence.scoring;
 
-import io.casehub.neocortex.cognition.psyche.review.StoreContext;
 import io.casehub.neocortex.memory.Memory;
 import io.casehub.neocortex.memory.MemoryScanRequest;
 import io.casehub.neocortex.mindmap.MindMapQuery;
@@ -8,7 +7,7 @@ import io.casehub.neocortex.mindmap.MindMapQuery;
 final class RelationshipsDimension implements ConnectomeDimension {
 
     @Override
-    public DimensionScore score(StoreContext ctx) {
+    public DimensionScore score(ScoringContext ctx) {
         var personNodes = ctx.mindMap().search(
                 MindMapQuery.of(ctx.tenantId(), Integer.MAX_VALUE).withType("person"));
         int personCount = personNodes.size();

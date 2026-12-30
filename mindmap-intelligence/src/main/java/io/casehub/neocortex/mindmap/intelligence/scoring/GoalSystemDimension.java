@@ -1,6 +1,5 @@
-package io.casehub.neocortex.cognition.psyche.scoring;
+package io.casehub.neocortex.mindmap.intelligence.scoring;
 
-import io.casehub.neocortex.cognition.psyche.review.StoreContext;
 import io.casehub.neocortex.memory.Memory;
 import io.casehub.neocortex.mindmap.MindMapQuery;
 
@@ -9,7 +8,7 @@ import java.util.HashSet;
 final class GoalSystemDimension implements ConnectomeDimension {
 
     @Override
-    public DimensionScore score(StoreContext ctx) {
+    public DimensionScore score(ScoringContext ctx) {
         var goalNodes = ctx.mindMap().search(
                 MindMapQuery.of(ctx.tenantId(), Integer.MAX_VALUE).withType("goal"));
         int goalCount = goalNodes.size();

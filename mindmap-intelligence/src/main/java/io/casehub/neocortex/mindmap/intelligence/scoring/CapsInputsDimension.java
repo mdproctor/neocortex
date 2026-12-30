@@ -1,6 +1,5 @@
-package io.casehub.neocortex.cognition.psyche.scoring;
+package io.casehub.neocortex.mindmap.intelligence.scoring;
 
-import io.casehub.neocortex.cognition.psyche.review.StoreContext;
 import io.casehub.neocortex.memory.Memory;
 
 import java.util.HashSet;
@@ -8,7 +7,7 @@ import java.util.HashSet;
 final class CapsInputsDimension implements ConnectomeDimension {
 
     @Override
-    public DimensionScore score(StoreContext ctx) {
+    public DimensionScore score(ScoringContext ctx) {
         var mems = ScoringHelper.experienceMemories(ctx);
         int total = mems.size();
         if (total == 0) {

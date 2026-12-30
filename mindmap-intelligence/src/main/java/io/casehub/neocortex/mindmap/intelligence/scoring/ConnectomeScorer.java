@@ -1,6 +1,5 @@
-package io.casehub.neocortex.cognition.psyche.scoring;
+package io.casehub.neocortex.mindmap.intelligence.scoring;
 
-import io.casehub.neocortex.cognition.psyche.review.StoreContext;
 import io.casehub.neocortex.memory.MemoryScanRequest;
 import io.casehub.neocortex.mindmap.MindMapQuery;
 
@@ -26,7 +25,7 @@ public final class ConnectomeScorer {
             new HabituationDimension()
     );
 
-    public ConnectomeReport score(StoreContext ctx, String subject) {
+    public ConnectomeReport score(ScoringContext ctx, String subject) {
         var allMems = ctx.memory().scan(
                 new MemoryScanRequest(ctx.tenantId(), null, null, null, Integer.MAX_VALUE, null));
         int totalMemories = allMems.size();

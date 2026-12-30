@@ -1,6 +1,5 @@
-package io.casehub.neocortex.cognition.psyche.scoring;
+package io.casehub.neocortex.mindmap.intelligence.scoring;
 
-import io.casehub.neocortex.cognition.psyche.review.StoreContext;
 import io.casehub.neocortex.memory.Memory;
 import io.casehub.neocortex.memory.MemoryScanRequest;
 
@@ -11,7 +10,7 @@ final class ScoringHelper {
 
     private ScoringHelper() {}
 
-    static List<Memory> experienceMemories(StoreContext ctx) {
+    static List<Memory> experienceMemories(ScoringContext ctx) {
         var all = new ArrayList<Memory>();
         String cursor = null;
         int pageSize = 500;

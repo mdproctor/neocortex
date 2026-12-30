@@ -1,6 +1,5 @@
-package io.casehub.neocortex.cognition.psyche.scoring;
+package io.casehub.neocortex.mindmap.intelligence.scoring;
 
-import io.casehub.neocortex.cognition.psyche.review.StoreContext;
 import io.casehub.neocortex.memory.Memory;
 import io.casehub.neocortex.memory.MemoryScanRequest;
 
@@ -20,7 +19,7 @@ final class TheoryOfMindDimension implements ConnectomeDimension {
             "understood that", "misjudged", "intuited");
 
     @Override
-    public DimensionScore score(StoreContext ctx) {
+    public DimensionScore score(ScoringContext ctx) {
         var mems = ScoringHelper.experienceMemories(ctx);
         int total = mems.size();
 

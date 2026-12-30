@@ -1,4 +1,4 @@
-package io.casehub.neocortex.cognition.psyche.scoring;
+package io.casehub.neocortex.mindmap.intelligence.scoring;
 
 public enum RichnessGrade {
     RICH, ADEQUATE, THIN, NONE
