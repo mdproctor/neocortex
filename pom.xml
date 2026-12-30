@@ -639,6 +639,11 @@
         <artifactId>langchain4j-anthropic</artifactId>
         <version>${langchain4j.version}</version>
       </dependency>
+      <dependency>
+        <groupId>dev.langchain4j</groupId>
+        <artifactId>langchain4j-vertex-ai-anthropic</artifactId>
+        <version>${langchain4j.version}-beta29</version>
+      </dependency>
 
       <!-- Qdrant Java client — direct REST for sparse vector leg (until LangChain4j #4994) -->
       <dependency>

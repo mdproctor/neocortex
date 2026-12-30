@@ -128,21 +128,41 @@ class DarwinGenerationTest {
     }
 
 
+    private static ChatModel createChatModel() {
+        String apiKey = System.getenv("ANTHROPIC_API_KEY");
+        if (apiKey != null && !apiKey.isBlank()) {
+            return AnthropicChatModel.builder()
+                                     .apiKey(apiKey)
+                                     .modelName("claude-sonnet-4-20250514")
+                                     .maxTokens(8192)
+                                     .cacheSystemMessages(true)
+                                     .cacheTools(true)
+                                     .build();
+        }
+        String gcpProject  = System.getenv().getOrDefault("GCP_PROJECT", "itpc-gcp-cp-pe-eng-claude");
+        String gcpLocation = System.getenv().getOrDefault("GCP_LOCATION", "us-east5");
+        String gcpModel    = System.getenv().getOrDefault("GCP_MODEL", "claude-sonnet-4@20250514");
+        try {
+            return dev.langchain4j.model.vertexai.anthropic.VertexAiAnthropicChatModel.builder()
+                                                                                      .project(gcpProject)
+                                                                                      .location(gcpLocation)
+                                                                                      .modelName(gcpModel)
+                                                                                      .maxTokens(8192)
+                                                                                      .build();
+        } catch (Exception e) {
+            System.err.println("No ANTHROPIC_API_KEY and Vertex AI unavailable: " + e.getMessage());
+            return null;
+        }
+    }
+
     private MindMapExtractor createExtractorOrSkip(
             InMemoryMindMapStore store) {
-        String apiKey = System.getenv("ANTHROPIC_API_KEY");
-        if (apiKey == null || apiKey.isBlank()) return null;
+        ChatModel chatModel = createChatModel();
+        if (chatModel == null) {return null;}
 
-        ChatModel chatModel = AnthropicChatModel.builder()
-                .apiKey(apiKey)
-                .modelName("claude-sonnet-4-20250514")
-                .maxTokens(8192) // LangChain4j's default of 1024 cuts extraction replies short
-                .cacheSystemMessages(true)
-                .cacheTools(true)
-                .build();
         Instance<ChatModel> chatModelInstance = satisfiedInstance(chatModel);
         return new MindMapExtractor(store, chatModelInstance,
-                unsatisfiedInstance(), unsatisfiedInstance(), unsatisfiedInstance());
+                                    unsatisfiedInstance(), unsatisfiedInstance(), unsatisfiedInstance());
     }
 
     @SuppressWarnings("unchecked")
