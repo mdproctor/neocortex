@@ -141,14 +141,13 @@ class DarwinGenerationTest {
         }
         String gcpProject  = System.getenv().getOrDefault("GCP_PROJECT", "itpc-gcp-cp-pe-eng-claude");
         String gcpLocation = System.getenv().getOrDefault("GCP_LOCATION", "us-east5");
-        String gcpModel    = System.getenv().getOrDefault("GCP_MODEL", "claude-sonnet-4@20250514");
+        String gcpModel    = System.getenv().getOrDefault("GCP_MODEL", "claude-sonnet-4-20250514");
         try {
-            return dev.langchain4j.model.vertexai.anthropic.VertexAiAnthropicChatModel.builder()
-                                                                                      .project(gcpProject)
-                                                                                      .location(gcpLocation)
-                                                                                      .modelName(gcpModel)
-                                                                                      .maxTokens(8192)
-                                                                                      .build();
+            return io.casehub.platform.agent.vendor.VendorChatModelFactory.create("vertex", java.util.Map.of(
+                    "project", gcpProject,
+                    "location", gcpLocation,
+                    "model", gcpModel
+                                                                                                            ));
         } catch (Exception e) {
             System.err.println("No ANTHROPIC_API_KEY and Vertex AI unavailable: " + e.getMessage());
             return null;
