@@ -53,6 +53,26 @@ encoding the trajectory data, matching the existing `TrajectoryImportPhase` sche
 | 7 | Drive | Drive name | `drive-impact` (parsed) | Intensity trend per drive |
 | 8 | Goal progress | Goal name | Goal subgraph nodes + `goal-impacts` attribute | Completion trajectory |
 
+### Data availability
+
+Not all trajectory types have structured attributes in the Java pipeline yet.
+
+| Type | Data source | Strategy |
+|------|------------|----------|
+| Habituation | `habituation-novelty`, `habituation-score` via LLM extra map | Direct attribute read |
+| Affect/PAD | Memory PAD fields (`withPad`) | Direct field read |
+| Drive | `drive-impact` via LLM extra map | Direct attribute read, parse `name:value` pairs |
+| Goal progress | `goal-impacts` via LLM extra map + goal subgraph nodes | Direct attribute read + mindmap query |
+| Defense patterns | No structured attributes yet | Keyword scan of memory text (like ConnectomeScorer dimensions) |
+| Belief evolution | No structured attributes yet | Keyword scan of memory text |
+| Relationships | `quality-signal` exists, rest unstructured | Hybrid: attribute where available, keyword scan otherwise |
+| Theory of mind | No structured attributes yet | Keyword scan of memory text |
+
+The keyword-scanning approach is proven — `ConnectomeScorer` dimensions use it successfully
+for defense mechanisms, moral reasoning, and theory of mind. When #1512 (BiomlCompiler
+canonical attributes) lands, keyword-scanning extractors can be upgraded to direct reads
+without changing the trajectory output format.
+
 ### Configuration
 
 ```java
