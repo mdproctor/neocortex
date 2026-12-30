@@ -11,7 +11,7 @@ public record TrajectorySynthesisConfig(
 ) {
     public static final Set<String> ALL_TYPES = Set.of(
             "habituation", "defense-patterns", "belief-evolution",
-            "relationships", "theory-of-mind", "affect-pad",
+            "relationship-trajectories", "theory-of-mind", "affect-pad",
             "drive", "goal-progress");
 
     public TrajectorySynthesisConfig {

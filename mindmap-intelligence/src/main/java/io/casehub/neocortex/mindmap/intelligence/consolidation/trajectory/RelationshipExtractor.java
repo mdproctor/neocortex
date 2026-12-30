@@ -15,7 +15,7 @@ final class RelationshipExtractor implements TrajectoryExtractor {
 
     @Override
     public String type() {
-        return "relationships";
+        return "relationship-trajectories";
     }
 
     @Override
@@ -51,7 +51,7 @@ final class RelationshipExtractor implements TrajectoryExtractor {
             var trustTrend = TrajectoryUtils.trend(trusts, config.trendThreshold());
 
             var attrs = new LinkedHashMap<String, String>();
-            attrs.put("trajectory-type", "relationships");
+            attrs.put("trajectory-type", "relationship-trajectories");
             attrs.put("other-agent", entry.getKey());
             attrs.put("quality-trend", qualityTrend.name().toLowerCase());
             attrs.put("trust-trend", trustTrend.name().toLowerCase());

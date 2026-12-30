@@ -154,13 +154,13 @@ class TrajectorySynthesisPhaseTest {
                 "period", "1860s", "subject", "Hooker",
                 "quality-signal", "0.8", "trust-trajectory", "0.9"));
 
-        var phase = makePhase(singleType("relationships"));
+        var phase = makePhase(singleType("relationship-trajectories"));
         phase.beginTick();
         phase.run(TENANT, List.of());
 
         assertThat(phase.lastStoredCount()).isEqualTo(1);
         var traj = trajectoryMemories().getFirst();
-        assertThat(traj.attributes().get("trajectory-type")).isEqualTo("relationships");
+        assertThat(traj.attributes().get("trajectory-type")).isEqualTo("relationship-trajectories");
         assertThat(traj.attributes().get("other-agent")).isEqualTo("Hooker");
     }
 
@@ -267,7 +267,7 @@ class TrajectorySynthesisPhaseTest {
                 .distinct()
                 .toList();
         assertThat(types).contains("affect-pad", "habituation", "drive",
-                "defense-patterns", "belief-evolution", "relationships", "goal-progress");
+                "defense-patterns", "belief-evolution", "relationship-trajectories", "goal-progress");
     }
 
     @Test

@@ -378,8 +378,7 @@ public class GenerationPipeline {
                 goalRecognition,         // @Priority(310)
                 concernApplication,      // @Priority(340)
                 inspection,              // @Priority(360)
-                remediation,             // @Priority(370)
-                trajectorySynthesis);    // @Priority(380)
+                remediation);            // @Priority(370)
 
         for (int pass = 0; pass < config.consolidationPasses(); pass++) {
             try (var gestation = progress.beginStage("gestation",
@@ -395,6 +394,12 @@ public class GenerationPipeline {
                     gestation.item(pi + 1, pi + 1, 0, phase.name());
                 }
             }
+        }
+
+        try (var trajectoryStage = progress.beginStage("trajectory-synthesis",
+                                                        "Synthesizing trajectories from converged state", 1)) {
+            trajectorySynthesis.beginTick();
+            trajectorySynthesis.run(tenantId, List.of());
         }
 
         var scoringCtx = new ScoringContext(mindMap, memory, tenantId);

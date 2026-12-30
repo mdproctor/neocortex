@@ -92,7 +92,7 @@ public class TrajectorySynthesisPhase implements ConsolidationPhase {
             case "goal-progress" -> "Goal progress for " + result.groupKey() + ": " + result.trend().name().toLowerCase();
             case "defense-patterns" -> "Defense pattern: " + result.groupKey() + " (" + result.dataPoints() + " occurrences)";
             case "belief-evolution" -> "Belief evolution: " + result.groupKey();
-            case "relationships" -> "Relationship trajectory with " + result.groupKey() + ": " + result.trend().name().toLowerCase();
+            case "relationship-trajectories" -> "Relationship trajectory with " + result.groupKey() + ": " + result.trend().name().toLowerCase();
             case "theory-of-mind" -> "Theory of mind for " + result.groupKey() + ": " + result.trend().name().toLowerCase();
             default -> result.type() + " trajectory for " + result.groupKey();
         };
