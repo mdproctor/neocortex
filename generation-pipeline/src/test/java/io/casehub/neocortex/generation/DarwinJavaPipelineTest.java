@@ -112,6 +112,9 @@ class DarwinJavaPipelineTest {
             engramJson = MAPPER.writerWithDefaultPrettyPrinter().writeValueAsString(newRoot);
         }
 
+        // Phase 6: Inject pipeline configuration into engram
+        engramJson = PipelineEngramBuilder.enrich(engramJson, PipelineConfig.defaults());
+
         // Write new engram.json
         Path engramOutput = projectRoot.resolve("biographies/darwin/engram-java-pipeline.json");
         Files.writeString(engramOutput, engramJson);
