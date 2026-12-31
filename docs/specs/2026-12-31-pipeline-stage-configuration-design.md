@@ -46,12 +46,12 @@ PipelineConfig
 │   ├── enabled
 │   ├── consolidationPasses
 │   ├── enrichmentEnabled
-│   ├── ExperienceConsolidationConfig
+│   ├── ExperienceConsolidationConfig (record; existing CDI interface renamed ExperienceConsolidationCdiConfig — 11 CDI fields incl. nested TextSimilarity)
 │   ├── RetokenisationConfig
 │   ├── SchemaDiscoveryConfig       (record; existing CDI interface renamed SchemaDiscoveryCdiConfig)
 │   ├── SubThoughtConsolidationConfig
-│   ├── BehavioralSynthesisConfig
-│   ├── EdgeInferenceConfig
+│   ├── BehavioralSynthesisConfig   (record; existing CDI interface renamed BehavioralSynthesisCdiConfig — 9 CDI fields)
+│   ├── EdgeInferenceConfig         (record; existing CDI interface renamed EdgeInferenceCdiConfig — 5 CDI fields incl. enabled + embedding)
 │   ├── MergeDetectionConfig        (record; existing CDI interface renamed MergeDetectionCdiConfig)
 │   ├── KnowledgeEnrichmentConfig
 │   ├── ConfidenceCalibrationConfig (already a record; needs defaults())
@@ -59,7 +59,7 @@ PipelineConfig
 │   ├── QualityRemediationConfig    (already a record; needs defaults())
 │   ├── CommunitySummaryConfig
 │   ├── ConcernSnapshotConfig       (already a record; needs defaults())
-│   ├── ContradictionResolutionConfig
+│   ├── ContradictionResolutionConfig (record; existing CDI interface renamed ContradictionResolutionCdiConfig — 1 CDI field)
 │   └── TrajectorySynthesisConfig   (already exists from #1509; needs toMap() added)
 └── AssemblyConfig         (enabled, biomlVersion)
 ```
@@ -76,7 +76,8 @@ PipelineConfig
   execution config and require the generation pipeline to understand goal lifecycle semantics.
 - `Pid5FacetsConfig` (`casehub.caps.classification.cbr`) — CAPS subsystem config,
   not a pipeline stage. Injected into CAPS directly; not mediated by the pipeline.
-- `SchemaDiscoveryConfig` CDI interface — merged into the new record (see bridge table).
+- `SchemaDiscoveryConfig` CDI interface — not excluded; merged into the new record
+  (see bridge table).
 
 #### Module Placement
 
@@ -137,7 +138,7 @@ Two config patterns coexist today:
 
 | Pattern | Used by | Example |
 |---------|---------|---------|
-| `@ConfigMapping` interface | CDI-injected phases | `SchemaDiscoveryConfig`, `MergeDetectionConfig` |
+| `@ConfigMapping` interface | CDI-injected phases (~6) | `BehavioralSynthesisConfig`, `ExperienceConsolidationConfig`, `EdgeInferenceConfig`, `SchemaDiscoveryConfig`, `MergeDetectionConfig`, `ContradictionResolutionConfig` |
 | Plain Java record | Programmatic phases | `TrajectorySynthesisConfig` |
 
 After this change, the **record is the source of truth**. The bridge:
@@ -227,12 +228,28 @@ Known divergences to resolve:
 | CommunitySummary | maxPerPass | 10 | 5 | 10 |
 | KnowledgeEnrichment | threshold | 0.3 | n/a (no CDI) | 0.3 |
 | KnowledgeEnrichment | maxCandidates | 20 | n/a (no CDI) | 20 |
-| EdgeInference | degreeThreshold | 1 | n/a (no CDI) | 1 |
-| EdgeInference | maxCandidates | 30 | n/a (no CDI) | 30 |
+| EdgeInference | enabled | true (always constructed) | false | true |
+| EdgeInference | degreeThreshold | 1 | 1 | 1 |
+| EdgeInference | maxCandidates | 30 | 30 | 30 |
+| EdgeInference | embeddingCandidatesEnabled | false (not passed) | false | false |
+| EdgeInference | embeddingSimilarityThreshold | 0.7 (not passed) | 0.7 | 0.7 |
 
-Note: `KnowledgeEnrichmentConfig` and `EdgeInferenceConfig` have no existing CDI
-`@ConfigMapping` equivalents. Their factory values become the record defaults directly
-with no CDI default to reconcile.
+Note: `KnowledgeEnrichmentConfig` has no existing CDI `@ConfigMapping` equivalent.
+Its factory values become the record defaults directly with no CDI default to reconcile.
+
+**CDI-only fields (not passed by factory):** Some CDI interfaces have fields that the
+factory path does not expose — the factory hardcodes CDI default values for them. These
+are still record fields and are included in `toMap()` for engram recording. The factory
+path's `defaults()` uses the CDI `@WithDefault` values for these fields since the factory
+never configured them differently. The affected fields are:
+- `BehavioralSynthesisConfig`: `emaRetention`, `reinforcementBoostCap`, `reinforcementScale`,
+  `promptTopK`, `displacementDecay`, `outcomeFeedbackEnabled`, `outcomeEmaRetention`,
+  `cautionFloor` — factory takes only `maxPerPass`
+- `ExperienceConsolidationConfig`: `llmNaming`, `evidenceEdgeWeight`, `evidenceMentionWeight`,
+  `evidenceEdgeSaturation`, `evidenceMentionSaturation`, `textSimilarity.*` — factory passes
+  only `threshold`, `maxPerPass`, `minCorroboration`
+- `EdgeInferenceConfig`: `embeddingCandidatesEnabled`, `embeddingSimilarityThreshold` —
+  factory passes only `degreeThreshold`, `maxCandidates`
 
 The divergence table covers factory-constructed phases. Any phases constructed outside
 `InceptionConsolidationFactory` (e.g., `ConcernSnapshotConfig` constructed inline in
@@ -254,10 +271,25 @@ pipeline run. Each config record's `toMap()` contributes its portion of the tree
       "enabled": true,
       "consolidationPasses": 3,
       "enrichmentEnabled": true,
-      "experienceConsolidation": { "threshold": 0.3, "maxPerPass": 50, "minCorroboration": 2 },
-      "behavioralSynthesis": { "maxPerPass": 50 },
+      "experienceConsolidation": {
+        "threshold": 0.3, "maxPerPass": 50, "minCorroboration": 2,
+        "llmNaming": false, "evidenceEdgeWeight": 0.5, "evidenceMentionWeight": 0.5,
+        "evidenceEdgeSaturation": 5, "evidenceMentionSaturation": 10,
+        "textSimilarity": { "enabled": false, "embeddingThreshold": 0.8, "keywordThreshold": 0.5 }
+      },
+      "behavioralSynthesis": {
+        "emaRetention": 0.5, "reinforcementBoostCap": 0.5, "reinforcementScale": 20,
+        "maxPerPass": 50, "promptTopK": 5, "displacementDecay": 0.95,
+        "outcomeFeedbackEnabled": false, "outcomeEmaRetention": 0.8, "cautionFloor": 0.5
+      },
+      "edgeInference": {
+        "enabled": true, "degreeThreshold": 1, "maxCandidates": 30,
+        "embeddingCandidatesEnabled": false, "embeddingSimilarityThreshold": 0.7
+      },
       "mergeDetection": { "nameThreshold": 0.85, "neighborThreshold": 0.3, "autoMergeThreshold": 0.9, "reviewThreshold": 0.7, "nameWeight": 0.6, "neighborWeight": 0.4, "maxPerPass": 10, "candidateMinScore": 0.6 },
       "schemaDiscovery": { "threshold": 0.7, "minSamples": 3, "requiredThreshold": 0.9 },
+      "contradictionResolution": { "maxPerPass": 20 },
+      "communitySummary": { "k": 3, "minClusterSize": 3, "maxPerPass": 10 },
       "trajectorySynthesis": { "enabledTypes": ["habituation", "defense-patterns"], "minPoints": 2, "trendThreshold": 0.1 }
     },
     "assembly": { "enabled": true, "biomlVersion": 1 }
@@ -413,8 +445,12 @@ This change partially closes issue #1522. All requirements are met except:
 - `GenerationPipeline.java:313-407` — runGestation with hardcoded phase construction
 - `InceptionConsolidationFactory.java` — factory with divergent defaults
 - `TrajectorySynthesisConfig.java` — #1509 pattern: record with defaults() and toAttributes()
-- `SchemaDiscoveryConfig.java` (mindmap-intelligence, @ConfigMapping) — CDI config example
-- `MergeDetectionConfig.java` (mindmap-intelligence, @ConfigMapping) — CDI config example (8 fields)
+- `BehavioralSynthesisConfig.java` (mindmap-intelligence, @ConfigMapping) — CDI config, 9 fields
+- `ExperienceConsolidationConfig.java` (mindmap-intelligence, @ConfigMapping) — CDI config, 11 fields incl. nested TextSimilarity
+- `EdgeInferenceConfig.java` (mindmap-intelligence, @ConfigMapping) — CDI config, 5 fields incl. @IfBuildProperty gate
+- `ContradictionResolutionConfig.java` (mindmap-intelligence, @ConfigMapping) — CDI config, 1 field
+- `SchemaDiscoveryConfig.java` (mindmap-intelligence, @ConfigMapping) — CDI config, 3 fields
+- `MergeDetectionConfig.java` (mindmap-intelligence, @ConfigMapping) — CDI config, 8 fields
 - `GoalLifecycleConfig.java` (mindmap-intelligence, @ConfigMapping) — excluded; cognitive runtime config
 - `GenerationResult.java` — current result with no config metadata (unchanged)
 - `ConsolidationScheduler.java` — CDI runtime path using @Priority ordering
