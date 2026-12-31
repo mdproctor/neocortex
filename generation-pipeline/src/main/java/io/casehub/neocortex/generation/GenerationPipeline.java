@@ -311,43 +311,41 @@ public class GenerationPipeline {
     }
 
     private ConnectomeReport runGestation(String tenantId) {
+        var gc = config.pipeline().gestation();
         var accessFrequency      = InceptionConsolidationFactory.accessFrequency(mindMap);
-        var retokenise           = InceptionConsolidationFactory.retokenisation(memory, mindMap);
+        var retokenise           = InceptionConsolidationFactory.retokenisation(memory, mindMap, gc.retokenisation());
         var surfacing            = InceptionConsolidationFactory.surfacingAggregation(mindMap, memory);
-        var experience           = InceptionConsolidationFactory.experienceConsolidation(memory, mindMap);
-        var subThought           = InceptionConsolidationFactory.subThoughtConsolidation(memory, mindMap);
-        var behavioural          = InceptionConsolidationFactory.behavioralSynthesis(mindMap, caps, classifier, 50);
+        var experience           = InceptionConsolidationFactory.experienceConsolidation(memory, mindMap, gc.experienceConsolidation());
+        var subThought           = InceptionConsolidationFactory.subThoughtConsolidation(memory, mindMap, gc.subThoughtConsolidation());
+        var behavioural          = InceptionConsolidationFactory.behavioralSynthesis(mindMap, caps, classifier, gc.behavioralSynthesis());
         var driveProfile         = InceptionConsolidationFactory.driveProfileDerivation(mindMap, classifier, caps.topology());
-        var edgeInference        = InceptionConsolidationFactory.edgeInference(mindMap, memory, 1, 30);
+        var edgeInference        = InceptionConsolidationFactory.edgeInference(mindMap, memory, gc.edgeInference());
         var driveDescription     = InceptionConsolidationFactory.driveDescriptionGeneration(mindMap);
         var selfStandard         = InceptionConsolidationFactory.selfStandardDerivation(mindMap);
         var merge                = InceptionConsolidationFactory.mergeDetection(mindMap);
         var recurring            = InceptionConsolidationFactory.recurringThought(memory, mindMap);
         var otherModel           = InceptionConsolidationFactory.otherModelDerivation(mindMap);
-        var schema               = InceptionConsolidationFactory.schemaDiscovery(mindMap);
-        var enrichment           = InceptionConsolidationFactory.knowledgeEnrichment(mindMap, extractor);
+        var schema               = InceptionConsolidationFactory.schemaDiscovery(mindMap, gc.schemaDiscovery());
+        var enrichment           = InceptionConsolidationFactory.knowledgeEnrichment(mindMap, extractor, gc.knowledgeEnrichment());
         var prioritySignature    = InceptionConsolidationFactory.prioritySignatureDerivation(mindMap);
-        var contradiction        = InceptionConsolidationFactory.contradictionResolution(mindMap);
+        var contradiction        = InceptionConsolidationFactory.contradictionResolution(mindMap, gc.contradictionResolution());
         var searchBudget         = InceptionConsolidationFactory.searchBudgetDescriptionGeneration(mindMap);
         var curiosityDescription = InceptionConsolidationFactory.curiosityDescriptionGeneration(mindMap);
-        var communitySummary     = InceptionConsolidationFactory.communitySummary(mindMap);
+        var communitySummary     = InceptionConsolidationFactory.communitySummary(mindMap, gc.communitySummary());
         var goalResolution       = InceptionConsolidationFactory.goalResolution(mindMap);
         var goalAffect           = InceptionConsolidationFactory.goalAffect(mindMap);
         var goalPriority         = InceptionConsolidationFactory.goalPrioritization(mindMap);
         var curiosityRefresh     = InceptionConsolidationFactory.curiosityRefresh(mindMap, memory);
-        var calibration          = InceptionConsolidationFactory.confidenceCalibration(mindMap, memory);
+        var calibration          = InceptionConsolidationFactory.confidenceCalibration(mindMap, memory, gc.confidenceCalibration());
         var goalRecognition = InceptionConsolidationFactory.goalRecognition(mindMap, memory,
                                                                             (text, existing, tenant) -> List.of());
-        var concernSnapshotConfig = new io.casehub.neocortex.mindmap.intelligence.consolidation.ConcernSnapshotConfig(
-                io.casehub.neocortex.mindmap.intelligence.consolidation.ConcernSnapshotDepth.CURRENT_ONLY, 10);
-        var concernWriter      = new io.casehub.neocortex.mindmap.intelligence.consolidation.ConcernWriter(mindMap, concernSnapshotConfig);
+        var concernWriter      = new io.casehub.neocortex.mindmap.intelligence.consolidation.ConcernWriter(mindMap, gc.concernSnapshot());
         var concernApplication = InceptionConsolidationFactory.concernApplication(mindMap, concernWriter);
-        var inspection         = InceptionConsolidationFactory.qualityInspection(mindMap, memory);
+        var inspection         = InceptionConsolidationFactory.qualityInspection(mindMap, memory, gc.qualityInspection());
         inspection.setConcernWriter(concernWriter);
-        var remediation = InceptionConsolidationFactory.qualityRemediation(inspection, mindMap, extractor, concernWriter);
-        var trajectoryConfig = io.casehub.neocortex.mindmap.intelligence.consolidation.trajectory.TrajectorySynthesisConfig.defaults();
+        var remediation = InceptionConsolidationFactory.qualityRemediation(inspection, mindMap, extractor, concernWriter, gc.qualityRemediation());
         var trajectorySynthesis = InceptionConsolidationFactory.trajectorySynthesis(
-                memory, mindMap, trajectoryConfig, Subject.of("person", config.subjectName()));
+                memory, mindMap, gc.trajectorySynthesis(), Subject.of("person", config.subjectName()));
 
         List<ConsolidationPhase> phases = List.of(
                 accessFrequency,         // @Priority(10)
@@ -380,9 +378,9 @@ public class GenerationPipeline {
                 inspection,              // @Priority(360)
                 remediation);            // @Priority(370)
 
-        for (int pass = 0; pass < config.consolidationPasses(); pass++) {
+        for (int pass = 0; pass < gc.consolidationPasses(); pass++) {
             try (var gestation = progress.beginStage("gestation",
-                                                     "Consolidation pass " + (pass + 1) + "/" + config.consolidationPasses(),
+                                                     "Consolidation pass " + (pass + 1) + "/" + gc.consolidationPasses(),
                                                      phases.size())) {
                 for (int pi = 0; pi < phases.size(); pi++) {
                     var phase = phases.get(pi);

@@ -144,8 +144,15 @@ public static SurfacingAggregationPhase surfacingAggregation(
             QualityInspectionPhase inspection, MindMapStore store,
             io.casehub.neocortex.mindmap.intelligence.MindMapExtractor extractor,
             ConcernWriter concernWriter) {
+        return qualityRemediation(inspection, store, extractor, concernWriter, QualityRemediationConfig.defaults());
+    }
+
+    public static QualityRemediationPhase qualityRemediation(
+            QualityInspectionPhase inspection, MindMapStore store,
+            io.casehub.neocortex.mindmap.intelligence.MindMapExtractor extractor,
+            ConcernWriter concernWriter, QualityRemediationConfig config) {
         return new QualityRemediationPhase(inspection, store, extractor,
-                                           QualityRemediationConfig.defaults(),
+                                           config,
                                            concernWriter);
     }
 
