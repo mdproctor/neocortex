@@ -9,9 +9,14 @@ public final class InceptionConsolidationFactory {
 
     public static ExperienceConsolidationPhase experienceConsolidation(
             CaseMemoryStore memory, MindMapStore mindMap) {
+        return experienceConsolidation(memory, mindMap, ExperienceConsolidationConfig.defaults());
+    }
+
+    public static ExperienceConsolidationPhase experienceConsolidation(
+            CaseMemoryStore memory, MindMapStore mindMap, ExperienceConsolidationConfig config) {
         return new ExperienceConsolidationPhase(memory, mindMap,
-                new DefaultGraduationScorer(2), new DefaultGraduationClassifier(),
-                0.3, 50, 2);
+                new DefaultGraduationScorer(config.minCorroboration()), new DefaultGraduationClassifier(),
+                config.threshold(), config.maxPerPass(), config.minCorroboration());
     }
 
     public static MergeDetectionPhase mergeDetection(MindMapStore store) {
@@ -19,19 +24,34 @@ public final class InceptionConsolidationFactory {
     }
 
     public static RetokenisationPhase retokenisation(CaseMemoryStore memory, MindMapStore mindMap) {
+        return retokenisation(memory, mindMap, RetokenisationConfig.defaults());
+    }
+
+    public static RetokenisationPhase retokenisation(CaseMemoryStore memory, MindMapStore mindMap,
+                                                      RetokenisationConfig config) {
         return new RetokenisationPhase(memory, mindMap,
-                                       tenantId -> RetokenisationPhase.buildTrieFromGraph(mindMap, tenantId), 50);
+                                       tenantId -> RetokenisationPhase.buildTrieFromGraph(mindMap, tenantId),
+                                       config.maxPerPass());
     }
 
     public static SchemaDiscoveryPhase schemaDiscovery(MindMapStore mindMap) {
+        return schemaDiscovery(mindMap, SchemaDiscoveryConfig.defaults());
+    }
+
+    public static SchemaDiscoveryPhase schemaDiscovery(MindMapStore mindMap, SchemaDiscoveryConfig config) {
         return new SchemaDiscoveryPhase(mindMap,
                                         new io.casehub.neocortex.mindmap.intelligence.TypeRegistry(mindMap),
-                                        0.7, 3, 0.9);
+                                        config.threshold(), config.minSamples(), config.requiredThreshold());
     }
 
     public static SubThoughtConsolidationPhase subThoughtConsolidation(
             CaseMemoryStore memory, MindMapStore mindMap) {
-        return new SubThoughtConsolidationPhase(memory, mindMap, 2);
+        return subThoughtConsolidation(memory, mindMap, SubThoughtConsolidationConfig.defaults());
+    }
+
+    public static SubThoughtConsolidationPhase subThoughtConsolidation(
+            CaseMemoryStore memory, MindMapStore mindMap, SubThoughtConsolidationConfig config) {
+        return new SubThoughtConsolidationPhase(memory, mindMap, config.minCorroboration());
     }
 
     public static GoalResolutionPhase goalResolution(MindMapStore mindMap) {
@@ -67,32 +87,57 @@ public static SurfacingAggregationPhase surfacingAggregation(
                 (io.casehub.platform.agent.session.SessionPipeline) null);
     }
 
+    public static ContradictionResolutionPhase contradictionResolution(MindMapStore store,
+                                                                        ContradictionResolutionConfig config) {
+        return new ContradictionResolutionPhase(store,
+                (io.casehub.platform.agent.session.SessionPipeline) null);
+    }
+
     public static KnowledgeEnrichmentPhase knowledgeEnrichment(
             MindMapStore store, io.casehub.neocortex.mindmap.intelligence.MindMapExtractor extractor) {
+        return knowledgeEnrichment(store, extractor, KnowledgeEnrichmentConfig.defaults());
+    }
+
+    public static KnowledgeEnrichmentPhase knowledgeEnrichment(
+            MindMapStore store, io.casehub.neocortex.mindmap.intelligence.MindMapExtractor extractor,
+            KnowledgeEnrichmentConfig config) {
         var gapDetector  = new io.casehub.neocortex.mindmap.intelligence.InformationGapDetector(store);
         var typeRegistry = new io.casehub.neocortex.mindmap.intelligence.TypeRegistry(store);
         return new KnowledgeEnrichmentPhase(store, extractor, gapDetector,
-                                            typeRegistry, 0.3, 20);
+                                            typeRegistry, config.gapIntensityThreshold(), config.maxPerPass());
     }
 
     public static ConfidenceCalibrationPhase confidenceCalibration(
             MindMapStore store, CaseMemoryStore memory) {
-        return new ConfidenceCalibrationPhase(store, memory,
-                                              new ConfidenceCalibrationConfig(10, 5, 3, 0.4, 0.4, 0.2));
+        return confidenceCalibration(store, memory, ConfidenceCalibrationConfig.defaults());
+    }
+
+    public static ConfidenceCalibrationPhase confidenceCalibration(
+            MindMapStore store, CaseMemoryStore memory, ConfidenceCalibrationConfig config) {
+        return new ConfidenceCalibrationPhase(store, memory, config);
     }
 
     public static QualityInspectionPhase qualityInspection(
             MindMapStore store, CaseMemoryStore memory) {
-        return new QualityInspectionPhase(store, memory,
-                                          new QualityInspectionConfig(0.2, 0.3, 0.5, 50, 0.5, 2, 100));
+        return qualityInspection(store, memory, QualityInspectionConfig.defaults());
+    }
+
+    public static QualityInspectionPhase qualityInspection(
+            MindMapStore store, CaseMemoryStore memory, QualityInspectionConfig config) {
+        return new QualityInspectionPhase(store, memory, config);
     }
 
     public static QualityRemediationPhase qualityRemediation(
             QualityInspectionPhase inspection, MindMapStore store,
             io.casehub.neocortex.mindmap.intelligence.MindMapExtractor extractor) {
-        return new QualityRemediationPhase(inspection, store, extractor,
-                                           new QualityRemediationConfig(20,
-                                                                        io.casehub.neocortex.cognition.inspection.InspectionSeverity.MEDIUM));
+        return qualityRemediation(inspection, store, extractor, QualityRemediationConfig.defaults());
+    }
+
+    public static QualityRemediationPhase qualityRemediation(
+            QualityInspectionPhase inspection, MindMapStore store,
+            io.casehub.neocortex.mindmap.intelligence.MindMapExtractor extractor,
+            QualityRemediationConfig config) {
+        return new QualityRemediationPhase(inspection, store, extractor, config);
     }
 
     public static QualityRemediationPhase qualityRemediation(
@@ -100,8 +145,7 @@ public static SurfacingAggregationPhase surfacingAggregation(
             io.casehub.neocortex.mindmap.intelligence.MindMapExtractor extractor,
             ConcernWriter concernWriter) {
         return new QualityRemediationPhase(inspection, store, extractor,
-                                           new QualityRemediationConfig(20,
-                                                                        io.casehub.neocortex.cognition.inspection.InspectionSeverity.MEDIUM),
+                                           QualityRemediationConfig.defaults(),
                                            concernWriter);
     }
 
@@ -118,6 +162,14 @@ public static SurfacingAggregationPhase surfacingAggregation(
         return new BehavioralSynthesisPhase(store, capsEngine, classifier, maxPerPass);
     }
 
+    public static BehavioralSynthesisPhase behavioralSynthesis(
+            MindMapStore store,
+            io.casehub.neocortex.caps.CapsEngine capsEngine,
+            io.casehub.neocortex.caps.SituationClassifier classifier,
+            BehavioralSynthesisConfig config) {
+        return new BehavioralSynthesisPhase(store, capsEngine, classifier, config.maxPerPass());
+    }
+
     public static DriveProfileDerivationPhase driveProfileDerivation(
             MindMapStore store,
             io.casehub.neocortex.caps.SituationClassifier classifier,
@@ -129,6 +181,11 @@ public static SurfacingAggregationPhase surfacingAggregation(
             MindMapStore store, CaseMemoryStore memory,
             int degreeThreshold, int maxCandidates) {
         return new EdgeInferencePhase(store, memory, degreeThreshold, maxCandidates);
+    }
+
+    public static EdgeInferencePhase edgeInference(
+            MindMapStore store, CaseMemoryStore memory, EdgeInferenceConfig config) {
+        return new EdgeInferencePhase(store, memory, config.degreeThreshold(), config.maxCandidates());
     }
 
     public static DriveDescriptionGenerationPhase driveDescriptionGeneration(MindMapStore store) {
@@ -160,7 +217,11 @@ public static SurfacingAggregationPhase surfacingAggregation(
     }
 
     public static CommunitySummaryPhase communitySummary(MindMapStore store) {
-        return new CommunitySummaryPhase(store, 3, 3, 10);
+        return communitySummary(store, CommunitySummaryConfig.defaults());
+    }
+
+    public static CommunitySummaryPhase communitySummary(MindMapStore store, CommunitySummaryConfig config) {
+        return new CommunitySummaryPhase(store, config.k(), config.minClusterSize(), config.maxPerPass());
     }
 
     public static CuriosityRefreshPhase curiosityRefresh(
