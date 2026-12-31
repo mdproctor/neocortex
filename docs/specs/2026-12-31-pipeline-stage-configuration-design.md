@@ -272,13 +272,13 @@ pipeline run. Each config record's `toMap()` contributes its portion of the tree
       "consolidationPasses": 3,
       "enrichmentEnabled": true,
       "experienceConsolidation": {
-        "threshold": 0.3, "maxPerPass": 50, "minCorroboration": 2,
+        "enabled": true, "threshold": 0.3, "maxPerPass": 50, "minCorroboration": 2,
         "llmNaming": false, "evidenceEdgeWeight": 0.5, "evidenceMentionWeight": 0.5,
         "evidenceEdgeSaturation": 5, "evidenceMentionSaturation": 10,
         "textSimilarity": { "enabled": false, "embeddingThreshold": 0.8, "keywordThreshold": 0.5 }
       },
       "behavioralSynthesis": {
-        "emaRetention": 0.5, "reinforcementBoostCap": 0.5, "reinforcementScale": 20,
+        "enabled": true, "emaRetention": 0.5, "reinforcementBoostCap": 0.5, "reinforcementScale": 20,
         "maxPerPass": 50, "promptTopK": 5, "displacementDecay": 0.95,
         "outcomeFeedbackEnabled": false, "outcomeEmaRetention": 0.8, "cautionFloor": 0.5
       },
@@ -286,11 +286,15 @@ pipeline run. Each config record's `toMap()` contributes its portion of the tree
         "enabled": true, "degreeThreshold": 1, "maxCandidates": 30,
         "embeddingCandidatesEnabled": false, "embeddingSimilarityThreshold": 0.7
       },
-      "mergeDetection": { "nameThreshold": 0.85, "neighborThreshold": 0.3, "autoMergeThreshold": 0.9, "reviewThreshold": 0.7, "nameWeight": 0.6, "neighborWeight": 0.4, "maxPerPass": 10, "candidateMinScore": 0.6 },
-      "schemaDiscovery": { "threshold": 0.7, "minSamples": 3, "requiredThreshold": 0.9 },
-      "contradictionResolution": { "maxPerPass": 20 },
-      "communitySummary": { "k": 3, "minClusterSize": 3, "maxPerPass": 10 },
-      "trajectorySynthesis": { "enabledTypes": ["habituation", "defense-patterns"], "minPoints": 2, "trendThreshold": 0.1 }
+      "mergeDetection": { "enabled": true, "nameThreshold": 0.85, "neighborThreshold": 0.3, "autoMergeThreshold": 0.9, "reviewThreshold": 0.7, "nameWeight": 0.6, "neighborWeight": 0.4, "maxPerPass": 10, "candidateMinScore": 0.6 },
+      "schemaDiscovery": { "enabled": true, "threshold": 0.7, "minSamples": 3, "requiredThreshold": 0.9 },
+      "contradictionResolution": { "enabled": true, "maxPerPass": 20 },
+      "communitySummary": { "enabled": true, "k": 3, "minClusterSize": 3, "maxPerPass": 10 },
+      "trajectorySynthesis": {
+        "enabled": true,
+        "enabledTypes": ["habituation", "defense-patterns", "belief-evolution", "relationship-trajectories", "theory-of-mind", "affect-pad", "drive", "goal-progress"],
+        "minPoints": 2, "trendThreshold": 0.1, "groupingStrategies": {}
+      }
     },
     "assembly": { "enabled": true, "biomlVersion": 1 }
   },
