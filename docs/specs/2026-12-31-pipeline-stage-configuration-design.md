@@ -174,6 +174,12 @@ var phases = List.of(
 
 The factory becomes a pure wiring layer with no hardcoded values.
 
+Phases that currently take individual constructor parameters (e.g.,
+`ExperienceConsolidationPhase(... , double threshold, int maxPerPass, int minCorroboration)`)
+gain a constructor overload that accepts the config record. The old constructor is
+deprecated and delegates to the record-based one for backward compatibility during
+migration.
+
 #### Divergent Defaults Resolution
 
 Where InceptionConsolidationFactory values differ from SmallRye `@WithDefault` values,
@@ -245,6 +251,10 @@ public interface StageConfig {
 This interface is minimal by design — it exists for the recording contract, not for
 polymorphic dispatch. Config records remain distinct types with their own fields.
 
+`TrajectorySynthesisConfig` already has `toAttributes()` from #1509. It gains a `toMap()`
+implementation (the `StageConfig` contract) which replaces `toAttributes()`. The two
+methods have the same purpose — `toMap()` is the unified name.
+
 ### Per-Stage Config Details
 
 #### InventoryConfig
@@ -282,7 +292,9 @@ Thin config covering the confidence numeric mappings (currently duplicated betwe
 | phase configs | *per-phase records* | *per-phase defaults()* | InceptionConsolidationFactory values |
 
 Phase config records are listed in the hierarchy above. Each already exists or will be
-created as a record with `defaults()` and `toMap()`.
+created as a record with `defaults()` and `toMap()`. Adding a new phase config requires
+adding a field to `GestationConfig` and its `defaults()`/`toMap()` — intentional churn
+that keeps the config tree explicit and serialisation complete.
 
 #### AssemblyConfig
 
