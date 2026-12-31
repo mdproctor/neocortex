@@ -24,7 +24,8 @@ between them.
 
 ## Non-Goals
 
-- Experiment framework, run IDs, or automated comparison tooling
+- Experiment framework, run IDs, or automated comparison tooling (tracked in follow-up
+  issue — see §Issue Closure below)
 - Prompt variant selection or prompt template externalisation
 - Named config presets
 
@@ -47,23 +48,35 @@ PipelineConfig
 │   ├── enrichmentEnabled
 │   ├── ExperienceConsolidationConfig
 │   ├── RetokenisationConfig
-│   ├── SchemaDiscoveryConfig
+│   ├── SchemaDiscoveryConfig       (record; existing CDI interface renamed SchemaDiscoveryCdiConfig)
 │   ├── SubThoughtConsolidationConfig
 │   ├── BehavioralSynthesisConfig
 │   ├── EdgeInferenceConfig
-│   ├── MergeDetectionConfig
+│   ├── MergeDetectionConfig        (record; existing CDI interface renamed MergeDetectionCdiConfig)
 │   ├── KnowledgeEnrichmentConfig
-│   ├── ConfidenceCalibrationConfig
-│   ├── QualityInspectionConfig
-│   ├── QualityRemediationConfig
+│   ├── ConfidenceCalibrationConfig (already a record; needs defaults())
+│   ├── QualityInspectionConfig     (already a record; needs defaults())
+│   ├── QualityRemediationConfig    (already a record; needs defaults())
 │   ├── CommunitySummaryConfig
-│   ├── ConcernSnapshotConfig
+│   ├── ConcernSnapshotConfig       (already a record; needs defaults())
 │   ├── ContradictionResolutionConfig
-│   └── TrajectorySynthesisConfig  (already exists from #1509)
+│   └── TrajectorySynthesisConfig   (already exists from #1509; needs toMap() added)
 └── AssemblyConfig         (enabled, biomlVersion)
 ```
 
 `PipelineConfig.defaults()` returns the full tree with canonical default values.
+
+**Intentionally excluded CDI configs:**
+- `GoalLifecycleConfig` (`casehub.cognition.goals`) — 26-property interface governing goal
+  prioritization, decay, and PAD affect mapping. This belongs to the CDI cognitive runtime
+  (eidos/cognition layer), not the generation pipeline. The generation pipeline factory
+  constructs `GoalResolutionPhase`, `GoalAffectPhase`, and `GoalPrioritizationPhase`
+  without passing config — those phases draw config solely from CDI injection in the runtime
+  path. Including it in PipelineConfig would conflate cognitive runtime config with pipeline
+  execution config and require the generation pipeline to understand goal lifecycle semantics.
+- `Pid5FacetsConfig` (`casehub.caps.classification.cbr`) — CAPS subsystem config,
+  not a pipeline stage. Injected into CAPS directly; not mediated by the pipeline.
+- `SchemaDiscoveryConfig` CDI interface — merged into the new record (see bridge table).
 
 #### Module Placement
 
@@ -114,20 +127,24 @@ public record GenerationConfig(SubjectIdentity subject, PipelineConfig pipeline)
 }
 ```
 
+Note: `memory-seeding` contains a separate `GenerationConfig` class in a different package.
+Both retain their qualified names; the simple name collision is a cognitive load issue, not
+a compilation problem. The `memory-seeding` class is unrelated and unchanged by this work.
+
 ### SmallRye Bridge
 
 Two config patterns coexist today:
 
 | Pattern | Used by | Example |
 |---------|---------|---------|
-| `@ConfigMapping` interface | CDI-injected phases (~8) | `BehavioralSynthesisCdiConfig` |
-| Plain Java record | Programmatic phases (~5) | `TrajectorySynthesisConfig` |
+| `@ConfigMapping` interface | CDI-injected phases | `SchemaDiscoveryConfig`, `MergeDetectionConfig` |
+| Plain Java record | Programmatic phases | `TrajectorySynthesisConfig` |
 
 After this change, the **record is the source of truth**. The bridge:
 
-1. Each existing `@ConfigMapping` interface is renamed with a `Cdi` suffix (e.g.,
-   `BehavioralSynthesisConfig` interface → `BehavioralSynthesisCdiConfig`) to free the
-   name for the record.
+1. Each existing `@ConfigMapping` interface that maps to a pipeline stage config is renamed
+   with a `Cdi` suffix (e.g., `SchemaDiscoveryConfig` interface →
+   `SchemaDiscoveryCdiConfig`) to free the name for the record.
 2. Each `@ConfigMapping` interface gains a `default toRecord()` method that constructs
    the equivalent config record from its property values.
 3. CDI producers or phase constructors call `cdiConfig.toRecord()` before passing config
@@ -135,10 +152,16 @@ After this change, the **record is the source of truth**. The bridge:
 4. `@WithDefault` values on the CDI interface should match the record's `defaults()`.
    The record is authoritative if they drift.
 
-Phases that already use plain records (TrajectorySynthesisConfig, QualityInspectionConfig,
-ConfidenceCalibrationConfig, QualityRemediationConfig, ConcernSnapshotConfig) need no
+Phases that already use plain records (`TrajectorySynthesisConfig`, `QualityInspectionConfig`,
+`ConfidenceCalibrationConfig`, `QualityRemediationConfig`, `ConcernSnapshotConfig`) need no
 bridge. SmallRye `@ConfigMapping` interfaces can be added for them in a follow-up if
 property-file overrides are needed in the CDI path.
+
+**Records needing `defaults()` added** (they exist but have no factory method):
+- `QualityInspectionConfig` — constructed as `new QualityInspectionConfig(0.2, 0.3, 0.5, 50, 0.5, 2, 100)`
+- `QualityRemediationConfig` — constructed as `new QualityRemediationConfig(20, InspectionSeverity.MEDIUM)`
+- `ConfidenceCalibrationConfig` — constructed as `new ConfidenceCalibrationConfig(10, 5, 3, 0.4, 0.4, 0.2)`
+- `ConcernSnapshotConfig` — constructed as `new ConcernSnapshotConfig(ConcernSnapshotDepth.CURRENT_ONLY, 10)`
 
 ### InceptionConsolidationFactory Changes
 
@@ -147,7 +170,9 @@ The factory currently hardcodes all phase config values, diverging from CDI defa
 ```java
 // Current — hardcoded values
 public static ExperienceConsolidationPhase experienceConsolidation(...) {
-    return new ExperienceConsolidationPhase(..., 0.3, 50, 2);
+    return new ExperienceConsolidationPhase(memory, mindMap,
+            new DefaultGraduationScorer(2), new DefaultGraduationClassifier(),
+            0.3, 50, 2);
 }
 ```
 
@@ -200,6 +225,18 @@ Known divergences to resolve:
 | SchemaDiscovery | requiredThreshold | 0.9 | 0.95 | 0.9 |
 | CommunitySummary | minClusterSize | 3 | 4 | 3 |
 | CommunitySummary | maxPerPass | 10 | 5 | 10 |
+| KnowledgeEnrichment | threshold | 0.3 | n/a (no CDI) | 0.3 |
+| KnowledgeEnrichment | maxCandidates | 20 | n/a (no CDI) | 20 |
+| EdgeInference | degreeThreshold | 1 | n/a (no CDI) | 1 |
+| EdgeInference | maxCandidates | 30 | n/a (no CDI) | 30 |
+
+Note: `KnowledgeEnrichmentConfig` and `EdgeInferenceConfig` have no existing CDI
+`@ConfigMapping` equivalents. Their factory values become the record defaults directly
+with no CDI default to reconcile.
+
+The divergence table covers factory-constructed phases. Any phases constructed outside
+`InceptionConsolidationFactory` (e.g., `ConcernSnapshotConfig` constructed inline in
+`GenerationPipeline.runGestation()`) are covered by the records-needing-defaults list above.
 
 ### Engram Recording
 
@@ -218,7 +255,9 @@ pipeline run. Each config record's `toMap()` contributes its portion of the tree
       "consolidationPasses": 3,
       "enrichmentEnabled": true,
       "experienceConsolidation": { "threshold": 0.3, "maxPerPass": 50, "minCorroboration": 2 },
-      "behavioralSynthesis": { "emaRetention": 0.5, "maxPerPass": 50 },
+      "behavioralSynthesis": { "maxPerPass": 50 },
+      "mergeDetection": { "nameThreshold": 0.85, "neighborThreshold": 0.3, "autoMergeThreshold": 0.9, "reviewThreshold": 0.7, "nameWeight": 0.6, "neighborWeight": 0.4, "maxPerPass": 10, "candidateMinScore": 0.6 },
+      "schemaDiscovery": { "threshold": 0.7, "minSamples": 3, "requiredThreshold": 0.9 },
       "trajectorySynthesis": { "enabledTypes": ["habituation", "defense-patterns"], "minPoints": 2, "trendThreshold": 0.1 }
     },
     "assembly": { "enabled": true, "biomlVersion": 1 }
@@ -229,31 +268,77 @@ pipeline run. Each config record's `toMap()` contributes its portion of the tree
 ```
 
 The `toMap()` contract: each config record returns a `Map<String, Object>` where values are
-primitives, strings, lists, or nested maps. No custom types in the serialised form.
+primitives, strings, lists, or nested maps. No custom types in the serialised form. Enum
+fields serialise as `String` using `Enum.name()`.
 
-Recording happens in `GenerationPipeline` after all stages complete, before the engram is
-written to disk. The pipeline already holds the `PipelineConfig` — it calls
-`pipelineConfig.toMap()` and passes it to the engram serialiser.
+**Recording hook location:** `GenerationPipeline.generate()` holds `PipelineConfig` as a
+field. After all stages complete and before writing the engram to disk, it calls
+`pipelineConfig.toMap()` and merges the result into the engram document as
+`pipeline_config`. The engram is written via the existing engram document builder that
+produces the `cognitive-workbench-corpus/v2` format — `EngramSerializer` from
+`memory-seeding` does not apply here and is not modified. The generation pipeline produces
+its own engram document directly.
+
+**Config in `GenerationResult`:** `GenerationResult` is intentionally stats-only
+(`passagesProcessed`, `entitiesCreated`, etc.). Callers that need the config have the
+`PipelineConfig` reference before calling `generate()`. Adding config to `GenerationResult`
+conflates pipeline metadata with execution stats and bloats the return type for callers
+who only need the stats. This is a deliberate scoping decision — `GenerationResult` is not
+modified by this change.
 
 ### Serialisation Interface
 
 All config records implement a common interface:
 
 ```java
-public interface StageConfig {
+public interface PipelineConfigNode {
     Map<String, Object> toMap();
 }
 ```
 
-`PipelineConfig` implements `StageConfig`. Each stage and phase config also implements it.
-`PipelineConfig.toMap()` delegates to each stage's `toMap()`.
+`PipelineConfig` implements `PipelineConfigNode`. Each stage and phase config also
+implements it. `PipelineConfig.toMap()` delegates to each stage's `toMap()`.
 
 This interface is minimal by design — it exists for the recording contract, not for
 polymorphic dispatch. Config records remain distinct types with their own fields.
 
 `TrajectorySynthesisConfig` already has `toAttributes()` from #1509. It gains a `toMap()`
-implementation (the `StageConfig` contract) which replaces `toAttributes()`. The two
-methods have the same purpose — `toMap()` is the unified name.
+implementation (the `PipelineConfigNode` contract) **added alongside** the existing
+`toAttributes()` methods. The two serve distinct purposes:
+- `toAttributes(GroupingStrategy)` → annotates MindMap trajectory nodes with config
+  provenance; returns `Map<String, String>` and is called by all eight trajectory
+  extractors (`HabituationExtractor`, `DefensePatternsExtractor`, `GoalProgressExtractor`,
+  `RelationshipExtractor`, `TheoryOfMindExtractor`, `AffectPadExtractor`,
+  `BeliefEvolutionExtractor`, `DriveExtractor`). It is **not replaced**.
+- `toMap()` → serialises config into the engram; returns `Map<String, Object>`.
+
+### enabled Semantics
+
+Every stage and phase config carries an `enabled` boolean. Its semantics:
+
+**Top-level stage `enabled`:**
+- `InventoryConfig.enabled = false` — skip the inventory stage entirely; `GenerationPipeline`
+  proceeds to authoring with an empty inventory. This is an escape hatch for testing
+  authoring in isolation.
+- `AuthoringConfig.enabled = false` — skip authoring; extraction reads from the existing
+  authored content already in the store.
+- `ExtractionConfig.enabled = false` — skip extraction; gestation runs against existing
+  graph state.
+- `GestationConfig.enabled = false` — skip gestation entirely. This is a direct replacement
+  for `GenerationConfig.gestationEnabled`. The existing `GenerationPipeline` already
+  short-circuits gestation when `config.gestationEnabled()` is false; that logic moves to
+  read from `pipelineConfig.gestation().enabled()`.
+- `AssemblyConfig.enabled = false` — skip BioML assembly; pipeline returns a
+  `GenerationResult` without producing an engram.
+
+**Phase-level `enabled` within GestationConfig:**
+- Phase `enabled = false` gates that phase's execution within each consolidation pass.
+  `GenerationPipeline.runGestation()` skips the phase's construction entirely (the phase
+  object is not added to the `List<ConsolidationPhase>`).
+- This replaces the CDI `@IfBuildProperty` gate for the CDI runtime path: the CDI bridge's
+  `toRecord()` maps the CDI property-file `enabled` to the record's `enabled` field.
+- Downstream stages are never aware that an upstream phase was skipped — they run on
+  whatever graph state is present.
 
 ### Per-Stage Config Details
 
@@ -312,14 +397,25 @@ that keeps the config tree explicit and serialisation complete.
   instead of relying on hardcoded defaults. Most can use `*Config.defaults()`.
 - `PipelineFlowTest` must still pass after all wiring changes.
 
+### Issue Closure
+
+This change partially closes issue #1522. All requirements are met except:
+
+- **"A pattern for experimental runs — same input, different config, compare outputs"** —
+  deferred. This requires run IDs, result diffing, and storage of multiple run outputs
+  which is explicitly out of scope here. The config hierarchy this design creates is the
+  prerequisite; the experiment framework will be tracked in a new follow-up issue filed
+  before closing #1522.
+
 ## References
 
 - `GenerationConfig.java` (generation-pipeline) — current pipeline config
 - `GenerationPipeline.java:313-407` — runGestation with hardcoded phase construction
 - `InceptionConsolidationFactory.java` — factory with divergent defaults
 - `TrajectorySynthesisConfig.java` — #1509 pattern: record with defaults() and toAttributes()
-- `BehavioralSynthesisConfig.java` (mindmap-intelligence, @ConfigMapping) — CDI config example
-- `engram.json` — current engram format with no config section
-- `GenerationResult.java` — current result with no config metadata
+- `SchemaDiscoveryConfig.java` (mindmap-intelligence, @ConfigMapping) — CDI config example
+- `MergeDetectionConfig.java` (mindmap-intelligence, @ConfigMapping) — CDI config example (8 fields)
+- `GoalLifecycleConfig.java` (mindmap-intelligence, @ConfigMapping) — excluded; cognitive runtime config
+- `GenerationResult.java` — current result with no config metadata (unchanged)
 - `ConsolidationScheduler.java` — CDI runtime path using @Priority ordering
 - Issue #1509 — trajectory synthesis, established the stage-specific config record pattern
