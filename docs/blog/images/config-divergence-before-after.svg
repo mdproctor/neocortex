@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 340" font-family="system-ui, sans-serif">
+  <style>
+    .box { stroke-width: 1.5; rx: 6; }
+    .box-bad { fill: #fff0f0; stroke: #c62828; }
+    .box-good { fill: #f0fff0; stroke: #2e7d32; }
+    .box-neutral { fill: #f5f5f5; stroke: #757575; }
+    .label { font-size: 12px; fill: #343a40; font-weight: 600; }
+    .value { font-size: 11px; fill: #555; font-family: monospace; }
+    .value-diff { font-size: 11px; fill: #c62828; font-weight: 700; font-family: monospace; }
+    .connector { stroke: #868e96; stroke-width: 1; fill: none; stroke-dasharray: 4,3; }
+    .connector-solid { stroke: #2e7d32; stroke-width: 1.5; fill: none; }
+    .title { font-size: 14px; fill: #212529; font-weight: 700; }
+    .phase { font-size: 11px; fill: #333; font-weight: 600; }
+  </style>
+
+  <!-- BEFORE -->
+  <text x="175" y="22" text-anchor="middle" class="title">Before: Two Paths, Different Defaults</text>
+
+  <rect x="20" y="35" width="150" height="30" class="box box-bad"/>
+  <text x="95" y="55" text-anchor="middle" class="label">Factory Path</text>
+
+  <rect x="195" y="35" width="150" height="30" class="box box-bad"/>
+  <text x="270" y="55" text-anchor="middle" class="label">CDI Path</text>
+
+  <text x="20" y="90" class="phase">ExperienceConsolidation:</text>
+  <text x="30" y="106" class="value">threshold = 0.3</text>
+  <text x="30" y="120" class="value">maxPerPass = 50</text>
+  <text x="210" y="106" class="value-diff">threshold = 0.5</text>
+  <text x="210" y="120" class="value-diff">maxPerPass = 20</text>
+
+  <text x="20" y="145" class="phase">SchemaDiscovery:</text>
+  <text x="30" y="161" class="value">threshold = 0.7</text>
+  <text x="30" y="175" class="value">minSamples = 3</text>
+  <text x="210" y="161" class="value-diff">threshold = 0.8</text>
+  <text x="210" y="175" class="value-diff">minSamples = 5</text>
+
+  <text x="20" y="200" class="phase">EdgeInference:</text>
+  <text x="30" y="216" class="value">enabled = true</text>
+  <text x="210" y="216" class="value-diff">enabled = false</text>
+
+  <line x1="180" y1="85" x2="180" y2="230" stroke="#c62828" stroke-width="2" stroke-dasharray="3,2"/>
+  <text x="183" y="240" font-size="10" fill="#c62828" font-weight="700">DIVERGENT</text>
+
+  <!-- AFTER -->
+  <text x="530" y="22" text-anchor="middle" class="title">After: Single Source of Truth</text>
+
+  <rect x="430" y="35" width="200" height="30" class="box box-good"/>
+  <text x="530" y="55" text-anchor="middle" class="label">Config Record (defaults())</text>
+
+  <text x="430" y="90" class="phase">ExperienceConsolidation:</text>
+  <text x="440" y="106" class="value">threshold = 0.3  ← factory-authoritative</text>
+  <text x="440" y="120" class="value">maxPerPass = 50</text>
+
+  <text x="430" y="145" class="phase">SchemaDiscovery:</text>
+  <text x="440" y="161" class="value">threshold = 0.7  ← factory-authoritative</text>
+  <text x="440" y="175" class="value">minSamples = 3</text>
+
+  <text x="430" y="200" class="phase">EdgeInference:</text>
+  <text x="440" y="216" class="value">enabled = true   ← factory-authoritative</text>
+
+  <!-- Both paths feed from record -->
+  <rect x="430" y="250" width="95" height="26" class="box box-neutral"/>
+  <text x="477" y="268" text-anchor="middle" class="label" font-size="11">Factory</text>
+  <rect x="540" y="250" width="95" height="26" class="box box-neutral"/>
+  <text x="587" y="268" text-anchor="middle" class="label" font-size="11">CDI bridge</text>
+
+  <path d="M 530 65 L 477 250" class="connector-solid"/>
+  <path d="M 530 65 L 587 250" class="connector-solid"/>
+
+  <text x="430" y="300" class="value">Both paths → same values</text>
+  <text x="430" y="316" class="value">CDI overrides via application.properties</text>
+</svg>

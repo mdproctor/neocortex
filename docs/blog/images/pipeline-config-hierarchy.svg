@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" font-family="system-ui, sans-serif">
+  <style>
+    .box { fill: #f8f9fa; stroke: #343a40; stroke-width: 1.5; rx: 6; }
+    .box-stage { fill: #e8f4fd; stroke: #2171b5; stroke-width: 1.5; rx: 6; }
+    .box-phase { fill: #fff3e0; stroke: #e65100; stroke-width: 1; rx: 4; }
+    .label { font-size: 13px; fill: #343a40; font-weight: 600; }
+    .sublabel { font-size: 11px; fill: #666; }
+    .connector { stroke: #868e96; stroke-width: 1.2; fill: none; }
+    .title { font-size: 15px; fill: #212529; font-weight: 700; }
+  </style>
+
+  <text x="340" y="24" text-anchor="middle" class="title">PipelineConfig Hierarchy</text>
+
+  <!-- PipelineConfig root -->
+  <rect x="230" y="38" width="220" height="34" class="box"/>
+  <text x="340" y="60" text-anchor="middle" class="label">PipelineConfig</text>
+
+  <!-- Stage configs -->
+  <rect x="10" y="110" width="120" height="34" class="box-stage"/>
+  <text x="70" y="132" text-anchor="middle" class="label">Inventory</text>
+
+  <rect x="145" y="110" width="120" height="34" class="box-stage"/>
+  <text x="205" y="132" text-anchor="middle" class="label">Authoring</text>
+
+  <rect x="280" y="110" width="120" height="34" class="box-stage"/>
+  <text x="340" y="132" text-anchor="middle" class="label">Extraction</text>
+
+  <rect x="415" y="110" width="120" height="34" class="box-stage"/>
+  <text x="475" y="132" text-anchor="middle" class="label">Gestation</text>
+
+  <rect x="550" y="110" width="120" height="34" class="box-stage"/>
+  <text x="610" y="132" text-anchor="middle" class="label">Assembly</text>
+
+  <!-- Connectors from PipelineConfig to stages -->
+  <path d="M 290 72 L 70 110" class="connector"/>
+  <path d="M 310 72 L 205 110" class="connector"/>
+  <path d="M 340 72 L 340 110" class="connector"/>
+  <path d="M 370 72 L 475 110" class="connector"/>
+  <path d="M 400 72 L 610 110" class="connector"/>
+
+  <!-- Gestation phase configs -->
+  <rect x="330" y="175" width="170" height="24" class="box-phase"/>
+  <text x="415" y="192" text-anchor="middle" class="sublabel">ExperienceConsolidation</text>
+
+  <rect x="330" y="205" width="170" height="24" class="box-phase"/>
+  <text x="415" y="222" text-anchor="middle" class="sublabel">BehavioralSynthesis</text>
+
+  <rect x="330" y="235" width="170" height="24" class="box-phase"/>
+  <text x="415" y="252" text-anchor="middle" class="sublabel">EdgeInference</text>
+
+  <rect x="330" y="265" width="170" height="24" class="box-phase"/>
+  <text x="415" y="282" text-anchor="middle" class="sublabel">SchemaDiscovery</text>
+
+  <rect x="330" y="295" width="170" height="24" class="box-phase"/>
+  <text x="415" y="312" text-anchor="middle" class="sublabel">MergeDetection</text>
+
+  <rect x="330" y="325" width="170" height="24" class="box-phase"/>
+  <text x="415" y="342" text-anchor="middle" class="sublabel">TrajectorySynthesis</text>
+
+  <rect x="530" y="175" width="140" height="24" class="box-phase"/>
+  <text x="600" y="192" text-anchor="middle" class="sublabel">Retokenisation</text>
+
+  <rect x="530" y="205" width="140" height="24" class="box-phase"/>
+  <text x="600" y="222" text-anchor="middle" class="sublabel">ConfidenceCalibration</text>
+
+  <rect x="530" y="235" width="140" height="24" class="box-phase"/>
+  <text x="600" y="252" text-anchor="middle" class="sublabel">QualityInspection</text>
+
+  <rect x="530" y="265" width="140" height="24" class="box-phase"/>
+  <text x="600" y="282" text-anchor="middle" class="sublabel">QualityRemediation</text>
+
+  <rect x="530" y="295" width="140" height="24" class="box-phase"/>
+  <text x="600" y="312" text-anchor="middle" class="sublabel">+ 7 more phases</text>
+
+  <!-- Connector from Gestation to phases -->
+  <path d="M 475 144 L 475 165 L 415 175" class="connector"/>
+  <path d="M 475 165 L 600 175" class="connector"/>
+
+  <!-- Legend -->
+  <rect x="20" y="375" width="16" height="16" class="box-stage"/>
+  <text x="42" y="388" class="sublabel">Stage config (generation-pipeline)</text>
+  <rect x="260" y="375" width="16" height="16" class="box-phase"/>
+  <text x="282" y="388" class="sublabel">Phase config (mindmap-intelligence)</text>
+  <text x="20" y="412" class="sublabel">Every config: enabled + defaults() + toMap()</text>
+</svg>
