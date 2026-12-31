@@ -33,7 +33,7 @@ public class MergeDetectionPhase implements ConsolidationPhase {
     final         MindMapStore          store;
     final         Object                embeddingModel;
     private final List<AttentionSignal> pendingSignals = new ArrayList<>();
-    final         MergeDetectionConfig  config;
+    final         MergeDetectionCdiConfig  config;
     private int lastMergeCount;
     private volatile io.casehub.neocortex.cognition.progress.ProgressScope progressScope;
 
@@ -41,13 +41,13 @@ public class MergeDetectionPhase implements ConsolidationPhase {
     public MergeDetectionPhase(MindMapStore store,
                                @SuppressWarnings("unused")
                                Instance<Object> embeddingModel,
-                               Instance<MergeDetectionConfig> config) {
+                               Instance<MergeDetectionCdiConfig> config) {
         this.store          = store;
         this.embeddingModel = null;
         this.config         = config.isResolvable() ? config.get() : null;
     }
 
-    MergeDetectionPhase(MindMapStore store, MergeDetectionConfig config) {
+    MergeDetectionPhase(MindMapStore store, MergeDetectionCdiConfig config) {
         this.store          = store;
         this.embeddingModel = null;
         this.config         = config;

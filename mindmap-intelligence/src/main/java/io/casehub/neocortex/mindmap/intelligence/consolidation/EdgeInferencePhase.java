@@ -75,7 +75,7 @@ public class EdgeInferencePhase implements ConsolidationPhase {
     public EdgeInferencePhase(MindMapStore mindMapStore,
                               Instance<CaseMemoryStore> memoryStoreInstance,
                               Instance<DenseEmbedder> denseEmbedderInstance,
-                              Instance<EdgeInferenceConfig> configInstance,
+                              Instance<EdgeInferenceCdiConfig> configInstance,
                               Instance<EffectiveCognitiveDefaults> effectiveDefaultsInstance) {
         this(mindMapStore, memoryStoreInstance, denseEmbedderInstance, configInstance);
         this.effectiveDefaults = effectiveDefaultsInstance.isResolvable() ? effectiveDefaultsInstance.get() : null;
@@ -84,11 +84,11 @@ public class EdgeInferencePhase implements ConsolidationPhase {
     public EdgeInferencePhase(MindMapStore mindMapStore,
                               Instance<CaseMemoryStore> memoryStoreInstance,
                               Instance<DenseEmbedder> denseEmbedderInstance,
-                              Instance<EdgeInferenceConfig> configInstance) {
+                              Instance<EdgeInferenceCdiConfig> configInstance) {
         this.mindMapStore = mindMapStore;
         this.memoryStore = memoryStoreInstance.isResolvable() ? memoryStoreInstance.get() : null;
         this.denseEmbedder = denseEmbedderInstance.isResolvable() ? denseEmbedderInstance.get() : null;
-        EdgeInferenceConfig c = configInstance.isResolvable() ? configInstance.get() : null;
+        EdgeInferenceCdiConfig c = configInstance.isResolvable() ? configInstance.get() : null;
         this.degreeThreshold = c != null ? c.degreeThreshold() : 1;
         this.maxCandidates = c != null ? c.maxCandidates() : 30;
         this.embeddingEnabled = c != null && c.embeddingCandidatesEnabled();

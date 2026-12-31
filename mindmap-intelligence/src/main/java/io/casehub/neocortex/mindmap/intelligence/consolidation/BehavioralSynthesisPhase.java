@@ -137,7 +137,7 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
                                     Instance<CapsEngine> capsEngine,
                                     Instance<SituationClassifier> classifier,
                                     Instance<io.casehub.neocortex.cognitive.index.EffectiveCognitiveDefaults> effectiveDefaults,
-                                    Instance<BehavioralSynthesisConfig> config,
+                                    Instance<BehavioralSynthesisCdiConfig> config,
                                     Instance<CbrRecordStore> cbrRecordStore,
                                     Instance<Pid5FacetsConfig> pid5Config,
                                     Instance<io.casehub.neocortex.cognition.situational.SituationalSnapshotAccessor> snapshotAccessor,
@@ -146,7 +146,7 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
         this.capsEngine        = capsEngine.isResolvable() ? capsEngine.get() : null;
         this.classifier        = classifier.isResolvable() ? classifier.get() : null;
         this.effectiveDefaults = effectiveDefaults.isResolvable() ? effectiveDefaults.get() : null;
-        BehavioralSynthesisConfig c = config.isResolvable() ? config.get() : null;
+        BehavioralSynthesisCdiConfig c = config.isResolvable() ? config.get() : null;
         this.maxPerPass                 = c != null ? c.maxPerPass() : 20;
         this.emaRetention               = c != null ? c.emaRetention() : 0.5;
         this.reinforcementBoostCap      = c != null ? c.reinforcementBoostCap() : 0.5;

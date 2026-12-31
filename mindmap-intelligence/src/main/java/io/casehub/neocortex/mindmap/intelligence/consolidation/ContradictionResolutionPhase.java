@@ -76,7 +76,7 @@ public class ContradictionResolutionPhase implements ConsolidationPhase {
 
     @Inject
     public ContradictionResolutionPhase(MindMapStore store,
-                                        Instance<ContradictionResolutionConfig> config) {
+                                        Instance<ContradictionResolutionCdiConfig> config) {
         this.store = store;
         this.maxPerPass = config.isResolvable() ? config.get().maxPerPass() : 20;
     }

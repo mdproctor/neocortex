@@ -80,12 +80,12 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
             MindMapStore mindMapStore,
             Instance<GraduationScorer> scorer,
             Instance<GraduationClassifier> classifier,
-            Instance<ExperienceConsolidationConfig> config,
+            Instance<ExperienceConsolidationCdiConfig> config,
             Instance<DenseEmbedder> embeddingModel,
             Instance<io.casehub.neocortex.cognition.memory.ConsolidationSummariser> summariser) {
         this.memoryStore  = memoryStore;
         this.mindMapStore = mindMapStore;
-        ExperienceConsolidationConfig c = config.isResolvable() ? config.get() : null;
+        ExperienceConsolidationCdiConfig c = config.isResolvable() ? config.get() : null;
         this.threshold        = c != null ? c.threshold() : 0.5;
         this.maxPerPass       = c != null ? c.maxPerPass() : 20;
         this.minCorroboration = c != null ? c.minCorroboration() : 2;

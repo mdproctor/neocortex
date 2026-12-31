@@ -1,42 +1,59 @@
 package io.casehub.neocortex.mindmap.intelligence.consolidation;
 
-import io.smallrye.config.ConfigMapping;
-import io.smallrye.config.WithDefault;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
-@ConfigMapping(prefix = "casehub.mindmap.consolidation.graduation")
-public interface ExperienceConsolidationConfig {
-    @WithDefault("0.5")
-    double threshold();
+public record ExperienceConsolidationConfig(
+    boolean enabled,
+    double threshold,
+    int maxPerPass,
+    int minCorroboration,
+    boolean llmNaming,
+    double evidenceEdgeWeight,
+    double evidenceMentionWeight,
+    int evidenceEdgeSaturation,
+    int evidenceMentionSaturation,
+    TextSimilarityConfig textSimilarity
+) {
+    public record TextSimilarityConfig(boolean enabled, double embeddingThreshold, double keywordThreshold) {
+        public static TextSimilarityConfig defaults() {
+            return new TextSimilarityConfig(false, 0.8, 0.5);
+        }
 
-    @WithDefault("20")
-    int maxPerPass();
+        public Map<String, Object> toMap() {
+            return Map.of("enabled", enabled, "embeddingThreshold", embeddingThreshold,
+                          "keywordThreshold", keywordThreshold);
+        }
+    }
 
-    @WithDefault("2")
-    int minCorroboration();
+    public ExperienceConsolidationConfig(
+            double threshold, int maxPerPass, int minCorroboration, boolean llmNaming,
+            double evidenceEdgeWeight, double evidenceMentionWeight,
+            int evidenceEdgeSaturation, int evidenceMentionSaturation,
+            TextSimilarityConfig textSimilarity) {
+        this(true, threshold, maxPerPass, minCorroboration, llmNaming,
+             evidenceEdgeWeight, evidenceMentionWeight,
+             evidenceEdgeSaturation, evidenceMentionSaturation, textSimilarity);
+    }
 
-    /**
-     * Name graduated nodes with the optional {@code ConsolidationSummariser} (an LLM call per
-     * graduated memory). Off by default; names are then a deterministic shortening.
-     */
-    @WithDefault("false")
-    boolean llmNaming();
+    public static ExperienceConsolidationConfig defaults() {
+        return new ExperienceConsolidationConfig(true, 0.3, 50, 2, false, 0.5, 0.5, 5, 10,
+                                                  TextSimilarityConfig.defaults());
+    }
 
-    // Provenance: engineering choice — structural evidence weights for graduation scoring (F12).
-    @WithDefault("0.5") double evidenceEdgeWeight();
-    @WithDefault("0.5") double evidenceMentionWeight();
-    @WithDefault("5")   int evidenceEdgeSaturation();
-    @WithDefault("10")  int evidenceMentionSaturation();
-
-    TextSimilarity textSimilarity();
-
-    interface TextSimilarity {
-        @WithDefault("false")
-        boolean enabled();
-
-        @WithDefault("0.8")
-        double embeddingThreshold();
-
-        @WithDefault("0.5")
-        double keywordThreshold();
+    public Map<String, Object> toMap() {
+        var map = new LinkedHashMap<String, Object>();
+        map.put("enabled", enabled);
+        map.put("threshold", threshold);
+        map.put("maxPerPass", maxPerPass);
+        map.put("minCorroboration", minCorroboration);
+        map.put("llmNaming", llmNaming);
+        map.put("evidenceEdgeWeight", evidenceEdgeWeight);
+        map.put("evidenceMentionWeight", evidenceMentionWeight);
+        map.put("evidenceEdgeSaturation", evidenceEdgeSaturation);
+        map.put("evidenceMentionSaturation", evidenceMentionSaturation);
+        map.put("textSimilarity", textSimilarity.toMap());
+        return Collections.unmodifiableMap(map);
     }
 }

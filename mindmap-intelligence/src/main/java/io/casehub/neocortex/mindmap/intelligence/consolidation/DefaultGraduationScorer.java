@@ -22,7 +22,7 @@ public class DefaultGraduationScorer implements GraduationScorer {
     private final int mentionSaturation;
 
     @Inject
-    DefaultGraduationScorer(Instance<ExperienceConsolidationConfig> config,
+    DefaultGraduationScorer(Instance<ExperienceConsolidationCdiConfig> config,
                              Instance<EffectiveCognitiveDefaults> registryInstance) {
         var c = config.isResolvable() ? config.get() : null;
         this.minCorroboration  = c != null ? c.minCorroboration()          : 2;

@@ -99,7 +99,7 @@ class DefaultGraduationScorerCapacityTest {
 
     // --- Calibration: an ordinary corroborated observation with structural evidence graduates at threshold 0.5 ---
 
-    private static final double THRESHOLD = 0.5; // ExperienceConsolidationConfig.threshold() default
+    private static final double THRESHOLD = 0.5; // ExperienceConsolidationCdiConfig.threshold() default
 
     private static Memory observationWithoutConfidence() {
         return new Memory("m2", new Subject("agent", AGENT), new MemoryDomain("experience"), TENANT, null,

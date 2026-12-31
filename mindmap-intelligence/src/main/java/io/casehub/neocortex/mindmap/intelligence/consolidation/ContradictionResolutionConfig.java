@@ -1,11 +1,20 @@
 package io.casehub.neocortex.mindmap.intelligence.consolidation;
 
-import io.smallrye.config.ConfigMapping;
-import io.smallrye.config.WithDefault;
+import java.util.Map;
 
-@ConfigMapping(prefix = "casehub.mindmap.consolidation.contradiction-resolution")
-public interface ContradictionResolutionConfig {
+public record ContradictionResolutionConfig(
+    boolean enabled,
+    int maxPerPass
+) {
+    public ContradictionResolutionConfig(int maxPerPass) {
+        this(true, maxPerPass);
+    }
 
-    @WithDefault("20")
-    int maxPerPass();
+    public static ContradictionResolutionConfig defaults() {
+        return new ContradictionResolutionConfig(true, 20);
+    }
+
+    public Map<String, Object> toMap() {
+        return Map.of("enabled", enabled, "maxPerPass", maxPerPass);
+    }
 }

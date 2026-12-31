@@ -18,14 +18,14 @@ class BuildSwitchDeclaredTest {
     void theEdgeInferenceSwitchIsDeclaredByItsMappingAndIsOffByDefault() throws Exception {
         var buildSwitch = EdgeInferencePhase.class.getAnnotation(IfBuildProperty.class);
         assertThat(buildSwitch).as("EdgeInferencePhase is behind a build switch").isNotNull();
-        String prefix = EdgeInferenceConfig.class.getAnnotation(ConfigMapping.class).prefix() + ".";
+        String prefix = EdgeInferenceCdiConfig.class.getAnnotation(ConfigMapping.class).prefix() + ".";
         assertThat(buildSwitch.name()).as("the switch sits under the mapping's prefix").startsWith(prefix);
         String key = buildSwitch.name().substring(prefix.length());
         assertThat(key).as("a single-word key, so the method has the same name").matches("[a-z]+");
 
-        assertThat(EdgeInferenceConfig.class.getMethods()).as("methods of the mapping")
+        assertThat(EdgeInferenceCdiConfig.class.getMethods()).as("methods of the mapping")
                 .extracting(java.lang.reflect.Method::getName).contains(key);
-        var method = EdgeInferenceConfig.class.getMethod(key);
+        var method = EdgeInferenceCdiConfig.class.getMethod(key);
         assertThat(method.getReturnType()).isEqualTo(boolean.class);
         assertThat(method.getAnnotation(WithDefault.class).value())
                 .as("the phase is off unless switched on, as enableIfMissing=false says")

@@ -30,10 +30,10 @@ public class SchemaDiscoveryPhase implements ConsolidationPhase {
     @Inject
     public SchemaDiscoveryPhase(MindMapStore store,
                                  Instance<TypeRegistry> registry,
-                                 Instance<SchemaDiscoveryConfig> config) {
+                                 Instance<SchemaDiscoveryCdiConfig> config) {
         this.store = store;
         this.registry = registry.isResolvable() ? registry.get() : null;
-        SchemaDiscoveryConfig c = config.isResolvable() ? config.get() : null;
+        SchemaDiscoveryCdiConfig c = config.isResolvable() ? config.get() : null;
         this.threshold = c != null ? c.threshold() : 0.8;
         this.minSamples = c != null ? c.minSamples() : 5;
         this.requiredThreshold = c != null ? c.requiredThreshold() : 0.95;

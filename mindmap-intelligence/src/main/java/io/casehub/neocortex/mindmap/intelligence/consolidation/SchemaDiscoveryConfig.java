@@ -1,16 +1,23 @@
 package io.casehub.neocortex.mindmap.intelligence.consolidation;
 
-import io.smallrye.config.ConfigMapping;
-import io.smallrye.config.WithDefault;
+import java.util.Map;
 
-@ConfigMapping(prefix = "casehub.mindmap.schema-discovery")
-public interface SchemaDiscoveryConfig {
-    @WithDefault("0.8")
-    double threshold();
+public record SchemaDiscoveryConfig(
+    boolean enabled,
+    double threshold,
+    int minSamples,
+    double requiredThreshold
+) {
+    public SchemaDiscoveryConfig(double threshold, int minSamples, double requiredThreshold) {
+        this(true, threshold, minSamples, requiredThreshold);
+    }
 
-    @WithDefault("5")
-    int minSamples();
+    public static SchemaDiscoveryConfig defaults() {
+        return new SchemaDiscoveryConfig(true, 0.7, 3, 0.9);
+    }
 
-    @WithDefault("0.95")
-    double requiredThreshold();
+    public Map<String, Object> toMap() {
+        return Map.of("enabled", enabled, "threshold", threshold,
+                       "minSamples", minSamples, "requiredThreshold", requiredThreshold);
+    }
 }
