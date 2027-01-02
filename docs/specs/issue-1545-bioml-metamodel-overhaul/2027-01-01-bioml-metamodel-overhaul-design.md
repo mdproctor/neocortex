@@ -64,8 +64,8 @@ Event-type is the fine-grained classification consumed by consolidation phases (
 | Period descriptions | `period.dateRange()` | The span has dates |
 | Psych blocks | Inherited from enclosing event/period | The observation is about a dated event |
 | Psych blocks on entities (no period) | Empty | No temporal context available |
-| Cognitives | Empty | Characteristic adaptations have temporal *scope*, not *moment* (McAdams Level 2) |
-| Themes | Empty | Cross-cutting thematic lines (McAdams Level 3) |
+| Cognitives | Empty | Cognitives have temporal *scope*, not *moment* (cf. McAdams Level 2) |
+| Themes | Empty | Cross-cutting themes (cf. McAdams Level 3) |
 
 **Condition for cognitive.periods:** If a future issue compiles `cognitive.periods()`, events within those periods DO have temporal moments and inherit period normally. The datelessness rule applies to the cognitive node itself, not to events nested within it.
 
@@ -197,7 +197,7 @@ The psych `felt` block → separate MOOD memory: `event-type: mood-snapshot`, `p
 
 The psych `pattern` block → REFLECTION memory: `event-type: reflection`, `period: 1832-02-29` (inherited)
 
-The `@goal` → REFLECTION memory: `event-type: reflection`, `period:` (empty — characteristic adaptation). Note: `@goal` has no dedicated `BiomlBlock` type. The BioML parser maps `@goal` to `BiomlBlock.Cognitive` with `kind: "goal"`. Compilation goes through `compileCognitive()` — the same path as all cognitives. The `event-type: reflection` rule applies to all cognitives regardless of kind.
+The `@goal` → REFLECTION memory: `event-type: reflection`, `period:` (empty — cognitive). Note: `@goal` has no dedicated `BiomlBlock` type. The BioML parser maps `@goal` to `BiomlBlock.Cognitive` with `kind: "goal"`. Compilation goes through `compileCognitive()` — the same path as all cognitives. The `event-type: reflection` rule applies to all cognitives regardless of kind.
 
 The `@cognitive kind: imago` → REFLECTION memory: `event-type: reflection`, `kind: imago`
 
@@ -235,7 +235,7 @@ The `@cognitive kind: imago` → REFLECTION memory: `event-type: reflection`, `k
 - **Populating McAdams attributes** — vocabulary defined, population is a consolidation phase (follow-on issue)
 - **Compiling `cognitive.periods()`** — separate issue; additive capability
 - **Causal edge types** (causes, enables, prevents) — MindMap edge vocabulary, separate issue
-- **Confidence trajectory on characteristic adaptations** — runtime evolution, not compilation
+- **Confidence trajectory on cognitives** — runtime evolution, not compilation
 - **Prospective indexing** — retrieval enhancement, separate issue
 - **Dedicated `@imago` block type** — follow-on if imagoes prove valuable and need richer structure
 - **Updating authoring prompts** — authoring stays focused on content richness

@@ -23,7 +23,7 @@ I went looking across event ontologies, autobiographical memory models, narrativ
 
 ![Literature landscape — BioML sits at the intersection of temporal structure and psychological depth](images/bioml-literature-landscape.svg)
 
-**CIDOC-CRM** has the richest temporal hierarchy in event ontology — `Period → Event` with participant roles. Bio CRM extends it for biographical data. But it has no inner life. No felt states, no psychological mechanisms, no characteristic adaptations. It models what happened to cultural artefacts, not what people experienced.
+**CIDOC-CRM** has the richest temporal hierarchy in event ontology — `Period → Event` with participant roles. Bio CRM extends it for biographical data. But it has no inner life. No felt states, no psychological mechanisms, no cognitives. It models what happened to cultural artefacts, not what people experienced.
 
 **Conway and Pleydell-Pearce** (2000) gave us the three-level autobiographical memory hierarchy: lifetime periods → general events → event-specific knowledge. This maps directly to BioML's `@period → @event → psych` nesting — and it's empirically grounded in how humans actually organise autobiographical memory. But Conway's model is a retrieval architecture, not a content model. It says nothing about what memories contain.
 
@@ -35,7 +35,7 @@ I went looking across event ontologies, autobiographical memory models, narrativ
 
 ## What BioML combines that nothing else does
 
-The gap is the combination. Hierarchical temporal structure (CIDOC-CRM territory) plus psychological observations on events (McAdams territory) plus characteristic adaptations distinct from events, with temporal scope but no temporal moment (nobody's territory) plus a computed appraisal overlay that compiles to a runtime connectome (nobody has done this at all).
+The gap is the combination. Hierarchical temporal structure (CIDOC-CRM territory) plus psychological observations on events (McAdams territory) plus cognitives distinct from events, with temporal scope but no temporal moment (nobody's territory) plus a computed appraisal overlay that compiles to a runtime connectome (nobody has done this at all).
 
 That last point is the real novelty. Event ontologies are static knowledge graphs. Narrative identity is qualitative coding. Agent memory systems *are* the runtime. BioML is a versioned, diffable, reviewable document format that *compiles* to a runtime cognitive architecture. The calibration loop — measuring divergence between a recompiled connectome and one that lived — is a research contribution in itself.
 
@@ -47,11 +47,11 @@ The literature clarified something I'd been circling around: BioML contains thre
 
 **Events** — episodes and the psychological observations attached to them. These have temporal *moments*. "Darwin felt ecstatic wonder" is about the Bahia landing on 29 February 1832. The psych block inherits its date from the enclosing event, which inherits from its enclosing period. Conway's hierarchy at work.
 
-**Characteristic adaptations** — goals, beliefs, fears, coping strategies (McAdams Level 2). In BioML these are `@cognitive` blocks. They have temporal *scope*, not temporal *moment*. "Slavery is a moral abomination" was held from childhood through death. "Establish myself as a serious geologist" persisted across the Beagle years. Forcing a date on an adaptation implies event semantics on non-event content — the absence of a date is itself the correct signal. Imagoes (Level 3 self-characters) are also `@cognitive` blocks and share this temporal behaviour.
+**Cognitives** — goals, beliefs, fears, coping strategies, self-representations. These correspond primarily to McAdams' Level 2 characteristic adaptations, though BioML's `@cognitive` blocks also include Level 3 constructs like imagoes. They have temporal *scope*, not temporal *moment*. "Slavery is a moral abomination" was held from childhood through death. "Establish myself as a serious geologist" persisted across the Beagle years. Forcing a date on a cognitive implies event semantics on non-event content — the absence of a date is itself the correct signal.
 
-**Thematic lines** — cross-cutting narrative patterns that manifest across events and periods. Agency, communion, redemption sequences. These aren't bound to any one event; they're patterns a reader sees across the whole life story. McAdams' Level 3.
+**Themes** — cross-cutting narrative patterns that manifest across events and periods. Agency, communion, redemption sequences. These aren't bound to any one event; they're patterns a reader sees across the whole life story. McAdams' Level 3 thematic lines.
 
-This distinction — events get dates, adaptations don't, thematic lines span — was what the initial canonical attribute work (the issue that started this) was getting wrong. Every memory was going to get a `period` attribute. After the literature review, adaptations and thematic lines correctly have none.
+This distinction — events get dates, cognitives don't, themes span — was what the initial canonical attribute work (the issue that started this) was getting wrong. Every memory was going to get a `period` attribute. After the literature review, cognitives and themes correctly have none.
 
 ## Classify at the right stage
 
@@ -75,7 +75,7 @@ The full provenance is in `docs/research/2027-01-01-bioml-metamodel-literature.m
 
 **Borrowed:** Conway's three-level hierarchy (the structural skeleton). McAdams' nuclear episode taxonomy, agency/communion themes, redemption/contamination sequences, imagoes, generativity scripts (the classification vocabulary). CIDOC-CRM's temporal hierarchy pattern (independent convergence — we arrived at the same structure for the same reasons).
 
-**Invented:** Psych blocks as structured observations on events (felt states, mechanisms, triggers, patterns — nobody does this computationally). Adaptation temporal scope via structural nesting (a cognitive that contains periods). Compilation from a biographical document to a runtime connectome. The "classify at the right stage" principle itself.
+**Invented:** Psych blocks as structured observations on events (felt states, mechanisms, triggers, patterns — nobody does this computationally). Cognitive temporal scope via structural nesting (a cognitive that contains periods). Compilation from a biographical document to a runtime connectome. The "classify at the right stage" principle itself.
 
 The vocabulary is defined. The attribute keys exist. The serialiser maps them. The compiler will emit the structural classifications. The McAdams classifications wait for a consolidation phase that can see event sequences in context — that's the follow-on.
 

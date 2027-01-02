@@ -27,7 +27,7 @@ The answer is a record called `MemoryScope` — four fields (`period`, `relatedE
 
 ![MemoryScope flowing down the compilation hierarchy](images/2027-01-01-scope-hierarchy.svg)
 
-The interesting constraint: cognitives and thematic lines get empty scope. A belief isn't an event — it's a characteristic adaptation (McAdams Level 2). Characteristic adaptations have temporal *scope* (the person held this belief during early adulthood) but not temporal *moment* (there's no specific date the belief occurred). Datelessness is the correct signal, not a missing value. The compiler makes this distinction by passing `MemoryScope.empty()` for adaptations and a populated scope for events and periods.
+The interesting constraint: cognitives and themes get empty scope. A belief isn't an event — it's a cognitive. McAdams' characteristic adaptations (Level 2) have temporal *scope* (the person held this belief during early adulthood) but not temporal *moment* (there's no specific date the belief occurred). Datelessness is the correct signal, not a missing value. The compiler makes this distinction by passing `MemoryScope.empty()` for cognitives and a populated scope for events and periods.
 
 ## Classification without an LLM
 
@@ -70,6 +70,6 @@ Age 23 in 1832 → `early_adulthood (18-30)`. The mapping is four thresholds: ch
 
 ![Coverage before and after](images/2027-01-01-coverage-before-after.svg)
 
-Every memory now carries its event type. 94% carry temporal context — the 6% gap is characteristic adaptations and thematic lines where datelessness is correct. 43% carry entity references — bounded by how many events have `relates` data in the authored BioML. 61% carry developmental period — bounded by parseable dates and available birth year.
+Every memory now carries its event type. 94% carry temporal context — the 6% gap is cognitives and themes where datelessness is correct. 43% carry entity references — bounded by how many events have `relates` data in the authored BioML. 61% carry developmental period — bounded by parseable dates and available birth year.
 
 The McAdams vocabulary (`narrative-role`, `agency-themes`, `communion-themes`) is defined as constants and engram mappings but deliberately unpopulated. Population is a judgment call — which events are turning points, which carry themes of agency or communion. That's consolidation work, not compilation. It's the next issue in the queue.
