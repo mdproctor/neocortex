@@ -28,9 +28,9 @@ surveyed for structural comparison. Searches conducted 2027-01-01.
 No existing model combines all five of BioML's structural properties:
 
 1. Hierarchical temporal structure (periods → events → observations)
-2. Psychological observations attached to specific happenings (psych blocks)
-3. Stances (beliefs, goals, fears) distinguished from happenings, with temporal scope
-4. Cross-cutting themes that manifest across events
+2. Psychological observations attached to specific events (psych blocks)
+3. Characteristic adaptations (beliefs, goals, fears) distinguished from events, with temporal scope (McAdams Level 2)
+4. Cross-cutting thematic lines that manifest across events (McAdams Level 3)
 5. Computed appraisal overlay that compiles to a runtime connectome
 
 Each property has precedent. The combination does not.
@@ -39,9 +39,9 @@ Each property has precedent. The combination does not.
 |---|---|---|---|---|---|---|
 | Hierarchical temporal (period→event) | Yes | Yes | No | No | No | Yes |
 | Psychological observations on events | No | No | Qualitative | No | No | Yes (psych blocks) |
-| Stances distinct from happenings | No | No | Yes (themes) | Partial (opinions) | Yes (beliefs) | Yes (cognitive blocks) |
-| Stance temporal scope | No | No | Qualitative | Confidence decay | Revision history | Structural (cognitive.periods) |
-| Cross-cutting themes | No | No | Yes (agency/communion) | No | No | Yes (theme blocks) |
+| Characteristic adaptations distinct from events | No | No | Yes (Level 2) | Partial (opinions) | Yes (beliefs) | Yes (cognitive blocks) |
+| Adaptation temporal scope | No | No | Qualitative | Confidence decay | Revision history | Structural (cognitive.periods) |
+| Cross-cutting thematic lines | No | No | Yes (agency/communion) | No | No | Yes (theme blocks) |
 | Entity relationships evolving | Bio CRM partial | No | No | No | No | Yes |
 | Computed appraisal overlay | No | No | No | No | No | Yes |
 | Compiles to runtime | No | Is runtime | No | No | Is runtime | Yes |
@@ -62,7 +62,7 @@ enduring entities (persons, places) and perduring entities (events, periods) map
 `@entity` vs `@event`/`@period` block types.
 
 **Where BioML diverges:** CIDOC-CRM models what happened to cultural artefacts. It has no inner life —
-no psychological observations, no felt states, no cognitive stances. BioML attaches `psych` blocks to
+no psychological observations, no felt states, no characteristic adaptations. BioML attaches `psych` blocks to
 events and entities, adding a psychological layer that CIDOC-CRM explicitly excludes from scope.
 
 **Status:** Structural influence, not direct dependency. BioML does not import CIDOC-CRM classes or
@@ -89,7 +89,7 @@ Use of the Simple Event Model (SEM). *Journal of Web Semantics*. EventKG: Gottsc
 E. (2019). EventKG — A Multilingual Event-centric Temporal Knowledge Graph.
 
 **What BioML lifts:** Nothing directly. SEM is a purely factual event graph (690K events in EventKG).
-No psychological layer, no stances, no themes.
+No psychological layer, no characteristic adaptations, no thematic lines.
 
 **Noted for:** EventKG's scale (biographical timelines for thousands of people) demonstrates that
 event-centric biographical representations can be built at scale. BioML is currently single-subject;
@@ -113,8 +113,8 @@ autobiographical memory, with lifetime periods as the highest level of organisat
 **Where BioML diverges:** Conway's model is a retrieval architecture — it describes how memories are
 accessed, not what they contain. BioML is a content model — it specifies the full structure of each
 memory including psychological observations, appraisal values, entity relationships, and confidence
-provenance. Conway also has no concept of stances (beliefs, goals, fears) as distinct from episodic
-memories.
+provenance. Conway also has no concept of characteristic adaptations (beliefs, goals, fears) as distinct
+from episodic memories.
 
 **Status:** Structural influence. BioML's period→event hierarchy is grounded in Conway's empirically
 validated claim that this is how autobiographical memory is naturally organised.
@@ -141,7 +141,7 @@ McAdams proposes three levels of personality, each capturing a different kind of
 |---|---|---|
 | **Level 1: Dispositional traits** | Big Five, stable tendencies | `@personality` block (facets, disposition axes) |
 | **Level 2: Characteristic adaptations** | Goals, motives, coping strategies, values, schemas | `@cognitive` blocks (goal, belief, fear), psych `mechanisms` |
-| **Level 3: Narrative identity** | Life story, redemption arcs, imagoes, themes | The BioML document itself — the whole structure |
+| **Level 3: Narrative identity** | Life story, redemption sequences, imagoes, thematic lines | The BioML document itself — the whole structure |
 
 **What BioML lifts:** The insight that personality requires all three levels. Traits alone are
 insufficient; you need the motivational layer (characteristic adaptations) and the narrative layer
@@ -217,7 +217,7 @@ themselves. Examples: the warrior, the caretaker, the teacher, the survivor. McA
 adults integrate divergent social roles into imagoes in early adulthood.
 
 **What BioML could lift:** An imago is not a trait (Level 1), not a goal or belief (Level 2), but a
-narrative self-character (Level 3). It sits between personality facets and cognitive stances. An agent
+narrative self-character (Level 3). It sits between personality facets and characteristic adaptations. An agent
 might have a "the scientist" imago and a "the father" imago that activate in different contexts.
 
 **Current BioML coverage:** No equivalent. The closest is `@cognitive kind: reflection` but imagoes
@@ -276,7 +276,7 @@ retrieval with RRF fusion.
 | **Causal edge types** | `causes`, `caused_by`, `enables`, `prevents` between events | CaseHub's mindmap edges are relational but don't encode causation between events |
 
 **Where BioML diverges:** Hindsight is a runtime memory system — flat temporal model, no biographical
-hierarchy, no psychological observations on events, no developmental periods, no themes. BioML is a
+hierarchy, no psychological observations on events, no developmental periods, no thematic lines. BioML is a
 biographical metamodel that compiles to a runtime. Different purpose, different granularity.
 
 ### 5.2 Kumiho
@@ -296,7 +296,8 @@ decision, fact, reflection, error, action, instruction, bundle. Six edge types f
 | **Event extraction with causal consequences** | Structured events preserving causal chains that narrative compression drops | CaseHub already does this more richly via psych blocks |
 
 **Where BioML diverges:** Kumiho is a conversation memory system with no biographical hierarchy, no
-psychological observations, no stances with temporal scope, no personality model. Different domain.
+psychological observations, no characteristic adaptations with temporal scope, no personality model.
+Different domain.
 
 ---
 
@@ -304,7 +305,7 @@ psychological observations, no stances with temporal scope, no personality model
 
 After surveying the literature, the following BioML features have no direct precedent:
 
-### 6.1 Psych Blocks as Structured Observations on Happenings
+### 6.1 Psych Blocks as Structured Observations on Events
 
 No existing model attaches structured psychological observations (felt states, behavioural patterns,
 causal mechanisms, triggers, contrasts) to specific events within a hierarchical temporal structure.
@@ -315,12 +316,12 @@ valence but not the causal mechanism that produced it.
 BioML's `psych` block — with `felt`, `patterns`, `mechanisms`, `behavioral`, `triggers`, `contrasts`,
 and a `computed` overlay — is a novel contribution.
 
-### 6.2 Stance Temporal Scope via Structural Nesting
+### 6.2 Adaptation Temporal Scope via Structural Nesting
 
-Hindsight's opinions have confidence decay. Kumiho's beliefs have revision history. McAdams' themes
-are qualitatively coded. None of these represent stance temporal scope structurally — a belief that
-*contains* periods with events, representing the time span over which it was held and the happenings
-that occurred within it.
+Hindsight's opinions have confidence decay. Kumiho's beliefs have revision history. McAdams'
+thematic lines are qualitatively coded. None of these represent adaptation temporal scope
+structurally — a belief that *contains* periods with events, representing the time span over
+which it was held and the events that occurred within it.
 
 BioML's `@cognitive` blocks with `periods` (a cognitive that contains its own temporal sub-structure)
 is structurally novel. The format does not currently compile these nested periods, but the
